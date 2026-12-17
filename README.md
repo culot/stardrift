@@ -1,28 +1,15 @@
-# Starmap — Milky Way Explorer (v2)
+# Starmap — Milky Way Explorer
 
-A browser-based, interactive 3D view of the Milky Way, built with Three.js.
+A browser-based, interactive 3D view of the Milky Way.
 
-## What's new in v2
+## Roadmap
 
-- English interface, documentation and project naming.
-- Star points use a circular fragment shader with simple sphere lighting, so they read as tiny luminous spheres rather than square sprites.
-- Camera panning is enabled with **right-mouse drag** (or two-finger trackpad pan where supported), in addition to orbit and zoom.
-- **WASD** or the **arrow keys** pan the view; hold **Shift** to move faster.
-- Blue spacecraft-HUD styling: translucent blurred panels, cyan accents and clipped panel corners.
-- Search for a Gaia DR3 `source_id`, or use the shortcuts `Sun` and `Sgr A*`.
-
-## Run locally (Debian / Linux)
-
-The browser needs network access to load Three.js and the public astronomical catalogues.
-
-```bash
-cd Starmap
-python3 -m http.server 8000
-```
-
-Then open <http://localhost:8000>.
-
-Serve the folder over HTTP rather than opening `index.html` directly with `file://`; browsers can block JavaScript modules and cross-origin requests in that mode.
+- [ ] Migrate the initial javascript prototype to Electron + Vite + Three.js
+- [ ] Offline Gaia catalogue: bundle astronomical datasets locally rather than relying on GitHub-hosted files.
+- [ ] Large datasets: explore more efficient loading, caching and potentially Web Workers.
+- [ ] Desktop interface: native menus, keyboard shortcuts, file import/export and configurable windows.
+- [ ] Multiple views: separate galaxy, solar system and astronomical object inspection modules.
+- [ ] Future extensions: potentially integrate Python-based scientific calculations if we eventually need them.
 
 ## Navigation
 

@@ -1,0 +1,30 @@
+{
+  "name": "starmap",
+  "version": "1.0.0",
+  "description": "A browser-based, interactive 3D view of the Milky Way, built with Three.js.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/culot/starmap.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/culot/starmap/issues"
+  },
+  "homepage": "https://github.com/culot/starmap#readme",
+  "devDependencies": {
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "three": "^0.160.0"
+  },
+  "type": "module"
+}
