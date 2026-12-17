@@ -4,6 +4,7 @@ import {
   bpRpToColor,
   galactocentricFromGaia
 } from './data/gaia.js'
+import { loadGaiaCatalogue } from './data/gaia-catalogue.js'
 
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x050812);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,250);
@@ -239,44 +240,37 @@ function loadMaserAnchors(){
 loadMaserAnchors();
 
 const status = document.querySelector('#status');
-async function loadGaia(){
- status.textContent='DOWNLOADING PRECOMPILED GAIA DR3 CATALOGUE…';
- const url='https://media.githubusercontent.com/media/hertjo/milky-way-sim/main/public/milkyway/stars.bin';
- try{
-  const response=await fetch(url);
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const buf=await response.arrayBuffer();
-  if(buf.byteLength<32 || buf.byteLength%32!==0)throw new Error('Unexpected Gaia binary format (expected 32 bytes per star).');
-  const data=new Float32Array(buf),n=data.length/8;
-  const positions=new Float32Array(n*3),colors=new Float32Array(n*3);
-  starMeta=new Float32Array(n*2);
 
-  for(let i=0;i<n;i++){
-   const s=i*8,o=i*3;
-  
-   positions[o]=data[s];
-   positions[o+1]=data[s+2];
-   positions[o+2]=data[s+1];
-  
-   const bpRp=data[s+3];
-   const color=bpRpToColor(bpRp);
-  
-   colors[o]=color[0];
-   colors[o+1]=color[1];
-   colors[o+2]=color[2];
-  
-   starMeta[i*2]=bpRp;
-   starMeta[i*2+1]=data[s+4];
+async function loadGaia() {
+  status.textContent = 'DOWNLOADING PRECOMPILED GAIA DR3 CATALOGUE…'
+
+  try {
+    const catalogue = await loadGaiaCatalogue()
+
+    starPositions = catalogue.positions
+    starMeta = catalogue.metadata
+
+    starPoints = makePointCloud(
+      catalogue.positions,
+      catalogue.colors,
+      .055
+    )
+
+    starPoints.name = 'Gaia DR3'
+    starGroup.add(starPoints)
+
+    status.textContent =
+      catalogue.count.toLocaleString('en-US') +
+      ' Gaia DR3 stars loaded · public precompiled catalogue'
+
+  } catch (err) {
+    console.error(err)
+
+    status.textContent =
+      'Remote Gaia catalogue unavailable. Check your connection or see README for local setup.'
   }
-
-  starPositions=positions;starPoints=makePointCloud(positions,colors,.055);starPoints.name='Gaia DR3';
-  starGroup.add(starPoints);
-  status.textContent=n.toLocaleString('en-US')+' Gaia DR3 stars loaded · public precompiled catalogue';
- }catch(err){
-  console.error(err);
-  status.textContent='Remote Gaia catalogue unavailable. Check your connection or see README for local setup.';
- }
 }
+
 loadGaia();
 
 function animateCamera(position,target,onComplete){
