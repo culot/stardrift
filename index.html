@@ -183,8 +183,7 @@ button.active{
   width: 290px;
   max-height: calc(100vh - 36px);
   padding: 0 15px;
-  display: flex;
-  flex-direction: column;
+  display: block;
   overflow-y: auto;
   overflow-x: hidden;
 
@@ -409,13 +408,6 @@ button.active{
   }
 }
 
-  /* Explicit sidebar section order */
- #sidebar > .sidebar-head { order: 0; }
- #sidebar > #search       { order: 1; }
- #sidebar > #controls     { order: 2; }
- #sidebar > #inspect      { order: 3; }
- #sidebar > #legend       { order: 4; }
-
 #sidebarToggle {
   display: none;
 }
@@ -444,6 +436,19 @@ button.active{
   #sidebar.sidebar-collapsed + #sidebarToggle {
     left: 12px;
   }
+}
+
+/* Fix search section positioning */
+#sidebar > #search {
+  position: static;
+  top: auto;
+}
+
+/* Fix sidebar controls positioning */
+#sidebar > #controls {
+  position: static;
+  top: auto;
+  transform: none;
 }
 
 </style>
