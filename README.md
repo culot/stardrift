@@ -76,3 +76,5 @@ The upstream repository describes its code as MIT-licensed and its bundled Gaia-
 - Search results require a positive Gaia parallax to calculate a 3D position.
 - Search results are highlighted with a marker; they are not inserted into the precompiled field-star point cloud.
 - Spiral-arm guides remain illustrative. A future version can add dedicated Cepheid and arm-coloured maser layers, plus object detail cards and a larger locally cached catalogue.
+- Goal architecture:
+  ![goal architecture](assets/architecture.png)
