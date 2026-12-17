@@ -9,7 +9,11 @@ A browser-based, interactive 3D view of the Milky Way.
 - [ ] Large datasets: explore more efficient loading, caching and potentially Web Workers.
 - [ ] Desktop interface: native menus, keyboard shortcuts, file import/export and configurable windows.
 - [ ] Multiple views: separate galaxy, solar system and astronomical object inspection modules.
-- [ ] Future extensions: potentially integrate Python-based scientific calculations if we eventually need them.
+- [ ] Future extensions:
+  - [ ] potentially integrate Python-based scientific calculations if we eventually need them.
+  - [ ] add a cardiac coherence / breathing mode to automatically travel the milky way and perform breathing exercices
+  (with generated sound).
+
 
 ## Navigation
 

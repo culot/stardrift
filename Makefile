@@ -1,4 +1,8 @@
-.PHONY: start stop build preview clean
+.PHONY: start stop build preview clean typecheck
+
+# Check JavaScript types
+typecheck:
+	npm run typecheck
 
 # Start the Vite development server
 start:

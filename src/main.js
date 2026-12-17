@@ -1,5 +1,9 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {
+  bpRpToColor,
+  galactocentricFromGaia
+} from './data/gaia.js'
 
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x050812);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,250);
@@ -234,33 +238,6 @@ function loadMaserAnchors(){
 }
 loadMaserAnchors();
 
-function bpRpToColor(bpRp){
-  const stops=[
-    [-0.5,0x9bbcff], // Blue
-    [ 0.0,0xdce8ff], // Blue-white
-    [ 0.5,0xffedcf], // White-yellow
-    [ 1.0,0xffbd78], // Orange
-    [ 1.8,0xff795f], // Red-orange
-    [ 2.5,0xe85b58]  // Red
-  ];
-
-  const value=THREE.MathUtils.clamp(bpRp,-0.5,2.5);
-
-  for(let i=0;i<stops.length-1;i++){
-    const [v1,c1]=stops[i];
-    const [v2,c2]=stops[i+1];
-
-    if(value<=v2){
-      const t=(value-v1)/(v2-v1);
-      const color=new THREE.Color(c1).lerp(new THREE.Color(c2),t);
-      return [color.r,color.g,color.b];
-    }
-  }
-
-  const color=new THREE.Color(stops.at(-1)[1]);
-  return [color.r,color.g,color.b];
-}
-
 const status = document.querySelector('#status');
 async function loadGaia(){
  status.textContent='DOWNLOADING PRECOMPILED GAIA DR3 CATALOGUE…';
@@ -405,16 +382,6 @@ let searchMarker=null;
 function showSearchMessage(message,isError=false){
  searchResult.textContent=message;searchResult.style.display='block';
  searchResult.style.color=isError?'#ff9b9b':'#9fc8e3';
-}
-function galactocentricFromGaia(raDeg,decDeg,parallaxMas){
- const d=1/parallaxMas,ra=THREE.MathUtils.degToRad(raDeg),dec=THREE.MathUtils.degToRad(decDeg);
- const cd=Math.cos(dec),xeq=d*cd*Math.cos(ra),yeq=d*cd*Math.sin(ra),zeq=d*Math.sin(dec);
- const m=[-.0548755604,-.8734370902,-.4838350155,.4941094279,-.4448296300,.7469822445,-.8676661490,-.1980763734,.4559837762];
- const xg=m[0]*xeq+m[1]*yeq+m[2]*zeq;
- const yg=m[3]*xeq+m[4]*yeq+m[5]*zeq;
- const zg=m[6]*xeq+m[7]*yeq+m[8]*zeq;
- // Scene axes: X = Galactic X, Y = Galactic Z (height), Z = Galactic Y.
- return new THREE.Vector3(xg-8.122,zg+.0208,yg);
 }
 function flyToPoint(point){
  const offset=camera.position.clone().sub(controls.target);
