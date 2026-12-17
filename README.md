@@ -64,4 +64,34 @@ The upstream repository describes its code as MIT-licensed and its bundled Gaia-
 - Search results are highlighted with a marker; they are not inserted into the precompiled field-star point cloud.
 - Spiral-arm guides remain illustrative. A future version can add dedicated Cepheid and arm-coloured maser layers, plus object detail cards and a larger locally cached catalogue.
 - Goal architecture:
-  ![goal architecture](assets/architecture.png)
+
+  +-----------------------------------------------------------+
+  |                         STARMAP                           |
+  |                    Milky Way Explorer                     |
+  +-----------------------------------------------------------+
+                                |
+                   +------------+------------+
+                   |                         |
+             SHARED SOURCE              BUILD SYSTEM
+                   |                         |
+          +--------+--------+          +-----+-----+
+          |        |        |          |           |
+      JavaScript  JSDoc  Three.js     Vite       npm
+      ES Modules  Types  Rendering   Dev/Build  Packages
+          |        |        |          |
+          +--------+--------+----------+
+                                |
+                      +---------+---------+
+                      |                   |
+                      v                   v
+               WEB APPLICATION     DESKTOP APPLICATION
+                      |                   |
+                  Vite Build          Electron Main
+                      |                   |
+                  Browser             Preload / IPC
+                      |                   |
+                GitHub Pages         Renderer Process
+                                          |
+                                    Chromium Runtime
+                                          |
+                                Linux / Windows / macOS
