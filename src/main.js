@@ -3,6 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import { galactocentricFromGaia } from './data/gaia.js'
 import { loadGaiaCatalogue } from './data/gaia-catalogue.js'
 import { loadMaserCatalogue } from './data/maser-catalogue.js'
+import { queryGaiaSource } from './data/gaia-archive.js'
 
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x050812);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,250);
@@ -407,50 +408,98 @@ function markSearchPoint(point,label,color=0x75e7ff){
  group.position.copy(point);galaxy.add(group);searchMarker=group;
  flyToPoint(point);
 }
-async function locateSearch(){
- const raw=searchInput.value.trim();if(!raw)return;
- const key=raw.toLowerCase();
- if(key==='sun'||key==='sol'||key==='the sun'){
-  enterSolarSystem();
-  showSearchMessage('Located the Sun · Solar System view');
-  showObjectInfo(
-    'Sun',
-    'The star at the centre of our Solar System.'
-  );
-  return;
-}
- if(key==='sgr a*'||key==='sagittarius a*'||key==='galactic centre'||key==='galactic center'){
-  markSearchPoint(new THREE.Vector3(0,0,0),'Sagittarius A*');
-  showSearchMessage('Located Sagittarius A* · Galactic Centre');
-  showObjectInfo(
-    'Sagittarius A*',
-    'The supermassive black hole at the Galactic Centre.'
-  );
-  return;
- }
- if(!/^\d{5,20}$/.test(raw)){showSearchMessage('Enter a Gaia DR3 numeric source_id, “Sun”, or “Sgr A*”.',true);return;}
- searchButton.disabled=true;searchButton.textContent='QUERY…';showSearchMessage('Querying the ESA Gaia archive…');
- try{
-  const adql=`SELECT TOP 1 source_id,ra,dec,parallax,phot_g_mean_mag,bp_rp FROM gaiadr3.gaia_source WHERE source_id=${raw} AND parallax>0`;
-  const url='https://gea.esac.esa.int/tap-server/tap/sync?'+new URLSearchParams({REQUEST:'doQuery',LANG:'ADQL',FORMAT:'csv',QUERY:adql});
-  const response=await fetch(url);if(!response.ok)throw new Error('Gaia TAP returned HTTP '+response.status);
-  const csv=(await response.text()).trim().split(/\r?\n/);
-  if(csv.length<2||csv[1].startsWith('ERROR'))throw new Error('No matching source with a positive parallax was returned.');
-  const fields=csv[1].split(',').map(Number);
-  const [sourceId,ra,dec,parallax,gmag,bprp]=fields;
-  if(![ra,dec,parallax].every(Number.isFinite)||parallax<=0)throw new Error('The Gaia result has no usable positive parallax.');
-  const point=galactocentricFromGaia(ra,dec,parallax);
-  markSearchPoint(point,'Gaia '+raw,0x70eaff);
-  showSearchMessage(`Gaia DR3 ${raw} · G ${Number.isFinite(gmag)?gmag.toFixed(2):'—'} · BP−RP ${Number.isFinite(bprp)?bprp.toFixed(2):'—'} · distance ${ (1/parallax).toFixed(3)} kpc`);
+
+async function locateSearch() {
+  const raw = searchInput.value.trim()
+
+  if (!raw) return
+
+  const key = raw.toLowerCase()
+
+  if (key === 'sun' || key === 'sol' || key === 'the sun') {
+    enterSolarSystem()
+    showSearchMessage('Located the Sun · Solar System view')
     showObjectInfo(
-    'Gaia DR3 '+raw,
-    `G magnitude: ${gmag.toFixed(2)}<br>
-     BP−RP colour: ${bprp.toFixed(2)}<br>
-     Distance: ${(1/parallax).toFixed(3)} kpc`
-  );
- }catch(error){showSearchMessage(error.message||'Gaia lookup failed.',true);}
- finally{searchButton.disabled=false;searchButton.textContent='LOCATE';}
+      'Sun',
+      'The star at the centre of our Solar System.'
+    )
+    return
+  }
+
+  if (
+    key === 'sgr a*' ||
+    key === 'sagittarius a*' ||
+    key === 'galactic centre' ||
+    key === 'galactic center'
+  ) {
+    markSearchPoint(new THREE.Vector3(0, 0, 0), 'Sagittarius A*')
+    showSearchMessage('Located Sagittarius A* · Galactic Centre')
+    showObjectInfo(
+      'Sagittarius A*',
+      'The supermassive black hole at the Galactic Centre.'
+    )
+    return
+  }
+
+  if (!/^\d{5,20}$/.test(raw)) {
+    showSearchMessage(
+      'Enter a Gaia DR3 numeric source_id, “Sun”, or “Sgr A*”.',
+      true
+    )
+    return
+  }
+
+  searchButton.disabled = true
+  searchButton.textContent = 'QUERY…'
+  showSearchMessage('Querying the ESA Gaia archive…')
+
+  try {
+    const source = await queryGaiaSource(raw)
+
+    const point = galactocentricFromGaia(
+      source.ra,
+      source.dec,
+      source.parallax
+    )
+
+    markSearchPoint(point, 'Gaia ' + raw, 0x70eaff)
+
+    showSearchMessage(
+      `Gaia DR3 ${raw} · G ${
+        Number.isFinite(source.gMagnitude)
+          ? source.gMagnitude.toFixed(2)
+          : '—'
+      } · BP−RP ${
+        Number.isFinite(source.bpRp)
+          ? source.bpRp.toFixed(2)
+          : '—'
+      } · distance ${(1 / source.parallax).toFixed(3)} kpc`
+    )
+
+    showObjectInfo(
+      'Gaia DR3 ' + raw,
+      `G magnitude: ${
+        Number.isFinite(source.gMagnitude)
+          ? source.gMagnitude.toFixed(2)
+          : '—'
+      }<br>
+       BP−RP colour: ${
+         Number.isFinite(source.bpRp)
+           ? source.bpRp.toFixed(2)
+           : '—'
+       }<br>
+       Distance: ${(1 / source.parallax).toFixed(3)} kpc`
+    )
+
+  } catch (error) {
+    showSearchMessage(error.message || 'Gaia lookup failed.', true)
+
+  } finally {
+    searchButton.disabled = false
+    searchButton.textContent = 'LOCATE'
+  }
 }
+
 searchButton.addEventListener('click',locateSearch);
 searchInput.addEventListener('keydown',e=>{if(e.key==='Enter')locateSearch();});
 searchInput.addEventListener('input',()=>{if(!searchInput.value)searchResult.style.display='none';});
