@@ -1,10 +1,8 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {
-  bpRpToColor,
-  galactocentricFromGaia
-} from './data/gaia.js'
+import { galactocentricFromGaia } from './data/gaia.js'
 import { loadGaiaCatalogue } from './data/gaia-catalogue.js'
+import { loadMaserCatalogue } from './data/maser-catalogue.js'
 
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x050812);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,250);
@@ -223,21 +221,31 @@ addMarker(-8.122,.0208,0,0xffdf91,.13,'Sun');
 const sunRing=new THREE.Mesh(new THREE.RingGeometry(.19,.23,48),new THREE.MeshBasicMaterial({color:0xffdf91,side:THREE.DoubleSide,transparent:true,opacity:.8}));
 sunRing.rotation.x=-Math.PI/2;sunRing.position.set(-8.122,.025,0);markerGroup.add(sunRing);
 
-function loadMaserAnchors(){
- // Public Reid+2019 maser catalog distributed with the reference implementation.
- fetch('https://raw.githubusercontent.com/hertjo/milky-way-sim/main/public/milkyway/masers.json')
- .then(r=>r.json()).then(rows=>{
-  if(!Array.isArray(rows))return;
-  const pos=[],col=[];
-  for(const d of rows){
-   const x=Number(d.x??d.x_kpc),y=Number(d.y??d.y_kpc??0),z=Number(d.z??d.z_kpc);
-   if(!Number.isFinite(x)||!Number.isFinite(z))continue;
-   pos.push(x,y,z);col.push(.95,.62,.36);
+async function loadMaserAnchors() {
+  try {
+    const positions = await loadMaserCatalogue()
+
+    if (positions.length === 0) return
+
+    const colors = new Float32Array(positions.length)
+
+    for (let i = 0; i < colors.length; i += 3) {
+      colors[i] = 0.95
+      colors[i + 1] = 0.62
+      colors[i + 2] = 0.36
+    }
+
+    const points = makePointCloud(positions, colors, 0.095)
+
+    points.name = 'maser-anchors'
+    armGroup.add(points)
+
+  } catch (error) {
+    console.error('Unable to load maser catalogue:', error)
   }
-  if(pos.length){const p=makePointCloud(pos,col,.095);p.name='maser-anchors';armGroup.add(p);}
- }).catch(()=>{});
 }
-loadMaserAnchors();
+
+loadMaserAnchors()
 
 const status = document.querySelector('#status');
 
