@@ -6,12 +6,35 @@ import { loadGaiaCatalogue } from './data/gaia-catalogue.js'
 import { loadMaserCatalogue } from './data/maser-catalogue.js'
 import { queryGaiaSource } from './data/gaia-archive.js'
 
+/**
+ * Get a required DOM element.
+ * @template {Element} T
+ * @param {string} selector
+ * @returns {T}
+ */
+function getRequiredElement(selector) {
+  const element = document.querySelector(selector)
+
+  if (!element) {
+    throw new Error(`Required element not found: ${selector}`)
+  }
+
+  return /** @type {T} */ (element)
+}
+
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x050812);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,250);
 camera.position.set(0,27,0.01);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
-renderer.outputColorSpace=THREE.SRGBColorSpace;document.querySelector('#scene').appendChild(renderer.domElement);
+
+renderer.outputColorSpace = THREE.SRGBColorSpace
+const sceneContainer = document.querySelector('#scene')
+if (!sceneContainer) {
+  throw new Error('Scene container not found.')
+}
+sceneContainer.appendChild(renderer.domElement)
+
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.065;controls.enablePan=true;controls.screenSpacePanning=true;controls.minDistance=.12;controls.maxDistance=100;controls.target.set(0,0,0);
 const galaxy=new THREE.Group();scene.add(galaxy);
 const starGroup=new THREE.Group();galaxy.add(starGroup);
@@ -23,9 +46,25 @@ solarSystem.visible=false;
 scene.add(solarSystem);
 let viewMode='galaxy';
 const raycaster=new THREE.Raycaster();raycaster.params.Points.threshold=.11;
-const pointer=new THREE.Vector2();let starPoints=null,starPositions=null,starMeta=null;
+
+const pointer = new THREE.Vector2()
+
+/** @type {THREE.Points | null} */
+let starPoints = null
+
+/** @type {Float32Array | null} */
+let starPositions = null
+
+/** @type {Float32Array | null} */
+let starMeta = null
+
 let starsVisible=true,armsVisible=true;
 
+/**
+ * @param {Float32Array} positions
+ * @param {Float32Array | null} colors
+ * @param {number} [sizes]
+ */
 function makePointCloud(positions,colors,sizes=1.0){
  const geo=new THREE.BufferGeometry();
  geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
@@ -62,6 +101,12 @@ fragmentShader:`varying vec3 vColor;
  });
  const points=new THREE.Points(geo,mat);points.frustumCulled=false;return points;
 }
+
+/**
+ * @param {THREE.Vector3[]} points
+ * @param {THREE.ColorRepresentation} color
+ * @param {number} [opacity]
+ */
 function line(points,color,opacity=.55){
  const g=new THREE.BufferGeometry().setFromPoints(points);
  const m=new THREE.LineBasicMaterial({color,transparent:true,opacity});
@@ -97,15 +142,41 @@ function addDisk(){
   }
  }
 }
+
+/**
+ * @param {number} x
+ * @param {number} y
+ * @param {number} z
+ * @param {THREE.ColorRepresentation} color
+ * @param {number} size
+ * @param {string} label
+ */
 function addMarker(x,y,z,color,size,label){
  const mesh=new THREE.Mesh(new THREE.SphereGeometry(size,16,12),new THREE.MeshBasicMaterial({color}));
  mesh.position.set(x,y,z);markerGroup.add(mesh);
  const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:textTexture(label),transparent:true,depthWrite:false}));
  sprite.position.set(x,y+size*2.8,z);sprite.scale.set(Math.max(1.1,label.length*.12),.28,1);markerGroup.add(sprite);
 }
+
+/**
+ * @param {string} text
+ */
 function textTexture(text){
- const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');
- x.font='bold 42px system-ui';x.fillStyle='#d9f4ff';x.shadowColor='#58cfff';x.shadowBlur=12;x.fillText(text,8,60);
+ const c = document.createElement('canvas')
+ c.width = 512
+ c.height = 96
+ 
+ const context = c.getContext('2d')
+ 
+ if (!context) {
+   throw new Error('Unable to create canvas rendering context.')
+ }
+ 
+ context.font = 'bold 42px system-ui'
+ context.fillStyle = '#d9f4ff'
+ context.shadowColor = '#58cfff'
+ context.shadowBlur = 12
+ context.fillText(text, 8, 60)
  const t=new THREE.CanvasTexture(c);return t;
 }
 function addSolarSystem(){
@@ -249,7 +320,9 @@ async function loadMaserAnchors() {
 
 loadMaserAnchors()
 
-const status = document.querySelector('#status');
+const status = /** @type {HTMLElement} */ (
+  getRequiredElement('#status')
+)
 
 async function loadGaia() {
   status.textContent = 'DOWNLOADING PRECOMPILED GAIA DR3 CATALOGUE…'
@@ -283,6 +356,11 @@ async function loadGaia() {
 
 loadGaia();
 
+/**
+ * @param {THREE.Vector3} position
+ * @param {THREE.Vector3} target
+ * @param {() => void} [onComplete]
+ */
 function animateCamera(position,target,onComplete){
   const startPosition=camera.position.clone();
   const startTarget=controls.target.clone();
@@ -371,17 +449,52 @@ function setView(kind){
     exitSolarSystem(kind);
   }
 }
-document.querySelector('#top').onclick=()=>setView('top');
-document.querySelector('#edge').onclick=()=>setView('edge');
-document.querySelector('#sun').onclick=()=>setView('sun');
-document.querySelector('#arms').onclick=e=>{armsVisible=!armsVisible;armGroup.visible=armsVisible;e.currentTarget.classList.toggle('active',armsVisible)};
-document.querySelector('#stars').onclick=e=>{starsVisible=!starsVisible;starGroup.visible=starsVisible;e.currentTarget.classList.toggle('active',starsVisible)};
+
+const topButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#top')
+)
+const edgeButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#edge')
+)
+const sunButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#sun')
+)
+const armsButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#arms')
+)
+const starsButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#stars')
+)
+
+topButton.onclick = () => setView('top')
+edgeButton.onclick = () => setView('edge')
+sunButton.onclick = () => setView('sun')
+
+armsButton.onclick = (e) => {
+  armsVisible = !armsVisible
+  armGroup.visible = armsVisible
+  e.currentTarget.classList.toggle('active', armsVisible)
+}
+
+starsButton.onclick = (e) => {
+  starsVisible = !starsVisible
+  starGroup.visible = starsVisible
+  e.currentTarget.classList.toggle('active', starsVisible)
+}
+
 for(const id of ['top','edge','sun'])document.getElementById(id).onclick=()=>{document.querySelectorAll('#controls button').forEach(b=>{if(['top','edge','sun'].includes(b.id))b.classList.toggle('active',b.id===id)});setView(id)};
 
 // Gaia DR3 lookup: the compact display binary intentionally does not store source_id.
-const searchInput=document.querySelector('#searchInput');
-const searchButton=document.querySelector('#searchButton');
-const searchResult=document.querySelector('#searchResult');
+const searchInput = /** @type {HTMLInputElement} */ (
+  getRequiredElement('#searchInput')
+)
+const searchButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#searchButton')
+)
+const searchResult = /** @type {HTMLElement} */ (
+  getRequiredElement('#searchResult')
+)
+
 let searchMarker=null;
 function showSearchMessage(message,isError=false){
  searchResult.textContent=message;searchResult.style.display='block';
@@ -520,10 +633,24 @@ addEventListener('keydown',e=>{
  camera.position.add(delta);controls.target.add(delta);
 });
 
-function showObjectInfo(name,details){
-  document.querySelector('#inspectName').textContent=name;
-  document.querySelector('#inspectText').innerHTML=details;
-  document.querySelector('#inspect').style.display='block';
+const inspectName = /** @type {HTMLElement} */ (
+  getRequiredElement('#inspectName')
+)
+const inspectText = /** @type {HTMLElement} */ (
+  getRequiredElement('#inspectText')
+)
+const inspect = /** @type {HTMLElement} */ (
+  getRequiredElement('#inspect')
+)
+
+/**
+ * @param {string} name
+ * @param {string} details
+ */
+function showObjectInfo(name, details) {
+  inspectName.textContent = name
+  inspectText.innerHTML = details
+  inspect.style.display = 'block'
 }
 
 renderer.domElement.addEventListener('click',ev=>{
@@ -583,8 +710,12 @@ renderer.domElement.addEventListener('click',ev=>{
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);for(const p of starGroup.children){if(p.material?.uniforms?.uViewportHeight)p.material.uniforms.uViewportHeight.value=innerHeight;if(p.material?.uniforms?.uPixelRatio)p.material.uniforms.uPixelRatio.value=Math.min(devicePixelRatio,2);}});
 function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
 
-const sidebar = document.querySelector('#sidebar');
-const sidebarToggle = document.querySelector('#sidebarToggle');
+const sidebar = /** @type {HTMLElement} */ (
+  getRequiredElement('#sidebar')
+)
+const sidebarToggle = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#sidebarToggle')
+)
 
 sidebarToggle.addEventListener('click', () => {
   const collapsed = sidebar.classList.toggle('sidebar-collapsed');
