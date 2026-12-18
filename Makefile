@@ -1,4 +1,4 @@
-.PHONY: start stop build preview clean typecheck
+.PHONY: start stop build preview clean typecheck desktop
 
 # Check JavaScript types
 typecheck:
@@ -20,6 +20,10 @@ build:
 # Preview the production build
 preview:
 	npm run preview
+
+# Launch the Electron desktop application
+desktop:
+	npm run desktop
 
 # Remove generated files
 clean:
