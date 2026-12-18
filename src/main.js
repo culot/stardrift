@@ -324,6 +324,10 @@ const status = /** @type {HTMLElement} */ (
   getRequiredElement('#status')
 )
 
+const scale = /** @type {HTMLElement} */ (
+  getRequiredElement('#scale')
+)
+
 async function loadGaia() {
   status.textContent = 'DOWNLOADING PRECOMPILED GAIA DR3 CATALOGUE…'
 
@@ -397,7 +401,7 @@ function enterSolarSystem(){
   controls.minDistance=.2;
   controls.maxDistance=80;
 
-  document.querySelector('#scale').innerHTML=
+  scale.innerHTML=
     'SOLAR SYSTEM SCALE<br>1 UNIT = 1 AU';
 
   const position=new THREE.Vector3(0,12,40);
@@ -407,46 +411,55 @@ function enterSolarSystem(){
   status.textContent='SOLAR SYSTEM · PLANET SIZES EXAGGERATED';
 }
 
-function exitSolarSystem(kind='top'){
-  if(viewMode==='galaxy'){
-    setGalaxyCamera(kind);
-    return;
+/**
+ * @param {'top' | 'edge'} [kind]
+ */
+function exitSolarSystem(kind = 'top') {
+  if (viewMode === 'galaxy') {
+    setGalaxyCamera(kind)
+    return
   }
 
-  viewMode='galaxy';
-  solarSystem.visible=false;
-  galaxy.visible=true;
+  viewMode = 'galaxy'
+  solarSystem.visible = false
+  galaxy.visible = true
 
-  camera.near=.01;
-  camera.far=250;
-  camera.updateProjectionMatrix();
+  camera.near = .01
+  camera.far = 250
+  camera.updateProjectionMatrix()
 
-  controls.minDistance=.12;
-  controls.maxDistance=100;
+  controls.minDistance = .12
+  controls.maxDistance = 100
 
-  document.querySelector('#scale').innerHTML=
-    'GALACTOCENTRIC SCALE<br>1 UNIT = 1 kpc';
+  scale.innerHTML =
+    'GALACTOCENTRIC SCALE<br>1 UNIT = 1 kpc'
 
-  setGalaxyCamera(kind);
+  setGalaxyCamera(kind)
 }
 
-function setGalaxyCamera(kind){
-  const dest={
-    top:[0,27,.01],
-    edge:[0,.35,27]
-  }[kind] || [0,27,.01];
+/**
+ * @param {'top' | 'edge'} kind
+ */
+function setGalaxyCamera(kind) {
+  const dest = {
+    top: [0, 27, .01],
+    edge: [0, .35, 27]
+  }[kind]
 
   animateCamera(
     new THREE.Vector3(...dest),
-    new THREE.Vector3(0,0,0)
-  );
+    new THREE.Vector3(0, 0, 0)
+  )
 }
 
-function setView(kind){
-  if(kind==='sun'){
-    enterSolarSystem();
-  }else{
-    exitSolarSystem(kind);
+/**
+ * @param {'top' | 'edge' | 'sun'} kind
+ */
+function setView(kind) {
+  if (kind === 'sun') {
+    enterSolarSystem()
+  } else {
+    exitSolarSystem(kind)
   }
 }
 
@@ -466,23 +479,35 @@ const starsButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#stars')
 )
 
-topButton.onclick = () => setView('top')
-edgeButton.onclick = () => setView('edge')
-sunButton.onclick = () => setView('sun')
-
-armsButton.onclick = (e) => {
+armsButton.onclick = () => {
   armsVisible = !armsVisible
   armGroup.visible = armsVisible
-  e.currentTarget.classList.toggle('active', armsVisible)
+  armsButton.classList.toggle('active', armsVisible)
 }
 
-starsButton.onclick = (e) => {
+starsButton.onclick = () => {
   starsVisible = !starsVisible
   starGroup.visible = starsVisible
-  e.currentTarget.classList.toggle('active', starsVisible)
+  starsButton.classList.toggle('active', starsVisible)
 }
 
-for(const id of ['top','edge','sun'])document.getElementById(id).onclick=()=>{document.querySelectorAll('#controls button').forEach(b=>{if(['top','edge','sun'].includes(b.id))b.classList.toggle('active',b.id===id)});setView(id)};
+/** @type {{ element: HTMLButtonElement, view: 'top' | 'edge' | 'sun' }[]} */
+const viewButtons = [
+  { element: topButton, view: 'top' },
+  { element: edgeButton, view: 'edge' },
+  { element: sunButton, view: 'sun' }
+]
+
+for (const { element, view } of viewButtons) {
+  element.addEventListener('click', () => {
+    viewButtons.forEach(({ element }) => {
+      element.classList.remove('active')
+    })
+
+    element.classList.add('active')
+    setView(view)
+  })
+}
 
 // Gaia DR3 lookup: the compact display binary intentionally does not store source_id.
 const searchInput = /** @type {HTMLInputElement} */ (
@@ -495,32 +520,82 @@ const searchResult = /** @type {HTMLElement} */ (
   getRequiredElement('#searchResult')
 )
 
-let searchMarker=null;
-function showSearchMessage(message,isError=false){
- searchResult.textContent=message;searchResult.style.display='block';
- searchResult.style.color=isError?'#ff9b9b':'#9fc8e3';
+/** @type {THREE.Group | null} */
+let searchMarker = null
+
+/**
+ * @param {string} message
+ * @param {boolean} [isError]
+ */
+function showSearchMessage(message, isError = false) {
+  searchResult.textContent = message
+  searchResult.style.display = 'block'
+  searchResult.style.color = isError ? '#ff9b9b' : '#9fc8e3'
 }
-function flyToPoint(point){
- const offset=camera.position.clone().sub(controls.target);
- if(offset.length()<.1)offset.set(0,5,12);
- const start=camera.position.clone(),startTarget=controls.target.clone(),endTarget=point.clone();
- const endCamera=endTarget.clone().add(offset);
- let t=0;
- function step(){t=Math.min(1,t+.025);const e=t*t*(3-2*t);
-  camera.position.copy(start).lerp(endCamera,e);controls.target.copy(startTarget).lerp(endTarget,e);
-  if(t<1)requestAnimationFrame(step);
- }
- step();
+
+/**
+ * @param {THREE.Vector3} point
+ */
+function flyToPoint(point) {
+  const offset = camera.position.clone().sub(controls.target)
+
+  if (offset.length() < .1) offset.set(0, 5, 12)
+
+  const start = camera.position.clone()
+  const startTarget = controls.target.clone()
+  const endTarget = point.clone()
+  const endCamera = endTarget.clone().add(offset)
+
+  let t = 0
+
+  function step() {
+    t = Math.min(1, t + .025)
+    const e = t * t * (3 - 2 * t)
+
+    camera.position.copy(start).lerp(endCamera, e)
+    controls.target.copy(startTarget).lerp(endTarget, e)
+
+    if (t < 1) requestAnimationFrame(step)
+  }
+
+  step()
 }
-function markSearchPoint(point,label,color=0x75e7ff){
- if(searchMarker){galaxy.remove(searchMarker);searchMarker=null;}
- const group=new THREE.Group();
- const sphere=new THREE.Mesh(new THREE.SphereGeometry(.12,20,16),new THREE.MeshBasicMaterial({color}));
- group.add(sphere);
- const ring=new THREE.Mesh(new THREE.RingGeometry(.17,.21,48),new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,transparent:true,opacity:.9}));
- ring.rotation.x=-Math.PI/2;group.add(ring);
- group.position.copy(point);galaxy.add(group);searchMarker=group;
- flyToPoint(point);
+
+/**
+ * @param {THREE.Vector3} point
+ * @param {string} label
+ * @param {THREE.ColorRepresentation} [color]
+ */
+function markSearchPoint(point, label, color = 0x75e7ff) {
+  if (searchMarker) {
+    galaxy.remove(searchMarker)
+    searchMarker = null
+  }
+
+  const group = new THREE.Group()
+  const sphere = new THREE.Mesh(
+    new THREE.SphereGeometry(.12, 20, 16),
+    new THREE.MeshBasicMaterial({ color })
+  )
+  group.add(sphere)
+
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(.17, .21, 48),
+    new THREE.MeshBasicMaterial({
+      color,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: .9
+    })
+  )
+
+  ring.rotation.x = -Math.PI / 2
+  group.add(ring)
+  group.position.copy(point)
+  galaxy.add(group)
+  searchMarker = group
+
+  flyToPoint(point)
 }
 
 async function locateSearch() {
@@ -606,7 +681,11 @@ async function locateSearch() {
     )
 
   } catch (error) {
-    showSearchMessage(error.message || 'Gaia lookup failed.', true)
+    const message = error instanceof Error
+      ? error.message
+      : 'Gaia lookup failed.'
+
+    showSearchMessage(message, true)
 
   } finally {
     searchButton.disabled = false
@@ -622,7 +701,19 @@ searchInput.addEventListener('input',()=>{if(!searchInput.value)searchResult.sty
 addEventListener('keydown',e=>{
  if(e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement)return;
  const key=e.key.toLowerCase();
- const directions={arrowleft:[1,0],a:[1,0],arrowright:[-1,0],d:[-1,0],arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1]};
+
+ /** @type {Record<string, [number, number]>} */
+ const directions = {
+   arrowleft: [1, 0],
+   a: [1, 0],
+   arrowright: [-1, 0],
+   d: [-1, 0],
+   arrowup: [0, -1],
+   w: [0, -1],
+   arrowdown: [0, 1],
+   s: [0, 1]
+ }
+
  if(!directions[key])return;
  e.preventDefault();
  const [dx,dy]=directions[key],distance=camera.position.distanceTo(controls.target);
@@ -680,22 +771,24 @@ renderer.domElement.addEventListener('click',ev=>{
   }
 
   // Galaxy: inspect Gaia catalogue stars.
-  if(!starPoints||!starsVisible)return;
+  if (!starPoints || !starPositions || !starMeta || !starsVisible) return
 
-  raycaster.params.Points.threshold=
-    Math.max(.035,camera.position.distanceTo(controls.target)*.003);
+  raycaster.params.Points.threshold =
+    Math.max(.035, camera.position.distanceTo(controls.target) * .003)
 
-  const hits=raycaster.intersectObject(starPoints);
-  if(!hits.length)return;
+  const hits = raycaster.intersectObject(starPoints)
+  if (!hits.length) return
 
-  const i=hits[0].index;
-  const meta=i*2;
+  const i = hits[0].index
+  if (i === undefined) return
 
-  const p=new THREE.Vector3(
-    starPositions[i*3],
-    starPositions[i*3+1],
-    starPositions[i*3+2]
-  );
+  const meta = i * 2
+
+  const p = new THREE.Vector3(
+    starPositions[i * 3],
+    starPositions[i * 3 + 1],
+    starPositions[i * 3 + 2]
+  )
 
   showObjectInfo(
     'Gaia DR3 star',
@@ -703,11 +796,34 @@ renderer.domElement.addEventListener('click',ev=>{
      Galactocentric position:<br>
      ${p.x.toFixed(3)}, ${p.z.toFixed(3)}, ${p.y.toFixed(3)} kpc<br>
      BP−RP colour: ${starMeta[meta].toFixed(2)}<br>
-     G magnitude: ${starMeta[meta+1].toFixed(2)}`
-  );
-});
+     G magnitude: ${starMeta[meta + 1].toFixed(2)}`
+  )
+})
 
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);for(const p of starGroup.children){if(p.material?.uniforms?.uViewportHeight)p.material.uniforms.uViewportHeight.value=innerHeight;if(p.material?.uniforms?.uPixelRatio)p.material.uniforms.uPixelRatio.value=Math.min(devicePixelRatio,2);}});
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight
+  camera.updateProjectionMatrix()
+  renderer.setSize(innerWidth, innerHeight)
+
+  for (const object of starGroup.children) {
+    if (!(object instanceof THREE.Points)) continue
+
+    const material = object.material
+
+    if (Array.isArray(material) || !(material instanceof THREE.ShaderMaterial)) {
+      continue
+    }
+
+    if (material.uniforms.uViewportHeight) {
+      material.uniforms.uViewportHeight.value = innerHeight
+    }
+
+    if (material.uniforms.uPixelRatio) {
+      material.uniforms.uPixelRatio.value = Math.min(devicePixelRatio, 2)
+    }
+  }
+})
+
 function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
 
 const sidebar = /** @type {HTMLElement} */ (
