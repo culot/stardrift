@@ -1,4 +1,5 @@
 const { app, BrowserWindow } = require('electron')
+const path = require('node:path')
 
 function createWindow() {
   const mainWindow = new BrowserWindow({
@@ -15,7 +16,13 @@ function createWindow() {
     },
   })
 
-  mainWindow.loadURL('http://127.0.0.1:5173')
+  // Use the local Vite server during development.
+  // Load the built HTML file in production.
+  if (app.isPackaged || process.argv.includes('--production')) {
+    mainWindow.loadFile(path.join(__dirname, '../dist/index.html'))
+  } else {
+    mainWindow.loadURL('http://127.0.0.1:5173')
+  }
 }
 
 app.whenReady().then(() => {
