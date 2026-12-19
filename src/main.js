@@ -1,0 +1,844 @@
+import './style.css'
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import { galactocentricFromGaia } from './data/gaia.js'
+import { loadGaiaCatalogue } from './data/gaia-catalogue.js'
+import { loadMaserCatalogue } from './data/maser-catalogue.js'
+import { queryGaiaSource } from './data/gaia-archive.js'
+
+/**
+ * Get a required DOM element.
+ * @template {Element} T
+ * @param {string} selector
+ * @returns {T}
+ */
+function getRequiredElement(selector) {
+  const element = document.querySelector(selector)
+
+  if (!element) {
+    throw new Error(`Required element not found: ${selector}`)
+  }
+
+  return /** @type {T} */ (element)
+}
+
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x050812);
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,250);
+camera.position.set(0,27,0.01);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
+
+renderer.outputColorSpace = THREE.SRGBColorSpace
+const sceneContainer = document.querySelector('#scene')
+if (!sceneContainer) {
+  throw new Error('Scene container not found.')
+}
+sceneContainer.appendChild(renderer.domElement)
+
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.065;controls.enablePan=true;controls.screenSpacePanning=true;controls.minDistance=.12;controls.maxDistance=100;controls.target.set(0,0,0);
+const galaxy=new THREE.Group();scene.add(galaxy);
+const starGroup=new THREE.Group();galaxy.add(starGroup);
+const armGroup=new THREE.Group();galaxy.add(armGroup);
+const markerGroup=new THREE.Group();galaxy.add(markerGroup);
+// Separate local coordinate system: 1 scene unit = 1 AU.
+const solarSystem=new THREE.Group();
+solarSystem.visible=false;
+scene.add(solarSystem);
+let viewMode='galaxy';
+const raycaster=new THREE.Raycaster();raycaster.params.Points.threshold=.11;
+
+const pointer = new THREE.Vector2()
+
+/** @type {THREE.Points | null} */
+let starPoints = null
+
+/** @type {Float32Array | null} */
+let starPositions = null
+
+/** @type {Float32Array | null} */
+let starMeta = null
+
+let starsVisible=true,armsVisible=true;
+
+/**
+ * @param {Float32Array} positions
+ * @param {Float32Array | null} colors
+ * @param {number} [sizes]
+ */
+function makePointCloud(positions,colors,sizes=1.0){
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+ if(colors)geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+ const mat=new THREE.ShaderMaterial({
+  uniforms:{uPixelRatio:{value:Math.min(devicePixelRatio,2)},uViewportHeight:{value:innerHeight},uPointSize:{value:sizes*2.0}},
+
+vertexShader:`attribute vec3 color; varying vec3 vColor;
+ uniform float uPixelRatio; uniform float uViewportHeight; uniform float uPointSize;
+ void main(){
+   vColor=color;
+   vec4 mv=modelViewMatrix*vec4(position,1.0);
+   float focal=uViewportHeight/(2.0*tan(radians(48.0)*0.5));
+   gl_PointSize=clamp(uPointSize*focal/max(0.1,-mv.z)*uPixelRatio,1.0,8.0);
+   gl_Position=projectionMatrix*mv;
+ }`,
+
+fragmentShader:`varying vec3 vColor;
+ void main(){
+   vec2 q=gl_PointCoord-vec2(0.5);
+   float r=length(q)*2.0;
+   if(r>1.0)discard;
+
+   // Bright stellar core with a soft outer falloff.
+   float core=1.0-smoothstep(0.0,0.42,r);
+   float halo=1.0-smoothstep(0.15,1.0,r);
+   float alpha=core*0.95+halo*0.18;
+
+   vec3 color=vColor*(0.75+core*0.65);
+   gl_FragColor=vec4(color,alpha);
+ }`,
+
+  transparent:true,depthWrite:false,vertexColors:false,blending:THREE.AdditiveBlending
+ });
+ const points=new THREE.Points(geo,mat);points.frustumCulled=false;return points;
+}
+
+/**
+ * @param {THREE.Vector3[]} points
+ * @param {THREE.ColorRepresentation} color
+ * @param {number} [opacity]
+ */
+function line(points,color,opacity=.55){
+ const g=new THREE.BufferGeometry().setFromPoints(points);
+ const m=new THREE.LineBasicMaterial({color,transparent:true,opacity});
+ return new THREE.Line(g,m);
+}
+// Galaxy disk and subtle rings, all in galactocentric kpc.
+function addDisk(){
+ const ringMat=new THREE.LineBasicMaterial({color:0x29415f,transparent:true,opacity:.22});
+ for(const r of [2,4,6,8,10,12,14,16]){
+  const pts=[];for(let i=0;i<=256;i++){const a=i/256*Math.PI*2;pts.push(new THREE.Vector3(r*Math.cos(a),0,r*Math.sin(a)));}
+  armGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),ringMat));
+ }
+ const arms=[
+   {name:'Perseus',start:.25},
+   {name:'Scutum–Centaurus',start:2.05},
+   {name:'Sagittarius–Carina',start:3.8},
+   {name:'Norma–Outer',start:5.45}
+  ];
+ const armColor=0x78b8d8;
+ const pitch= Math.tan(12.5*Math.PI/180),r0=2.5;
+ for(const arm of arms){
+  const pts=[];
+  for(let i=0;i<=260;i++){
+   const r=2.2+i/260*14.5;
+   const a=arm.start+Math.log(r/r0)/pitch;
+   pts.push(new THREE.Vector3(r*Math.cos(a),0.015,r*Math.sin(a)));
+  }
+  armGroup.add(line(pts,armColor,.42));
+  // Faint ribbon-like neighboring curves
+  for(const offset of [-.035,.035]){
+   const q=pts.map((p)=>new THREE.Vector3(p.x*Math.cos(offset)-p.z*Math.sin(offset),p.y,p.x*Math.sin(offset)+p.z*Math.cos(offset)));
+   armGroup.add(line(q,armColor,.10));
+  }
+ }
+}
+
+/**
+ * @param {number} x
+ * @param {number} y
+ * @param {number} z
+ * @param {THREE.ColorRepresentation} color
+ * @param {number} size
+ * @param {string} label
+ */
+function addMarker(x,y,z,color,size,label){
+ const mesh=new THREE.Mesh(new THREE.SphereGeometry(size,16,12),new THREE.MeshBasicMaterial({color}));
+ mesh.position.set(x,y,z);markerGroup.add(mesh);
+ const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:textTexture(label),transparent:true,depthWrite:false}));
+ sprite.position.set(x,y+size*2.8,z);sprite.scale.set(Math.max(1.1,label.length*.12),.28,1);markerGroup.add(sprite);
+}
+
+/**
+ * @param {string} text
+ */
+function textTexture(text){
+ const c = document.createElement('canvas')
+ c.width = 512
+ c.height = 96
+ 
+ const context = c.getContext('2d')
+ 
+ if (!context) {
+   throw new Error('Unable to create canvas rendering context.')
+ }
+ 
+ context.font = 'bold 42px system-ui'
+ context.fillStyle = '#d9f4ff'
+ context.shadowColor = '#58cfff'
+ context.shadowBlur = 12
+ context.fillText(text, 8, 60)
+ const t=new THREE.CanvasTexture(c);return t;
+}
+function addSolarSystem(){
+  const orbitMaterial=new THREE.LineBasicMaterial({
+    color:0x31516d,
+    transparent:true,
+    opacity:.55
+  });
+
+  const sunMaterial=new THREE.MeshBasicMaterial({
+    color:0xffd27a
+  });
+
+  // The Sun is deliberately enlarged so it remains visible.
+  const sun=new THREE.Mesh(
+    new THREE.SphereGeometry(.55,32,24),
+    sunMaterial
+  );
+  sun.userData.name='Sun';
+  solarSystem.add(sun);
+
+  const glow=new THREE.PointLight(0xffd18a,3,100);
+  solarSystem.add(glow);
+  solarSystem.add(
+    new THREE.AmbientLight(0xffffff,.45)
+  );
+
+  const planets=[
+    {name:'Mercury',a:.387,size:.075,color:0xb5a99b,angle:.4},
+    {name:'Venus',a:.723,size:.12,color:0xe6c18a,angle:2.1},
+    {name:'Earth',a:1.000,size:.13,color:0x4b9de8,angle:4.0},
+    {name:'Mars',a:1.524,size:.10,color:0xd66b4e,angle:5.2},
+    {name:'Jupiter',a:5.203,size:.28,color:0xd9ad83,angle:1.2},
+    {name:'Saturn',a:9.537,size:.24,color:0xe3d09b,angle:3.2},
+    {name:'Uranus',a:19.19,size:.19,color:0x8bd6df,angle:4.6},
+    {name:'Neptune',a:30.07,size:.19,color:0x527de0,angle:5.8}
+  ];
+
+  for(const p of planets){
+    // Circular orbit guides; distances are in AU.
+    const orbit=new THREE.Mesh(
+      new THREE.RingGeometry(p.a-.008,p.a+.008,160),
+      new THREE.MeshBasicMaterial({
+        color:0x31516d,
+        transparent:true,
+        opacity:.48,
+        side:THREE.DoubleSide
+      })
+    );
+    orbit.rotation.x=-Math.PI/2;
+    solarSystem.add(orbit);
+
+    const planet=new THREE.Mesh(
+      new THREE.SphereGeometry(p.size,24,18),
+      new THREE.MeshStandardMaterial({
+        color:p.color,
+        roughness:.85,
+        metalness:.02
+      })
+    );
+
+    planet.position.set(
+      Math.cos(p.angle)*p.a,
+      0,
+      Math.sin(p.angle)*p.a
+    );
+    planet.userData.name=p.name;
+    solarSystem.add(planet);
+
+    const label=new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map:textTexture(p.name),
+        transparent:true,
+        depthWrite:false
+      })
+    );
+    label.position.copy(planet.position);
+    label.position.y=p.size*2.5;
+    label.scale.set(1.5,.28,1);
+    solarSystem.add(label);
+
+    // Saturn's rings.
+    if(p.name==='Saturn'){
+      const rings=new THREE.Mesh(
+        new THREE.RingGeometry(.34,.52,64),
+        new THREE.MeshBasicMaterial({
+          color:0xc8b38e,
+          side:THREE.DoubleSide,
+          transparent:true,
+          opacity:.72
+        })
+      );
+      rings.rotation.x=-Math.PI/2;
+      rings.position.copy(planet.position);
+      solarSystem.add(rings);
+    }
+  }
+
+  const sunLabel=new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map:textTexture('SUN'),
+      transparent:true,
+      depthWrite:false
+    })
+  );
+  sunLabel.position.set(0,1.1,0);
+  sunLabel.scale.set(1.2,.3,1);
+  solarSystem.add(sunLabel);
+}
+
+addSolarSystem();
+addDisk();
+addMarker(0,0,0,0x7de4ff,.19,'Sagittarius A*');
+addMarker(-8.122,.0208,0,0xffdf91,.13,'Sun');
+const sunRing=new THREE.Mesh(new THREE.RingGeometry(.19,.23,48),new THREE.MeshBasicMaterial({color:0xffdf91,side:THREE.DoubleSide,transparent:true,opacity:.8}));
+sunRing.rotation.x=-Math.PI/2;sunRing.position.set(-8.122,.025,0);markerGroup.add(sunRing);
+
+async function loadMaserAnchors() {
+  try {
+    const positions = await loadMaserCatalogue()
+
+    if (positions.length === 0) return
+
+    const colors = new Float32Array(positions.length)
+
+    for (let i = 0; i < colors.length; i += 3) {
+      colors[i] = 0.95
+      colors[i + 1] = 0.62
+      colors[i + 2] = 0.36
+    }
+
+    const points = makePointCloud(positions, colors, 0.095)
+
+    points.name = 'maser-anchors'
+    armGroup.add(points)
+
+  } catch (error) {
+    console.error('Unable to load maser catalogue:', error)
+  }
+}
+
+loadMaserAnchors()
+
+const status = /** @type {HTMLElement} */ (
+  getRequiredElement('#status')
+)
+
+const scale = /** @type {HTMLElement} */ (
+  getRequiredElement('#scale')
+)
+
+async function loadGaia() {
+  status.textContent = 'DOWNLOADING PRECOMPILED GAIA DR3 CATALOGUE…'
+
+  try {
+    const catalogue = await loadGaiaCatalogue()
+
+    starPositions = catalogue.positions
+    starMeta = catalogue.metadata
+
+    starPoints = makePointCloud(
+      catalogue.positions,
+      catalogue.colors,
+      .055
+    )
+
+    starPoints.name = 'Gaia DR3'
+    starGroup.add(starPoints)
+
+    status.textContent =
+      catalogue.count.toLocaleString('en-US') +
+      ' Gaia DR3 stars loaded · public precompiled catalogue'
+
+  } catch (err) {
+    console.error(err)
+
+    status.textContent =
+      'Remote Gaia catalogue unavailable. Check your connection or see README for local setup.'
+  }
+}
+
+loadGaia();
+
+/**
+ * @param {THREE.Vector3} position
+ * @param {THREE.Vector3} target
+ * @param {() => void} [onComplete]
+ */
+function animateCamera(position,target,onComplete){
+  const startPosition=camera.position.clone();
+  const startTarget=controls.target.clone();
+  let t=0;
+
+  function step(){
+    t=Math.min(1,t+.025);
+    const e=t*t*(3-2*t);
+
+    camera.position.copy(startPosition).lerp(position,e);
+    controls.target.copy(startTarget).lerp(target,e);
+
+    if(t<1){
+      requestAnimationFrame(step);
+    }else if(onComplete){
+      onComplete();
+    }
+  }
+
+  step();
+}
+
+function enterSolarSystem(){
+  if(viewMode==='solar')return;
+
+  viewMode='solar';
+  galaxy.visible=false;
+  solarSystem.visible=true;
+
+  camera.near=.001;
+  camera.far=150;
+  camera.updateProjectionMatrix();
+
+  controls.minDistance=.2;
+  controls.maxDistance=80;
+
+  scale.innerHTML=
+    'SOLAR SYSTEM SCALE<br>1 UNIT = 1 AU';
+
+  const position=new THREE.Vector3(0,12,40);
+  const target=new THREE.Vector3(0,0,0);
+
+  animateCamera(position,target);
+  status.textContent='SOLAR SYSTEM · PLANET SIZES EXAGGERATED';
+}
+
+/**
+ * @param {'top' | 'edge'} [kind]
+ */
+function exitSolarSystem(kind = 'top') {
+  if (viewMode === 'galaxy') {
+    setGalaxyCamera(kind)
+    return
+  }
+
+  viewMode = 'galaxy'
+  solarSystem.visible = false
+  galaxy.visible = true
+
+  camera.near = .01
+  camera.far = 250
+  camera.updateProjectionMatrix()
+
+  controls.minDistance = .12
+  controls.maxDistance = 100
+
+  scale.innerHTML =
+    'GALACTOCENTRIC SCALE<br>1 UNIT = 1 kpc'
+
+  setGalaxyCamera(kind)
+}
+
+/**
+ * @param {'top' | 'edge'} kind
+ */
+function setGalaxyCamera(kind) {
+  const dest = {
+    top: [0, 27, .01],
+    edge: [0, .35, 27]
+  }[kind]
+
+  animateCamera(
+    new THREE.Vector3(...dest),
+    new THREE.Vector3(0, 0, 0)
+  )
+}
+
+/**
+ * @param {'top' | 'edge' | 'sun'} kind
+ */
+function setView(kind) {
+  if (kind === 'sun') {
+    enterSolarSystem()
+  } else {
+    exitSolarSystem(kind)
+  }
+}
+
+const topButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#top')
+)
+const edgeButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#edge')
+)
+const sunButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#sun')
+)
+const armsButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#arms')
+)
+const starsButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#stars')
+)
+
+armsButton.onclick = () => {
+  armsVisible = !armsVisible
+  armGroup.visible = armsVisible
+  armsButton.classList.toggle('active', armsVisible)
+}
+
+starsButton.onclick = () => {
+  starsVisible = !starsVisible
+  starGroup.visible = starsVisible
+  starsButton.classList.toggle('active', starsVisible)
+}
+
+/** @type {{ element: HTMLButtonElement, view: 'top' | 'edge' | 'sun' }[]} */
+const viewButtons = [
+  { element: topButton, view: 'top' },
+  { element: edgeButton, view: 'edge' },
+  { element: sunButton, view: 'sun' }
+]
+
+for (const { element, view } of viewButtons) {
+  element.addEventListener('click', () => {
+    viewButtons.forEach(({ element }) => {
+      element.classList.remove('active')
+    })
+
+    element.classList.add('active')
+    setView(view)
+  })
+}
+
+// Gaia DR3 lookup: the compact display binary intentionally does not store source_id.
+const searchInput = /** @type {HTMLInputElement} */ (
+  getRequiredElement('#searchInput')
+)
+const searchButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#searchButton')
+)
+const searchResult = /** @type {HTMLElement} */ (
+  getRequiredElement('#searchResult')
+)
+
+/** @type {THREE.Group | null} */
+let searchMarker = null
+
+/**
+ * @param {string} message
+ * @param {boolean} [isError]
+ */
+function showSearchMessage(message, isError = false) {
+  searchResult.textContent = message
+  searchResult.style.display = 'block'
+  searchResult.style.color = isError ? '#ff9b9b' : '#9fc8e3'
+}
+
+/**
+ * @param {THREE.Vector3} point
+ */
+function flyToPoint(point) {
+  const offset = camera.position.clone().sub(controls.target)
+
+  if (offset.length() < .1) offset.set(0, 5, 12)
+
+  const start = camera.position.clone()
+  const startTarget = controls.target.clone()
+  const endTarget = point.clone()
+  const endCamera = endTarget.clone().add(offset)
+
+  let t = 0
+
+  function step() {
+    t = Math.min(1, t + .025)
+    const e = t * t * (3 - 2 * t)
+
+    camera.position.copy(start).lerp(endCamera, e)
+    controls.target.copy(startTarget).lerp(endTarget, e)
+
+    if (t < 1) requestAnimationFrame(step)
+  }
+
+  step()
+}
+
+/**
+ * @param {THREE.Vector3} point
+ * @param {string} label
+ * @param {THREE.ColorRepresentation} [color]
+ */
+function markSearchPoint(point, label, color = 0x75e7ff) {
+  if (searchMarker) {
+    galaxy.remove(searchMarker)
+    searchMarker = null
+  }
+
+  const group = new THREE.Group()
+  const sphere = new THREE.Mesh(
+    new THREE.SphereGeometry(.12, 20, 16),
+    new THREE.MeshBasicMaterial({ color })
+  )
+  group.add(sphere)
+
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(.17, .21, 48),
+    new THREE.MeshBasicMaterial({
+      color,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: .9
+    })
+  )
+
+  ring.rotation.x = -Math.PI / 2
+  group.add(ring)
+  group.position.copy(point)
+  galaxy.add(group)
+  searchMarker = group
+
+  flyToPoint(point)
+}
+
+async function locateSearch() {
+  const raw = searchInput.value.trim()
+
+  if (!raw) return
+
+  const key = raw.toLowerCase()
+
+  if (key === 'sun' || key === 'sol' || key === 'the sun') {
+    enterSolarSystem()
+    showSearchMessage('Located the Sun · Solar System view')
+    showObjectInfo(
+      'Sun',
+      'The star at the centre of our Solar System.'
+    )
+    return
+  }
+
+  if (
+    key === 'sgr a*' ||
+    key === 'sagittarius a*' ||
+    key === 'galactic centre' ||
+    key === 'galactic center'
+  ) {
+    markSearchPoint(new THREE.Vector3(0, 0, 0), 'Sagittarius A*')
+    showSearchMessage('Located Sagittarius A* · Galactic Centre')
+    showObjectInfo(
+      'Sagittarius A*',
+      'The supermassive black hole at the Galactic Centre.'
+    )
+    return
+  }
+
+  if (!/^\d{5,20}$/.test(raw)) {
+    showSearchMessage(
+      'Enter a Gaia DR3 numeric source_id, “Sun”, or “Sgr A*”.',
+      true
+    )
+    return
+  }
+
+  searchButton.disabled = true
+  searchButton.textContent = 'QUERY…'
+  showSearchMessage('Querying the ESA Gaia archive…')
+
+  try {
+    const source = await queryGaiaSource(raw)
+
+    const point = galactocentricFromGaia(
+      source.ra,
+      source.dec,
+      source.parallax
+    )
+
+    markSearchPoint(point, 'Gaia ' + raw, 0x70eaff)
+
+    showSearchMessage(
+      `Gaia DR3 ${raw} · G ${
+        Number.isFinite(source.gMagnitude)
+          ? source.gMagnitude.toFixed(2)
+          : '—'
+      } · BP−RP ${
+        Number.isFinite(source.bpRp)
+          ? source.bpRp.toFixed(2)
+          : '—'
+      } · distance ${(1 / source.parallax).toFixed(3)} kpc`
+    )
+
+    showObjectInfo(
+      'Gaia DR3 ' + raw,
+      `G magnitude: ${
+        Number.isFinite(source.gMagnitude)
+          ? source.gMagnitude.toFixed(2)
+          : '—'
+      }<br>
+       BP−RP colour: ${
+         Number.isFinite(source.bpRp)
+           ? source.bpRp.toFixed(2)
+           : '—'
+       }<br>
+       Distance: ${(1 / source.parallax).toFixed(3)} kpc`
+    )
+
+  } catch (error) {
+    const message = error instanceof Error
+      ? error.message
+      : 'Gaia lookup failed.'
+
+    showSearchMessage(message, true)
+
+  } finally {
+    searchButton.disabled = false
+    searchButton.textContent = 'LOCATE'
+  }
+}
+
+searchButton.addEventListener('click',locateSearch);
+searchInput.addEventListener('keydown',e=>{if(e.key==='Enter')locateSearch();});
+searchInput.addEventListener('input',()=>{if(!searchInput.value)searchResult.style.display='none';});
+
+// Keyboard panning complements right-mouse dragging. WASD and arrow keys move the view.
+addEventListener('keydown',e=>{
+ if(e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement)return;
+ const key=e.key.toLowerCase();
+
+ /** @type {Record<string, [number, number]>} */
+ const directions = {
+   arrowleft: [1, 0],
+   a: [1, 0],
+   arrowright: [-1, 0],
+   d: [-1, 0],
+   arrowup: [0, -1],
+   w: [0, -1],
+   arrowdown: [0, 1],
+   s: [0, 1]
+ }
+
+ if(!directions[key])return;
+ e.preventDefault();
+ const [dx,dy]=directions[key],distance=camera.position.distanceTo(controls.target);
+ const step=distance*(e.shiftKey ? .055 : .018);
+ const right=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion);
+ const up=new THREE.Vector3(0,1,0).applyQuaternion(camera.quaternion);
+ const delta=right.multiplyScalar(dx*step).add(up.multiplyScalar(dy*step));
+ camera.position.add(delta);controls.target.add(delta);
+});
+
+const inspectName = /** @type {HTMLElement} */ (
+  getRequiredElement('#inspectName')
+)
+const inspectText = /** @type {HTMLElement} */ (
+  getRequiredElement('#inspectText')
+)
+const inspect = /** @type {HTMLElement} */ (
+  getRequiredElement('#inspect')
+)
+
+/**
+ * @param {string} name
+ * @param {string} details
+ */
+function showObjectInfo(name, details) {
+  inspectName.textContent = name
+  inspectText.innerHTML = details
+  inspect.style.display = 'block'
+}
+
+renderer.domElement.addEventListener('click',ev=>{
+  pointer.x=ev.clientX/innerWidth*2-1;
+  pointer.y=-(ev.clientY/innerHeight)*2+1;
+
+  raycaster.setFromCamera(pointer,camera);
+
+  // Solar System: inspect planets and the Sun.
+  if(viewMode==='solar'){
+    const hits=raycaster.intersectObjects(solarSystem.children,false);
+    const hit=hits.find(h=>h.object.userData.name);
+
+    if(!hit)return;
+
+    const object=hit.object;
+    const name=object.userData.name;
+
+    const distance=object.position.length();
+
+    showObjectInfo(
+      name,
+      `Solar System object<br>
+       Distance from Sun: ${distance.toFixed(3)} AU`
+    );
+    return;
+  }
+
+  // Galaxy: inspect Gaia catalogue stars.
+  if (!starPoints || !starPositions || !starMeta || !starsVisible) return
+
+  raycaster.params.Points.threshold =
+    Math.max(.035, camera.position.distanceTo(controls.target) * .003)
+
+  const hits = raycaster.intersectObject(starPoints)
+  if (!hits.length) return
+
+  const i = hits[0].index
+  if (i === undefined) return
+
+  const meta = i * 2
+
+  const p = new THREE.Vector3(
+    starPositions[i * 3],
+    starPositions[i * 3 + 1],
+    starPositions[i * 3 + 2]
+  )
+
+  showObjectInfo(
+    'Gaia DR3 star',
+    `Catalogue point (source_id unavailable)<br>
+     Galactocentric position:<br>
+     ${p.x.toFixed(3)}, ${p.z.toFixed(3)}, ${p.y.toFixed(3)} kpc<br>
+     BP−RP colour: ${starMeta[meta].toFixed(2)}<br>
+     G magnitude: ${starMeta[meta + 1].toFixed(2)}`
+  )
+})
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight
+  camera.updateProjectionMatrix()
+  renderer.setSize(innerWidth, innerHeight)
+
+  for (const object of starGroup.children) {
+    if (!(object instanceof THREE.Points)) continue
+
+    const material = object.material
+
+    if (Array.isArray(material) || !(material instanceof THREE.ShaderMaterial)) {
+      continue
+    }
+
+    if (material.uniforms.uViewportHeight) {
+      material.uniforms.uViewportHeight.value = innerHeight
+    }
+
+    if (material.uniforms.uPixelRatio) {
+      material.uniforms.uPixelRatio.value = Math.min(devicePixelRatio, 2)
+    }
+  }
+})
+
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+
+const sidebar = /** @type {HTMLElement} */ (
+  getRequiredElement('#sidebar')
+)
+const sidebarToggle = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#sidebarToggle')
+)
+
+sidebarToggle.addEventListener('click', () => {
+  const collapsed = sidebar.classList.toggle('sidebar-collapsed');
+
+  sidebarToggle.textContent = collapsed ? '☰' : '×';
+  sidebarToggle.setAttribute(
+    'aria-label',
+    collapsed ? 'Expand sidebar' : 'Collapse sidebar'
+  );
+});

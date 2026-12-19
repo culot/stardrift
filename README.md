@@ -1,28 +1,19 @@
-# Starmap — Milky Way Explorer (v2)
+# Starmap — Milky Way Explorer
 
-A browser-based, interactive 3D view of the Milky Way, built with Three.js.
+A browser-based, interactive 3D view of the Milky Way.
 
-## What's new in v2
+## Roadmap
 
-- English interface, documentation and project naming.
-- Star points use a circular fragment shader with simple sphere lighting, so they read as tiny luminous spheres rather than square sprites.
-- Camera panning is enabled with **right-mouse drag** (or two-finger trackpad pan where supported), in addition to orbit and zoom.
-- **WASD** or the **arrow keys** pan the view; hold **Shift** to move faster.
-- Blue spacecraft-HUD styling: translucent blurred panels, cyan accents and clipped panel corners.
-- Search for a Gaia DR3 `source_id`, or use the shortcuts `Sun` and `Sgr A*`.
+- [X] Migrate the initial javascript prototype to Electron + Vite + Three.js (18 dec 2026)
+- [ ] Offline Gaia catalogue: bundle astronomical datasets locally rather than relying on GitHub-hosted files.
+- [ ] Large datasets: explore more efficient loading, caching and potentially Web Workers.
+- [ ] Desktop interface: native menus, keyboard shortcuts, file import/export and configurable windows.
+- [ ] Multiple views: separate galaxy, solar system and astronomical object inspection modules.
+- [ ] Future extensions:
+  - [ ] potentially integrate Python-based scientific calculations if we eventually need them.
+  - [ ] add a cardiac coherence / breathing mode to automatically travel the milky way and perform breathing exercices
+  (with generated sound such as Drouot's cardiosmose or Sombrun's TCAI).
 
-## Run locally (Debian / Linux)
-
-The browser needs network access to load Three.js and the public astronomical catalogues.
-
-```bash
-cd Starmap
-python3 -m http.server 8000
-```
-
-Then open <http://localhost:8000>.
-
-Serve the folder over HTTP rather than opening `index.html` directly with `file://`; browsers can block JavaScript modules and cross-origin requests in that mode.
 
 ## Navigation
 
@@ -77,4 +68,35 @@ The upstream repository describes its code as MIT-licensed and its bundled Gaia-
 - Search results are highlighted with a marker; they are not inserted into the precompiled field-star point cloud.
 - Spiral-arm guides remain illustrative. A future version can add dedicated Cepheid and arm-coloured maser layers, plus object detail cards and a larger locally cached catalogue.
 - Goal architecture:
-  ![goal architecture](assets/architecture.png)
+```
+  +-----------------------------------------------------------+
+  |                         STARMAP                           |
+  |                    Milky Way Explorer                     |
+  +-----------------------------------------------------------+
+                                |
+                   +------------+------------+
+                   |                         |
+             SHARED SOURCE              BUILD SYSTEM
+                   |                         |
+          +--------+--------+          +-----+-----+
+          |        |        |          |           |
+      JavaScript  JSDoc  Three.js     Vite       npm
+      ES Modules  Types  Rendering   Dev/Build  Packages
+          |        |        |          |
+          +--------+--------+----------+
+                                |
+                      +---------+---------+
+                      |                   |
+                      v                   v
+               WEB APPLICATION     DESKTOP APPLICATION
+                      |                   |
+                  Vite Build          Electron Main
+                      |                   |
+                  Browser             Preload / IPC
+                      |                   |
+                GitHub Pages         Renderer Process
+                                          |
+                                    Chromium Runtime
+                                          |
+                                Linux / Windows / macOS
+```
