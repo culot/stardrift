@@ -12,7 +12,7 @@ A browser-based, interactive 3D view of the Milky Way.
 - [ ] Future extensions:
   - [ ] potentially integrate Python-based scientific calculations if we eventually need them.
   - [ ] add a cardiac coherence / breathing mode to automatically travel the milky way and perform breathing exercices
-  (with generated sound).
+  (with generated sound such as Drouot's cardiosmose or Sombrun's TCAI).
 
 
 ## Navigation
