@@ -1,4 +1,19 @@
-.PHONY: start stop build preview clean typecheck desktop desktop-production
+# Use the project-local Node.js installation when available.
+# Otherwise, fall back to the system PATH.
+NODE_HOME ?= $(if $(wildcard $(HOME)/opt/node/bin/node),$(HOME)/opt/node)
+
+ifneq ($(strip $(NODE_HOME)),)
+PATH := $(NODE_HOME)/bin:$(PATH)
+endif
+export PATH
+
+.PHONY: toolchain start stop build preview clean typecheck desktop desktop-production
+
+# Display the Node.js and npm versions used by the project
+toolchain:
+	@echo "Node.js: $$(node --version)"
+	@echo "npm:     $$(npm --version)"
+	@echo "Path:    $$(command -v node)"
 
 # Check JavaScript types
 typecheck:
