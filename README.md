@@ -5,6 +5,7 @@ A browser-based, interactive 3D view of the Milky Way.
 ## Roadmap
 
 - [X] Migrate the initial javascript prototype to Electron + Vite + Three.js (18 dec 2026)
+- [ ] Add cepheids to improve the galaxy's spiral structure.
 - [ ] Offline Gaia catalogue: bundle astronomical datasets locally rather than relying on GitHub-hosted files.
 - [ ] Large datasets: explore more efficient loading, caching and potentially Web Workers.
 - [ ] Desktop interface: native menus, keyboard shortcuts, file import/export and configurable windows.
