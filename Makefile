@@ -7,7 +7,7 @@ PATH := $(NODE_HOME)/bin:$(PATH)
 endif
 export PATH
 
-.PHONY: toolchain start stop build preview clean typecheck desktop desktop-production
+.PHONY: toolchain start stop build preview clean typecheck desktop desktop-production package-linux
 
 # Display the Node.js and npm versions used by the project
 toolchain:
@@ -43,6 +43,10 @@ desktop:
 # Build and launch the production desktop application
 desktop-production:
 	npm run desktop:production
+
+# Package the Linux application as an AppImage
+package-linux:
+	npm run package:linux
 
 # Remove generated files
 clean:
