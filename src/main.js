@@ -4,6 +4,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import { galactocentricFromGaia } from './data/gaia.js'
 import { loadGaiaCatalogue } from './data/gaia-catalogue.js'
 import { loadMaserCatalogue } from './data/maser-catalogue.js'
+import { loadCepheidCatalogue } from './data/cepheid-catalogue.js'
 import { queryGaiaSource } from './data/gaia-archive.js'
 
 /**
@@ -38,6 +39,7 @@ sceneContainer.appendChild(renderer.domElement)
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.065;controls.enablePan=true;controls.screenSpacePanning=true;controls.minDistance=.12;controls.maxDistance=100;controls.target.set(0,0,0);
 const galaxy=new THREE.Group();scene.add(galaxy);
 const starGroup=new THREE.Group();galaxy.add(starGroup);
+const cepheidGroup=new THREE.Group();galaxy.add(cepheidGroup);
 const armGroup=new THREE.Group();galaxy.add(armGroup);
 const markerGroup=new THREE.Group();galaxy.add(markerGroup);
 // Separate local coordinate system: 1 scene unit = 1 AU.
@@ -58,7 +60,13 @@ let starPositions = null
 /** @type {Float32Array | null} */
 let starMeta = null
 
-let starsVisible=true,armsVisible=true;
+let starsVisible=true,armsVisible=true,cepheidsVisible=true;
+
+/** @type {THREE.Points | null} */
+let cepheidPoints = null
+
+/** @type {Array<any>} */
+let cepheidRecords = []
 
 /**
  * @param {Float32Array} positions
@@ -360,6 +368,40 @@ async function loadGaia() {
 
 loadGaia();
 
+async function loadCepheids() {
+  try {
+    const catalogue = await loadCepheidCatalogue()
+
+    cepheidRecords = catalogue.positionedRecords
+
+    const colors = new Float32Array(catalogue.positions.length)
+
+    for (let i = 0; i < colors.length; i += 3) {
+      colors[i] = 0.88
+      colors[i + 1] = 0.38
+      colors[i + 2] = 1.00
+    }
+
+    cepheidPoints = makePointCloud(
+      catalogue.positions,
+      colors,
+      .10
+    )
+
+    cepheidPoints.name = 'Gaia DR3 classical Cepheids'
+    cepheidGroup.add(cepheidPoints)
+
+    console.info(
+      `Cepheid catalogue: ${catalogue.positionedCount.toLocaleString('en-US')} positioned / ` +
+      `${catalogue.count.toLocaleString('en-US')} records`
+    )
+  } catch (error) {
+    console.error('Unable to load Cepheid catalogue:', error)
+  }
+}
+
+loadCepheids();
+
 /**
  * @param {THREE.Vector3} position
  * @param {THREE.Vector3} target
@@ -478,6 +520,9 @@ const armsButton = /** @type {HTMLButtonElement} */ (
 const starsButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#stars')
 )
+const cepheidsButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#cepheids')
+)
 
 armsButton.onclick = () => {
   armsVisible = !armsVisible
@@ -489,6 +534,12 @@ starsButton.onclick = () => {
   starsVisible = !starsVisible
   starGroup.visible = starsVisible
   starsButton.classList.toggle('active', starsVisible)
+}
+
+cepheidsButton.onclick = () => {
+  cepheidsVisible = !cepheidsVisible
+  cepheidGroup.visible = cepheidsVisible
+  cepheidsButton.classList.toggle('active', cepheidsVisible)
 }
 
 /** @type {{ element: HTMLButtonElement, view: 'top' | 'edge' | 'sun' }[]} */
@@ -770,34 +821,75 @@ renderer.domElement.addEventListener('click',ev=>{
     return;
   }
 
-  // Galaxy: inspect Gaia catalogue stars.
-  if (!starPoints || !starPositions || !starMeta || !starsVisible) return
-
+  // Galaxy: inspect the visible Gaia and Cepheid point clouds.
   raycaster.params.Points.threshold =
     Math.max(.035, camera.position.distanceTo(controls.target) * .003)
 
-  const hits = raycaster.intersectObject(starPoints)
+  const candidates = []
+  if (starPoints && starPositions && starMeta && starsVisible) {
+    candidates.push(starPoints)
+  }
+  if (cepheidPoints && cepheidsVisible) {
+    candidates.push(cepheidPoints)
+  }
+
+  if (candidates.length === 0) return
+
+  const hits = raycaster.intersectObjects(candidates)
   if (!hits.length) return
 
-  const i = hits[0].index
+  const hit = hits[0]
+  const i = hit.index
   if (i === undefined) return
 
-  const meta = i * 2
+  if (hit.object === cepheidPoints) {
+    const record = cepheidRecords[i]
+    if (!record) return
 
-  const p = new THREE.Vector3(
-    starPositions[i * 3],
-    starPositions[i * 3 + 1],
-    starPositions[i * 3 + 2]
-  )
+    const period = record.pf ?? record.p1_o ?? record.p2_o
+    const periodLabel = record.pf !== null ? 'Fundamental period'
+      : record.p1_o !== null ? 'First-overtone period'
+      : 'Period'
 
-  showObjectInfo(
-    'Gaia DR3 star',
-    `Catalogue point (source_id unavailable)<br>
-     Galactocentric position:<br>
-     ${p.x.toFixed(3)}, ${p.z.toFixed(3)}, ${p.y.toFixed(3)} kpc<br>
-     BP−RP colour: ${starMeta[meta].toFixed(2)}<br>
-     G magnitude: ${starMeta[meta + 1].toFixed(2)}`
-  )
+    const distance = record.r_med_geo / 1000
+    const lower = record.r_lo_geo !== null
+      ? (record.r_med_geo - record.r_lo_geo) / 1000
+      : null
+    const upper = record.r_hi_geo !== null
+      ? (record.r_hi_geo - record.r_med_geo) / 1000
+      : null
+
+    showObjectInfo(
+      'Classical Cepheid',
+      `Gaia DR3 source_id: ${record.source_id}<br>
+       Pulsation mode: ${record.mode_best_classification}<br>
+       ${periodLabel}: ${period !== null ? period.toFixed(4) + ' days' : '—'}<br>
+       Geometric distance: ${distance.toFixed(3)} kpc<br>
+       Distance interval: ${lower !== null && upper !== null ? '-' + lower.toFixed(3) + ' / +' + upper.toFixed(3) + ' kpc' : '—'}<br>
+       G magnitude: ${record.phot_g_mean_mag !== null ? record.phot_g_mean_mag.toFixed(2) : '—'}<br>
+       BP−RP: ${record.bp_rp !== null ? record.bp_rp.toFixed(2) : '—'}`
+    )
+    return
+  }
+
+  if (hit.object === starPoints && starPositions && starMeta) {
+    const meta = i * 2
+
+    const p = new THREE.Vector3(
+      starPositions[i * 3],
+      starPositions[i * 3 + 1],
+      starPositions[i * 3 + 2]
+    )
+
+    showObjectInfo(
+      'Gaia DR3 star',
+      `Catalogue point (source_id unavailable)<br>
+       Galactocentric position:<br>
+       ${p.x.toFixed(3)}, ${p.z.toFixed(3)}, ${p.y.toFixed(3)} kpc<br>
+       BP−RP colour: ${starMeta[meta].toFixed(2)}<br>
+       G magnitude: ${starMeta[meta + 1].toFixed(2)}`
+    )
+  }
 })
 
 addEventListener('resize', () => {
