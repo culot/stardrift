@@ -8,7 +8,7 @@ function createWindow() {
     minWidth: 800,
     minHeight: 600,
     backgroundColor: '#040f1e',
-    title: 'Starmap — Milky Way Explorer',
+    title: 'Stardrift — Explore the Milky Way and beyond',
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,

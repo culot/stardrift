@@ -39,12 +39,12 @@ export function bpRpToColor(bpRp) {
 }
 
 /**
- * Convert Gaia equatorial coordinates into Starmap galactocentric coordinates.
+ * Convert Gaia equatorial coordinates into Stardrift galactocentric coordinates.
  *
  * @param {number} raDeg - Right ascension in degrees.
  * @param {number} decDeg - Declination in degrees.
  * @param {number} parallaxMas - Parallax in milliarcseconds.
- * @returns {THREE.Vector3} Position in Starmap scene coordinates.
+ * @returns {THREE.Vector3} Position in Stardrift scene coordinates.
  */
 export function galactocentricFromGaia(raDeg, decDeg, parallaxMas) {
   const d = 1 / parallaxMas

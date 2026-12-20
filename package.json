@@ -1,8 +1,8 @@
 {
-  "name": "starmap",
-  "desktopName": "org.starmap.explorer",
+  "name": "stardrift",
+  "desktopName": "org.culot.stardrift",
   "version": "1.0.0",
-  "description": "Interactive 3D view of the Milky Way.",
+  "description": "Explore the Milky Way and beyond.",
   "main": "electron/main.cjs",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -16,15 +16,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/culot/starmap.git"
+    "url": "git+https://github.com/culot/stardrift.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/culot/starmap/issues"
+    "url": "https://github.com/culot/stardrift/issues"
   },
-  "homepage": "https://github.com/culot/starmap#readme",
+  "homepage": "https://github.com/culot/stardrift#readme",
   "devDependencies": {
     "@types/three": "^0.187.0",
     "concurrently": "^10.1.0",
@@ -39,8 +39,8 @@
   },
   "type": "module",
   "build": {
-    "appId": "org.starmap.explorer",
-    "productName": "Starmap",
+    "appId": "org.culot.stardrift",
+    "productName": "Stardrift",
     "directories": {
       "output": "release"
     },
@@ -50,10 +50,12 @@
       "package.json"
     ],
     "linux": {
-      "target": ["AppImage"],
+      "target": [
+        "AppImage"
+      ],
       "category": "Science",
-      "name": "Starmap",
+      "name": "stardrift",
       "syncDesktopName": true
     }
-}
+  }
 }

@@ -1,6 +1,6 @@
-# Starmap — Milky Way Explorer
+# Stardrift
 
-A browser-based, interactive 3D view of the Milky Way.
+Explore the Milky Way and beyond.
 
 ## Roadmap
 
@@ -59,7 +59,7 @@ The source catalogue stores Galactic Cartesian coordinates `(X, Y, Z)`. In the T
 - **Milky Way field-star binary and reference implementation**: <https://github.com/hertjo/milky-way-sim>
 - **Reid et al. (2019)**, *Trigonometric Parallaxes of High-Mass Star Forming Regions: Our View of the Milky Way*, ApJ 885, 131; VizieR catalogue J/ApJ/885/131.
 
-The upstream repository describes its code as MIT-licensed and its bundled Gaia-derived data as CC-BY-SA; retain the relevant attribution and licence notices when redistributing data. The Starmap prototype does not bundle the remote astronomical catalogues.
+The upstream repository describes its code as MIT-licensed and its bundled Gaia-derived data as CC-BY-SA; retain the relevant attribution and licence notices when redistributing data. The Stardrift prototype does not bundle the remote astronomical catalogues.
 
 ## Known limitations / next steps
 
@@ -71,7 +71,7 @@ The upstream repository describes its code as MIT-licensed and its bundled Gaia-
 - Goal architecture:
 ```
   +-----------------------------------------------------------+
-  |                         STARMAP                           |
+  |                         STARDRIFT                         |
   |                    Milky Way Explorer                     |
   +-----------------------------------------------------------+
                                 |
