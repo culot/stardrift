@@ -4,9 +4,9 @@ Explore the Milky Way and beyond.
 
 ## Roadmap
 
-- [X] Migrate the initial javascript prototype to Electron + Vite + Three.js (18 dec 2026)
+- [X] Migrate the initial javascript prototype to Electron + Vite + Three.js. (18 dec 2026)
 - [ ] Add cepheids to improve the galaxy's spiral structure.
-- [ ] Offline Gaia catalogue: bundle astronomical datasets locally rather than relying on GitHub-hosted files.
+- [X] Offline Gaia catalogue: bundle astronomical datasets locally rather than relying on GitHub-hosted files. (20 dec 2026)
 - [ ] Large datasets: explore more efficient loading, caching and potentially Web Workers.
 - [ ] Desktop interface: native menus, keyboard shortcuts, file import/export and configurable windows.
 - [ ] Multiple views: separate galaxy, solar system and astronomical object inspection modules.
@@ -34,7 +34,8 @@ Explore the Milky Way and beyond.
 
 ### Gaia DR3 field stars
 
-The star field is loaded from the precompiled `stars.bin` file in the upstream project. Its records contain eight little-endian float32 values per star:
+The star field is loaded from the locally bundled `public/data/gaia/stars.bin` file, derived from Gaia DR3 data.
+Its records contain eight little-endian float32 values per star:
 
 `x, y, z, bp_rp, g_mag, red, green, blue`
 
@@ -44,7 +45,10 @@ The search box works around that limitation by querying the official ESA Gaia DR
 
 ### Spiral arms and masers
 
-The four spiral-arm curves are schematic logarithmic guides, not measured physical boundaries. The upstream project also distributes Reid et al. (2019) maser anchors; the current prototype loads those points when the remote JSON file is available. The v1 prototype's maser layer is not yet a full arm-classified scientific overlay.
+The four spiral-arm curves are schematic logarithmic guides, not measured physical boundaries.
+The prototype bundles the Reid et al. (2019) maser anchors locally in `public/data/masers/masers.json`,
+so they are available without an internet connection. The current maser layer is still a simple point overlay,
+not a full arm-classified scientific visualization.
 
 ### Coordinate convention
 
@@ -63,7 +67,7 @@ The upstream repository describes its code as MIT-licensed and its bundled Gaia-
 
 ## Known limitations / next steps
 
-- Catalogue loading and star search require an internet connection.
+- The bundled Gaia field-star and maser catalogues work offline. Searching for an individual Gaia DR3 `source_id` still requires an internet connection to query the ESA Gaia Archive.
 - Gaia source lookup currently accepts numeric DR3 `source_id` values, not common star names.
 - Search results require a positive Gaia parallax to calculate a 3D position.
 - Search results are highlighted with a marker; they are not inserted into the precompiled field-star point cloud.

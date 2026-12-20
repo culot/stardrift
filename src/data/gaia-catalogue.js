@@ -2,8 +2,7 @@
 
 import { bpRpToColor } from './gaia.js'
 
-const GAIA_CATALOGUE_URL =
-  'https://media.githubusercontent.com/media/hertjo/milky-way-sim/main/public/milkyway/stars.bin'
+const GAIA_CATALOGUE_URL = "./data/gaia/stars.bin"
 
 /**
  * @typedef {Object} GaiaCatalogue

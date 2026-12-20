@@ -1,7 +1,6 @@
 // @ts-check
 
-const MASER_CATALOGUE_URL =
-  'https://raw.githubusercontent.com/hertjo/milky-way-sim/main/public/milkyway/masers.json'
+const MASER_CATALOGUE_URL = "./data/masers/masers.json"
 
 /**
  * Download and extract the maser anchor coordinates.
