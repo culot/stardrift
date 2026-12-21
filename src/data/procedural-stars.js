@@ -19,7 +19,7 @@ export function generateProceduralStars(count = 36000, seed = 0x5a17d) {
     let value = state
     value = Math.imul(value ^ (value >>> 15), value | 1)
     value ^= value + Math.imul(value ^ (value >>> 7), value | 61)
-    return ((value ^ (value >>> 14) >>> 0) / 4294967296)
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296
   }
 
   /** Gaussian random value with mean 0 and standard deviation 1. */
