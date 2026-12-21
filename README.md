@@ -5,7 +5,7 @@ Explore the Milky Way and beyond.
 ## Roadmap
 
 - [X] Migrate the initial javascript prototype to Electron + Vite + Three.js. (18 dec 2026)
-- [ ] Add cepheids to improve the galaxy's spiral structure.
+- [X] ~~Add cepheids to improve the galaxy's spiral structure.~~ (cepheids did not improve the spiral structure)
 - [X] Offline Gaia catalogue: bundle astronomical datasets locally rather than relying on GitHub-hosted files. (20 dec 2026)
 - [ ] Large datasets: explore more efficient loading, caching and potentially Web Workers.
 - [ ] Desktop interface: native menus, keyboard shortcuts, file import/export and configurable windows.
