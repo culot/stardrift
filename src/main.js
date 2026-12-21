@@ -3,8 +3,7 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import { galactocentricFromGaia } from './data/gaia.js'
 import { loadGaiaCatalogue } from './data/gaia-catalogue.js'
-import { loadMaserCatalogue } from './data/maser-catalogue.js'
-import { loadCepheidCatalogue } from './data/cepheid-catalogue.js'
+import { generateProceduralStars } from './data/procedural-stars.js'
 import { queryGaiaSource } from './data/gaia-archive.js'
 
 /**
@@ -39,7 +38,7 @@ sceneContainer.appendChild(renderer.domElement)
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.065;controls.enablePan=true;controls.screenSpacePanning=true;controls.minDistance=.12;controls.maxDistance=100;controls.target.set(0,0,0);
 const galaxy=new THREE.Group();scene.add(galaxy);
 const starGroup=new THREE.Group();galaxy.add(starGroup);
-const cepheidGroup=new THREE.Group();galaxy.add(cepheidGroup);
+const proceduralStarGroup=new THREE.Group();galaxy.add(proceduralStarGroup);
 const armGroup=new THREE.Group();galaxy.add(armGroup);
 const markerGroup=new THREE.Group();galaxy.add(markerGroup);
 // Separate local coordinate system: 1 scene unit = 1 AU.
@@ -60,13 +59,7 @@ let starPositions = null
 /** @type {Float32Array | null} */
 let starMeta = null
 
-let starsVisible=true,armsVisible=true,cepheidsVisible=true;
-
-/** @type {THREE.Points | null} */
-let cepheidPoints = null
-
-/** @type {Array<any>} */
-let cepheidRecords = []
+let starsVisible=true,proceduralStarsVisible=true,armsVisible=true;
 
 /**
  * @param {Float32Array} positions
@@ -302,32 +295,6 @@ addMarker(-8.122,.0208,0,0xffdf91,.13,'Sun');
 const sunRing=new THREE.Mesh(new THREE.RingGeometry(.19,.23,48),new THREE.MeshBasicMaterial({color:0xffdf91,side:THREE.DoubleSide,transparent:true,opacity:.8}));
 sunRing.rotation.x=-Math.PI/2;sunRing.position.set(-8.122,.025,0);markerGroup.add(sunRing);
 
-async function loadMaserAnchors() {
-  try {
-    const positions = await loadMaserCatalogue()
-
-    if (positions.length === 0) return
-
-    const colors = new Float32Array(positions.length)
-
-    for (let i = 0; i < colors.length; i += 3) {
-      colors[i] = 0.95
-      colors[i + 1] = 0.62
-      colors[i + 2] = 0.36
-    }
-
-    const points = makePointCloud(positions, colors, 0.095)
-
-    points.name = 'maser-anchors'
-    armGroup.add(points)
-
-  } catch (error) {
-    console.error('Unable to load maser catalogue:', error)
-  }
-}
-
-loadMaserAnchors()
-
 const status = /** @type {HTMLElement} */ (
   getRequiredElement('#status')
 )
@@ -368,39 +335,24 @@ async function loadGaia() {
 
 loadGaia();
 
-async function loadCepheids() {
-  try {
-    const catalogue = await loadCepheidCatalogue()
+function loadProceduralStarLayer() {
+  const catalogue = generateProceduralStars()
 
-    cepheidRecords = catalogue.positionedRecords
+  const points = makePointCloud(
+    catalogue.positions,
+    catalogue.colors,
+    .048
+  )
 
-    const colors = new Float32Array(catalogue.positions.length)
+  points.name = 'Procedural spiral-arm stars'
+  proceduralStarGroup.add(points)
 
-    for (let i = 0; i < colors.length; i += 3) {
-      colors[i] = 0.88
-      colors[i + 1] = 0.38
-      colors[i + 2] = 1.00
-    }
-
-    cepheidPoints = makePointCloud(
-      catalogue.positions,
-      colors,
-      .10
-    )
-
-    cepheidPoints.name = 'Gaia DR3 classical Cepheids'
-    cepheidGroup.add(cepheidPoints)
-
-    console.info(
-      `Cepheid catalogue: ${catalogue.positionedCount.toLocaleString('en-US')} positioned / ` +
-      `${catalogue.count.toLocaleString('en-US')} records`
-    )
-  } catch (error) {
-    console.error('Unable to load Cepheid catalogue:', error)
-  }
+  console.info(
+    `Procedural spiral-arm stars: ${catalogue.count.toLocaleString('en-US')} generated`
+  )
 }
 
-loadCepheids();
+loadProceduralStarLayer();
 
 /**
  * @param {THREE.Vector3} position
@@ -520,8 +472,8 @@ const armsButton = /** @type {HTMLButtonElement} */ (
 const starsButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#stars')
 )
-const cepheidsButton = /** @type {HTMLButtonElement} */ (
-  getRequiredElement('#cepheids')
+const proceduralStarsButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#proceduralStars')
 )
 
 armsButton.onclick = () => {
@@ -536,10 +488,10 @@ starsButton.onclick = () => {
   starsButton.classList.toggle('active', starsVisible)
 }
 
-cepheidsButton.onclick = () => {
-  cepheidsVisible = !cepheidsVisible
-  cepheidGroup.visible = cepheidsVisible
-  cepheidsButton.classList.toggle('active', cepheidsVisible)
+proceduralStarsButton.onclick = () => {
+  proceduralStarsVisible = !proceduralStarsVisible
+  proceduralStarGroup.visible = proceduralStarsVisible
+  proceduralStarsButton.classList.toggle('active', proceduralStarsVisible)
 }
 
 /** @type {{ element: HTMLButtonElement, view: 'top' | 'edge' | 'sun' }[]} */
@@ -821,7 +773,7 @@ renderer.domElement.addEventListener('click',ev=>{
     return;
   }
 
-  // Galaxy: inspect the visible Gaia and Cepheid point clouds.
+  // Galaxy: inspect the visible Gaia catalogue point cloud.
   raycaster.params.Points.threshold =
     Math.max(.035, camera.position.distanceTo(controls.target) * .003)
 
@@ -829,10 +781,6 @@ renderer.domElement.addEventListener('click',ev=>{
   if (starPoints && starPositions && starMeta && starsVisible) {
     candidates.push(starPoints)
   }
-  if (cepheidPoints && cepheidsVisible) {
-    candidates.push(cepheidPoints)
-  }
-
   if (candidates.length === 0) return
 
   const hits = raycaster.intersectObjects(candidates)
@@ -841,36 +789,6 @@ renderer.domElement.addEventListener('click',ev=>{
   const hit = hits[0]
   const i = hit.index
   if (i === undefined) return
-
-  if (hit.object === cepheidPoints) {
-    const record = cepheidRecords[i]
-    if (!record) return
-
-    const period = record.pf ?? record.p1_o ?? record.p2_o
-    const periodLabel = record.pf !== null ? 'Fundamental period'
-      : record.p1_o !== null ? 'First-overtone period'
-      : 'Period'
-
-    const distance = record.r_med_geo / 1000
-    const lower = record.r_lo_geo !== null
-      ? (record.r_med_geo - record.r_lo_geo) / 1000
-      : null
-    const upper = record.r_hi_geo !== null
-      ? (record.r_hi_geo - record.r_med_geo) / 1000
-      : null
-
-    showObjectInfo(
-      'Classical Cepheid',
-      `Gaia DR3 source_id: ${record.source_id}<br>
-       Pulsation mode: ${record.mode_best_classification}<br>
-       ${periodLabel}: ${period !== null ? period.toFixed(4) + ' days' : '—'}<br>
-       Geometric distance: ${distance.toFixed(3)} kpc<br>
-       Distance interval: ${lower !== null && upper !== null ? '-' + lower.toFixed(3) + ' / +' + upper.toFixed(3) + ' kpc' : '—'}<br>
-       G magnitude: ${record.phot_g_mean_mag !== null ? record.phot_g_mean_mag.toFixed(2) : '—'}<br>
-       BP−RP: ${record.bp_rp !== null ? record.bp_rp.toFixed(2) : '—'}`
-    )
-    return
-  }
 
   if (hit.object === starPoints && starPositions && starMeta) {
     const meta = i * 2
@@ -897,7 +815,7 @@ addEventListener('resize', () => {
   camera.updateProjectionMatrix()
   renderer.setSize(innerWidth, innerHeight)
 
-  for (const object of starGroup.children) {
+  for (const object of [...starGroup.children, ...proceduralStarGroup.children]) {
     if (!(object instanceof THREE.Points)) continue
 
     const material = object.material
