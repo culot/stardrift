@@ -285,10 +285,37 @@ function addSolarSystem(){
     color:0xffd27a
   });
 
-  // Keep the Sun visually compact enough to reveal the innermost planet.
+  // A soft additive corona makes the Sun visually dominant without
+  // covering the nearby planets.
+  const coronaCanvas = document.createElement('canvas');
+  coronaCanvas.width = 256;
+  coronaCanvas.height = 256;
+  const coronaContext = coronaCanvas.getContext('2d');
+  if (!coronaContext) throw new Error('Could not create solar corona texture.');
+  const coronaGradient = coronaContext.createRadialGradient(128, 128, 12, 128, 128, 128);
+  coronaGradient.addColorStop(0, 'rgba(255,244,205,.95)');
+  coronaGradient.addColorStop(.18, 'rgba(255,205,120,.58)');
+  coronaGradient.addColorStop(.42, 'rgba(255,150,65,.22)');
+  coronaGradient.addColorStop(1, 'rgba(255,120,35,0)');
+  coronaContext.fillStyle = coronaGradient;
+  coronaContext.fillRect(0, 0, 256, 256);
+  const coronaTexture = new THREE.CanvasTexture(coronaCanvas);
+  const corona = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: coronaTexture,
+    color: 0xffd18a,
+    transparent: true,
+    opacity: .9,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    depthTest: false
+  }));
+  corona.scale.set(1.75, 1.75, 1);
+  corona.raycast = () => {};
+  solarSystem.add(corona);
+
   const sun=new THREE.Mesh(
-    new THREE.SphereGeometry(.22,32,24),
-    sunMaterial
+    new THREE.SphereGeometry(.42,40,32),
+    new THREE.MeshBasicMaterial({ color: 0xffd27a })
   );
   sun.userData.name='Sun';
   solarSystem.add(sun);
@@ -300,20 +327,21 @@ function addSolarSystem(){
   );
 
   const planets=[
-    {name:'Mercury',a:.387,size:.075,color:0xb5a99b,angle:.4},
-    {name:'Venus',a:.723,size:.12,color:0xe6c18a,angle:2.1},
-    {name:'Earth',a:1.000,size:.13,color:0x4b9de8,angle:4.0},
-    {name:'Mars',a:1.524,size:.10,color:0xd66b4e,angle:5.2},
-    {name:'Jupiter',a:5.203,size:.28,color:0xd9ad83,angle:1.2},
-    {name:'Saturn',a:9.537,size:.24,color:0xe3d09b,angle:3.2},
-    {name:'Uranus',a:19.19,size:.19,color:0x8bd6df,angle:4.6},
-    {name:'Neptune',a:30.07,size:.19,color:0x527de0,angle:5.8}
+    // displayA gently expands the crowded inner system; a retains the real mean AU distance.
+    {name:'Mercury',a:.387,displayA:.68,size:.075,color:0xb5a99b,angle:.4},
+    {name:'Venus',a:.723,displayA:.98,size:.12,color:0xe6c18a,angle:2.1},
+    {name:'Earth',a:1.000,displayA:1.35,size:.13,color:0x4b9de8,angle:4.0},
+    {name:'Mars',a:1.524,displayA:1.90,size:.10,color:0xd66b4e,angle:5.2},
+    {name:'Jupiter',a:5.203,displayA:5.203,size:.28,color:0xd9ad83,angle:1.2},
+    {name:'Saturn',a:9.537,displayA:9.537,size:.24,color:0xe3d09b,angle:3.2},
+    {name:'Uranus',a:19.19,displayA:19.19,size:.19,color:0x8bd6df,angle:4.6},
+    {name:'Neptune',a:30.07,displayA:30.07,size:.19,color:0x527de0,angle:5.8}
   ];
 
   for(const p of planets){
     // Circular orbit guides; distances are in AU.
     const orbit=new THREE.Mesh(
-      new THREE.RingGeometry(p.a-.008,p.a+.008,160),
+      new THREE.RingGeometry(p.displayA-.008,p.displayA+.008,160),
       new THREE.MeshBasicMaterial({
         color:0x31516d,
         transparent:true,
@@ -335,9 +363,9 @@ function addSolarSystem(){
     );
 
     planet.position.set(
-      Math.cos(p.angle)*p.a,
+      Math.cos(p.angle)*p.displayA,
       0,
-      Math.sin(p.angle)*p.a
+      Math.sin(p.angle)*p.displayA
     );
     planet.userData.name=p.name;
     solarSystem.add(planet);
@@ -394,7 +422,7 @@ function addSolarSystem(){
       depthWrite:false
     })
   );
-  sunLabel.position.set(0,1.1,0);
+  sunLabel.position.set(0,1.45,0);
   sunLabel.scale.set(1.2,.3,1);
   solarSystem.add(sunLabel);
 }
@@ -676,19 +704,20 @@ function registerSolarTarget(name, position, size, description) {
 }
 
 function populateSolarTargets() {
-  registerSolarTarget('Sun', new THREE.Vector3(0, 0, 0), .55, 'The star at the centre of our Solar System.')
+  registerSolarTarget('Sun', new THREE.Vector3(0, 0, 0), .42, 'The star at the centre of our Solar System.')
   const planets = [
-    { name: 'Mercury', a: .387, size: .075, angle: .4 },
-    { name: 'Venus', a: .723, size: .12, angle: 2.1 },
-    { name: 'Earth', a: 1, size: .13, angle: 4 },
-    { name: 'Mars', a: 1.524, size: .10, angle: 5.2 },
-    { name: 'Jupiter', a: 5.203, size: .28, angle: 1.2 },
-    { name: 'Saturn', a: 9.537, size: .24, angle: 3.2 },
-    { name: 'Uranus', a: 19.19, size: .19, angle: 4.6 },
-    { name: 'Neptune', a: 30.07, size: .19, angle: 5.8 }
+    { name: 'Mercury', a: .387, displayA: .68, size: .075, angle: .4 },
+    { name: 'Venus', a: .723, displayA: .98, size: .12, angle: 2.1 },
+    { name: 'Earth', a: 1, displayA: 1.35, size: .13, angle: 4 },
+    { name: 'Mars', a: 1.524, displayA: 1.90, size: .10, angle: 5.2 },
+    { name: 'Jupiter', a: 5.203, displayA: 5.203, size: .28, angle: 1.2 },
+    { name: 'Saturn', a: 9.537, displayA: 9.537, size: .24, angle: 3.2 },
+    { name: 'Uranus', a: 19.19, displayA: 19.19, size: .19, angle: 4.6 },
+    { name: 'Neptune', a: 30.07, displayA: 30.07, size: .19, angle: 5.8 }
   ]
   for (const p of planets) {
-    registerSolarTarget(p.name, new THREE.Vector3(Math.cos(p.angle) * p.a, 0, Math.sin(p.angle) * p.a), p.size, `Planet · approximate orbital distance ${p.a.toFixed(3)} AU.`)
+    const displayPosition = new THREE.Vector3(Math.cos(p.angle) * p.displayA, 0, Math.sin(p.angle) * p.displayA)
+    registerSolarTarget(p.name, displayPosition, p.size, `Planet · mean orbital distance ${p.a.toFixed(3)} AU. Inner-system spacing is visually expanded.`)
   }
   registerSolarTarget('Kuiper Belt', new THREE.Vector3((kuiperBeltConfig.innerRadius + kuiperBeltConfig.outerRadius) / 2, 0, 0), 55, 'Illustrative population of small icy bodies between roughly 30 and 55 AU.')
   registerSolarTarget('Heliopause', new THREE.Vector3(heliopauseConfig.radius, 0, 0), 1, 'Approximate outer boundary of the heliosphere. No wireframe is drawn in this view.')
@@ -744,7 +773,7 @@ function enterSolarSystem(){
   controls.maxDistance=220;
 
   scale.innerHTML=
-    'SOLAR SYSTEM SCALE<br>1 UNIT = 1 AU';
+    'SOLAR SYSTEM VIEW<br>INNER ORBITS EXPANDED';
 
   const position=new THREE.Vector3(0,12,40);
   const target=new THREE.Vector3(0,0,0);
