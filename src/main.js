@@ -39,7 +39,6 @@ const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamp
 const galaxy=new THREE.Group();scene.add(galaxy);
 const starGroup=new THREE.Group();galaxy.add(starGroup);
 const proceduralStarGroup=new THREE.Group();galaxy.add(proceduralStarGroup);
-const armGroup=new THREE.Group();galaxy.add(armGroup);
 const markerGroup=new THREE.Group();galaxy.add(markerGroup);
 // Separate local coordinate system: 1 scene unit = 1 AU.
 const solarSystem=new THREE.Group();
@@ -59,7 +58,7 @@ let starPositions = null
 /** @type {Float32Array | null} */
 let starMeta = null
 
-let starsVisible=true,proceduralStarsVisible=true,armsVisible=true;
+let starsVisible=true,proceduralStarsVisible=true;
 
 /**
  * @param {Float32Array} positions
@@ -113,37 +112,6 @@ function line(points,color,opacity=.55){
  const m=new THREE.LineBasicMaterial({color,transparent:true,opacity});
  return new THREE.Line(g,m);
 }
-// Galaxy disk and subtle rings, all in galactocentric kpc.
-function addDisk(){
- const ringMat=new THREE.LineBasicMaterial({color:0x29415f,transparent:true,opacity:.22});
- for(const r of [2,4,6,8,10,12,14,16]){
-  const pts=[];for(let i=0;i<=256;i++){const a=i/256*Math.PI*2;pts.push(new THREE.Vector3(r*Math.cos(a),0,r*Math.sin(a)));}
-  armGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),ringMat));
- }
- const arms=[
-   {name:'Perseus',start:.25},
-   {name:'Scutum–Centaurus',start:2.05},
-   {name:'Sagittarius–Carina',start:3.8},
-   {name:'Norma–Outer',start:5.45}
-  ];
- const armColor=0x78b8d8;
- const pitch= Math.tan(12.5*Math.PI/180),r0=2.5;
- for(const arm of arms){
-  const pts=[];
-  for(let i=0;i<=260;i++){
-   const r=2.2+i/260*14.5;
-   const a=arm.start+Math.log(r/r0)/pitch;
-   pts.push(new THREE.Vector3(r*Math.cos(a),0.015,r*Math.sin(a)));
-  }
-  armGroup.add(line(pts,armColor,.42));
-  // Faint ribbon-like neighboring curves
-  for(const offset of [-.035,.035]){
-   const q=pts.map((p)=>new THREE.Vector3(p.x*Math.cos(offset)-p.z*Math.sin(offset),p.y,p.x*Math.sin(offset)+p.z*Math.cos(offset)));
-   armGroup.add(line(q,armColor,.10));
-  }
- }
-}
-
 /**
  * @param {number} x
  * @param {number} y
@@ -289,11 +257,8 @@ function addSolarSystem(){
 }
 
 addSolarSystem();
-addDisk();
 addMarker(0,0,0,0x7de4ff,.19,'Sagittarius A*');
 addMarker(-8.122,.0208,0,0xffdf91,.13,'Sun');
-const sunRing=new THREE.Mesh(new THREE.RingGeometry(.19,.23,48),new THREE.MeshBasicMaterial({color:0xffdf91,side:THREE.DoubleSide,transparent:true,opacity:.8}));
-sunRing.rotation.x=-Math.PI/2;sunRing.position.set(-8.122,.025,0);markerGroup.add(sunRing);
 
 const status = /** @type {HTMLElement} */ (
   getRequiredElement('#status')
@@ -466,21 +431,12 @@ const edgeButton = /** @type {HTMLButtonElement} */ (
 const sunButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#sun')
 )
-const armsButton = /** @type {HTMLButtonElement} */ (
-  getRequiredElement('#arms')
-)
 const starsButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#stars')
 )
 const proceduralStarsButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#proceduralStars')
 )
-
-armsButton.onclick = () => {
-  armsVisible = !armsVisible
-  armGroup.visible = armsVisible
-  armsButton.classList.toggle('active', armsVisible)
-}
 
 starsButton.onclick = () => {
   starsVisible = !starsVisible
