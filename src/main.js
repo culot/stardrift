@@ -1443,21 +1443,65 @@ const showerThoughts = [
 const thoughtText = /** @type {HTMLElement} */ (
   getRequiredElement('#thoughtText')
 );
-let currentThought = 0;
 let thoughtChangeTimeout;
+let thoughtRotationTimer;
+
+/** Shuffle thought indices in place using Fisher–Yates. */
+function shuffledThoughtIndices() {
+  const indices = showerThoughts.map((_, index) => index);
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  return indices;
+}
+
+let thoughtQueue = shuffledThoughtIndices();
+let thoughtQueuePosition = 0;
+let thoughtHistory = [thoughtQueue[thoughtQueuePosition]];
+let thoughtHistoryPosition = 0;
 
 function showThought(index) {
-  currentThought = (index + showerThoughts.length) % showerThoughts.length;
   thoughtText.classList.add('is-changing');
 
   window.clearTimeout(thoughtChangeTimeout);
   thoughtChangeTimeout = window.setTimeout(() => {
-    thoughtText.textContent = showerThoughts[currentThought];
+    thoughtText.textContent = showerThoughts[index];
     thoughtText.classList.remove('is-changing');
   }, 250);
 }
 
-let thoughtRotationTimer;
+/** Advance to a random thought, without repeats until the shuffled deck is exhausted. */
+function showNextThought() {
+  if (thoughtHistoryPosition < thoughtHistory.length - 1) {
+    thoughtHistoryPosition++;
+    showThought(thoughtHistory[thoughtHistoryPosition]);
+    return;
+  }
+
+  thoughtQueuePosition++;
+  if (thoughtQueuePosition >= thoughtQueue.length) {
+    const previousThought = thoughtQueue[thoughtQueue.length - 1];
+    thoughtQueue = shuffledThoughtIndices();
+    if (thoughtQueue.length > 1 && thoughtQueue[0] === previousThought) {
+      [thoughtQueue[0], thoughtQueue[1]] = [thoughtQueue[1], thoughtQueue[0]];
+    }
+    thoughtQueuePosition = 0;
+  }
+
+  const nextThought = thoughtQueue[thoughtQueuePosition];
+  thoughtHistory = thoughtHistory.slice(0, thoughtHistoryPosition + 1);
+  thoughtHistory.push(nextThought);
+  thoughtHistoryPosition++;
+  showThought(nextThought);
+}
+
+/** Return to the previously displayed thought, if one exists. */
+function showPreviousThought() {
+  if (thoughtHistoryPosition === 0) return;
+  thoughtHistoryPosition--;
+  showThought(thoughtHistory[thoughtHistoryPosition]);
+}
 
 /**
  * Restart the automatic rotation delay after every manual or automatic change.
@@ -1465,7 +1509,7 @@ let thoughtRotationTimer;
 function scheduleThoughtRotation() {
   window.clearTimeout(thoughtRotationTimer);
   thoughtRotationTimer = window.setTimeout(() => {
-    showThought(currentThought + 1);
+    showNextThought();
     scheduleThoughtRotation();
   }, 60_000);
 }
@@ -1478,14 +1522,14 @@ const nextThoughtButton = /** @type {HTMLButtonElement} */ (
 );
 
 previousThoughtButton.addEventListener('click', () => {
-  showThought(currentThought - 1);
+  showPreviousThought();
   scheduleThoughtRotation();
 });
 
 nextThoughtButton.addEventListener('click', () => {
-  showThought(currentThought + 1);
+  showNextThought();
   scheduleThoughtRotation();
 });
 
-showThought(currentThought);
+showThought(thoughtHistory[0]);
 scheduleThoughtRotation();
