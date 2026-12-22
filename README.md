@@ -4,6 +4,9 @@ Explore the Milky Way and beyond.
 
 ## Roadmap
 
+<details open>
+<summary>Project roadmap</summary>
+
 - [X] Migrate the initial javascript prototype to Electron + Vite + Three.js. (18 dec 2026)
 - [X] ~~Add cepheids to improve the galaxy's spiral structure.~~ (cepheids did not improve the spiral structure)
 - [X] Offline Gaia catalogue: bundle astronomical datasets locally rather than relying on GitHub-hosted files. (20 dec 2026)
@@ -31,8 +34,12 @@ Explore the Milky Way and beyond.
   - [ ] add a cardiac coherence / breathing mode to automatically travel the milky way and perform breathing exercises
   (with generated sound such as Drouot's cardiosmose or Sombrun's TCAI).
 
+</details>
 
 ## Navigation
+
+<details open>
+<summary>Navigation controls</summary>
 
 | Action | Control |
 |---|---|
@@ -46,7 +53,12 @@ Explore the Milky Way and beyond.
 | Find the Sun | Search `Sun` |
 | Find the Galactic Centre | Search `Sgr A*` |
 
+</details>
+
 ## Data and scientific limitations
+
+<details open>
+<summary>Data and scientific limitations</summary>
 
 ### Gaia DR3 field stars
 
@@ -81,7 +93,12 @@ Sources for spacecraft context:
 
 The source catalogue stores Galactic Cartesian coordinates `(X, Y, Z)`. In the Three.js scene, the vertical scene axis is Galactic `Z`, so the mapping is `(scene X, scene Y, scene Z) = (Galactic X, Galactic Z, Galactic Y)`.
 
+</details>
+
 ## Sources and credits
+
+<details open>
+<summary>Sources and credits</summary>
 
 - **Gaia DR3**: ESA Gaia Archive and documentation. Gaia-derived data are subject to the applicable ESA/Gaia attribution and licence terms.
   - <https://www.cosmos.esa.int/web/gaia>
@@ -92,7 +109,12 @@ The source catalogue stores Galactic Cartesian coordinates `(X, Y, Z)`. In the T
 
 The upstream repository describes its code as MIT-licensed and its bundled Gaia-derived data as CC-BY-SA; retain the relevant attribution and licence notices when redistributing data. The Stardrift prototype does not bundle the remote astronomical catalogues.
 
+</details>
+
 ## Known limitations / next steps
+
+<details open>
+<summary>Known limitations and architecture</summary>
 
 - The bundled Gaia field-star and maser catalogues work offline. Searching for an individual Gaia DR3 `source_id` still requires an internet connection to query the ESA Gaia Archive.
 - Gaia source lookup currently accepts numeric DR3 `source_id` values, not common star names.
@@ -132,3 +154,6 @@ The upstream repository describes its code as MIT-licensed and its bundled Gaia-
                                           |
                                 Linux / Windows / macOS
 ```
+
+</details>
+
