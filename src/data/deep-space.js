@@ -9,6 +9,7 @@
 export const deepSpaceObjects = [
   {
     name: 'Pluto',
+    kind: 'voyager',
     label: 'PLUTO',
     aliases: ['134340 Pluto'],
     position: [-12.4, 3.1, 37.4],
@@ -18,6 +19,7 @@ export const deepSpaceObjects = [
   },
   {
     name: 'Charon',
+    kind: 'voyager',
     label: 'CHARON',
     aliases: [],
     position: [-12.05, 3.08, 37.05],
@@ -27,6 +29,7 @@ export const deepSpaceObjects = [
   },
   {
     name: 'Voyager 1',
+    kind: 'voyager',
     label: 'VOYAGER 1',
     aliases: ['Voyager I', 'V1'],
     position: [138.5, 75.5, 69.5],
@@ -36,6 +39,7 @@ export const deepSpaceObjects = [
   },
   {
     name: 'Voyager 2',
+    kind: 'voyager',
     label: 'VOYAGER 2',
     aliases: ['Voyager II', 'V2'],
     position: [-69.2, -88.6, -91.9],
@@ -45,6 +49,7 @@ export const deepSpaceObjects = [
   },
   {
     name: 'New Horizons',
+    kind: 'new-horizons',
     label: 'NEW HORIZONS',
     aliases: ['NH'],
     position: [18.3, -48.6, -42.1],
