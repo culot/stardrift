@@ -474,7 +474,7 @@ function addSolarSystem(){
     solarSystem.add(planet);
 
     if (p.name === 'Earth') {
-      const moonOrbitRadius = .42
+      const moonOrbitRadius = .22
       const moonAngle = .85
       const moonPosition = planet.position.clone().add(
         new THREE.Vector3(Math.cos(moonAngle) * moonOrbitRadius, 0, Math.sin(moonAngle) * moonOrbitRadius)
@@ -862,7 +862,7 @@ function populateSolarTargets() {
     registerSolarTarget(p.name, displayPosition, p.size, `Planet · mean orbital distance ${p.a.toFixed(3)} AU. Inner-system spacing is visually expanded.`)
   }
   const earthPosition = new THREE.Vector3(Math.cos(4) * 1.35, 0, Math.sin(4) * 1.35)
-  const moonPosition = earthPosition.clone().add(new THREE.Vector3(Math.cos(.85) * .42, 0, Math.sin(.85) * .42))
+  const moonPosition = earthPosition.clone().add(new THREE.Vector3(Math.cos(.85) * .22, 0, Math.sin(.85) * .22))
   registerSolarTarget('Moon', moonPosition, .045, 'Earth’s natural satellite · mean distance from Earth about 384,400 km (0.00257 AU). Its size and orbital separation are exaggerated for visibility.')
   registerSolarTarget('Kuiper Belt', new THREE.Vector3((kuiperBeltConfig.innerRadius + kuiperBeltConfig.outerRadius) / 2, 0, 0), 55, 'Illustrative population of small icy bodies between roughly 30 and 55 AU.')
   registerSolarTarget('Heliopause', new THREE.Vector3(heliopauseConfig.radius, 0, 0), 1, 'Approximate outer boundary of the heliosphere. No wireframe is drawn in this view.')
