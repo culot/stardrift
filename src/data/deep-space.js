@@ -9,7 +9,7 @@
 export const deepSpaceObjects = [
   {
     name: 'Pluto',
-    kind: 'voyager',
+    kind: 'planet',
     label: 'PLUTO',
     aliases: ['134340 Pluto'],
     position: [-12.4, 3.1, 37.4],
@@ -19,7 +19,7 @@ export const deepSpaceObjects = [
   },
   {
     name: 'Charon',
-    kind: 'voyager',
+    kind: 'planet',
     label: 'CHARON',
     aliases: [],
     position: [-12.05, 3.08, 37.05],
