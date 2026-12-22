@@ -281,10 +281,6 @@ function addSolarSystem(){
     opacity:.55
   });
 
-  const sunMaterial=new THREE.MeshBasicMaterial({
-    color:0xffd27a
-  });
-
   // A soft additive corona makes the Sun visually dominant without
   // covering the nearby planets.
   const coronaCanvas = document.createElement('canvas');
@@ -307,7 +303,7 @@ function addSolarSystem(){
     opacity: .9,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
-    depthTest: false
+    depthTest: true
   }));
   corona.scale.set(1.75, 1.75, 1);
   corona.raycast = () => {};
@@ -339,7 +335,7 @@ function addSolarSystem(){
   ];
 
   for(const p of planets){
-    // Circular orbit guides; distances are in AU.
+    // Circular orbit guides use the display spacing shown in this view.
     const orbit=new THREE.Mesh(
       new THREE.RingGeometry(p.displayA-.008,p.displayA+.008,160),
       new THREE.MeshBasicMaterial({
