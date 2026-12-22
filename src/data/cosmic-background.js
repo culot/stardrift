@@ -186,6 +186,7 @@ export function createCosmicBackground(camera) {
   }
 
   const galaxyTexture = createGalaxyTexture()
+  /** @type {{ position: [number, number, number], scale: [number, number, number], opacity: number }[]} */
   const galaxies = [
     { position: [-82, 48, -185], scale: [15, 7.5, 1], opacity: 0.48 },
     { position: [112, -38, -170], scale: [11, 5.5, 1], opacity: 0.34 },
