@@ -1396,3 +1396,39 @@ sidebarToggle.addEventListener('click', () => {
   );
   sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
 });
+
+const showerThoughts = [
+  'If we counted the Sun’s age in galactic years, it would be about 20. Dinosaurs appeared roughly one galactic year ago.',
+  'Sunlight takes about 8 minutes and 20 seconds to reach Earth. When you see the Sun, you see it as it was a little while ago.',
+  'The Moon is slowly drifting away from Earth by about 3.8 centimetres every year.',
+  'The Sun travels around the Milky Way at roughly 230 kilometres per second, carrying the whole Solar System with it.',
+  'When you look at the Andromeda Galaxy, you see it as it was about 2.5 million years ago.',
+  'A year on Pluto lasts 248 Earth years. It has not yet completed one full orbit since its discovery in 1930.',
+  'A day on Venus is longer than its year: one rotation takes about 243 Earth days, while one orbit takes about 225.',
+  'Earth is moving around the Sun at about 30 kilometres per second. You are travelling through space even while sitting still.'
+];
+
+const thoughtText = /** @type {HTMLElement} */ (
+  getRequiredElement('#thoughtText')
+);
+let previousThought = -1;
+
+function showNextThought() {
+  let nextThought = Math.floor(Math.random() * showerThoughts.length);
+  if (showerThoughts.length > 1) {
+    while (nextThought === previousThought) {
+      nextThought = Math.floor(Math.random() * showerThoughts.length);
+    }
+  }
+
+  previousThought = nextThought;
+  thoughtText.classList.add('is-changing');
+
+  window.setTimeout(() => {
+    thoughtText.textContent = showerThoughts[nextThought];
+    thoughtText.classList.remove('is-changing');
+  }, 250);
+}
+
+showNextThought();
+window.setInterval(showNextThought, 60_000);
