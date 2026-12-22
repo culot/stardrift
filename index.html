@@ -34,6 +34,28 @@
       <button id="stars" class="active">GAIA STARS</button>
       <button id="proceduralStars" class="active">ARM STARS</button>
     </div>
+    <div class="solar-object-control">
+      <label for="solarObjectSelect">SOLAR SYSTEM OBJECTS</label>
+      <select id="solarObjectSelect" disabled>
+        <option value="">Select an object to focus…</option>
+        <optgroup label="Solar System">
+          <option>Sun</option>
+          <option>Mercury</option><option>Venus</option><option>Earth</option><option>Mars</option>
+          <option>Jupiter</option><option>Saturn</option><option>Uranus</option><option>Neptune</option>
+        </optgroup>
+        <optgroup label="Dwarf planets &amp; small bodies">
+          <option>Pluto</option><option>Charon</option><option>Kuiper Belt</option>
+        </optgroup>
+        <optgroup label="Spacecraft">
+          <option>Voyager 1</option><option>Voyager 2</option><option>New Horizons</option>
+        </optgroup>
+        <optgroup label="Heliosphere">
+          <option>Heliopause</option>
+          <option>Voyager 1 heliopause crossing · 2012</option>
+          <option>Voyager 2 heliopause crossing · 2018</option>
+        </optgroup>
+      </select>
+    </div>
   </section>
 
   <section id="inspect" class="sidebar-section">
