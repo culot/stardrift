@@ -20,12 +20,12 @@ Explore the Milky Way and beyond.
   - [X] Add a compact "Shower thoughts" hint panel in the navigation bar, cycling through short, surprising facts and perspective-shifting thoughts about the Solar System and Milky Way roughly once per minute. (22 Dec 2026)
   - [X] Add procedural surface textures to the planets, including Earth's oceans and continents, Jupiter's cloud bands and Great Red Spot, and surface details on the rocky planets. (22 Dec 2026)
   - [X] Add Earth's Moon as a textured, labelled and selectable satellite, with an illustrative orbital guide and documented visual exaggeration. (22 Dec 2026)
-  - [ ] Improve navigation between the Milky Way and Solar System with a smooth, coordinated camera transition: centre on the Sun, zoom in when entering the Solar System, and zoom out while returning to the galaxy view.
-  - [ ] Simplify the View & Layers panel:
-    - [ ] Replace the separate top and edge galaxy-view controls with one **Galaxy** view, using a default intermediate camera angle (approximately 45°).
-    - [ ] Remove the Gaia-star and procedural-arm visibility toggles to make room for more useful controls.
-    - [ ] Present Galaxy and Solar System as a clear visual hierarchy, with Galaxy above Solar System and subtle downward arrows between them.
-    - [ ] Make the object-focus selector available in both views, rename it **Object to focus**, and include at least the Sun and Sagittarius A*, alongside other useful landmarks.
+  - [X] Improve navigation between the Milky Way and Solar System with smooth, coordinated camera transitions: travel toward the Sun when entering the Solar System, and pull away like a spacecraft escaping the Solar System when returning to the Galaxy view. (22 Dec 2026)
+  - [X] Simplify the View & Layers panel. (22 Dec 2026)
+    - [X] Replace the separate top and edge galaxy-view controls with one **Galaxy** view, using a default intermediate camera angle (30°).
+    - [X] Remove the Gaia-star and procedural-arm visibility toggles to make room for more useful controls.
+    - [X] Present Galaxy and Solar System as a clear visual hierarchy, with Galaxy above Solar System and subtle downward arrows between them.
+    - [X] Make the object-focus selector available in both views, rename it **Object to focus**, and include the Sun, Sagittarius A*, and other useful landmarks.
   - [X] Improve the galaxy rendering. (22 Dec 2026)
     - [X] Broaden and soften the procedural spiral arms so they blend naturally with the Gaia star distribution rather than appearing as thin lines.
     - [X] Add a sparse inter-arm stellar population, preserving the contrast between denser spiral arms and the less-populated regions between them.
