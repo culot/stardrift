@@ -261,6 +261,74 @@ function addSolarSystem(){
 }
 
 addSolarSystem();
+
+/**
+ * Build a compact, recognizable spacecraft silhouette from simple Three.js
+ * primitives. Dimensions are illustrative and intentionally exaggerated.
+ * @param {'voyager' | 'new-horizons'} kind
+ * @param {THREE.ColorRepresentation} accent
+ * @returns {THREE.Group}
+ */
+function createSpacecraftModel(kind, accent) {
+  const craft = new THREE.Group()
+  const gold = new THREE.MeshStandardMaterial({ color: 0xc5a66b, metalness: .62, roughness: .48 })
+  const darkGold = new THREE.MeshStandardMaterial({ color: 0x806b4b, metalness: .55, roughness: .55 })
+  const panelMaterial = new THREE.MeshStandardMaterial({ color: 0x244d78, metalness: .35, roughness: .42, side: THREE.DoubleSide })
+  const accentMaterial = new THREE.MeshBasicMaterial({ color: accent })
+  const body = new THREE.Mesh(new THREE.BoxGeometry(.52, .48, .72), gold)
+  craft.add(body)
+
+  // A pair of dark-blue solar-panel wings gives New Horizons its characteristic profile.
+  if (kind === 'new-horizons') {
+    for (const side of [-1, 1]) {
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(1.05, .035, .48), panelMaterial)
+      panel.position.set(side * .82, 0, -.05)
+      craft.add(panel)
+      const spar = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, 1.1, 8), darkGold)
+      spar.rotation.z = Math.PI / 2
+      spar.position.set(side * .55, 0, -.05)
+      craft.add(spar)
+    }
+    const dish = new THREE.Mesh(new THREE.CircleGeometry(.48, 32), new THREE.MeshStandardMaterial({ color: 0xd7dce0, metalness: .72, roughness: .3, side: THREE.DoubleSide }))
+    dish.position.set(0, .35, .58)
+    dish.rotation.x = -Math.PI / 5
+    craft.add(dish)
+    const boom = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, .95, 8), darkGold)
+    boom.position.set(.38, -.12, -.58)
+    boom.rotation.z = -Math.PI / 3
+    craft.add(boom)
+  } else {
+    // Voyager: high-gain dish, central bus, long instrument booms and RTG.
+    const dish = new THREE.Mesh(new THREE.CircleGeometry(.62, 40), new THREE.MeshStandardMaterial({ color: 0xd9dfe5, metalness: .78, roughness: .28, side: THREE.DoubleSide }))
+    dish.position.set(0, .16, .55)
+    dish.rotation.x = -Math.PI / 7
+    craft.add(dish)
+    const feed = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, .48, 8), darkGold)
+    feed.position.set(0, .42, .55)
+    craft.add(feed)
+    const boom = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, 1.55, 8), darkGold)
+    boom.position.set(.82, 0, -.1)
+    boom.rotation.z = Math.PI / 2
+    craft.add(boom)
+    for (const x of [.48, .78, 1.08]) {
+      const instrument = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, .22, 10), gold)
+      instrument.rotation.z = Math.PI / 2
+      instrument.position.set(x, 0, -.1)
+      craft.add(instrument)
+    }
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, 1.1, 6), darkGold)
+    mast.position.set(-.48, .35, -.25)
+    mast.rotation.z = -.45
+    craft.add(mast)
+  }
+
+  // Small glowing locator at the centre makes the model easy to pick out.
+  const core = new THREE.Mesh(new THREE.SphereGeometry(.12, 12, 8), accentMaterial)
+  craft.add(core)
+  craft.scale.setScalar(1.15)
+  return craft
+}
+
 function addDeepSpaceObjects() {
   const beltGeometry = new THREE.BufferGeometry()
   const beltPositions = []
@@ -280,18 +348,19 @@ function addDeepSpaceObjects() {
   const belt = new THREE.Points(beltGeometry, new THREE.PointsMaterial({ size: .22, vertexColors: true, transparent: true, opacity: .58, sizeAttenuation: true, depthWrite: false }))
   belt.name = 'Kuiper Belt (illustrative population)'
   solarSystem.add(belt)
-  const boundary = new THREE.Mesh(new THREE.SphereGeometry(heliopauseConfig.radius, 96, 48), new THREE.MeshBasicMaterial({ color: 0x4b8db5, wireframe: true, transparent: true, opacity: .12 }))
-  boundary.name = 'Heliopause (approximate boundary)'
-  solarSystem.add(boundary)
+  // The heliopause remains available in the object selector, but its wireframe
+  // sphere is omitted: the meridians read as artificial converging lines.
   for (const item of deepSpaceObjects) {
-    const marker = new THREE.Mesh(new THREE.SphereGeometry(item.size, 18, 14), new THREE.MeshBasicMaterial({ color: item.color }))
-    marker.position.set(item.position[0], item.position[1], item.position[2])
-    marker.userData.name = item.name
-    marker.userData.description = item.description
-    solarSystem.add(marker)
+    const spacecraft = createSpacecraftModel(item.kind, item.color)
+    spacecraft.position.set(item.position[0], item.position[1], item.position[2])
+    spacecraft.userData.name = item.name
+    spacecraft.userData.description = item.description
+    spacecraft.userData.focusSize = item.size
+    solarSystem.add(spacecraft)
+
     const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: textTexture(item.label), transparent: true, depthWrite: false }))
-    label.position.copy(marker.position)
-    label.position.y += item.size * 3 + .8
+    label.position.copy(spacecraft.position)
+    label.position.y += item.size * 2.4 + 1.1
     label.scale.set(Math.max(1.6, item.label.length * .13), .32, 1)
     solarSystem.add(label)
   }
@@ -398,10 +467,70 @@ function animateCamera(position,target,onComplete){
   step();
 }
 
+/**
+ * Named Solar System targets used by the selector.
+ * @type {{name:string, position:THREE.Vector3, size:number, description:string}[]}
+ */
+const solarTargets = []
+
+function registerSolarTarget(name, position, size, description) {
+  solarTargets.push({ name, position: position.clone(), size, description })
+}
+
+function populateSolarTargets() {
+  registerSolarTarget('Sun', new THREE.Vector3(0, 0, 0), .55, 'The star at the centre of our Solar System.')
+  const planets = [
+    { name: 'Mercury', a: .387, size: .075, angle: .4 },
+    { name: 'Venus', a: .723, size: .12, angle: 2.1 },
+    { name: 'Earth', a: 1, size: .13, angle: 4 },
+    { name: 'Mars', a: 1.524, size: .10, angle: 5.2 },
+    { name: 'Jupiter', a: 5.203, size: .28, angle: 1.2 },
+    { name: 'Saturn', a: 9.537, size: .24, angle: 3.2 },
+    { name: 'Uranus', a: 19.19, size: .19, angle: 4.6 },
+    { name: 'Neptune', a: 30.07, size: .19, angle: 5.8 }
+  ]
+  for (const p of planets) {
+    registerSolarTarget(p.name, new THREE.Vector3(Math.cos(p.angle) * p.a, 0, Math.sin(p.angle) * p.a), p.size, `Planet · approximate orbital distance ${p.a.toFixed(3)} AU.`)
+  }
+  registerSolarTarget('Kuiper Belt', new THREE.Vector3(0, 0, 0), 55, 'Illustrative population of small icy bodies between roughly 30 and 55 AU.')
+  registerSolarTarget('Heliopause', new THREE.Vector3(0, 0, 0), heliopauseConfig.radius, 'Approximate outer boundary of the heliosphere. No wireframe is drawn in this view.')
+  for (const item of deepSpaceObjects) {
+    registerSolarTarget(item.name, new THREE.Vector3(...item.position), item.size, item.description)
+  }
+  registerSolarTarget('Voyager 1 heliopause crossing · 2012', new THREE.Vector3(108, 48, 37), 1, 'Historical heliopause-crossing reference. Position is schematic.')
+  registerSolarTarget('Voyager 2 heliopause crossing · 2018', new THREE.Vector3(-72, -91, -43), 1, 'Historical heliopause-crossing reference. Position is schematic.')
+}
+
+populateSolarTargets()
+
+function focusSolarTarget(name) {
+  const target = solarTargets.find(item => item.name === name)
+  if (!target) return
+  if (viewMode !== 'solar') enterSolarSystem()
+
+  const direction = camera.position.clone().sub(controls.target)
+  if (direction.lengthSq() < .001) direction.set(0, 0.55, 1)
+  direction.normalize()
+
+  const distanceFromSun = target.position.length()
+  const viewDistance = name === 'Heliopause' ? 34
+    : name === 'Kuiper Belt' ? 15
+    : distanceFromSun > 100 ? 13
+    : distanceFromSun > 30 ? 7
+    : distanceFromSun > 8 ? 4.5
+    : Math.max(2.2, target.size * 8)
+
+  const cameraPosition = target.position.clone().add(direction.multiplyScalar(viewDistance))
+  animateCamera(cameraPosition, target.position)
+  showObjectInfo(target.name, target.description)
+  status.textContent = 'SOLAR SYSTEM · FOCUS: ' + target.name.toUpperCase()
+}
+
 function enterSolarSystem(){
   if(viewMode==='solar')return;
 
   viewMode='solar';
+  solarObjectSelect.disabled = false;
   galaxy.visible=false;
   solarSystem.visible=true;
 
@@ -432,6 +561,8 @@ function exitSolarSystem(kind = 'top') {
   }
 
   viewMode = 'galaxy'
+  solarObjectSelect.value = ''
+  solarObjectSelect.disabled = true
   solarSystem.visible = false
   galaxy.visible = true
 
@@ -489,6 +620,12 @@ const starsButton = /** @type {HTMLButtonElement} */ (
 const proceduralStarsButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#proceduralStars')
 )
+const solarObjectSelect = /** @type {HTMLSelectElement} */ (
+  getRequiredElement('#solarObjectSelect')
+)
+solarObjectSelect.addEventListener('change', () => {
+  if (solarObjectSelect.value) focusSolarTarget(solarObjectSelect.value)
+})
 
 starsButton.onclick = () => {
   starsVisible = !starsVisible
