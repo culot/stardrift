@@ -285,7 +285,7 @@ function addDeepSpaceObjects() {
   solarSystem.add(boundary)
   for (const item of deepSpaceObjects) {
     const marker = new THREE.Mesh(new THREE.SphereGeometry(item.size, 18, 14), new THREE.MeshBasicMaterial({ color: item.color }))
-    marker.position.set(...item.position)
+    marker.position.set(item.position[0], item.position[1], item.position[2])
     marker.userData.name = item.name
     marker.userData.description = item.description
     solarSystem.add(marker)
@@ -301,7 +301,7 @@ function addDeepSpaceObjects() {
   ]
   for (const crossing of crossings) {
     const marker = new THREE.Mesh(new THREE.SphereGeometry(.9, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffc477, wireframe: true }))
-    marker.position.set(...crossing.position)
+    marker.position.set(crossing.position[0], crossing.position[1], crossing.position[2])
     marker.userData.name = crossing.name
     marker.userData.description = 'Historical heliopause-crossing reference. Position is schematic, not a reconstructed trajectory.'
     solarSystem.add(marker)
