@@ -354,8 +354,20 @@ function addDeepSpaceObjects() {
   const belt = new THREE.Points(beltGeometry, new THREE.PointsMaterial({ size: .22, vertexColors: true, transparent: true, opacity: .58, sizeAttenuation: true, depthWrite: false }))
   belt.name = 'Kuiper Belt (illustrative population)'
   solarSystem.add(belt)
-  // The heliopause remains available in the object selector, but its wireframe
-  // sphere is omitted: the meridians read as artificial converging lines.
+  // Keep the approximate heliopause as a very faint smooth shell.
+  // A solid surface avoids the artificial meridian lines of the old wireframe.
+  const boundary = new THREE.Mesh(
+    new THREE.SphereGeometry(heliopauseConfig.radius, 64, 40),
+    new THREE.MeshBasicMaterial({
+      color: 0x4b8db5,
+      transparent: true,
+      opacity: .035,
+      side: THREE.BackSide,
+      depthWrite: false
+    })
+  )
+  boundary.name = 'Heliopause (approximate boundary)'
+  solarSystem.add(boundary)
   for (const item of deepSpaceObjects) {
     const spacecraft = createSpacecraftModel(item.kind, item.color)
     spacecraft.position.set(item.position[0], item.position[1], item.position[2])
@@ -499,7 +511,7 @@ function populateSolarTargets() {
     registerSolarTarget(p.name, new THREE.Vector3(Math.cos(p.angle) * p.a, 0, Math.sin(p.angle) * p.a), p.size, `Planet · approximate orbital distance ${p.a.toFixed(3)} AU.`)
   }
   registerSolarTarget('Kuiper Belt', new THREE.Vector3(0, 0, 0), 55, 'Illustrative population of small icy bodies between roughly 30 and 55 AU.')
-  registerSolarTarget('Heliopause', new THREE.Vector3(0, 0, 0), heliopauseConfig.radius, 'Approximate outer boundary of the heliosphere. No wireframe is drawn in this view.')
+  registerSolarTarget('Heliopause', new THREE.Vector3(heliopauseConfig.radius, 0, 0), 1, 'Approximate outer boundary of the heliosphere. No wireframe is drawn in this view.')
   for (const item of deepSpaceObjects) {
     registerSolarTarget(item.name, new THREE.Vector3(...item.position), item.size, item.description)
   }
