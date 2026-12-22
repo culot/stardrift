@@ -17,6 +17,16 @@ Explore the Milky Way and beyond.
   - [X] Add a compact "Shower thoughts" hint panel in the navigation bar, cycling through short, surprising facts and perspective-shifting thoughts about the Solar System and Milky Way roughly once per minute. (22 Dec 2026)
   - [X] Add procedural surface textures to the planets, including Earth's oceans and continents, Jupiter's cloud bands and Great Red Spot, and surface details on the rocky planets. (22 Dec 2026)
   - [X] Add Earth's Moon as a textured, labelled and selectable satellite, with an illustrative orbital guide and documented visual exaggeration. (22 Dec 2026)
+  - [ ] Improve navigation between the Milky Way and Solar System with a smooth, coordinated camera transition: centre on the Sun, zoom in when entering the Solar System, and zoom out while returning to the galaxy view.
+  - [ ] Simplify the View & Layers panel:
+    - [ ] Replace the separate top and edge galaxy-view controls with one **Galaxy** view, using a default intermediate camera angle (approximately 45°).
+    - [ ] Remove the Gaia-star and procedural-arm visibility toggles to make room for more useful controls.
+    - [ ] Present Galaxy and Solar System as a clear visual hierarchy, with Galaxy above Solar System and subtle downward arrows between them.
+    - [ ] Make the object-focus selector available in both views, rename it **Object to focus**, and include at least the Sun and Sagittarius A*, alongside other useful landmarks.
+  - [ ] Improve the galaxy rendering:
+    - [ ] Broaden and soften the procedural spiral arms so they blend naturally with the Gaia star distribution rather than appearing as thin lines.
+    - [ ] Add a sparse inter-arm stellar population, preserving the contrast between denser spiral arms and the less-populated regions between them.
+    - [ ] Adjust the Gaia-star legend colour to make it visibly distinct from the procedural stars and closer to the reddish appearance of the Gaia population in the galaxy view.
   - [ ] potentially integrate Python-based scientific calculations if we eventually need them.
   - [ ] add a cardiac coherence / breathing mode to automatically travel the milky way and perform breathing exercises
   (with generated sound such as Drouot's cardiosmose or Sombrun's TCAI).
