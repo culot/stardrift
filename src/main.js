@@ -265,7 +265,7 @@ addSolarSystem();
 /**
  * Build a compact, recognizable spacecraft silhouette from simple Three.js
  * primitives. Dimensions are illustrative and intentionally exaggerated.
- * @param {'planet' | 'voyager' | 'new-horizons'} kind
+ * @param {string} kind
  * @param {THREE.ColorRepresentation} accent
  * @returns {THREE.Group}
  */
@@ -926,14 +926,14 @@ renderer.domElement.addEventListener('click',ev=>{
   if(viewMode==='solar'){
     const hits=raycaster.intersectObjects(solarSystem.children,true);
     const hit=hits.find(h => {
-      let candidate = h.object
+      let candidate = /** @type {THREE.Object3D | null} */ (h.object)
       while (candidate && !candidate.userData.name) candidate = candidate.parent
       return Boolean(candidate && candidate.userData.name)
     });
 
     if(!hit)return;
 
-    let object = hit.object
+    let object = /** @type {THREE.Object3D | null} */ (hit.object)
     while (object && !object.userData.name) object = object.parent
     if (!object) return
     const name=object.userData.name;
