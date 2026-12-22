@@ -370,6 +370,7 @@ function addDeepSpaceObjects() {
   solarSystem.add(boundary)
   for (const item of deepSpaceObjects) {
     const spacecraft = createSpacecraftModel(item.kind, item.color)
+    if (item.kind === 'planet') spacecraft.scale.setScalar(item.size / .48)
     spacecraft.position.set(item.position[0], item.position[1], item.position[2])
     spacecraft.userData.name = item.name
     spacecraft.userData.description = item.description
@@ -387,7 +388,12 @@ function addDeepSpaceObjects() {
     { name: 'Voyager 2 heliopause crossing · 2018', position: [-72, -91, -43] }
   ]
   for (const crossing of crossings) {
-    const marker = new THREE.Mesh(new THREE.SphereGeometry(.9, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffc477, wireframe: true }))
+    const marker = new THREE.Group()
+    const markerMaterial = new THREE.MeshBasicMaterial({ color: 0xffc477 })
+    marker.add(new THREE.Mesh(new THREE.SphereGeometry(.16, 12, 10), markerMaterial))
+    const crossMaterial = new THREE.LineBasicMaterial({ color: 0xffd9a6, transparent: true, opacity: .8 })
+    marker.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-.32, 0, 0), new THREE.Vector3(.32, 0, 0)]), crossMaterial))
+    marker.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -.32, 0), new THREE.Vector3(0, .32, 0)]), crossMaterial))
     marker.position.set(crossing.position[0], crossing.position[1], crossing.position[2])
     marker.userData.name = crossing.name
     marker.userData.description = 'Historical heliopause-crossing reference. Position is schematic, not a reconstructed trajectory.'
@@ -517,7 +523,7 @@ function populateSolarTargets() {
   for (const p of planets) {
     registerSolarTarget(p.name, new THREE.Vector3(Math.cos(p.angle) * p.a, 0, Math.sin(p.angle) * p.a), p.size, `Planet · approximate orbital distance ${p.a.toFixed(3)} AU.`)
   }
-  registerSolarTarget('Kuiper Belt', new THREE.Vector3(0, 0, 0), 55, 'Illustrative population of small icy bodies between roughly 30 and 55 AU.')
+  registerSolarTarget('Kuiper Belt', new THREE.Vector3((kuiperBeltConfig.innerRadius + kuiperBeltConfig.outerRadius) / 2, 0, 0), 55, 'Illustrative population of small icy bodies between roughly 30 and 55 AU.')
   registerSolarTarget('Heliopause', new THREE.Vector3(heliopauseConfig.radius, 0, 0), 1, 'Approximate outer boundary of the heliosphere. No wireframe is drawn in this view.')
   for (const item of deepSpaceObjects) {
     registerSolarTarget(item.name, new THREE.Vector3(...item.position), item.size, item.description)
