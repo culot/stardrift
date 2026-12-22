@@ -22,7 +22,7 @@ export const deepSpaceObjects = [
     kind: 'planet',
     label: 'CHARON',
     aliases: [],
-    position: [-12.05, 3.08, 37.05],
+    position: [-11.25, 3.1, 37.4],
     size: .19,
     color: 0xaab8c6,
     description: 'Pluto’s largest moon. Its displayed separation from Pluto is exaggerated for visibility.'
