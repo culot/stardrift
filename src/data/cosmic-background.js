@@ -123,7 +123,7 @@ export function createCosmicBackground(camera) {
       void main() {
         vColor = color;
         vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = 2.2;
+        gl_PointSize = 1.35;
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
@@ -133,7 +133,7 @@ export function createCosmicBackground(camera) {
         vec2 p = gl_PointCoord - vec2(0.5);
         float r = length(p);
         if (r > 0.5) discard;
-        float alpha = 1.0 - smoothstep(0.30, 0.5, r);
+        float alpha = 1.0 - smoothstep(0.18, 0.5, r);
         gl_FragColor = vec4(vColor, alpha * 0.82);
       }
     `,
