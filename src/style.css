@@ -448,3 +448,51 @@ button.active {
     left: 12px;
   }
 }
+
+
+/* ==========================================
+   Solar System object selector
+   ========================================== */
+
+.solar-object-control {
+  margin-top: 12px;
+}
+
+.solar-object-control label {
+  display: block;
+  margin-bottom: 7px;
+  color: #9edfff;
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+
+.solar-object-control select {
+  width: 100%;
+  padding: 10px 9px;
+  color: #e5f6ff;
+  background: rgba(5, 23, 43, .9);
+  border: 1px solid rgba(67, 145, 190, .55);
+  border-radius: 0;
+  font: 11px ui-sans-serif, system-ui, sans-serif;
+}
+
+.solar-object-control select:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px #36b9ed44;
+}
+
+.solar-object-control select:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
+.solar-object-control optgroup {
+  color: #8edfff;
+  background: #07182b;
+}
+
+.solar-object-control option {
+  color: #e5f6ff;
+  background: #07182b;
+}
