@@ -127,8 +127,8 @@ function line(points,color,opacity=.55){
 function addMarker(x,y,z,color,size,label){
  const mesh=new THREE.Mesh(new THREE.SphereGeometry(size,16,12),new THREE.MeshBasicMaterial({color}));
  mesh.position.set(x,y,z);markerGroup.add(mesh);
- const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:textTexture(label),transparent:true,depthWrite:false}));
- sprite.position.set(x,y+size*2.8,z);sprite.scale.set(Math.max(1.1,label.length*.12),.28,1);markerGroup.add(sprite);
+ addCalloutLabel(markerGroup, mesh.position, label,
+   new THREE.Vector3(Math.max(.9,size*4),.18,Math.max(.7,size*2.5)), size);
 }
 
 /**
@@ -152,6 +152,37 @@ function textTexture(text){
  context.fillText(text, 8, 60)
  const t=new THREE.CanvasTexture(c);return t;
 }
+/**
+ * Add a readable label connected to its object by a subtle leader line.
+ * The offset is expressed in the parent's local coordinate system.
+ * @param {THREE.Object3D} parent
+ * @param {THREE.Vector3} anchor
+ * @param {string} label
+ * @param {THREE.Vector3} offset
+ * @param {number} [anchorRadius]
+ */
+function addCalloutLabel(parent, anchor, label, offset, anchorRadius = 0) {
+  const direction = offset.clone().normalize()
+  const labelPosition = anchor.clone().add(offset)
+  const lineStart = anchor.clone().addScaledVector(direction, anchorRadius)
+  const lineEnd = labelPosition.clone().addScaledVector(direction, -.16)
+  const connector = line([lineStart, lineEnd], 0x72cce9, .62)
+  connector.renderOrder = 8
+  connector.material.depthTest = false
+  parent.add(connector)
+
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: textTexture(label),
+    transparent: true,
+    depthWrite: false,
+    depthTest: false
+  }))
+  sprite.position.copy(labelPosition)
+  sprite.scale.set(Math.max(1.1, label.length * .12), .28, 1)
+  sprite.renderOrder = 9
+  parent.add(sprite)
+}
+
 function addSolarSystem(){
   const orbitMaterial=new THREE.LineBasicMaterial({
     color:0x31516d,
@@ -188,7 +219,7 @@ function addSolarSystem(){
     {name:'Neptune',a:30.07,size:.19,color:0x527de0,angle:5.8}
   ];
 
-  for(const p of planets){
+  for(const [index,p] of planets.entries()){
     // Circular orbit guides; distances are in AU.
     const orbit=new THREE.Mesh(
       new THREE.RingGeometry(p.a-.008,p.a+.008,160),
@@ -219,17 +250,13 @@ function addSolarSystem(){
     planet.userData.name=p.name;
     solarSystem.add(planet);
 
-    const label=new THREE.Sprite(
-      new THREE.SpriteMaterial({
-        map:textTexture(p.name),
-        transparent:true,
-        depthWrite:false
-      })
-    );
-    label.position.copy(planet.position);
-    label.position.y=p.size*2.5;
-    label.scale.set(1.5,.28,1);
-    solarSystem.add(label);
+    const labelAngle = index * Math.PI / 4
+    const labelOffset = new THREE.Vector3(
+      Math.cos(labelAngle) * 1.35,
+      .16,
+      Math.sin(labelAngle) * 1.35
+    )
+    addCalloutLabel(solarSystem, planet.position, p.name, labelOffset, p.size);
 
     // Saturn's rings.
     if(p.name==='Saturn'){
@@ -248,16 +275,8 @@ function addSolarSystem(){
     }
   }
 
-  const sunLabel=new THREE.Sprite(
-    new THREE.SpriteMaterial({
-      map:textTexture('SUN'),
-      transparent:true,
-      depthWrite:false
-    })
-  );
-  sunLabel.position.set(0,1.1,0);
-  sunLabel.scale.set(1.2,.3,1);
-  solarSystem.add(sunLabel);
+  addCalloutLabel(solarSystem, sun.position, 'SUN',
+    new THREE.Vector3(-1.35,.16,0), .55);
 }
 
 addSolarSystem();
@@ -396,7 +415,7 @@ function addDeepSpaceObjects() {
   )
   boundary.name = 'Heliopause (approximate boundary)'
   solarSystem.add(boundary)
-  for (const item of deepSpaceObjects) {
+  for (const [index,item] of deepSpaceObjects.entries()) {
     const spacecraft = createSpacecraftModel(item.kind, item.color)
     if (item.kind === 'planet') spacecraft.scale.setScalar(item.size / .48)
     spacecraft.position.set(item.position[0], item.position[1], item.position[2])
@@ -405,11 +424,13 @@ function addDeepSpaceObjects() {
     spacecraft.userData.focusSize = item.size
     solarSystem.add(spacecraft)
 
-    const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: textTexture(item.label), transparent: true, depthWrite: false }))
-    label.position.copy(spacecraft.position)
-    label.position.y += item.size * 2.4 + 1.1
-    label.scale.set(Math.max(1.6, item.label.length * .13), .32, 1)
-    solarSystem.add(label)
+    const labelAngle = index * 2.35
+    const labelOffset = new THREE.Vector3(
+      Math.cos(labelAngle) * 3.2,
+      .45,
+      Math.sin(labelAngle) * 3.2
+    )
+    addCalloutLabel(solarSystem, spacecraft.position, item.label, labelOffset, item.size)
   }
   const crossings = [
     { name: 'Voyager 1 heliopause crossing · 2012', position: [108, 48, 37] },
@@ -426,6 +447,8 @@ function addDeepSpaceObjects() {
     marker.userData.name = crossing.name
     marker.userData.description = 'Historical heliopause-crossing reference. Position is schematic, not a reconstructed trajectory.'
     solarSystem.add(marker)
+    const labelOffset = new THREE.Vector3(3.5, .45, crossing.name.includes('1') ? 1.5 : -1.5)
+    addCalloutLabel(solarSystem, marker.position, crossing.name, labelOffset, .16)
   }
 }
 
