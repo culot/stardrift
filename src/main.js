@@ -491,6 +491,13 @@ function animateCamera(position,target,onComplete){
  */
 const solarTargets = []
 
+/**
+ * Add a selectable Solar System target.
+ * @param {string} name
+ * @param {THREE.Vector3} position
+ * @param {number} size
+ * @param {string} description
+ */
 function registerSolarTarget(name, position, size, description) {
   solarTargets.push({ name, position: position.clone(), size, description })
 }
@@ -521,6 +528,10 @@ function populateSolarTargets() {
 
 populateSolarTargets()
 
+/**
+ * Move the camera to a named Solar System target.
+ * @param {string} name
+ */
 function focusSolarTarget(name) {
   const target = solarTargets.find(item => item.name === name)
   if (!target) return
