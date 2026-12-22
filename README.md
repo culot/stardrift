@@ -14,6 +14,7 @@ Explore the Milky Way and beyond.
   - [ ] potentially integrate Python-based scientific calculations if we eventually need them.
   - [ ] add a cardiac coherence / breathing mode to automatically travel the milky way and perform breathing exercises
   (with generated sound such as Drouot's cardiosmose or Sombrun's TCAI).
+  - [ ] add Voyager I spacecraft to the solar system view, and possibly other objects.
 
 
 ## Navigation
