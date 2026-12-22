@@ -7,7 +7,7 @@ PATH := $(NODE_HOME)/bin:$(PATH)
 endif
 export PATH
 
-.PHONY: toolchain start stop build preview clean typecheck check desktop desktop-production package-linux
+.PHONY: toolchain start stop build preview clean typecheck check sync desktop desktop-production package-linux
 
 # Display the Node.js and npm versions used by the project
 toolchain:
@@ -21,6 +21,10 @@ typecheck:
 
 # Run all project validation checks
 check: typecheck build
+
+# Pull the latest commits from the tracked Git branch without creating a merge commit
+sync:
+	git pull --ff-only
 
 # Start the Vite development server
 start:
