@@ -806,6 +806,7 @@ loadProceduralStarLayer();
  * @param {THREE.Vector3} position
  * @param {THREE.Vector3} target
  * @param {() => void} [onComplete]
+ * @param {number} [durationFrames]
  */
 function animateCamera(position,target,onComplete,durationFrames=40){
   const animationToken=++cameraAnimationToken;
@@ -1012,7 +1013,10 @@ function activateGalaxyViewAtSun() {
   updateViewButtons();
 }
 
-/** Pull back to a 30-degree Galaxy overview centred on the Sun. */
+/**
+ * Pull back to a 30-degree Galaxy overview centred on the Sun.
+ * @param {() => void} [onComplete]
+ */
 function setGalaxyCamera(onComplete) {
   animateCamera(
     galacticSunPosition.clone().add(galaxyViewOffset),
