@@ -25,6 +25,8 @@ function getRequiredElement(selector) {
 }
 
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x050812);
+/** @type {THREE.Mesh | null} */
+let sunSurface = null;
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,250);
 createCosmicBackground(camera)
 scene.add(camera)
@@ -274,6 +276,94 @@ function createEarthCloudTexture() {
   return texture
 }
 
+/**
+ * Create a procedural photosphere with mottled convection cells and darker
+ * magnetic filaments. The slow mesh rotation gives the surface a living feel.
+ * @returns {THREE.CanvasTexture}
+ */
+function createSunTexture() {
+  const canvas = document.createElement('canvas')
+  canvas.width = 1024
+  canvas.height = 512
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw new Error('Could not create solar photosphere texture.')
+  const w = canvas.width, h = canvas.height
+
+  const base = ctx.createLinearGradient(0, 0, 0, h)
+  base.addColorStop(0, '#f7a94b')
+  base.addColorStop(.28, '#ffcb68')
+  base.addColorStop(.55, '#f9a943')
+  base.addColorStop(.82, '#ffd078')
+  base.addColorStop(1, '#e98b35')
+  ctx.fillStyle = base
+  ctx.fillRect(0, 0, w, h)
+
+  let seed = 24681357
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0
+    return seed / 4294967296
+  }
+
+  // Broad, gently curved bands suggest large-scale plasma flows.
+  for (let i = 0; i < 95; i++) {
+    const x = random() * w
+    const y = random() * h
+    const length = 35 + random() * 150
+    ctx.beginPath()
+    ctx.moveTo(x, y)
+    ctx.bezierCurveTo(
+      x + length * .25, y - 18 + random() * 36,
+      x + length * .72, y - 18 + random() * 36,
+      x + length, y - 8 + random() * 16
+    )
+    ctx.strokeStyle = random() > .5
+      ? 'rgba(255,235,157,.19)'
+      : 'rgba(173,66,20,.12)'
+    ctx.lineWidth = 2 + random() * 7
+    ctx.lineCap = 'round'
+    ctx.stroke()
+  }
+
+  // Thousands of irregular bright and dark granules create a turbulent
+  // photosphere rather than a smooth, uniformly coloured sphere.
+  for (let i = 0; i < 5200; i++) {
+    const x = 3 + random() * (w - 6)
+    const y = 3 + random() * (h - 6)
+    const radius = 1.5 + random() * 5.5
+    const bright = random() > .39
+    ctx.beginPath()
+    ctx.ellipse(
+      x, y,
+      radius * (1.1 + random() * .9),
+      radius * (.55 + random() * .75),
+      random() * Math.PI,
+      0, Math.PI * 2
+    )
+    ctx.fillStyle = bright
+      ? `rgba(255,244,174,${.12 + random() * .28})`
+      : `rgba(159,54,17,${.08 + random() * .2})`
+    ctx.fill()
+  }
+
+  // A few darker, elongated active regions break up the granular pattern.
+  for (let i = 0; i < 34; i++) {
+    const x = 30 + random() * (w - 60)
+    const y = 25 + random() * (h - 50)
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate((random() - .5) * .8)
+    ctx.beginPath()
+    ctx.ellipse(0, 0, 9 + random() * 17, 2 + random() * 4, 0, 0, Math.PI * 2)
+    ctx.fillStyle = 'rgba(137,48,18,.24)'
+    ctx.fill()
+    ctx.restore()
+  }
+
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.colorSpace = THREE.SRGBColorSpace
+  return texture
+}
+
 function addSolarSystem(){
   const orbitMaterial=new THREE.LineBasicMaterial({
     color:0x31516d,
@@ -310,10 +400,11 @@ function addSolarSystem(){
   solarSystem.add(corona);
 
   const sun=new THREE.Mesh(
-    new THREE.SphereGeometry(.42,40,32),
-    new THREE.MeshBasicMaterial({ color: 0xffd27a })
+    new THREE.SphereGeometry(.42,64,48),
+    new THREE.MeshBasicMaterial({ map: createSunTexture() })
   );
   sun.userData.name='Sun';
+  sunSurface = sun;
   solarSystem.add(sun);
 
   const glow=new THREE.PointLight(0xffd18a,3,100);
@@ -1228,7 +1319,7 @@ addEventListener('resize', () => {
   }
 })
 
-function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+function animate(){requestAnimationFrame(animate);if(sunSurface)sunSurface.rotation.y+=.00022;controls.update();renderer.render(scene,camera)}animate();
 
 const sidebar = /** @type {HTMLElement} */ (
   getRequiredElement('#sidebar')
