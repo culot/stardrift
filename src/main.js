@@ -1153,6 +1153,7 @@ async function locateSearch() {
     key === 'galactic centre' ||
     key === 'galactic center'
   ) {
+    if (viewMode === 'solar') exitSolarSystem(false)
     markSearchPoint(new THREE.Vector3(0, 0, 0), 'Sagittarius A*')
     showSearchMessage('Located Sagittarius A* · Galactic Centre')
     showObjectInfo(
