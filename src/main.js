@@ -1425,8 +1425,17 @@ function showThought(index) {
   }, 250);
 }
 
-function showNextThought() {
-  showThought(currentThought + 1);
+let thoughtRotationTimer;
+
+/**
+ * Restart the automatic rotation delay after every manual or automatic change.
+ */
+function scheduleThoughtRotation() {
+  window.clearTimeout(thoughtRotationTimer);
+  thoughtRotationTimer = window.setTimeout(() => {
+    showThought(currentThought + 1);
+    scheduleThoughtRotation();
+  }, 60_000);
 }
 
 const previousThoughtButton = /** @type {HTMLButtonElement} */ (
@@ -1438,9 +1447,13 @@ const nextThoughtButton = /** @type {HTMLButtonElement} */ (
 
 previousThoughtButton.addEventListener('click', () => {
   showThought(currentThought - 1);
+  scheduleThoughtRotation();
 });
 
-nextThoughtButton.addEventListener('click', showNextThought);
+nextThoughtButton.addEventListener('click', () => {
+  showThought(currentThought + 1);
+  scheduleThoughtRotation();
+});
 
 showThought(currentThought);
-window.setInterval(showNextThought, 60_000);
+scheduleThoughtRotation();
