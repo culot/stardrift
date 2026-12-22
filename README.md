@@ -10,11 +10,11 @@ Explore the Milky Way and beyond.
 - [ ] Large datasets: explore more efficient loading, caching and potentially Web Workers.
 - [ ] Desktop interface: native menus, keyboard shortcuts, file import/export and configurable windows.
 - [ ] Multiple views: separate galaxy, solar system and astronomical object inspection modules.
+- [X] Add Pluto, Charon, Voyager 1, Voyager 2, New Horizons, a Kuiper Belt population layer and historical heliopause-crossing markers. (22 Dec 2026)
 - [ ] Future extensions:
   - [ ] potentially integrate Python-based scientific calculations if we eventually need them.
   - [ ] add a cardiac coherence / breathing mode to automatically travel the milky way and perform breathing exercises
   (with generated sound such as Drouot's cardiosmose or Sombrun's TCAI).
-  - [ ] add Voyager I spacecraft to the solar system view, and possibly other objects.
 
 
 ## Navigation
@@ -50,6 +50,17 @@ The four spiral-arm curves are schematic logarithmic guides, not measured physic
 The prototype bundles the Reid et al. (2019) maser anchors locally in `public/data/masers/masers.json`,
 so they are available without an internet connection. The current maser layer is still a simple point overlay,
 not a full arm-classified scientific visualization.
+
+### Solar System and deep-space references
+
+The Solar System view includes the eight planets, Pluto and Charon, an illustrative Kuiper Belt population, Voyager 1, Voyager 2 and New Horizons. A faint spherical guide marks an approximate heliopause distance; separate wireframe markers indicate the two Voyager heliopause crossings.
+
+The spacecraft radial distances are rounded reference snapshots for 21 December 2026 (Voyager 1: about 172.7 AU; Voyager 2: about 144.8 AU; New Horizons: about 66.35 AU). Their displayed 3D directions are schematic placements, not precision ephemerides. Pluto and Charon positions are likewise illustrative; Charon's separation is exaggerated. The Kuiper Belt is a procedural visual population, not a measured object catalogue. These layers are offline and deterministic.
+
+Sources for spacecraft context:
+- NASA/JPL Horizons: <https://ssd.jpl.nasa.gov/horizons/>
+- NASA Voyager mission position overview: <https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/>
+- NASA/JPL Horizons API documentation: <https://ssd-api.jpl.nasa.gov/doc/horizons.html>
 
 ### Coordinate convention
 
