@@ -924,12 +924,18 @@ renderer.domElement.addEventListener('click',ev=>{
 
   // Solar System: inspect planets and the Sun.
   if(viewMode==='solar'){
-    const hits=raycaster.intersectObjects(solarSystem.children,false);
-    const hit=hits.find(h=>h.object.userData.name);
+    const hits=raycaster.intersectObjects(solarSystem.children,true);
+    const hit=hits.find(h => {
+      let candidate = h.object
+      while (candidate && !candidate.userData.name) candidate = candidate.parent
+      return Boolean(candidate && candidate.userData.name)
+    });
 
     if(!hit)return;
 
-    const object=hit.object;
+    let object = hit.object
+    while (object && !object.userData.name) object = object.parent
+    if (!object) return
     const name=object.userData.name;
 
     const distance=object.position.length();
