@@ -12,6 +12,10 @@ Explore the Milky Way and beyond.
 - [ ] Multiple views: separate galaxy, solar system and astronomical object inspection modules.
 - [X] Add Pluto, Charon, Voyager 1, Voyager 2, New Horizons, a Kuiper Belt population layer and historical heliopause-crossing markers. (22 Dec 2026)
 - [ ] Future extensions:
+  - [ ] Make the navigation sidebar foldable on desktop and browser layouts as well as mobile.
+  - [ ] Add a compact "Shower thoughts" hint panel in the navigation bar, cycling through short, surprising facts and perspective-shifting thoughts about the Solar System and Milky Way roughly once per minute.
+  - [ ] Add recognizable surface textures to the planets (for example, simplified oceans and continents on Earth and Jupiter's cloud bands and Great Red Spot).
+  - [ ] Add the most important planetary satellites, starting with Earth's Moon, with appropriately labelled selectable objects.
   - [ ] potentially integrate Python-based scientific calculations if we eventually need them.
   - [ ] add a cardiac coherence / breathing mode to automatically travel the milky way and perform breathing exercises
   (with generated sound such as Drouot's cardiosmose or Sombrun's TCAI).
