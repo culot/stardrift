@@ -152,6 +152,128 @@ function textTexture(text){
  context.fillText(text, 8, 60)
  const t=new THREE.CanvasTexture(c);return t;
 }
+
+/**
+ * Build a deterministic, illustrative equirectangular planet surface map.
+ * @param {string} name
+ * @returns {THREE.CanvasTexture}
+ */
+function createPlanetTexture(name) {
+  const canvas = document.createElement('canvas')
+  canvas.width = 1024
+  canvas.height = 512
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw new Error('Could not create planet texture canvas.')
+  const w = canvas.width, h = canvas.height
+  let seed = name.length * 7919 + 104729
+  const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296 }
+
+  if (name === 'Earth') {
+    const ocean = ctx.createLinearGradient(0, 0, 0, h)
+    ocean.addColorStop(0, '#174b78'); ocean.addColorStop(.5, '#176b9b'); ocean.addColorStop(1, '#092f59')
+    ctx.fillStyle = ocean; ctx.fillRect(0, 0, w, h)
+    const continents = [
+      [[.055,.23],[.10,.17],[.15,.16],[.19,.20],[.23,.23],[.25,.29],[.22,.34],[.19,.36],[.18,.43],[.14,.47],[.12,.42],[.10,.37],[.07,.34]],
+      [[.22,.47],[.26,.49],[.28,.55],[.27,.62],[.25,.69],[.24,.77],[.21,.84],[.19,.76],[.18,.66],[.19,.57]],
+      [[.28,.10],[.32,.08],[.35,.13],[.34,.19],[.31,.21],[.29,.17]],
+      [[.40,.23],[.44,.19],[.50,.20],[.54,.18],[.60,.19],[.66,.17],[.72,.20],[.79,.23],[.86,.27],[.91,.32],[.87,.37],[.82,.36],[.78,.41],[.73,.39],[.69,.44],[.64,.42],[.61,.38],[.57,.40],[.53,.36],[.49,.38],[.46,.34],[.42,.33]],
+      [[.45,.38],[.50,.37],[.54,.41],[.56,.48],[.54,.57],[.52,.65],[.49,.73],[.46,.69],[.44,.60],[.42,.52],[.43,.44]],
+      [[.78,.59],[.83,.57],[.87,.60],[.89,.65],[.86,.70],[.82,.72],[.79,.68]],
+      [[.92,.47],[.95,.49],[.96,.55],[.94,.60],[.91,.56]]
+    ]
+    const land = ctx.createLinearGradient(0, 80, 0, 430)
+    land.addColorStop(0, '#91a36e'); land.addColorStop(.5, '#527d4e'); land.addColorStop(1, '#a08a60')
+    ctx.fillStyle = land; ctx.strokeStyle = 'rgba(190,190,130,.42)'; ctx.lineWidth = 2
+    for (const polygon of continents) {
+      ctx.beginPath()
+      polygon.forEach(([x,y], i) => i ? ctx.lineTo(x*w,y*h) : ctx.moveTo(x*w,y*h))
+      ctx.closePath(); ctx.fill(); ctx.stroke()
+    }
+    for (let i=0;i<220;i++) {
+      const x=random()*w, y=random()*h
+      ctx.fillStyle = random()>.5 ? 'rgba(207,177,116,.22)' : 'rgba(28,66,42,.20)'
+      ctx.beginPath(); ctx.ellipse(x,y,2+random()*16,1+random()*7,random()*Math.PI,0,Math.PI*2); ctx.fill()
+    }
+    ctx.fillStyle='rgba(220,237,235,.9)'; ctx.fillRect(0,0,w,18); ctx.fillRect(0,h-16,w,16)
+  } else if (name === 'Jupiter') {
+    const base=ctx.createLinearGradient(0,0,0,h)
+    base.addColorStop(0,'#9b7457'); base.addColorStop(.5,'#d6b38d'); base.addColorStop(1,'#8b634e')
+    ctx.fillStyle=base; ctx.fillRect(0,0,w,h)
+    const bands=[[.04,.10,'#c9a17c'],[.13,.19,'#78513f'],[.22,.29,'#e2c6a0'],[.32,.39,'#9b6c51'],[.42,.49,'#e4c49b'],[.52,.59,'#a16d52'],[.62,.69,'#e0bd94'],[.73,.80,'#80533f'],[.84,.91,'#c49a75']]
+    for (const [top,bottom,color] of bands) {
+      ctx.fillStyle=color; ctx.fillRect(0,top*h,w,(bottom-top)*h)
+      for(let i=0;i<65;i++) {
+        const y=(top+random()*(bottom-top))*h
+        ctx.strokeStyle=random()>.5?'rgba(255,230,195,.13)':'rgba(65,39,29,.13)'
+        ctx.lineWidth=1+random()*5; ctx.beginPath(); ctx.moveTo(0,y)
+        ctx.bezierCurveTo(w*.3,y+(random()-.5)*13,w*.7,y+(random()-.5)*13,w,y+(random()-.5)*8); ctx.stroke()
+      }
+    }
+    const sx=w*.69, sy=h*.57
+    const spot=ctx.createRadialGradient(sx,sy,5,sx,sy,68)
+    spot.addColorStop(0,'#b95e43'); spot.addColorStop(.55,'#c77a59'); spot.addColorStop(1,'rgba(167,91,67,0)')
+    ctx.fillStyle=spot; ctx.beginPath(); ctx.ellipse(sx,sy,78,35,-.08,0,Math.PI*2); ctx.fill()
+    ctx.strokeStyle='rgba(245,207,167,.42)'; ctx.lineWidth=5
+    ctx.beginPath(); ctx.ellipse(sx,sy,48,18,-.08,0,Math.PI*2); ctx.stroke()
+  } else {
+    const palettes={
+      Mercury:['#554f4a','#a59a8b','#d0c2ae'], Venus:['#a87943','#d9b978','#f0d9a1'],
+      Mars:['#713c2d','#c46b48','#e3a06d'], Saturn:['#9a8055','#d8c49a','#eadbb5'],
+      Uranus:['#4c9ba8','#8bd2d8','#b4e8e8'], Neptune:['#17428d','#2865c2','#6097e5']
+    }
+    const colors=palettes[name]||['#777','#aaa','#ddd']
+    const gradient=ctx.createLinearGradient(0,0,0,h)
+    gradient.addColorStop(0,colors[0]); gradient.addColorStop(.48,colors[1]); gradient.addColorStop(1,colors[2])
+    ctx.fillStyle=gradient; ctx.fillRect(0,0,w,h)
+    if(name==='Mercury'||name==='Mars') {
+      for(let i=0;i<(name==='Mercury'?420:260);i++) {
+        const x=random()*w,y=random()*h,r=(name==='Mercury'?2:4)+random()*(name==='Mercury'?15:30)
+        const alpha=.07+random()*.2
+        ctx.fillStyle=(name==='Mercury'?'rgba(35,31,29,':'rgba(78,34,25,')+alpha+')'
+        ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill()
+        if(name==='Mercury'){ctx.strokeStyle='rgba(225,211,190,.17)';ctx.lineWidth=2;ctx.stroke()}
+      }
+    } else {
+      const count=name==='Venus'?18:name==='Saturn'?30:22
+      for(let i=0;i<count;i++){
+        const y=i/count*h
+        ctx.fillStyle=i%2?'rgba(255,245,215,.12)':'rgba(25,55,80,.08)'
+        ctx.fillRect(0,y,w,h/count*(.35+random()*.45))
+      }
+      if(name==='Venus') for(let i=0;i<45;i++){
+        ctx.strokeStyle='rgba(255,236,190,.12)';ctx.lineWidth=3+random()*8
+        const y=random()*h;ctx.beginPath();ctx.moveTo(0,y);ctx.bezierCurveTo(w*.3,y-25,w*.7,y+25,w,y-10);ctx.stroke()
+      }
+    }
+    if(name==='Mars'){ctx.fillStyle='rgba(226,205,170,.75)';ctx.fillRect(0,0,w,13);ctx.fillRect(0,h-12,w,12)}
+  }
+  const texture=new THREE.CanvasTexture(canvas)
+  texture.colorSpace=THREE.SRGBColorSpace
+  texture.anisotropy=renderer.capabilities.getMaxAnisotropy()
+  return texture
+}
+
+/**
+ * Create a subtle cloud overlay for Earth.
+ * @returns {THREE.CanvasTexture}
+ */
+function createEarthCloudTexture() {
+  const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=512
+  const ctx=canvas.getContext('2d')
+  if(!ctx)throw new Error('Could not create Earth cloud texture.')
+  let seed=8675309
+  const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+  for(let i=0;i<190;i++){
+    const x=random()*canvas.width,y=random()*canvas.height,length=18+random()*115
+    ctx.strokeStyle='rgba(235,246,255,'+(.08+random()*.19)+')'
+    ctx.lineWidth=2+random()*10;ctx.beginPath();ctx.moveTo(x,y)
+    ctx.bezierCurveTo(x+length*.3,y-8,x+length*.7,y+9,x+length,y);ctx.stroke()
+  }
+  const texture=new THREE.CanvasTexture(canvas)
+  texture.colorSpace=THREE.SRGBColorSpace
+  return texture
+}
+
 function addSolarSystem(){
   const orbitMaterial=new THREE.LineBasicMaterial({
     color:0x31516d,
@@ -205,9 +327,10 @@ function addSolarSystem(){
     const planet=new THREE.Mesh(
       new THREE.SphereGeometry(p.size,24,18),
       new THREE.MeshStandardMaterial({
-        color:p.color,
-        roughness:.85,
-        metalness:.02
+        map: createPlanetTexture(p.name),
+        color: 0xffffff,
+        roughness: .88,
+        metalness: .01
       })
     );
 
@@ -218,6 +341,21 @@ function addSolarSystem(){
     );
     planet.userData.name=p.name;
     solarSystem.add(planet);
+
+    if (p.name === 'Earth') {
+      const clouds = new THREE.Mesh(
+        new THREE.SphereGeometry(p.size * 1.012, 32, 24),
+        new THREE.MeshStandardMaterial({
+          map: createEarthCloudTexture(),
+          transparent: true,
+          opacity: .24,
+          depthWrite: false,
+          roughness: 1
+        })
+      );
+      clouds.raycast = () => {};
+      solarSystem.add(clouds);
+    }
 
     const label=new THREE.Sprite(
       new THREE.SpriteMaterial({
