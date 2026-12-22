@@ -36,19 +36,20 @@
 
   <section id="controls" class="sidebar-section">
     <strong>VIEW &amp; LAYERS</strong>
-    <div class="control-grid">
-      <button id="top" class="active">TOP</button>
-      <button id="edge">EDGE</button>
-      <button id="sun">SOLAR SYSTEM</button>
-      <button id="stars" class="active">GAIA STARS</button>
-      <button id="proceduralStars" class="active">ARM STARS</button>
+    <div class="view-hierarchy" aria-label="Choose a view">
+      <button id="galaxyView" class="active" type="button" aria-pressed="true">GALAXY</button>
+      <div class="view-connector" aria-hidden="true">↓</div>
+      <button id="solarSystemView" type="button" aria-pressed="false">SOLAR SYSTEM</button>
     </div>
     <div class="solar-object-control">
-      <label for="solarObjectSelect">SOLAR SYSTEM OBJECTS</label>
-      <select id="solarObjectSelect" disabled>
-        <option value="">Select an object to focus…</option>
-        <optgroup label="Solar System">
+      <label for="solarObjectSelect">OBJECT TO FOCUS</label>
+      <select id="solarObjectSelect">
+        <option value="">Select an object…</option>
+        <optgroup label="Galaxy landmarks">
+          <option>Sagittarius A*</option>
           <option>Sun</option>
+        </optgroup>
+        <optgroup label="Planets and moons">
           <option>Mercury</option><option>Venus</option><option>Earth</option><option>Moon</option><option>Mars</option>
           <option>Jupiter</option><option>Saturn</option><option>Uranus</option><option>Neptune</option>
         </optgroup>
