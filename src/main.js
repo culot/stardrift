@@ -6,6 +6,7 @@ import { loadGaiaCatalogue } from './data/gaia-catalogue.js'
 import { generateProceduralStars } from './data/procedural-stars.js'
 import { createCosmicBackground } from './data/cosmic-background.js'
 import { queryGaiaSource } from './data/gaia-archive.js'
+import { deepSpaceObjects, kuiperBeltConfig, heliopauseConfig } from './data/deep-space.js'
 
 /**
  * Get a required DOM element.
@@ -38,7 +39,7 @@ if (!sceneContainer) {
 }
 sceneContainer.appendChild(renderer.domElement)
 
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.065;controls.enablePan=true;controls.screenSpacePanning=true;controls.minDistance=.12;controls.maxDistance=100;controls.target.set(0,0,0);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.065;controls.enablePan=true;controls.screenSpacePanning=true;controls.minDistance=.12;controls.maxDistance=220;controls.target.set(0,0,0);
 const galaxy=new THREE.Group();scene.add(galaxy);
 const starGroup=new THREE.Group();galaxy.add(starGroup);
 const proceduralStarGroup=new THREE.Group();galaxy.add(proceduralStarGroup);
@@ -260,6 +261,54 @@ function addSolarSystem(){
 }
 
 addSolarSystem();
+function addDeepSpaceObjects() {
+  const beltGeometry = new THREE.BufferGeometry()
+  const beltPositions = []
+  const beltColors = []
+  let seed = 24681357
+  const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296 }
+  for (let i = 0; i < kuiperBeltConfig.count; i++) {
+    const radius = kuiperBeltConfig.innerRadius + random() * (kuiperBeltConfig.outerRadius - kuiperBeltConfig.innerRadius)
+    const angle = random() * Math.PI * 2
+    const inclination = (random() - .5) * .12
+    beltPositions.push(Math.cos(angle) * radius, Math.sin(inclination) * radius, Math.sin(angle) * radius)
+    const tint = .45 + random() * .35
+    beltColors.push(tint * .55, tint * .72, tint)
+  }
+  beltGeometry.setAttribute('position', new THREE.Float32BufferAttribute(beltPositions, 3))
+  beltGeometry.setAttribute('color', new THREE.Float32BufferAttribute(beltColors, 3))
+  const belt = new THREE.Points(beltGeometry, new THREE.PointsMaterial({ size: .22, vertexColors: true, transparent: true, opacity: .58, sizeAttenuation: true, depthWrite: false }))
+  belt.name = 'Kuiper Belt (illustrative population)'
+  solarSystem.add(belt)
+  const boundary = new THREE.Mesh(new THREE.SphereGeometry(heliopauseConfig.radius, 96, 48), new THREE.MeshBasicMaterial({ color: 0x4b8db5, wireframe: true, transparent: true, opacity: .12 }))
+  boundary.name = 'Heliopause (approximate boundary)'
+  solarSystem.add(boundary)
+  for (const item of deepSpaceObjects) {
+    const marker = new THREE.Mesh(new THREE.SphereGeometry(item.size, 18, 14), new THREE.MeshBasicMaterial({ color: item.color }))
+    marker.position.set(...item.position)
+    marker.userData.name = item.name
+    marker.userData.description = item.description
+    solarSystem.add(marker)
+    const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: textTexture(item.label), transparent: true, depthWrite: false }))
+    label.position.copy(marker.position)
+    label.position.y += item.size * 3 + .8
+    label.scale.set(Math.max(1.6, item.label.length * .13), .32, 1)
+    solarSystem.add(label)
+  }
+  const crossings = [
+    { name: 'Voyager 1 heliopause crossing · 2012', position: [108, 48, 37] },
+    { name: 'Voyager 2 heliopause crossing · 2018', position: [-72, -91, -43] }
+  ]
+  for (const crossing of crossings) {
+    const marker = new THREE.Mesh(new THREE.SphereGeometry(.9, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffc477, wireframe: true }))
+    marker.position.set(...crossing.position)
+    marker.userData.name = crossing.name
+    marker.userData.description = 'Historical heliopause-crossing reference. Position is schematic, not a reconstructed trajectory.'
+    solarSystem.add(marker)
+  }
+}
+
+addDeepSpaceObjects();
 addMarker(0,0,0,0x7de4ff,.19,'Sagittarius A*');
 addMarker(-8.122,.0208,0,0xffdf91,.13,'Sun');
 
@@ -357,11 +406,11 @@ function enterSolarSystem(){
   solarSystem.visible=true;
 
   camera.near=.001;
-  camera.far=250;
+  camera.far=260;
   camera.updateProjectionMatrix();
 
   controls.minDistance=.2;
-  controls.maxDistance=80;
+  controls.maxDistance=220;
 
   scale.innerHTML=
     'SOLAR SYSTEM SCALE<br>1 UNIT = 1 AU';
@@ -387,7 +436,7 @@ function exitSolarSystem(kind = 'top') {
   galaxy.visible = true
 
   camera.near = .01
-  camera.far = 250
+  camera.far = 260
   camera.updateProjectionMatrix()
 
   controls.minDistance = .12
@@ -567,6 +616,24 @@ async function locateSearch() {
 
   const key = raw.toLowerCase()
 
+  const deepSpaceMatch = deepSpaceObjects.find(item =>
+    item.name.toLowerCase() === key || item.aliases.some(alias => alias.toLowerCase() === key)
+  )
+  if (deepSpaceMatch) {
+    enterSolarSystem()
+    showSearchMessage('Located ' + deepSpaceMatch.name + ' · Solar System view')
+    showObjectInfo(deepSpaceMatch.name, deepSpaceMatch.description)
+    flyToPoint(new THREE.Vector3(...deepSpaceMatch.position))
+    return
+  }
+
+  if (key === 'kuiper belt' || key === 'heliopause' || key === 'voyager 1 heliopause' || key === 'voyager 2 heliopause') {
+    enterSolarSystem()
+    showSearchMessage('Located ' + raw + ' · Solar System view')
+    showObjectInfo(raw, 'Reference structure or historical event. Distances and geometry are illustrative.')
+    return
+  }
+
   if (key === 'sun' || key === 'sol' || key === 'the sun') {
     enterSolarSystem()
     showSearchMessage('Located the Sun · Solar System view')
@@ -594,7 +661,7 @@ async function locateSearch() {
 
   if (!/^\d{5,20}$/.test(raw)) {
     showSearchMessage(
-      'Enter a Gaia DR3 numeric source_id, “Sun”, or “Sgr A*”.',
+      'Enter a Gaia DR3 source_id, Sun, Sgr A*, Pluto, Charon, Voyager 1/2, or New Horizons.',
       true
     )
     return
@@ -723,12 +790,10 @@ renderer.domElement.addEventListener('click',ev=>{
     const name=object.userData.name;
 
     const distance=object.position.length();
+    const details = object.userData.description ||
+      `Solar System object<br>Distance from Sun: ${distance.toFixed(3)} AU`
 
-    showObjectInfo(
-      name,
-      `Solar System object<br>
-       Distance from Sun: ${distance.toFixed(3)} AU`
-    );
+    showObjectInfo(name, details);
     return;
   }
 
