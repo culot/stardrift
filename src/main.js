@@ -220,14 +220,30 @@ function createPlanetTexture(name) {
   } else {
     const palettes={
       Mercury:['#554f4a','#a59a8b','#d0c2ae'], Venus:['#a87943','#d9b978','#f0d9a1'],
-      Mars:['#713c2d','#c46b48','#e3a06d'], Saturn:['#9a8055','#d8c49a','#eadbb5'],
+      Mars:['#713c2d','#c46b48','#e3a06d'], Moon:['#55585c','#96999b','#c9c7bf'], Saturn:['#9a8055','#d8c49a','#eadbb5'],
       Uranus:['#4c9ba8','#8bd2d8','#b4e8e8'], Neptune:['#17428d','#2865c2','#6097e5']
     }
     const colors=palettes[name]||['#777','#aaa','#ddd']
     const gradient=ctx.createLinearGradient(0,0,0,h)
     gradient.addColorStop(0,colors[0]); gradient.addColorStop(.48,colors[1]); gradient.addColorStop(1,colors[2])
     ctx.fillStyle=gradient; ctx.fillRect(0,0,w,h)
-    if(name==='Mercury'||name==='Mars') {
+    if(name==='Moon') {
+      for(let i=0;i<520;i++) {
+        const x=random()*w,y=random()*h,r=2+random()*24
+        ctx.fillStyle=random()>.5?'rgba(35,38,42,.22)':'rgba(238,235,224,.18)'
+        ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+        ctx.strokeStyle='rgba(28,30,34,.22)';ctx.lineWidth=1.5
+        ctx.beginPath();ctx.arc(x,y,r*.72,0,Math.PI*2);ctx.stroke()
+      }
+      for(let i=0;i<18;i++) {
+        const x=random()*w,y=random()*h,r=12+random()*42
+        const crater=ctx.createRadialGradient(x-r*.2,y-r*.2,1,x,y,r)
+        crater.addColorStop(0,'rgba(235,232,220,.2)')
+        crater.addColorStop(.72,'rgba(45,48,53,.12)')
+        crater.addColorStop(1,'rgba(25,27,31,0)')
+        ctx.fillStyle=crater;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+      }
+    } else if(name==='Mercury'||name==='Mars') {
       for(let i=0;i<(name==='Mercury'?420:260);i++) {
         const x=random()*w,y=random()*h,r=(name==='Mercury'?2:4)+random()*(name==='Mercury'?15:30)
         const alpha=.07+random()*.2
@@ -458,6 +474,45 @@ function addSolarSystem(){
     solarSystem.add(planet);
 
     if (p.name === 'Earth') {
+      const moonOrbitRadius = .42
+      const moonAngle = .85
+      const moonPosition = planet.position.clone().add(
+        new THREE.Vector3(Math.cos(moonAngle) * moonOrbitRadius, 0, Math.sin(moonAngle) * moonOrbitRadius)
+      )
+      const moonOrbit = new THREE.Mesh(
+        new THREE.RingGeometry(moonOrbitRadius - .003, moonOrbitRadius + .003, 96),
+        new THREE.MeshBasicMaterial({
+          color: 0x8ca8bd,
+          transparent: true,
+          opacity: .42,
+          side: THREE.DoubleSide
+        })
+      )
+      moonOrbit.rotation.x = -Math.PI / 2
+      moonOrbit.position.copy(planet.position)
+      solarSystem.add(moonOrbit)
+
+      const moon = new THREE.Mesh(
+        new THREE.SphereGeometry(.045, 24, 18),
+        new THREE.MeshStandardMaterial({
+          map: createPlanetTexture('Moon'),
+          roughness: .96,
+          metalness: 0
+        })
+      )
+      moon.position.copy(moonPosition)
+      moon.userData.name = 'Moon'
+      moon.userData.description = 'Earth’s natural satellite. Mean distance from Earth: about 384,400 km (0.00257 AU). The Moon’s size and orbital separation are exaggerated for visibility in this view.'
+      solarSystem.add(moon)
+
+      const moonLabel = new THREE.Sprite(
+        new THREE.SpriteMaterial({ map: textTexture('MOON'), transparent: true, depthWrite: false })
+      )
+      moonLabel.position.copy(moonPosition)
+      moonLabel.position.y += .105
+      moonLabel.scale.set(.9, .22, 1)
+      solarSystem.add(moonLabel)
+
       const clouds = new THREE.Mesh(
         new THREE.SphereGeometry(p.size * 1.012, 32, 24),
         new THREE.MeshStandardMaterial({
@@ -806,6 +861,9 @@ function populateSolarTargets() {
     const displayPosition = new THREE.Vector3(Math.cos(p.angle) * p.displayA, 0, Math.sin(p.angle) * p.displayA)
     registerSolarTarget(p.name, displayPosition, p.size, `Planet · mean orbital distance ${p.a.toFixed(3)} AU. Inner-system spacing is visually expanded.`)
   }
+  const earthPosition = new THREE.Vector3(Math.cos(4) * 1.35, 0, Math.sin(4) * 1.35)
+  const moonPosition = earthPosition.clone().add(new THREE.Vector3(Math.cos(.85) * .42, 0, Math.sin(.85) * .42))
+  registerSolarTarget('Moon', moonPosition, .045, 'Earth’s natural satellite · mean distance from Earth about 384,400 km (0.00257 AU). Its size and orbital separation are exaggerated for visibility.')
   registerSolarTarget('Kuiper Belt', new THREE.Vector3((kuiperBeltConfig.innerRadius + kuiperBeltConfig.outerRadius) / 2, 0, 0), 55, 'Illustrative population of small icy bodies between roughly 30 and 55 AU.')
   registerSolarTarget('Heliopause', new THREE.Vector3(heliopauseConfig.radius, 0, 0), 1, 'Approximate outer boundary of the heliosphere. No wireframe is drawn in this view.')
   for (const item of deepSpaceObjects) {
