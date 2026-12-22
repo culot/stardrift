@@ -265,7 +265,7 @@ addSolarSystem();
 /**
  * Build a compact, recognizable spacecraft silhouette from simple Three.js
  * primitives. Dimensions are illustrative and intentionally exaggerated.
- * @param {'voyager' | 'new-horizons'} kind
+ * @param {'planet' | 'voyager' | 'new-horizons'} kind
  * @param {THREE.ColorRepresentation} accent
  * @returns {THREE.Group}
  */
@@ -275,6 +275,12 @@ function createSpacecraftModel(kind, accent) {
   const darkGold = new THREE.MeshStandardMaterial({ color: 0x806b4b, metalness: .55, roughness: .55 })
   const panelMaterial = new THREE.MeshStandardMaterial({ color: 0x244d78, metalness: .35, roughness: .42, side: THREE.DoubleSide })
   const accentMaterial = new THREE.MeshBasicMaterial({ color: accent })
+  if (kind === 'planet') {
+    const sphere = new THREE.Mesh(new THREE.SphereGeometry(.48, 24, 18), new THREE.MeshStandardMaterial({ color: accent, roughness: .85 }))
+    craft.add(sphere)
+    return craft
+  }
+
   const body = new THREE.Mesh(new THREE.BoxGeometry(.52, .48, .72), gold)
   craft.add(body)
 
