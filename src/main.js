@@ -356,7 +356,7 @@ function enterSolarSystem(){
   solarSystem.visible=true;
 
   camera.near=.001;
-  camera.far=150;
+  camera.far=250;
   camera.updateProjectionMatrix();
 
   controls.minDistance=.2;
