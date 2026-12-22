@@ -353,6 +353,7 @@ function addSolarSystem(){
           roughness: 1
         })
       );
+      clouds.position.copy(planet.position);
       clouds.raycast = () => {};
       solarSystem.add(clouds);
     }
