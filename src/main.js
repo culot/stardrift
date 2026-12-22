@@ -1319,7 +1319,7 @@ addEventListener('resize', () => {
   }
 })
 
-function animate(){requestAnimationFrame(animate);if(sunSurface)sunSurface.rotation.y+=.00022;controls.update();renderer.render(scene,camera)}animate();
+function animate(){requestAnimationFrame(animate);if(sunSurface)sunSurface.rotation.y+=.00088;controls.update();renderer.render(scene,camera)}animate();
 
 const sidebar = /** @type {HTMLElement} */ (
   getRequiredElement('#sidebar')
