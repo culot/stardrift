@@ -881,7 +881,7 @@ populateSolarTargets()
 function focusSolarTarget(name) {
   const target = solarTargets.find(item => item.name === name)
   if (!target) return
-  if (viewMode !== 'solar') enterSolarSystem()
+  if (viewMode !== 'solar') enterSolarSystem(false)
 
   const direction = camera.position.clone().sub(controls.target)
   if (direction.lengthSq() < .001) direction.set(0, 0.55, 1)
@@ -909,7 +909,7 @@ function focusSolarTarget(name) {
  */
 function focusSelectedObject(name) {
   if (name === 'Sagittarius A*') {
-    if (viewMode === 'solar') exitSolarSystem()
+    if (viewMode === 'solar') exitSolarSystem(false)
     const point = new THREE.Vector3(0, 0, 0)
     const direction = camera.position.clone().sub(controls.target)
     if (direction.lengthSq() < .001) direction.set(0, 1, 1)
@@ -934,7 +934,8 @@ function focusSelectedObject(name) {
   focusSolarTarget(name)
 }
 
-function enterSolarSystem(){
+/** @param {boolean} [animate] */
+function enterSolarSystem(animate = true){
   if(viewMode==='solar')return;
 
   viewMode='solar';
@@ -954,11 +955,13 @@ function enterSolarSystem(){
   const position=new THREE.Vector3(0,12,40);
   const target=new THREE.Vector3(0,0,0);
 
-  animateCamera(position,target);
+  if (animate) animateCamera(position,target);
   status.textContent='SOLAR SYSTEM · PLANET SIZES EXAGGERATED';
+  updateViewButtons();
 }
 
-function exitSolarSystem() {
+/** @param {boolean} [animate] */
+function exitSolarSystem(animate = true) {
   if (viewMode === 'galaxy') return
 
   viewMode = 'galaxy'
@@ -975,7 +978,8 @@ function exitSolarSystem() {
   scale.innerHTML =
     'GALACTOCENTRIC SCALE<br>1 UNIT = 1 kpc'
 
-  setGalaxyCamera()
+  if (animate) setGalaxyCamera()
+  updateViewButtons()
 }
 
 /** Return to the default 45-degree Galaxy overview. */
@@ -1017,6 +1021,7 @@ solarSystemViewButton.addEventListener('click', () => {
 solarObjectSelect.addEventListener('change', () => {
   if (solarObjectSelect.value) focusSelectedObject(solarObjectSelect.value)
 })
+updateViewButtons()
 
 // Gaia DR3 lookup: the compact display binary intentionally does not store source_id.
 const searchInput = /** @type {HTMLInputElement} */ (
