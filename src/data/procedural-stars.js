@@ -1,8 +1,8 @@
 // @ts-check
 
 /**
- * Generate a deterministic visual star population concentrated around the
- * Milky Way's four schematic logarithmic spiral arms.
+ * Generate a deterministic visual star population with broad, populated
+ * spiral arms and a quieter stellar field between them.
  *
  * These stars are procedural scenery, not astronomical catalogue objects.
  *
@@ -35,41 +35,62 @@ export function generateProceduralStars(count = 36000, seed = 0x5a17d) {
   const outerRadius = 16.7
   const radiusRange = outerRadius * outerRadius - innerRadius * innerRadius
 
-  // Cool blue, cyan and lavender tones intentionally differ from Gaia's
-  // temperature-based blue-to-red stellar colours.
-  const palette = [
+  // Arm stars are brighter and cooler; inter-arm stars are dimmer so they
+  // provide depth without competing with the spiral structure or Gaia data.
+  const armPalette = [
     [0.36, 0.68, 0.98],
     [0.48, 0.78, 1.00],
     [0.62, 0.67, 0.98],
     [0.40, 0.82, 0.91],
     [0.72, 0.76, 1.00]
   ]
+  const interArmPalette = [
+    [0.24, 0.34, 0.52],
+    [0.30, 0.39, 0.55],
+    [0.38, 0.36, 0.52],
+    [0.28, 0.43, 0.50]
+  ]
 
   const positions = new Float32Array(count * 3)
   const colors = new Float32Array(count * 3)
+  const armStarCount = Math.floor(count * 0.72)
 
   for (let i = 0; i < count; i++) {
-    const armIndex = Math.floor(random() * arms.length)
-    const start = arms[armIndex] ?? 0
-
-    // Area-weighted radius avoids overcrowding the galactic centre.
+    const isArmStar = i < armStarCount
     const radius = Math.sqrt(innerRadius * innerRadius + random() * radiusRange)
-    const radialSpread = 0.10 + 0.10 * (radius / outerRadius)
-    const angularSpread = 0.075 + 0.045 * (radius / outerRadius)
+    let angle
+    let scatteredRadius
 
-    const scatteredRadius = radius + gaussian() * radialSpread
-    const angle = start
-      + Math.log(radius / 2.5) / pitch
-      + gaussian() * angularSpread
+    if (isArmStar) {
+      const armIndex = Math.floor(random() * arms.length)
+      const start = arms[armIndex] ?? 0
 
-    // A thin but non-zero vertical thickness gives the arms a volumetric feel.
-    const height = gaussian() * (0.075 + 0.075 * radius / outerRadius)
+      // Wider radial and angular scatter gives each arm a broad, irregular
+      // stellar body instead of a thin mathematical line.
+      const radialSpread = 0.16 + 0.18 * (radius / outerRadius)
+      const angularSpread = 0.13 + 0.075 * (radius / outerRadius)
+      scatteredRadius = radius + gaussian() * radialSpread
+      angle = start
+        + Math.log(radius / 2.5) / pitch
+        + gaussian() * angularSpread
+    } else {
+      // A low-density background disk fills the spaces between arms.
+      scatteredRadius = radius + gaussian() * 0.12
+      angle = random() * Math.PI * 2
+    }
+
+    // Both populations remain disk-like, with arm stars slightly thicker.
+    const heightScale = isArmStar ? 0.11 : 0.075
+    const height = gaussian() * (
+      heightScale + 0.055 * radius / outerRadius
+    )
 
     const offset = i * 3
     positions[offset] = scatteredRadius * Math.cos(angle)
     positions[offset + 1] = height
     positions[offset + 2] = scatteredRadius * Math.sin(angle)
 
+    const palette = isArmStar ? armPalette : interArmPalette
     const color = palette[Math.floor(random() * palette.length)] ?? palette[0]
     colors[offset] = color[0]
     colors[offset + 1] = color[1]
