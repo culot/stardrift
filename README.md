@@ -16,7 +16,7 @@ Explore the Milky Way and beyond.
   - [ ] Make the navigation sidebar foldable on desktop and browser layouts as well as mobile.
   - [ ] Add a compact "Shower thoughts" hint panel in the navigation bar, cycling through short, surprising facts and perspective-shifting thoughts about the Solar System and Milky Way roughly once per minute.
   - [X] Add procedural surface textures to the planets, including Earth's oceans and continents, Jupiter's cloud bands and Great Red Spot, and surface details on the rocky planets. (22 Dec 2026)
-  - [ ] Add the most important planetary satellites, starting with Earth's Moon, with appropriately labelled selectable objects.
+  - [X] Add Earth's Moon as a textured, labelled and selectable satellite, with an illustrative orbital guide and documented visual exaggeration. (22 Dec 2026)
   - [ ] potentially integrate Python-based scientific calculations if we eventually need them.
   - [ ] add a cardiac coherence / breathing mode to automatically travel the milky way and perform breathing exercises
   (with generated sound such as Drouot's cardiosmose or Sombrun's TCAI).
