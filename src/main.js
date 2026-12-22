@@ -351,38 +351,32 @@ function addDeepSpaceObjects() {
   }
   beltGeometry.setAttribute('position', new THREE.Float32BufferAttribute(beltPositions, 3))
   beltGeometry.setAttribute('color', new THREE.Float32BufferAttribute(beltColors, 3))
-  const beltMaterial = new THREE.ShaderMaterial({
-    uniforms: {
-      uViewportHeight: { value: innerHeight },
-      uPixelRatio: { value: Math.min(devicePixelRatio, 2) }
-    },
-    vertexShader: `
-      attribute vec3 color;
-      varying vec3 vColor;
-      uniform float uViewportHeight;
-      uniform float uPixelRatio;
-      void main() {
-        vColor = color;
-        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-        // Keep belt particles legible at every camera distance.
-        // A fixed CSS-sized point avoids them collapsing to sub-pixel specks.
-        gl_PointSize = 3.0 * uPixelRatio;
-        gl_Position = projectionMatrix * mvPosition;
-      }
-    `,
-    fragmentShader: `
-      varying vec3 vColor;
-      void main() {
-        vec2 p = gl_PointCoord - vec2(0.5);
-        float r = length(p) * 2.0;
-        if (r > 1.0) discard;
-        float alpha = 1.0 - smoothstep(0.88, 1.0, r);
-        gl_FragColor = vec4(vColor * 1.25, alpha * 0.9);
-      }
-    `,
+  // Use a small radial texture instead of custom GLSL so the belt
+  // remains visible across WebGL implementations and camera distances.
+  const spriteCanvas = document.createElement('canvas')
+  spriteCanvas.width = 64
+  spriteCanvas.height = 64
+  const spriteContext = spriteCanvas.getContext('2d')
+  if (!spriteContext) throw new Error('Could not create Kuiper Belt particle texture.')
+  const gradient = spriteContext.createRadialGradient(32, 32, 2, 32, 32, 31)
+  gradient.addColorStop(0, 'rgba(255,255,255,1)')
+  gradient.addColorStop(.55, 'rgba(255,255,255,.9)')
+  gradient.addColorStop(1, 'rgba(255,255,255,0)')
+  spriteContext.fillStyle = gradient
+  spriteContext.fillRect(0, 0, 64, 64)
+  const beltTexture = new THREE.CanvasTexture(spriteCanvas)
+  beltTexture.minFilter = THREE.LinearFilter
+  beltTexture.magFilter = THREE.LinearFilter
+
+  const beltMaterial = new THREE.PointsMaterial({
+    size: .34,
+    map: beltTexture,
     transparent: true,
-    depthWrite: false,
+    alphaTest: .015,
+    opacity: .9,
     vertexColors: true,
+    sizeAttenuation: true,
+    depthWrite: false,
     blending: THREE.AdditiveBlending
   })
   const belt = new THREE.Points(beltGeometry, beltMaterial)
