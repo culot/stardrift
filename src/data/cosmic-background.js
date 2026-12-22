@@ -68,15 +68,15 @@ export function createCosmicBackground(camera) {
         vec3 tint = mix(blue, violet, smoothstep(0.15, 0.85, vUv.x));
         tint = mix(tint, teal, smoothstep(0.55, 0.95, vUv.y) * 0.35);
 
-        float alpha = cloud * 0.22;
-        gl_FragColor = vec4(tint, alpha);
+        vec3 base = vec3(0.003, 0.006, 0.018);
+        vec3 color = base + tint * cloud * 0.36;
+        gl_FragColor = vec4(color, 1.0);
       }
     `,
     side: THREE.BackSide,
-    transparent: true,
-    depthWrite: false,
-    depthTest: false,
-    blending: THREE.AdditiveBlending
+    transparent: false,
+    depthWrite: true,
+    depthTest: true
   })
 
   const sky = new THREE.Mesh(skyGeometry, skyMaterial)
@@ -99,7 +99,7 @@ export function createCosmicBackground(camera) {
     const y = random() * 2 - 1
     const angle = random() * Math.PI * 2
     const radius = Math.sqrt(1 - y * y)
-    const distance = 205 + random() * 8
+    const distance = 217.5 + random() * 1.5
     const offset = i * 3
 
     positions[offset] = Math.cos(angle) * radius * distance
@@ -120,11 +120,10 @@ export function createCosmicBackground(camera) {
     size: 1.0,
     sizeAttenuation: false,
     vertexColors: true,
-    transparent: true,
-    opacity: 0.58,
-    depthWrite: false,
-    depthTest: false,
-    blending: THREE.AdditiveBlending
+    transparent: false,
+    opacity: 0.78,
+    depthWrite: true,
+    depthTest: true
   })
 
   const stars = new THREE.Points(starGeometry, starMaterial)
@@ -200,7 +199,7 @@ export function createCosmicBackground(camera) {
       transparent: true,
       opacity: item.opacity,
       depthWrite: false,
-      depthTest: false,
+      depthTest: true,
       blending: THREE.AdditiveBlending
     })
     const sprite = new THREE.Sprite(material)
