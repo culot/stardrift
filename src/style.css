@@ -194,6 +194,44 @@ button.active {
   letter-spacing: .13em;
 }
 
+/* ==========================================
+   Shower Thoughts
+   ========================================== */
+
+#showerThoughts {
+  position: relative;
+  margin: 0 0 8px;
+  padding: 11px 12px 12px;
+  border: 1px solid rgba(65, 167, 220, .22);
+  background: linear-gradient(115deg, rgba(18, 54, 81, .38), rgba(5, 20, 38, .2));
+  box-shadow: inset 0 0 18px rgba(39, 130, 177, .07);
+}
+
+.thought-heading {
+  color: #79cce9;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: .14em;
+}
+
+.thought-heading span {
+  margin-right: 5px;
+  color: #a4eaff;
+  font-size: 12px;
+}
+
+#thoughtText {
+  margin: 7px 0 0;
+  color: #c1d9e9;
+  font-size: 11px;
+  line-height: 1.55;
+  transition: opacity .25s ease;
+}
+
+#thoughtText.is-changing {
+  opacity: 0;
+}
+
 
 /* ==========================================
    Search
