@@ -30,7 +30,7 @@ let sunSurface = null;
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,250);
 createCosmicBackground(camera)
 scene.add(camera)
-camera.position.set(0,19,19);
+camera.position.set(0,13.5,23.4);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
 
@@ -51,6 +51,8 @@ const solarSystem=new THREE.Group();
 solarSystem.visible=false;
 scene.add(solarSystem);
 let viewMode='galaxy';
+let viewTransitioning=false;
+let cameraAnimationToken=0;
 const raycaster=new THREE.Raycaster();raycaster.params.Points.threshold=.11;
 
 const pointer = new THREE.Vector2()
@@ -805,13 +807,15 @@ loadProceduralStarLayer();
  * @param {THREE.Vector3} target
  * @param {() => void} [onComplete]
  */
-function animateCamera(position,target,onComplete){
+function animateCamera(position,target,onComplete,durationFrames=40){
+  const animationToken=++cameraAnimationToken;
   const startPosition=camera.position.clone();
   const startTarget=controls.target.clone();
   let t=0;
 
   function step(){
-    t=Math.min(1,t+.025);
+    if(animationToken!==cameraAnimationToken)return;
+    t=Math.min(1,t+1/durationFrames);
     const e=t*t*(3-2*t);
 
     camera.position.copy(startPosition).lerp(position,e);
@@ -934,60 +938,112 @@ function focusSelectedObject(name) {
   focusSolarTarget(name)
 }
 
-/** @param {boolean} [animate] */
-function enterSolarSystem(animate = true){
-  if(viewMode==='solar')return;
+const galacticSunPosition = new THREE.Vector3(-8.122, .0208, 0);
+const galaxyViewOffset = new THREE.Vector3(0, 13.5, 23.4);
+const solarSystemViewPosition = new THREE.Vector3(0, 12, 40);
 
-  viewMode='solar';
-  galaxy.visible=false;
-  solarSystem.visible=true;
+/** Apply the local Solar System scene and its camera after reaching the Sun. */
+function activateSolarSystemView() {
+  viewMode = 'solar';
+  galaxy.visible = false;
+  solarSystem.visible = true;
 
-  camera.near=.001;
-  camera.far=260;
+  camera.near = .001;
+  camera.far = 260;
   camera.updateProjectionMatrix();
 
-  controls.minDistance=.2;
-  controls.maxDistance=220;
+  controls.minDistance = .2;
+  controls.maxDistance = 220;
 
-  scale.innerHTML=
+  scale.innerHTML =
     'SOLAR SYSTEM VIEW<br>INNER ORBITS EXPANDED';
 
-  const position=new THREE.Vector3(0,12,40);
-  const target=new THREE.Vector3(0,0,0);
+  camera.position.copy(solarSystemViewPosition);
+  controls.target.set(0, 0, 0);
+  controls.update();
 
-  if (animate) animateCamera(position,target);
-  status.textContent='SOLAR SYSTEM · PLANET SIZES EXAGGERATED';
+  status.textContent = 'SOLAR SYSTEM · PLANET SIZES EXAGGERATED';
   updateViewButtons();
 }
 
 /** @param {boolean} [animate] */
-function exitSolarSystem(animate = true) {
-  if (viewMode === 'galaxy') return
+function enterSolarSystem(animate = true) {
+  if (viewMode === 'solar' || viewTransitioning) return;
 
-  viewMode = 'galaxy'
-  solarSystem.visible = false
-  galaxy.visible = true
+  if (!animate) {
+    ++cameraAnimationToken;
+    activateSolarSystemView();
+    return;
+  }
 
-  camera.near = .01
-  camera.far = 260
-  camera.updateProjectionMatrix()
+  viewTransitioning = true;
+  const direction = camera.position.clone().sub(controls.target);
+  if (direction.lengthSq() < .001) direction.set(0, .5, .866);
+  direction.normalize();
 
-  controls.minDistance = .12
-  controls.maxDistance = 100
-
-  scale.innerHTML =
-    'GALACTOCENTRIC SCALE<br>1 UNIT = 1 kpc'
-
-  if (animate) setGalaxyCamera()
-  updateViewButtons()
+  const arrivalPosition = galacticSunPosition.clone().add(direction.multiplyScalar(1.8));
+  animateCamera(arrivalPosition, galacticSunPosition, () => {
+    activateSolarSystemView();
+    viewTransitioning = false;
+  }, 70);
 }
 
-/** Return to the default 45-degree Galaxy overview. */
-function setGalaxyCamera() {
+/** Apply the Galaxy scene with the camera arriving close to the Sun. */
+function activateGalaxyViewAtSun() {
+  viewMode = 'galaxy';
+  solarSystem.visible = false;
+  galaxy.visible = true;
+
+  camera.near = .01;
+  camera.far = 260;
+  camera.updateProjectionMatrix();
+
+  controls.minDistance = .12;
+  controls.maxDistance = 100;
+
+  scale.innerHTML =
+    'GALACTOCENTRIC SCALE<br>1 UNIT = 1 kpc';
+
+  const arrivalOffset = galaxyViewOffset.clone().normalize().multiplyScalar(1.8);
+  camera.position.copy(galacticSunPosition).add(arrivalOffset);
+  controls.target.copy(galacticSunPosition);
+  controls.update();
+
+  updateViewButtons();
+}
+
+/** Pull back to a 30-degree Galaxy overview centred on the Sun. */
+function setGalaxyCamera(onComplete) {
   animateCamera(
-    new THREE.Vector3(0, 19, 19),
-    new THREE.Vector3(0, 0, 0)
-  )
+    galacticSunPosition.clone().add(galaxyViewOffset),
+    galacticSunPosition,
+    onComplete,
+    70
+  );
+}
+
+/** @param {boolean} [animate] */
+function exitSolarSystem(animate = true) {
+  if (viewMode === 'galaxy' || viewTransitioning) return;
+
+  if (!animate) {
+    ++cameraAnimationToken;
+    activateGalaxyViewAtSun();
+    return;
+  }
+
+  viewTransitioning = true;
+  animateCamera(
+    new THREE.Vector3(0, 2.5, 6),
+    new THREE.Vector3(0, 0, 0),
+    () => {
+      activateGalaxyViewAtSun();
+      setGalaxyCamera(() => {
+        viewTransitioning = false;
+      });
+    },
+    55
+  );
 }
 
 const galaxyViewButton = /** @type {HTMLButtonElement} */ (
@@ -1123,7 +1179,7 @@ async function locateSearch() {
     item.name.toLowerCase() === key || item.aliases.some(alias => alias.toLowerCase() === key)
   )
   if (deepSpaceMatch) {
-    enterSolarSystem()
+    enterSolarSystem(false)
     showSearchMessage('Located ' + deepSpaceMatch.name + ' · Solar System view')
     showObjectInfo(deepSpaceMatch.name, deepSpaceMatch.description)
     flyToPoint(new THREE.Vector3(...deepSpaceMatch.position))
@@ -1131,14 +1187,14 @@ async function locateSearch() {
   }
 
   if (key === 'kuiper belt' || key === 'heliopause' || key === 'voyager 1 heliopause' || key === 'voyager 2 heliopause') {
-    enterSolarSystem()
+    enterSolarSystem(false)
     showSearchMessage('Located ' + raw + ' · Solar System view')
     showObjectInfo(raw, 'Reference structure or historical event. Distances and geometry are illustrative.')
     return
   }
 
   if (key === 'sun' || key === 'sol' || key === 'the sun') {
-    enterSolarSystem()
+    enterSolarSystem(false)
     showSearchMessage('Located the Sun · Solar System view')
     showObjectInfo(
       'Sun',
