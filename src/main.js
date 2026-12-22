@@ -1411,24 +1411,36 @@ const showerThoughts = [
 const thoughtText = /** @type {HTMLElement} */ (
   getRequiredElement('#thoughtText')
 );
-let previousThought = -1;
+let currentThought = 0;
+let thoughtChangeTimeout;
 
-function showNextThought() {
-  let nextThought = Math.floor(Math.random() * showerThoughts.length);
-  if (showerThoughts.length > 1) {
-    while (nextThought === previousThought) {
-      nextThought = Math.floor(Math.random() * showerThoughts.length);
-    }
-  }
-
-  previousThought = nextThought;
+function showThought(index) {
+  currentThought = (index + showerThoughts.length) % showerThoughts.length;
   thoughtText.classList.add('is-changing');
 
-  window.setTimeout(() => {
-    thoughtText.textContent = showerThoughts[nextThought];
+  window.clearTimeout(thoughtChangeTimeout);
+  thoughtChangeTimeout = window.setTimeout(() => {
+    thoughtText.textContent = showerThoughts[currentThought];
     thoughtText.classList.remove('is-changing');
   }, 250);
 }
 
-showNextThought();
+function showNextThought() {
+  showThought(currentThought + 1);
+}
+
+const previousThoughtButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#previousThought')
+);
+const nextThoughtButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#nextThought')
+);
+
+previousThoughtButton.addEventListener('click', () => {
+  showThought(currentThought - 1);
+});
+
+nextThoughtButton.addEventListener('click', showNextThought);
+
+showThought(currentThought);
 window.setInterval(showNextThought, 60_000);
