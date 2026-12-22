@@ -351,7 +351,40 @@ function addDeepSpaceObjects() {
   }
   beltGeometry.setAttribute('position', new THREE.Float32BufferAttribute(beltPositions, 3))
   beltGeometry.setAttribute('color', new THREE.Float32BufferAttribute(beltColors, 3))
-  const belt = new THREE.Points(beltGeometry, new THREE.PointsMaterial({ size: .22, vertexColors: true, transparent: true, opacity: .58, sizeAttenuation: true, depthWrite: false }))
+  const beltMaterial = new THREE.ShaderMaterial({
+    uniforms: {
+      uViewportHeight: { value: innerHeight },
+      uPixelRatio: { value: Math.min(devicePixelRatio, 2) }
+    },
+    vertexShader: `
+      attribute vec3 color;
+      varying vec3 vColor;
+      uniform float uViewportHeight;
+      uniform float uPixelRatio;
+      void main() {
+        vColor = color;
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        float focal = uViewportHeight / (2.0 * tan(radians(48.0) * 0.5));
+        gl_PointSize = clamp(0.12 * focal / max(0.1, -mvPosition.z) * uPixelRatio, 1.0, 4.0);
+        gl_Position = projectionMatrix * mvPosition;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vColor;
+      void main() {
+        vec2 p = gl_PointCoord - vec2(0.5);
+        float r = length(p) * 2.0;
+        if (r > 1.0) discard;
+        float alpha = 1.0 - smoothstep(0.68, 1.0, r);
+        gl_FragColor = vec4(vColor, alpha * 0.72);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    vertexColors: true,
+    blending: THREE.AdditiveBlending
+  })
+  const belt = new THREE.Points(beltGeometry, beltMaterial)
   belt.name = 'Kuiper Belt (illustrative population)'
   solarSystem.add(belt)
   // Keep the approximate heliopause as a very faint smooth shell.
