@@ -13,8 +13,8 @@ Explore the Milky Way and beyond.
 - [X] Add Pluto, Charon, Voyager 1, Voyager 2, New Horizons, a Kuiper Belt population layer and historical heliopause-crossing markers. (22 Dec 2026)
 - [X] Enlarge the Sun, add a textured and slowly rotating photosphere with a soft corona, and improve inner-planet spacing while documenting the visual scale adjustment. (22 Dec 2026)
 - [ ] Future extensions:
-  - [ ] Make the navigation sidebar foldable on desktop and browser layouts as well as mobile.
-  - [ ] Add a compact "Shower thoughts" hint panel in the navigation bar, cycling through short, surprising facts and perspective-shifting thoughts about the Solar System and Milky Way roughly once per minute.
+  - [X] Make the navigation sidebar foldable on desktop and browser layouts as well as mobile. (22 Dec 2026)
+  - [X] Add a compact "Shower thoughts" hint panel in the navigation bar, cycling through short, surprising facts and perspective-shifting thoughts about the Solar System and Milky Way roughly once per minute. (22 Dec 2026)
   - [X] Add procedural surface textures to the planets, including Earth's oceans and continents, Jupiter's cloud bands and Great Red Spot, and surface details on the rocky planets. (22 Dec 2026)
   - [X] Add Earth's Moon as a textured, labelled and selectable satellite, with an illustrative orbital guide and documented visual exaggeration. (22 Dec 2026)
   - [ ] potentially integrate Python-based scientific calculations if we eventually need them.
