@@ -26,6 +26,7 @@ function getRequiredElement(selector) {
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x050812);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,250);
 createCosmicBackground(camera)
+scene.add(camera)
 camera.position.set(0,27,0.01);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
