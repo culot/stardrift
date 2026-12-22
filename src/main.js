@@ -364,8 +364,9 @@ function addDeepSpaceObjects() {
       void main() {
         vColor = color;
         vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-        float focal = uViewportHeight / (2.0 * tan(radians(48.0) * 0.5));
-        gl_PointSize = clamp(0.12 * focal / max(0.1, -mvPosition.z) * uPixelRatio, 1.0, 4.0);
+        // Keep belt particles legible at every camera distance.
+        // A fixed CSS-sized point avoids them collapsing to sub-pixel specks.
+        gl_PointSize = 3.0 * uPixelRatio;
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
@@ -375,8 +376,8 @@ function addDeepSpaceObjects() {
         vec2 p = gl_PointCoord - vec2(0.5);
         float r = length(p) * 2.0;
         if (r > 1.0) discard;
-        float alpha = 1.0 - smoothstep(0.68, 1.0, r);
-        gl_FragColor = vec4(vColor, alpha * 0.72);
+        float alpha = 1.0 - smoothstep(0.88, 1.0, r);
+        gl_FragColor = vec4(vColor * 1.25, alpha * 0.9);
       }
     `,
     transparent: true,
