@@ -30,7 +30,7 @@ let sunSurface = null;
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,250);
 createCosmicBackground(camera)
 scene.add(camera)
-camera.position.set(0,27,0.01);
+camera.position.set(0,19,19);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
 
@@ -64,7 +64,6 @@ let starPositions = null
 /** @type {Float32Array | null} */
 let starMeta = null
 
-let starsVisible=true,proceduralStarsVisible=true;
 
 /**
  * @param {Float32Array} positions
@@ -902,11 +901,43 @@ function focusSolarTarget(name) {
   status.textContent = 'SOLAR SYSTEM · FOCUS: ' + target.name.toUpperCase()
 }
 
+/**
+ * Focus a landmark in the galaxy, or a named object in the Solar System.
+ * The Sun resolves to its galactic position in Galaxy view and to the local
+ * origin in Solar System view.
+ * @param {string} name
+ */
+function focusSelectedObject(name) {
+  if (name === 'Sagittarius A*') {
+    if (viewMode === 'solar') exitSolarSystem()
+    const point = new THREE.Vector3(0, 0, 0)
+    const direction = camera.position.clone().sub(controls.target)
+    if (direction.lengthSq() < .001) direction.set(0, 1, 1)
+    direction.normalize()
+    animateCamera(point.clone().add(direction.multiplyScalar(2.8)), point)
+    showObjectInfo('Sagittarius A*', 'The supermassive black hole at the centre of the Milky Way.')
+    status.textContent = 'GALAXY · FOCUS: SAGITTARIUS A*'
+    return
+  }
+
+  if (name === 'Sun' && viewMode === 'galaxy') {
+    const point = new THREE.Vector3(-8.122, .0208, 0)
+    const direction = camera.position.clone().sub(controls.target)
+    if (direction.lengthSq() < .001) direction.set(0, 1, 1)
+    direction.normalize()
+    animateCamera(point.clone().add(direction.multiplyScalar(1.8)), point)
+    showObjectInfo('Sun', 'Our star, located about 8.1 kpc from the Galactic Centre.')
+    status.textContent = 'GALAXY · FOCUS: SUN'
+    return
+  }
+
+  focusSolarTarget(name)
+}
+
 function enterSolarSystem(){
   if(viewMode==='solar')return;
 
   viewMode='solar';
-  solarObjectSelect.disabled = false;
   galaxy.visible=false;
   solarSystem.visible=true;
 
@@ -927,18 +958,10 @@ function enterSolarSystem(){
   status.textContent='SOLAR SYSTEM · PLANET SIZES EXAGGERATED';
 }
 
-/**
- * @param {'top' | 'edge'} [kind]
- */
-function exitSolarSystem(kind = 'top') {
-  if (viewMode === 'galaxy') {
-    setGalaxyCamera(kind)
-    return
-  }
+function exitSolarSystem() {
+  if (viewMode === 'galaxy') return
 
   viewMode = 'galaxy'
-  solarObjectSelect.value = ''
-  solarObjectSelect.disabled = true
   solarSystem.visible = false
   galaxy.visible = true
 
@@ -952,86 +975,48 @@ function exitSolarSystem(kind = 'top') {
   scale.innerHTML =
     'GALACTOCENTRIC SCALE<br>1 UNIT = 1 kpc'
 
-  setGalaxyCamera(kind)
+  setGalaxyCamera()
 }
 
-/**
- * @param {'top' | 'edge'} kind
- */
-function setGalaxyCamera(kind) {
-  const dest = {
-    top: [0, 27, .01],
-    edge: [0, .35, 27]
-  }[kind]
-
+/** Return to the default 45-degree Galaxy overview. */
+function setGalaxyCamera() {
   animateCamera(
-    new THREE.Vector3(...dest),
+    new THREE.Vector3(0, 19, 19),
     new THREE.Vector3(0, 0, 0)
   )
 }
 
-/**
- * @param {'top' | 'edge' | 'sun'} kind
- */
-function setView(kind) {
-  if (kind === 'sun') {
-    enterSolarSystem()
-  } else {
-    exitSolarSystem(kind)
-  }
-}
-
-const topButton = /** @type {HTMLButtonElement} */ (
-  getRequiredElement('#top')
+const galaxyViewButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#galaxyView')
 )
-const edgeButton = /** @type {HTMLButtonElement} */ (
-  getRequiredElement('#edge')
-)
-const sunButton = /** @type {HTMLButtonElement} */ (
-  getRequiredElement('#sun')
-)
-const starsButton = /** @type {HTMLButtonElement} */ (
-  getRequiredElement('#stars')
-)
-const proceduralStarsButton = /** @type {HTMLButtonElement} */ (
-  getRequiredElement('#proceduralStars')
+const solarSystemViewButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#solarSystemView')
 )
 const solarObjectSelect = /** @type {HTMLSelectElement} */ (
   getRequiredElement('#solarObjectSelect')
 )
-solarObjectSelect.addEventListener('change', () => {
-  if (solarObjectSelect.value) focusSolarTarget(solarObjectSelect.value)
+
+function updateViewButtons() {
+  const galaxyActive = viewMode === 'galaxy'
+  galaxyViewButton.classList.toggle('active', galaxyActive)
+  solarSystemViewButton.classList.toggle('active', !galaxyActive)
+  galaxyViewButton.setAttribute('aria-pressed', String(galaxyActive))
+  solarSystemViewButton.setAttribute('aria-pressed', String(!galaxyActive))
+}
+
+galaxyViewButton.addEventListener('click', () => {
+  exitSolarSystem()
+  updateViewButtons()
 })
 
-starsButton.onclick = () => {
-  starsVisible = !starsVisible
-  starGroup.visible = starsVisible
-  starsButton.classList.toggle('active', starsVisible)
-}
+solarSystemViewButton.addEventListener('click', () => {
+  enterSolarSystem()
+  updateViewButtons()
+})
 
-proceduralStarsButton.onclick = () => {
-  proceduralStarsVisible = !proceduralStarsVisible
-  proceduralStarGroup.visible = proceduralStarsVisible
-  proceduralStarsButton.classList.toggle('active', proceduralStarsVisible)
-}
-
-/** @type {{ element: HTMLButtonElement, view: 'top' | 'edge' | 'sun' }[]} */
-const viewButtons = [
-  { element: topButton, view: 'top' },
-  { element: edgeButton, view: 'edge' },
-  { element: sunButton, view: 'sun' }
-]
-
-for (const { element, view } of viewButtons) {
-  element.addEventListener('click', () => {
-    viewButtons.forEach(({ element }) => {
-      element.classList.remove('active')
-    })
-
-    element.classList.add('active')
-    setView(view)
-  })
-}
+solarObjectSelect.addEventListener('change', () => {
+  if (solarObjectSelect.value) focusSelectedObject(solarObjectSelect.value)
+})
 
 // Gaia DR3 lookup: the compact display binary intentionally does not store source_id.
 const searchInput = /** @type {HTMLInputElement} */ (
@@ -1321,7 +1306,7 @@ renderer.domElement.addEventListener('click',ev=>{
     Math.max(.035, camera.position.distanceTo(controls.target) * .003)
 
   const candidates = []
-  if (starPoints && starPositions && starMeta && starsVisible) {
+  if (starPoints && starPositions && starMeta) {
     candidates.push(starPoints)
   }
   if (candidates.length === 0) return
