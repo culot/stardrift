@@ -116,14 +116,31 @@ export function createCosmicBackground(camera) {
   starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
   starGeometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
 
-  const starMaterial = new THREE.PointsMaterial({
-    size: 1.0,
-    sizeAttenuation: false,
-    vertexColors: true,
-    transparent: false,
-    opacity: 0.78,
-    depthWrite: true,
-    depthTest: true
+  const starMaterial = new THREE.ShaderMaterial({
+    vertexShader: `
+      attribute vec3 color;
+      varying vec3 vColor;
+      void main() {
+        vColor = color;
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = 2.2;
+        gl_Position = projectionMatrix * mvPosition;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vColor;
+      void main() {
+        vec2 p = gl_PointCoord - vec2(0.5);
+        float r = length(p);
+        if (r > 0.5) discard;
+        float alpha = 1.0 - smoothstep(0.30, 0.5, r);
+        gl_FragColor = vec4(vColor, alpha * 0.82);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    depthTest: true,
+    vertexColors: true
   })
 
   const stars = new THREE.Points(starGeometry, starMaterial)
