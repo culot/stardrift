@@ -1005,7 +1005,8 @@ function activateGalaxyViewAtSun() {
   scale.innerHTML =
     'GALACTOCENTRIC SCALE<br>1 UNIT = 1 kpc';
 
-  const arrivalOffset = galaxyViewOffset.clone().normalize().multiplyScalar(1.8);
+  // Begin close to the Sun, then reveal the Galaxy while pulling away.
+  const arrivalOffset = galaxyViewOffset.clone().normalize().multiplyScalar(.12);
   camera.position.copy(galacticSunPosition).add(arrivalOffset);
   controls.target.copy(galacticSunPosition);
   controls.update();
@@ -1037,16 +1038,24 @@ function exitSolarSystem(animate = true) {
   }
 
   viewTransitioning = true;
+
+  // First escape the Solar System in its own scale: keep the Sun behind us
+  // and let the planets recede before revealing the much larger Galaxy.
+  const escapeDirection = camera.position.clone().sub(controls.target);
+  if (escapeDirection.lengthSq() < .001) escapeDirection.set(0, .5, .866);
+  escapeDirection.normalize();
+
+  const escapePosition = controls.target.clone().add(escapeDirection.multiplyScalar(90));
   animateCamera(
-    new THREE.Vector3(0, 2.5, 6),
-    new THREE.Vector3(0, 0, 0),
+    escapePosition,
+    controls.target.clone(),
     () => {
       activateGalaxyViewAtSun();
       setGalaxyCamera(() => {
         viewTransitioning = false;
       });
     },
-    55
+    75
   );
 }
 
