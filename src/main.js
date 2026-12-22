@@ -1389,9 +1389,10 @@ const sidebarToggle = /** @type {HTMLButtonElement} */ (
 sidebarToggle.addEventListener('click', () => {
   const collapsed = sidebar.classList.toggle('sidebar-collapsed');
 
-  sidebarToggle.textContent = collapsed ? '☰' : '×';
+  sidebarToggle.textContent = collapsed ? '☰' : '‹';
   sidebarToggle.setAttribute(
     'aria-label',
     collapsed ? 'Expand sidebar' : 'Collapse sidebar'
   );
+  sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
 });
