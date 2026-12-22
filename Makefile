@@ -20,10 +20,7 @@ typecheck:
 	npm run typecheck
 
 # Run all project validation checks
-audit: typecheck build
-
-# Short alias for the complete validation workflow
-check: audit
+check: typecheck build
 
 # Start the Vite development server
 start:
