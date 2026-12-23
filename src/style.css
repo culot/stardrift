@@ -597,6 +597,34 @@ button.active {
   line-height: 1.5;
 }
 
+.drift-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 13px 0 2px;
+  color: #9edfff;
+  font-size: 9px;
+  letter-spacing: .12em;
+  cursor: pointer;
+}
+
+.drift-option input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #65dfff;
+  cursor: pointer;
+}
+
+.drift-option:has(input:disabled) {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.drift-option input:disabled {
+  cursor: not-allowed;
+}
+
 .drift-setup {
   display: grid;
   grid-template-columns: 1fr;
@@ -690,17 +718,16 @@ button.active {
   background: radial-gradient(circle at 38% 34%, rgba(196, 244, 255, .95), rgba(89, 190, 235, .72) 38%, rgba(39, 117, 173, .35) 72%, rgba(26, 78, 124, .12));
   box-shadow: 0 0 15px rgba(92, 207, 255, .5), 0 0 34px rgba(52, 158, 220, .22), inset 0 0 12px rgba(220, 249, 255, .25);
   transform: scale(.76);
-  transition: transform .28s linear, box-shadow .6s ease;
+  transition: transform .26s linear, box-shadow .6s ease;
   will-change: transform;
 }
 
 .breathing-orb.is-inhaling {
-  transform: scale(1.48);
   box-shadow: 0 0 20px rgba(112, 220, 255, .62), 0 0 42px rgba(52, 158, 220, .3), inset 0 0 15px rgba(220, 249, 255, .32);
 }
 
 .breathing-orb.is-exhaling {
-  transform: scale(.76);
+  /* The exact scale is driven continuously by the shared session clock. */
 }
 
 .breathing-orb.is-paused {
