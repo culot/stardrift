@@ -139,19 +139,11 @@ button.active {
 
   background: rgba(4, 15, 30, .68);
 
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
 
   scrollbar-width: thin;
   scrollbar-color: #285477 transparent;
 
   transition: transform .28s ease, opacity .22s ease;
-}
-
-/* Temporary diagnostic: isolate Drift Mode animation from backdrop filtering. */
-#sidebar.drift-animation-test {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
 #sidebar.sidebar-collapsed {
