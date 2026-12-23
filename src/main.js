@@ -1178,15 +1178,16 @@ function syncBreathingOrb(snapshot, inhaling, phaseElapsed) {
         fill: 'forwards'
       }
     )
+    breathingAnimation.currentTime = Math.min(5000, phaseElapsed * 1000)
     breathingAnimationPhase = phase
   }
 
-  // Keep the visual phase aligned with the session clock, including pauses
-  // and any delay between the session tick and the browser animation.
-  breathingAnimation.currentTime = Math.min(5000, phaseElapsed * 1000)
-  if (snapshot.status === 'paused') {
+  // Seek only when a phase begins. Re-seeking on every 250 ms session
+  // update would make the compositor animation visibly step.
+  if (snapshot.status === 'paused' && breathingAnimation.playState === 'running') {
+    breathingAnimation.currentTime = Math.min(5000, phaseElapsed * 1000)
     breathingAnimation.pause()
-  } else if (breathingAnimation.playState !== 'running') {
+  } else if (snapshot.status === 'running' && breathingAnimation.playState === 'paused') {
     breathingAnimation.play()
   }
 }
