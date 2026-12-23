@@ -657,3 +657,66 @@ button.active {
   opacity: .45;
   cursor: not-allowed;
 }
+
+
+/* Collapsible primary sidebar sections */
+.section-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #9edfff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.section-toggle::after {
+  content: '⌄';
+  margin-left: 12px;
+  color: #72c9ed;
+  font-size: 16px;
+  line-height: 1;
+  transition: transform .2s ease;
+}
+
+.section-toggle[aria-expanded="false"]::after {
+  transform: rotate(-90deg);
+}
+
+.section-toggle:focus-visible {
+  outline: 1px solid #72c9ed;
+  outline-offset: 5px;
+}
+
+.section-content {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows .22s ease, opacity .18s ease, margin-top .22s ease;
+  margin-top: 12px;
+}
+
+.section-content > * {
+  min-height: 0;
+}
+
+.collapsible-section.is-collapsed .section-content {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.collapsible-section {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
