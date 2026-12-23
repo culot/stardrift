@@ -1182,13 +1182,18 @@ function syncBreathingOrb(snapshot, inhaling, phaseElapsed) {
     breathingAnimationPhase = phase
   }
 
+  // The animation is created above whenever a new phase begins.
+  // Keep a local non-null reference for strict JSDoc/TypeScript checking.
+  const animation = breathingAnimation
+  if (!animation) return
+
   // Seek only when a phase begins. Re-seeking on every 250 ms session
   // update would make the compositor animation visibly step.
-  if (snapshot.status === 'paused' && breathingAnimation.playState === 'running') {
-    breathingAnimation.currentTime = Math.min(5000, phaseElapsed * 1000)
-    breathingAnimation.pause()
-  } else if (snapshot.status === 'running' && breathingAnimation.playState === 'paused') {
-    breathingAnimation.play()
+  if (snapshot.status === 'paused' && animation.playState === 'running') {
+    animation.currentTime = Math.min(5000, phaseElapsed * 1000)
+    animation.pause()
+  } else if (snapshot.status === 'running' && animation.playState === 'paused') {
+    animation.play()
   }
 }
 /** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot */
