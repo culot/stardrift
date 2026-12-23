@@ -1131,6 +1131,53 @@ const driftStopButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#driftStop')
 )
 
+let breathingAnimation = null
+let breathingAnimationPhase = null
+
+/** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot @param {boolean} inhaling @param {number} phaseElapsed */
+function syncBreathingOrb(snapshot, inhaling, phaseElapsed) {
+  if (snapshot.status !== 'running' && snapshot.status !== 'paused') {
+    breathingAnimation?.cancel()
+    breathingAnimation = null
+    breathingAnimationPhase = null
+    breathingOrb.style.transform = 'scale(.76)'
+    return
+  }
+
+  const phase = inhaling ? 'inhale' : 'exhale'
+  if (breathingAnimationPhase !== phase) {
+    breathingAnimation?.cancel()
+
+    const startScale = inhaling ? .76 : 1.48
+    const endScale = inhaling ? 1.48 : .76
+    breathingOrb.style.transform = `scale(${startScale})`
+
+    breathingAnimation = breathingOrb.animate(
+      [
+        { transform: `scale(${startScale})` },
+        { transform: `scale(${endScale})` }
+      ],
+      {
+        duration: 5000,
+        easing: 'ease-in-out',
+        fill: 'forwards'
+      }
+    )
+    breathingAnimation.currentTime = Math.min(5000, phaseElapsed * 1000)
+    breathingAnimationPhase = phase
+  }
+
+  const animation = breathingAnimation
+  if (!animation) return
+
+  if (snapshot.status === 'paused' && animation.playState === 'running') {
+    animation.currentTime = Math.min(5000, phaseElapsed * 1000)
+    animation.pause()
+  } else if (snapshot.status === 'running' && animation.playState === 'paused') {
+    animation.play()
+  }
+}
+
 /** @param {number} seconds */
 function formatDriftTime(seconds) {
   const wholeSeconds = Math.floor(seconds)
@@ -1148,6 +1195,7 @@ function renderBreathingGuide(snapshot) {
   if (!enabled) return
 
   if (!active) {
+    syncBreathingOrb(snapshot, false, 0)
     breathingOrb.classList.remove('is-inhaling', 'is-exhaling', 'is-paused')
     breathingInstruction.textContent =
       snapshot.status === 'completed' ? 'SESSION COMPLETE' :
@@ -1161,6 +1209,7 @@ function renderBreathingGuide(snapshot) {
   const phaseElapsed = inhaling ? cyclePosition : cyclePosition - 5
   const secondsRemaining = Math.max(1, Math.ceil(5 - phaseElapsed))
 
+  syncBreathingOrb(snapshot, inhaling, phaseElapsed)
   breathingOrb.classList.toggle('is-inhaling', inhaling)
   breathingOrb.classList.toggle('is-exhaling', !inhaling)
   breathingOrb.classList.toggle('is-paused', snapshot.status === 'paused')
