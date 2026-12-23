@@ -31,9 +31,11 @@ export function createBlackHole() {
         vec3 p = position;
         vAngle = atan(position.y, position.x);
         vTube = length(position.xy) - 0.205;
-        float irregularity = sin(vAngle * 7.0 + 0.8) * 0.0018
-          + sin(vAngle * 13.0 - 1.4) * 0.0010;
+        float irregularity = sin(vAngle * 5.0 + 0.8) * 0.0024
+          + sin(vAngle * 11.0 - 1.4) * 0.0015
+          + sin(vAngle * 19.0 + 2.1) * 0.0007;
         p.xy += normalize(position.xy) * irregularity;
+        p.z += sin(vAngle * 8.0 + 0.6) * 0.0012;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
       }
     `,
@@ -45,13 +47,15 @@ export function createBlackHole() {
         float approaching = 0.30 + 0.70 * pow(
           0.5 + 0.5 * cos(vAngle - 1.0), 1.8
         );
-        float variation = 0.84 + 0.10 * sin(vAngle * 9.0 + uTime * 0.08)
-          + 0.06 * sin(vAngle * 17.0 - 0.3);
-        float edge = 1.0 - smoothstep(0.008, 0.013, abs(vTube));
+        float variation = 0.82 + 0.11 * sin(vAngle * 8.0 + uTime * 0.08)
+          + 0.07 * sin(vAngle * 17.0 - 0.3)
+          + 0.035 * sin(vAngle * 29.0 + 1.7);
+        float localWidth = 0.0085 + 0.0025 * (0.5 + 0.5 * sin(vAngle * 6.0 - 0.7));
+        float edge = 1.0 - smoothstep(localWidth, localWidth + 0.005, abs(vTube));
         float brightness = approaching * variation * edge;
-        vec3 color = mix(vec3(1.0, 0.48, 0.20), vec3(1.0, 0.88, 0.66),
-          clamp(brightness, 0.0, 1.0));
-        gl_FragColor = vec4(color, brightness * 0.88);
+        vec3 color = mix(vec3(1.0, 0.36, 0.12), vec3(1.0, 0.91, 0.72),
+          clamp(brightness * 1.12, 0.0, 1.0));
+        gl_FragColor = vec4(color, brightness * 0.92);
       }
     `,
     transparent: true,
@@ -66,6 +70,30 @@ export function createBlackHole() {
   photonRing.name = 'Photon ring · irregular lensed emission'
   photonRing.rotation.x = Math.PI / 2
   group.add(photonRing)
+
+  // Gravitationally lensed counter-images: long, softly blended arcs in the
+  // observer-facing plane. Their overlap with the photon ring keeps them
+  // visually connected instead of reading as detached decorative crescents.
+  const lensedArcMaterial = new THREE.MeshBasicMaterial({
+    color: 0xffa05a,
+    transparent: true,
+    opacity: 0.22,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    toneMapped: false
+  })
+  const lensedArcs = []
+  for (let i = 0; i < 2; i++) {
+    const arc = new THREE.Mesh(
+      new THREE.TorusGeometry(0.255, 0.007, 8, 144, Math.PI * 1.72),
+      lensedArcMaterial.clone()
+    )
+    arc.name = i === 0 ? 'Upper gravitationally lensed arc' : 'Lower gravitationally lensed arc'
+    arc.position.set(0, i === 0 ? 0.018 : -0.018, 0.035)
+    arc.rotation.z = i === 0 ? 0.22 : Math.PI + 0.22
+    group.add(arc)
+    lensedArcs.push(arc)
+  }
 
   // The accretion disk lies in the galactic plane. Its shader combines
   // turbulent filaments, a hot inner edge and a directional brightness boost.
@@ -157,6 +185,75 @@ export function createBlackHole() {
   disk.rotation.x = Math.PI / 2
   group.add(disk)
 
+  // Three very thin, vertically separated plasma sheets provide a restrained
+  // volumetric impression without replacing the detailed primary disk.
+  const volumeLayers = []
+  for (let i = 0; i < 3; i++) {
+    const layerMaterial = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uLayer: { value: (i - 1) * 0.035 }
+      },
+      vertexShader: `
+        uniform float uTime;
+        uniform float uLayer;
+        varying float vRadius;
+        varying float vAngle;
+        varying float vTurbulence;
+        void main() {
+          float radius = length(position.xy);
+          float angle = atan(position.y, position.x);
+          float turbulence = sin(angle * 5.0 + uTime * 0.22 + uLayer * 18.0)
+            * 0.009 + sin(angle * 13.0 - radius * 17.0 - uTime * 0.14)
+            * 0.004;
+          vec3 p = position;
+          p.z = uLayer + turbulence;
+          vRadius = radius;
+          vAngle = angle;
+          vTurbulence = turbulence;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform float uLayer;
+        varying float vRadius;
+        varying float vAngle;
+        varying float vTurbulence;
+        void main() {
+          float inner = smoothstep(0.245, 0.31, vRadius);
+          float outer = 1.0 - smoothstep(0.60, 0.84, vRadius);
+          float filaments = 0.5 + 0.5 * sin(vAngle * 18.0
+            + vRadius * 31.0 - uTime * 0.32 + uLayer * 23.0
+            + vTurbulence * 95.0);
+          float wisps = 0.5 + 0.5 * sin(vAngle * 7.0
+            - vRadius * 19.0 + uTime * 0.17);
+          float density = inner * outer * (0.18 + filaments * 0.34 + wisps * 0.18);
+          float doppler = 0.34 + 0.66 * pow(
+            0.5 + 0.5 * cos(vAngle - 1.0), 1.6
+          );
+          vec3 plasma = mix(vec3(0.48, 0.035, 0.008),
+            vec3(1.0, 0.38, 0.10), clamp(filaments * 0.85 + wisps * 0.15, 0.0, 1.0));
+          gl_FragColor = vec4(plasma * doppler, density * doppler * 0.19);
+        }
+      `,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      toneMapped: false
+    })
+    const layer = new THREE.Mesh(
+      new THREE.RingGeometry(0.245, 0.84, 192, 12),
+      layerMaterial
+    )
+    layer.name = `Accretion volume layer ${i + 1}`
+    layer.rotation.x = Math.PI / 2
+    layer.rotation.z = (i - 1) * 0.012
+    group.add(layer)
+    volumeLayers.push({ mesh: layer, material: layerMaterial })
+  }
+
   // A very faint outer halo separates the disk from the surrounding star field.
   const halo = new THREE.Mesh(
     new THREE.TorusGeometry(0.57, 0.075, 12, 160),
@@ -200,8 +297,15 @@ export function createBlackHole() {
     update(elapsedSeconds) {
       diskMaterial.uniforms.uTime.value = elapsedSeconds
       photonRingMaterial.uniforms.uTime.value = elapsedSeconds
+      for (const layer of volumeLayers) {
+        layer.material.uniforms.uTime.value = elapsedSeconds
+        layer.mesh.rotation.z = elapsedSeconds * (0.012 + layer.material.uniforms.uLayer.value * 0.08)
+      }
       disk.rotation.z = elapsedSeconds * 0.035
       halo.rotation.z = -elapsedSeconds * 0.012
+      for (const arc of lensedArcs) {
+        arc.rotation.z += 0.00004
+      }
     }
   }
 }
