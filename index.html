@@ -68,6 +68,33 @@
     </div>
   </section>
 
+  <section id="driftMode" class="sidebar-section">
+    <strong>DRIFT MODE</strong>
+    <p class="drift-description">A quiet journey through space, at your own pace.</p>
+    <div class="drift-setup">
+      <label for="driftDestination">JOURNEY</label>
+      <select id="driftDestination">
+        <option value="galaxy">Galaxy</option>
+        <option value="solar">Solar System</option>
+      </select>
+      <label for="driftDuration">SESSION LENGTH</label>
+      <select id="driftDuration">
+        <option value="5" selected>5 minutes</option>
+        <option value="10">10 minutes</option>
+        <option value="15">15 minutes</option>
+        <option value="20">20 minutes</option>
+      </select>
+    </div>
+    <div id="driftSessionStatus" class="drift-session-status" aria-live="polite">READY WHEN YOU ARE</div>
+    <div id="driftElapsed" class="drift-elapsed">00:00 / 05:00</div>
+    <div class="drift-session-actions">
+      <button id="driftStart" type="button">BEGIN JOURNEY</button>
+      <button id="driftPause" type="button" hidden>PAUSE</button>
+      <button id="driftResume" type="button" hidden>RESUME</button>
+      <button id="driftStop" type="button" hidden>END</button>
+    </div>
+  </section>
+
   <section id="inspect" class="sidebar-section">
     <strong>OBJECT INFORMATION</strong>
     <div id="inspectName">No object selected</div>
