@@ -1576,7 +1576,25 @@ addEventListener('resize', () => {
   }
 })
 
-function animate(){requestAnimationFrame(animate);if(sunSurface)sunSurface.rotation.y+=.00088;controls.update();renderer.render(scene,camera)}animate();
+function animate() {
+  requestAnimationFrame(animate)
+
+  // Diagnostic: temporarily stop WebGL rendering during Drift Mode.
+  // This isolates whether continuous galaxy rendering is starving the
+  // browser compositor while the CSS breathing animation is running.
+  const driftStatus = driftSession.getSnapshot().status
+  if (
+    breathingEnabled.checked &&
+    (driftStatus === 'running' || driftStatus === 'paused')
+  ) {
+    return
+  }
+
+  if (sunSurface) sunSurface.rotation.y += .00088
+  controls.update()
+  renderer.render(scene, camera)
+}
+animate();
 
 const sidebar = /** @type {HTMLElement} */ (
   getRequiredElement('#sidebar')
