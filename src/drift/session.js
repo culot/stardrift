@@ -92,11 +92,13 @@ export function createDriftSession() {
   return {
     getSnapshot,
 
+    /** @param {(snapshot: DriftSessionSnapshot) => void} listener */
     subscribe(listener) {
       listeners.add(listener)
       return () => listeners.delete(listener)
     },
 
+    /** @param {{destination: string, durationMinutes: number}} options */
     start(options) {
       clearClock()
       destination = options.destination
