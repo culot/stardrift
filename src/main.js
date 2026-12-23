@@ -1107,8 +1107,12 @@ const driftDuration = /** @type {HTMLSelectElement} */ (
 )
 const driftSessionStatus = getRequiredElement('#driftSessionStatus')
 const driftElapsed = getRequiredElement('#driftElapsed')
-const breathingOrb = getRequiredElement('#breathingOrb')
-const breathingGuide = getRequiredElement('.breathing-guide')
+const breathingOrb = /** @type {HTMLElement} */ (
+  getRequiredElement('#breathingOrb')
+)
+const breathingGuide = /** @type {HTMLElement} */ (
+  getRequiredElement('.breathing-guide')
+)
 const breathingEnabled = /** @type {HTMLInputElement} */ (
   getRequiredElement('#driftBreathingEnabled')
 )
