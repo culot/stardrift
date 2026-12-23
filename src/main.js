@@ -1108,6 +1108,10 @@ const driftDuration = /** @type {HTMLSelectElement} */ (
 const driftSessionStatus = getRequiredElement('#driftSessionStatus')
 const driftElapsed = getRequiredElement('#driftElapsed')
 const breathingOrb = getRequiredElement('#breathingOrb')
+const breathingGuide = getRequiredElement('.breathing-guide')
+const breathingEnabled = /** @type {HTMLInputElement} */ (
+  getRequiredElement('#driftBreathingEnabled')
+)
 const breathingInstruction = getRequiredElement('#breathingInstruction')
 const breathingCountdown = getRequiredElement('#breathingCountdown')
 const driftStartButton = /** @type {HTMLButtonElement} */ (
@@ -1133,10 +1137,16 @@ function formatDriftTime(seconds) {
 /** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot */
 function renderBreathingGuide(snapshot) {
   const active = snapshot.status === 'running' || snapshot.status === 'paused'
-  breathingOrb.classList.remove('is-inhaling', 'is-exhaling', 'is-paused')
+  const enabled = breathingEnabled.checked
+  breathingGuide.hidden = !enabled
+  breathingEnabled.disabled = active
+
+  if (!enabled) return
 
   if (!active) {
+    breathingOrb.classList.remove('is-inhaling', 'is-paused')
     breathingOrb.classList.add('is-exhaling')
+    breathingOrb.style.transform = 'scale(.76)'
     breathingInstruction.textContent =
       snapshot.status === 'completed' ? 'SESSION COMPLETE' :
       snapshot.status === 'stopped' ? 'TAKE YOUR TIME' : 'READY TO BREATHE'
@@ -1147,10 +1157,16 @@ function renderBreathingGuide(snapshot) {
   const cyclePosition = snapshot.elapsedSeconds % 10
   const inhaling = cyclePosition < 5
   const phaseElapsed = inhaling ? cyclePosition : cyclePosition - 5
+  const progress = Math.min(1, Math.max(0, phaseElapsed / 5))
+  const scale = inhaling
+    ? .76 + (1.48 - .76) * progress
+    : 1.48 - (1.48 - .76) * progress
   const secondsRemaining = Math.max(1, Math.ceil(5 - phaseElapsed))
 
-  breathingOrb.classList.add(inhaling ? 'is-inhaling' : 'is-exhaling')
-  if (snapshot.status === 'paused') breathingOrb.classList.add('is-paused')
+  breathingOrb.classList.toggle('is-inhaling', inhaling)
+  breathingOrb.classList.toggle('is-exhaling', !inhaling)
+  breathingOrb.classList.toggle('is-paused', snapshot.status === 'paused')
+  breathingOrb.style.transform = `scale(${scale.toFixed(3)})`
   breathingInstruction.textContent =
     snapshot.status === 'paused' ? 'PAUSED' : inhaling ? 'INHALE' : 'EXHALE'
   breathingCountdown.textContent =
@@ -1187,6 +1203,10 @@ function renderDriftSession(snapshot) {
       ? 'START ANOTHER JOURNEY'
       : 'BEGIN JOURNEY'
 }
+
+breathingEnabled.addEventListener('change', () => {
+  renderBreathingGuide(driftSession.getSnapshot())
+})
 
 driftSession.subscribe(renderDriftSession)
 renderDriftSession(driftSession.getSnapshot())
