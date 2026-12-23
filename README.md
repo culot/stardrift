@@ -33,7 +33,7 @@ Explore the Milky Way and beyond.
   - [ ] potentially integrate Python-based scientific calculations if we eventually need them.
   - [ ] Add **Drift Mode**, a coordinated experience for quiet space journeys, guided breathing and procedural ambient sound.
     - [X] Introduce a reusable session controller with start, pause, resume, stop and duration tracking. (23 Dec 2026)
-    - [ ] Add a guided breathing module with an adjustable 5-second inhale / 5-second exhale default.
+    - [X] Add an optional guided breathing guide with a 5-second inhale / 5-second exhale rhythm, pause/resume support and session controls. (23 Dec 2026)
     - [ ] Generate continuous ambient sound procedurally with the Web Audio API.
     - [ ] Add automatic Galaxy and Solar System journeys, coordinated with existing camera transitions.
 
@@ -122,6 +122,7 @@ The upstream repository describes its code as MIT-licensed and its bundled Gaia-
 - The bundled Gaia field-star and maser catalogues work offline. Searching for an individual Gaia DR3 `source_id` still requires an internet connection to query the ESA Gaia Archive.
 - Gaia source lookup currently accepts numeric DR3 `source_id` values, not common star names.
 - Search results require a positive Gaia parallax to calculate a 3D position.
+- **Firefox breathing-animation limitation (23 Dec 2026):** the Drift Mode breathing orb animates smoothly in Chromium but appears jerky in Firefox, while other Stardrift animations remain smooth. Switching between the Web Animations API and CSS keyframes, and testing an isolated paint/layout layer, did not resolve it. The current Web Animations API implementation is retained; revisit this browser-specific rendering issue later.
 - Search results are highlighted with a marker; they are not inserted into the precompiled field-star point cloud.
 - Spiral-arm guides remain illustrative. A future version can add dedicated Cepheid and arm-coloured maser layers, plus object detail cards and a larger locally cached catalogue.
 - Goal architecture:
