@@ -623,6 +623,10 @@ button.active {
   cursor: not-allowed;
 }
 
+.drift-option span {
+  user-select: none;
+}
+
 .drift-setup {
   display: grid;
   grid-template-columns: 1fr;
