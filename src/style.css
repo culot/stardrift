@@ -722,7 +722,7 @@ button.active {
   background: radial-gradient(circle at 38% 34%, rgba(196, 244, 255, .95), rgba(89, 190, 235, .72) 38%, rgba(39, 117, 173, .35) 72%, rgba(26, 78, 124, .12));
   box-shadow: 0 0 15px rgba(92, 207, 255, .5), 0 0 34px rgba(52, 158, 220, .22), inset 0 0 12px rgba(220, 249, 255, .25);
   transform: scale(.76);
-  transition: transform .26s linear, box-shadow .6s ease;
+  transition: box-shadow .6s ease;
   will-change: transform;
 }
 
