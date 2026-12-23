@@ -1181,8 +1181,6 @@ function syncBreathingOrb(snapshot) {
         fill: 'forwards'
       }
     )
-  }
-
     breathingAnimation.currentTime = phaseElapsed * 1000
     breathingWasPaused = false
   }
