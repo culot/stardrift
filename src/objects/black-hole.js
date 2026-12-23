@@ -31,11 +31,13 @@ export function createBlackHole() {
         vec3 p = position;
         vAngle = atan(position.y, position.x);
         vTube = length(position.xy) - 0.205;
-        float irregularity = sin(vAngle * 5.0 + 0.8) * 0.0024
-          + sin(vAngle * 11.0 - 1.4) * 0.0015
-          + sin(vAngle * 19.0 + 2.1) * 0.0007;
+        float irregularity = sin(vAngle * 3.0 + 0.8) * 0.0048
+          + sin(vAngle * 7.0 - 1.4) * 0.0032
+          + sin(vAngle * 13.0 + 2.1) * 0.0018
+          + sin(vAngle * 23.0 - 0.4) * 0.0009;
         p.xy += normalize(position.xy) * irregularity;
-        p.z += sin(vAngle * 8.0 + 0.6) * 0.0012;
+        p.z += sin(vAngle * 5.0 + 0.6) * 0.0035
+          + sin(vAngle * 11.0 - 1.2) * 0.0016;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
       }
     `,
@@ -47,12 +49,17 @@ export function createBlackHole() {
         float approaching = 0.30 + 0.70 * pow(
           0.5 + 0.5 * cos(vAngle - 1.0), 1.8
         );
-        float variation = 0.82 + 0.11 * sin(vAngle * 8.0 + uTime * 0.08)
-          + 0.07 * sin(vAngle * 17.0 - 0.3)
-          + 0.035 * sin(vAngle * 29.0 + 1.7);
-        float localWidth = 0.0085 + 0.0025 * (0.5 + 0.5 * sin(vAngle * 6.0 - 0.7));
-        float edge = 1.0 - smoothstep(localWidth, localWidth + 0.005, abs(vTube));
-        float brightness = approaching * variation * edge;
+        float variation = 0.72 + 0.16 * sin(vAngle * 5.0 + uTime * 0.08)
+          + 0.10 * sin(vAngle * 13.0 - 0.3)
+          + 0.06 * sin(vAngle * 27.0 + 1.7);
+        float localWidth = 0.007 + 0.004 * (0.5 + 0.5 * sin(vAngle * 4.0 - 0.7))
+          + 0.0015 * sin(vAngle * 17.0);
+        float edge = 1.0 - smoothstep(localWidth, localWidth + 0.004, abs(vTube));
+        float arcStructure = 0.5 + 0.25 * sin(vAngle * 3.0 + 1.1)
+          + 0.16 * sin(vAngle * 9.0 - 0.8)
+          + 0.09 * sin(vAngle * 21.0 + 2.4);
+        float brokenEmission = smoothstep(0.12, 0.42, arcStructure);
+        float brightness = approaching * variation * edge * brokenEmission;
         vec3 color = mix(vec3(1.0, 0.36, 0.12), vec3(1.0, 0.91, 0.72),
           clamp(brightness * 1.12, 0.0, 1.0));
         gl_FragColor = vec4(color, brightness * 0.92);
