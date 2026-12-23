@@ -112,7 +112,7 @@ export function createBlackHole() {
         float alpha = innerFade * outerFade * (0.30 + plasma * 0.70) * doppler;
         gl_FragColor = vec4(color * (0.62 + brightness * 0.82), alpha * 0.90);
       }
-    `
+    `,
     transparent: true,
     blending: THREE.AdditiveBlending,
     side: THREE.DoubleSide,
