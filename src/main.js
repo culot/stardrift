@@ -203,6 +203,7 @@ function createPlanetTexture(name) {
     const base=ctx.createLinearGradient(0,0,0,h)
     base.addColorStop(0,'#9b7457'); base.addColorStop(.5,'#d6b38d'); base.addColorStop(1,'#8b634e')
     ctx.fillStyle=base; ctx.fillRect(0,0,w,h)
+    /** @type {[number, number, string][]} */
     const bands=[[.04,.10,'#c9a17c'],[.13,.19,'#78513f'],[.22,.29,'#e2c6a0'],[.32,.39,'#9b6c51'],[.42,.49,'#e4c49b'],[.52,.59,'#a16d52'],[.62,.69,'#e0bd94'],[.73,.80,'#80533f'],[.84,.91,'#c49a75']]
     for (const [top,bottom,color] of bands) {
       ctx.fillStyle=color; ctx.fillRect(0,top*h,w,(bottom-top)*h)
@@ -220,6 +221,7 @@ function createPlanetTexture(name) {
     ctx.strokeStyle='rgba(245,207,167,.42)'; ctx.lineWidth=5
     ctx.beginPath(); ctx.ellipse(sx,sy,48,18,-.08,0,Math.PI*2); ctx.stroke()
   } else {
+    /** @type {Record<string, string[]>} */
     const palettes={
       Mercury:['#554f4a','#a59a8b','#d0c2ae'], Venus:['#a87943','#d9b978','#f0d9a1'],
       Mars:['#713c2d','#c46b48','#e3a06d'], Moon:['#55585c','#96999b','#c9c7bf'], Saturn:['#9a8055','#d8c49a','#eadbb5'],
@@ -1577,7 +1579,9 @@ const showerThoughts = [
 const thoughtText = /** @type {HTMLElement} */ (
   getRequiredElement('#thoughtText')
 );
+/** @type {number | undefined} */
 let thoughtChangeTimeout;
+/** @type {number | undefined} */
 let thoughtRotationTimer;
 
 /** Shuffle thought indices in place using Fisher–Yates. */
@@ -1595,6 +1599,7 @@ let thoughtQueuePosition = 0;
 let thoughtHistory = [thoughtQueue[thoughtQueuePosition]];
 let thoughtHistoryPosition = 0;
 
+/** @param {number} index */
 function showThought(index) {
   thoughtText.classList.add('is-changing');
 
