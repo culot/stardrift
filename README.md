@@ -37,7 +37,8 @@ Explore the Milky Way and beyond.
     - [X] Generate continuous ambient sound procedurally with the Web Audio API. (23 Dec 2026)
       - Design direction: a continuous, evolving soundscape inspired by the ambient approaches associated with Drouot and Sombrun, exploring a gentle ~4 Hz binaural-beat layer (headphones required) alongside organic tones and textures. This is an experimental listening experience, not a promise of altered states.
     - [ ] Add automatic Galaxy and Solar System journeys, coordinated with existing camera transitions.
-      - Initial implementation: session-clock-driven camera waypoints with smooth interpolation, pause/resume support and manual navigation disabled while travelling; awaiting local testing.
+      - Initial implementation: continuous Catmull-Rom camera paths with gentle multi-axis orbital movement; local testing and pacing refinement pending.
+    - [ ] Add famous comets to the Solar System, including 1P/Halley, with illustrative orbital paths, nuclei and evolving coma/tails.
 
 </details>
 
