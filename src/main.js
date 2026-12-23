@@ -7,6 +7,7 @@ import { generateProceduralStars } from './data/procedural-stars.js'
 import { createCosmicBackground } from './data/cosmic-background.js'
 import { queryGaiaSource } from './data/gaia-archive.js'
 import { deepSpaceObjects, kuiperBeltConfig, heliopauseConfig } from './data/deep-space.js'
+import { createDriftSession } from './drift/session.js'
 
 /**
  * Get a required DOM element.
@@ -1091,6 +1092,79 @@ solarObjectSelect.addEventListener('change', () => {
   if (solarObjectSelect.value) focusSelectedObject(solarObjectSelect.value)
 })
 updateViewButtons()
+
+
+/* Drift Mode session lifecycle. Travel, breathing and audio will subscribe
+   to this controller in their respective implementation steps. */
+const driftSession = createDriftSession()
+const driftDestination = /** @type {HTMLSelectElement} */ (
+  getRequiredElement('#driftDestination')
+)
+const driftDuration = /** @type {HTMLSelectElement} */ (
+  getRequiredElement('#driftDuration')
+)
+const driftSessionStatus = getRequiredElement('#driftSessionStatus')
+const driftElapsed = getRequiredElement('#driftElapsed')
+const driftStartButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#driftStart')
+)
+const driftPauseButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#driftPause')
+)
+const driftResumeButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#driftResume')
+)
+const driftStopButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#driftStop')
+)
+
+/** @param {number} seconds */
+function formatDriftTime(seconds) {
+  const wholeSeconds = Math.floor(seconds)
+  const minutes = Math.floor(wholeSeconds / 60)
+  return `${String(minutes).padStart(2, '0')}:${String(wholeSeconds % 60).padStart(2, '0')}`
+}
+
+/** @param {import('./drift/session.js').DriftSessionSnapshot} snapshot */
+function renderDriftSession(snapshot) {
+  const destinationName = snapshot.destination === 'solar' ? 'SOLAR SYSTEM' : 'GALAXY'
+  const statusLabels = {
+    idle: 'READY WHEN YOU ARE',
+    running: `JOURNEYING THROUGH THE ${destinationName}`,
+    paused: 'JOURNEY PAUSED',
+    stopped: 'JOURNEY ENDED',
+    completed: 'JOURNEY COMPLETE'
+  }
+
+  driftSessionStatus.textContent = statusLabels[snapshot.status]
+  driftElapsed.textContent =
+    `${formatDriftTime(snapshot.elapsedSeconds)} / ${formatDriftTime(snapshot.durationSeconds)}`
+
+  const active = snapshot.status === 'running' || snapshot.status === 'paused'
+  driftDestination.disabled = active
+  driftDuration.disabled = active
+  driftStartButton.hidden = active
+  driftPauseButton.hidden = snapshot.status !== 'running'
+  driftResumeButton.hidden = snapshot.status !== 'paused'
+  driftStopButton.hidden = !active
+  driftStartButton.textContent =
+    snapshot.status === 'completed' || snapshot.status === 'stopped'
+      ? 'START ANOTHER JOURNEY'
+      : 'BEGIN JOURNEY'
+}
+
+driftSession.subscribe(renderDriftSession)
+renderDriftSession(driftSession.getSnapshot())
+
+driftStartButton.addEventListener('click', () => {
+  driftSession.start({
+    destination: driftDestination.value,
+    durationMinutes: Number(driftDuration.value)
+  })
+})
+driftPauseButton.addEventListener('click', () => driftSession.pause())
+driftResumeButton.addEventListener('click', () => driftSession.resume())
+driftStopButton.addEventListener('click', () => driftSession.stop())
 
 // Gaia DR3 lookup: the compact display binary intentionally does not store source_id.
 const searchInput = /** @type {HTMLInputElement} */ (
