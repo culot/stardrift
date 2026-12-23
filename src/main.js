@@ -1107,6 +1107,9 @@ const driftDuration = /** @type {HTMLSelectElement} */ (
 )
 const driftSessionStatus = getRequiredElement('#driftSessionStatus')
 const driftElapsed = getRequiredElement('#driftElapsed')
+const breathingOrb = getRequiredElement('#breathingOrb')
+const breathingInstruction = getRequiredElement('#breathingInstruction')
+const breathingCountdown = getRequiredElement('#breathingCountdown')
 const driftStartButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#driftStart')
 )
@@ -1128,7 +1131,37 @@ function formatDriftTime(seconds) {
 }
 
 /** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot */
+function renderBreathingGuide(snapshot) {
+  const active = snapshot.status === 'running' || snapshot.status === 'paused'
+  breathingOrb.classList.remove('is-inhaling', 'is-exhaling', 'is-paused')
+
+  if (!active) {
+    breathingOrb.classList.add('is-exhaling')
+    breathingInstruction.textContent =
+      snapshot.status === 'completed' ? 'SESSION COMPLETE' :
+      snapshot.status === 'stopped' ? 'TAKE YOUR TIME' : 'READY TO BREATHE'
+    breathingCountdown.textContent = '5 SECONDS IN · 5 SECONDS OUT'
+    return
+  }
+
+  const cyclePosition = snapshot.elapsedSeconds % 10
+  const inhaling = cyclePosition < 5
+  const phaseElapsed = inhaling ? cyclePosition : cyclePosition - 5
+  const secondsRemaining = Math.max(1, Math.ceil(5 - phaseElapsed))
+
+  breathingOrb.classList.add(inhaling ? 'is-inhaling' : 'is-exhaling')
+  if (snapshot.status === 'paused') breathingOrb.classList.add('is-paused')
+  breathingInstruction.textContent =
+    snapshot.status === 'paused' ? 'PAUSED' : inhaling ? 'INHALE' : 'EXHALE'
+  breathingCountdown.textContent =
+    snapshot.status === 'paused'
+      ? 'RESUME WHEN READY'
+      : `${secondsRemaining} SECONDS`
+}
+
+/** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot */
 function renderDriftSession(snapshot) {
+  renderBreathingGuide(snapshot)
   const destinationName = snapshot.destination === 'solar' ? 'SOLAR SYSTEM' : 'GALAXY'
   const statusLabels = {
     idle: 'READY WHEN YOU ARE',
