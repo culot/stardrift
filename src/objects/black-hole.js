@@ -20,61 +20,56 @@ export function createBlackHole() {
   shadow.name = 'Black-hole shadow'
   group.add(shadow)
 
-  // The photon ring is deliberately uneven: Doppler brightening and small
-  // brightness variations keep it from reading as a perfect graphic outline.
-  const photonRingMaterial = new THREE.ShaderMaterial({
-    uniforms: { uTime: { value: 0 } },
-    vertexShader: `
-      varying float vAngle;
-      varying float vTube;
-      void main() {
-        vec3 p = position;
-        vAngle = atan(position.y, position.x);
-        vTube = length(position.xy) - 0.205;
-        float irregularity = sin(vAngle * 3.0 + 0.8) * 0.0048
-          + sin(vAngle * 7.0 - 1.4) * 0.0032
-          + sin(vAngle * 13.0 + 2.1) * 0.0018
-          + sin(vAngle * 23.0 - 0.4) * 0.0009;
-        p.xy += normalize(position.xy) * irregularity;
-        p.z += sin(vAngle * 5.0 + 0.6) * 0.0035
-          + sin(vAngle * 11.0 - 1.2) * 0.0016;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
-      }
-    `,
-    fragmentShader: `
-      uniform float uTime;
-      varying float vAngle;
-      varying float vTube;
-      void main() {
-        float approaching = 0.30 + 0.70 * pow(
-          0.5 + 0.5 * cos(vAngle - 1.0), 1.8
-        );
-        float variation = 0.72 + 0.16 * sin(vAngle * 5.0 + uTime * 0.08)
-          + 0.10 * sin(vAngle * 13.0 - 0.3)
-          + 0.06 * sin(vAngle * 27.0 + 1.7);
-        float localWidth = 0.007 + 0.004 * (0.5 + 0.5 * sin(vAngle * 4.0 - 0.7))
-          + 0.0015 * sin(vAngle * 17.0);
-        float edge = 1.0 - smoothstep(localWidth, localWidth + 0.004, abs(vTube));
-        float arcStructure = 0.5 + 0.25 * sin(vAngle * 3.0 + 1.1)
-          + 0.16 * sin(vAngle * 9.0 - 0.8)
-          + 0.09 * sin(vAngle * 21.0 + 2.4);
-        float brokenEmission = smoothstep(0.12, 0.42, arcStructure);
-        float brightness = approaching * variation * edge * brokenEmission;
-        vec3 color = mix(vec3(1.0, 0.36, 0.12), vec3(1.0, 0.91, 0.72),
-          clamp(brightness * 1.12, 0.0, 1.0));
-        gl_FragColor = vec4(color, brightness * 0.92);
-      }
-    `,
-    transparent: true,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    toneMapped: false
+  // Gravitationally lensed emission is represented by separated plasma arcs,
+  // not a complete torus. Their uneven paths and varied widths avoid a
+  // mechanically perfect outline around the black-hole shadow.
+  const photonRing = new THREE.Group()
+  photonRing.name = 'Photon ring · broken lensed emission'
+
+  const photonArcSpecs = [
+    { start: 0.12, end: 0.92, tube: 0.0065, opacity: 0.82, color: 0xffb06a },
+    { start: 1.18, end: 2.05, tube: 0.0090, opacity: 0.94, color: 0xffd5a2 },
+    { start: 2.42, end: 3.18, tube: 0.0050, opacity: 0.66, color: 0xff7a36 },
+    { start: 3.48, end: 4.36, tube: 0.0070, opacity: 0.78, color: 0xffa45b },
+    { start: 4.72, end: 5.52, tube: 0.0085, opacity: 0.88, color: 0xffd0a0 },
+    { start: 5.72, end: 6.05, tube: 0.0040, opacity: 0.48, color: 0xff7430 }
+  ]
+
+  photonArcSpecs.forEach((spec, arcIndex) => {
+    /** @type {THREE.Vector3[]} */
+    const points = []
+    const pointCount = 56
+    for (let i = 0; i <= pointCount; i++) {
+      const t = i / pointCount
+      const angle = spec.start + (spec.end - spec.start) * t
+      const irregularity = Math.sin(angle * 3.1 + arcIndex * 1.7) * 0.006
+        + Math.sin(angle * 8.3 - arcIndex * 0.9) * 0.003
+        + Math.sin(angle * 17.0 + arcIndex * 2.4) * 0.0015
+      const radius = 0.205 + irregularity
+      const height = Math.sin(angle * 4.7 + arcIndex * 1.3) * 0.005
+        + Math.sin(angle * 10.5 - arcIndex) * 0.002
+      points.push(new THREE.Vector3(
+        Math.cos(angle) * radius,
+        Math.sin(angle) * radius,
+        height
+      ))
+    }
+
+    const curve = new THREE.CatmullRomCurve3(points)
+    const geometry = new THREE.TubeGeometry(curve, 72, spec.tube, 5, false)
+    const material = new THREE.MeshBasicMaterial({
+      color: spec.color,
+      transparent: true,
+      opacity: spec.opacity,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      toneMapped: false
+    })
+    const arc = new THREE.Mesh(geometry, material)
+    arc.name = `Lensed plasma arc ${arcIndex + 1}`
+    photonRing.add(arc)
   })
-  const photonRing = new THREE.Mesh(
-    new THREE.TorusGeometry(0.205, 0.012, 10, 192),
-    photonRingMaterial
-  )
-  photonRing.name = 'Photon ring · irregular lensed emission'
+
   photonRing.rotation.x = Math.PI / 2
   group.add(photonRing)
 
@@ -215,7 +210,7 @@ export function createBlackHole() {
     group,
     update(elapsedSeconds) {
       diskMaterial.uniforms.uTime.value = elapsedSeconds
-      photonRingMaterial.uniforms.uTime.value = elapsedSeconds
+      photonRing.rotation.z = elapsedSeconds * 0.035
       disk.rotation.z = elapsedSeconds * 0.035
     }
   }
