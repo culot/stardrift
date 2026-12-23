@@ -1,8 +1,9 @@
 /**
  * Procedural ambient sound for Drift Mode.
  *
- * The soundscape is generated locally with Web Audio API oscillators and
- * filtered noise. No audio files or external services are used.
+ * The soundscape combines a stereo binaural-beat layer, slowly evolving
+ * harmonic tones and gently filtered noise. Everything is generated locally
+ * with the Web Audio API; no audio files or external services are used.
  */
 export function createAmbientSound() {
   /** @type {AudioContext | null} */
@@ -21,18 +22,21 @@ export function createAmbientSound() {
     masterGain.gain.value = 0
     masterGain.connect(context.destination)
 
+    // A low, warm foundation with gentle beating between nearby frequencies.
     const droneBus = context.createGain()
-    droneBus.gain.value = 0.22
+    droneBus.gain.value = 0.2
     droneBus.connect(masterGain)
 
     const tones = [
-      { frequency: 55, type: 'sine', gain: 0.34 },
-      { frequency: 55.14, type: 'sine', gain: 0.16 },
-      { frequency: 82.41, type: 'triangle', gain: 0.055 },
-      { frequency: 110, type: 'sine', gain: 0.025 }
+      { frequency: 55, type: 'sine', gain: 0.3 },
+      { frequency: 55.14, type: 'sine', gain: 0.14 },
+      { frequency: 82.41, type: 'triangle', gain: 0.05 },
+      { frequency: 110, type: 'sine', gain: 0.035 },
+      { frequency: 164.81, type: 'sine', gain: 0.025 },
+      { frequency: 220, type: 'triangle', gain: 0.012 }
     ]
 
-    for (const tone of tones) {
+    for (const [index, tone] of tones.entries()) {
       const oscillator = context.createOscillator()
       const gain = context.createGain()
       oscillator.type = /** @type {OscillatorType} */ (tone.type)
@@ -41,15 +45,52 @@ export function createAmbientSound() {
       oscillator.connect(gain)
       gain.connect(droneBus)
       oscillator.start()
+
+      // Slowly breathe the upper harmonics so the sound does not feel static.
+      if (index >= 3) {
+        const depth = context.createGain()
+        depth.gain.value = tone.gain * 0.28
+        const lfo = context.createOscillator()
+        lfo.type = 'sine'
+        lfo.frequency.value = index === 3 ? 0.045 : 0.027 + index * 0.009
+        lfo.connect(depth)
+        depth.connect(gain.gain)
+        lfo.start()
+      }
     }
+
+    // A 4 Hz binaural beat: one steady tone per ear, separated by 4 Hz.
+    // The effect relies on stereo headphones and is not a pulsing 4 Hz tone.
+    for (const channel of [
+      { frequency: 200, pan: -1 },
+      { frequency: 204, pan: 1 }
+    ]) {
+      const oscillator = context.createOscillator()
+      const gain = context.createGain()
+      const panner = context.createStereoPanner()
+      oscillator.type = 'sine'
+      oscillator.frequency.value = channel.frequency
+      gain.gain.value = 0.045
+      panner.pan.value = channel.pan
+      oscillator.connect(gain)
+      gain.connect(panner)
+      panner.connect(masterGain)
+      oscillator.start()
+    }
+
+    // Soft, band-limited noise adds air without dominating the tonal layers.
+    const noiseHighPass = context.createBiquadFilter()
+    noiseHighPass.type = 'highpass'
+    noiseHighPass.frequency.value = 110
 
     const noiseFilter = context.createBiquadFilter()
     noiseFilter.type = 'lowpass'
-    noiseFilter.frequency.value = 420
-    noiseFilter.Q.value = 0.45
+    noiseFilter.frequency.value = 520
+    noiseFilter.Q.value = 0.5
 
     const noiseGain = context.createGain()
-    noiseGain.gain.value = 0.045
+    noiseGain.gain.value = 0.012
+    noiseHighPass.connect(noiseFilter)
     noiseFilter.connect(noiseGain)
     noiseGain.connect(masterGain)
 
@@ -66,11 +107,12 @@ export function createAmbientSound() {
     const noiseSource = context.createBufferSource()
     noiseSource.buffer = noiseBuffer
     noiseSource.loop = true
-    noiseSource.connect(noiseFilter)
+    noiseSource.connect(noiseHighPass)
     noiseSource.start()
 
+    // A very slow filter movement gives the noise a gently changing texture.
     const lfoDepth = context.createGain()
-    lfoDepth.gain.value = 150
+    lfoDepth.gain.value = 180
     const filterLfo = context.createOscillator()
     filterLfo.type = 'sine'
     filterLfo.frequency.value = 0.035
