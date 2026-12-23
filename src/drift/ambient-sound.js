@@ -9,12 +9,6 @@ export function createAmbientSound() {
   let context = null
   /** @type {GainNode | null} */
   let masterGain = null
-  /** @type {OscillatorNode[]} */
-  let oscillators = []
-  /** @type {AudioBufferSourceNode | null} */
-  let noiseSource = null
-  /** @type {OscillatorNode | null} */
-  let filterLfo = null
   /** @type {number | null} */
   let suspendTimer = null
   /** @type {'stopped' | 'running' | 'paused'} */
@@ -47,7 +41,6 @@ export function createAmbientSound() {
       oscillator.connect(gain)
       gain.connect(droneBus)
       oscillator.start()
-      oscillators.push(oscillator)
     }
 
     const noiseFilter = context.createBiquadFilter()
@@ -70,7 +63,7 @@ export function createAmbientSound() {
       samples[i] = Math.random() * 2 - 1
     }
 
-    noiseSource = context.createBufferSource()
+    const noiseSource = context.createBufferSource()
     noiseSource.buffer = noiseBuffer
     noiseSource.loop = true
     noiseSource.connect(noiseFilter)
@@ -78,7 +71,7 @@ export function createAmbientSound() {
 
     const lfoDepth = context.createGain()
     lfoDepth.gain.value = 150
-    filterLfo = context.createOscillator()
+    const filterLfo = context.createOscillator()
     filterLfo.type = 'sine'
     filterLfo.frequency.value = 0.035
     filterLfo.connect(lfoDepth)
@@ -104,9 +97,14 @@ export function createAmbientSound() {
     clearSuspendTimer()
     if (!context) createSoundscape()
     if (!context || !masterGain) return
-    await context.resume()
     state = 'running'
-    fadeTo(0.34)
+    try {
+      await context.resume()
+    } catch (error) {
+      state = 'stopped'
+      throw error
+    }
+    if (state === 'running') fadeTo(0.34)
   }
 
   function pause() {
