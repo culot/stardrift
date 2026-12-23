@@ -1125,12 +1125,12 @@ function formatDriftTime(seconds) {
   return `${String(minutes).padStart(2, '0')}:${String(wholeSeconds % 60).padStart(2, '0')}`
 }
 
-/** @param {import('./drift/session.js').DriftSessionSnapshot} snapshot */
+/** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot */
 function renderDriftSession(snapshot) {
   const destinationName = snapshot.destination === 'solar' ? 'SOLAR SYSTEM' : 'GALAXY'
   const statusLabels = {
     idle: 'READY WHEN YOU ARE',
-    running: `JOURNEYING THROUGH THE ${destinationName}`,
+    running: `SESSION ACTIVE · ${destinationName}`,
     paused: 'JOURNEY PAUSED',
     stopped: 'JOURNEY ENDED',
     completed: 'JOURNEY COMPLETE'
