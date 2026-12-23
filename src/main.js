@@ -1139,6 +1139,24 @@ function formatDriftTime(seconds) {
 }
 
 /** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot */
+function updateBreathingOrb() {
+  if (!breathingEnabled.checked) return
+
+  const snapshot = driftSession.getSnapshot()
+  if (snapshot.status !== 'running') return
+
+  const cyclePosition = snapshot.elapsedSeconds % 10
+  const inhaling = cyclePosition < 5
+  const phaseElapsed = inhaling ? cyclePosition : cyclePosition - 5
+  const progress = Math.min(1, Math.max(0, phaseElapsed / 5))
+  const scale = inhaling
+    ? .76 + (1.48 - .76) * progress
+    : 1.48 - (1.48 - .76) * progress
+
+  breathingOrb.style.transform = `scale(${scale})`
+}
+
+/** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot */
 function renderBreathingGuide(snapshot) {
   const active = snapshot.status === 'running' || snapshot.status === 'paused'
   const enabled = breathingEnabled.checked
@@ -1161,16 +1179,11 @@ function renderBreathingGuide(snapshot) {
   const cyclePosition = snapshot.elapsedSeconds % 10
   const inhaling = cyclePosition < 5
   const phaseElapsed = inhaling ? cyclePosition : cyclePosition - 5
-  const progress = Math.min(1, Math.max(0, phaseElapsed / 5))
-  const scale = inhaling
-    ? .76 + (1.48 - .76) * progress
-    : 1.48 - (1.48 - .76) * progress
   const secondsRemaining = Math.max(1, Math.ceil(5 - phaseElapsed))
 
   breathingOrb.classList.toggle('is-inhaling', inhaling)
   breathingOrb.classList.toggle('is-exhaling', !inhaling)
   breathingOrb.classList.toggle('is-paused', snapshot.status === 'paused')
-  breathingOrb.style.transform = `scale(${scale.toFixed(3)})`
   breathingInstruction.textContent =
     snapshot.status === 'paused' ? 'PAUSED' : inhaling ? 'INHALE' : 'EXHALE'
   breathingCountdown.textContent =
@@ -1583,7 +1596,7 @@ addEventListener('resize', () => {
   }
 })
 
-function animate(){requestAnimationFrame(animate);if(sunSurface)sunSurface.rotation.y+=.00088;controls.update();renderer.render(scene,camera)}animate();
+function animate(){requestAnimationFrame(animate);if(sunSurface)sunSurface.rotation.y+=.00088;updateBreathingOrb();controls.update();renderer.render(scene,camera)}animate();
 
 const sidebar = /** @type {HTMLElement} */ (
   getRequiredElement('#sidebar')
