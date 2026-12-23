@@ -1140,38 +1140,53 @@ function formatDriftTime(seconds) {
 
 /** @type {Animation | null} */
 let breathingAnimation = null
+/** @type {'inhale' | 'exhale' | null} */
+let breathingAnimationPhase = null
 
 /**
- * Run one uninterrupted inhale/exhale cycle. The session snapshots only
- * control pause/resume; they never restart or seek the visual animation.
- * @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot
+ * Animate one breathing phase at a time, following the same phase-based
+ * Web Animations approach used by Beyond.
+ * @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed'}} snapshot
+ * @param {boolean} inhaling
+ * @param {number} phaseElapsed
  */
-function syncBreathingOrb(snapshot) {
+function syncBreathingOrb(snapshot, inhaling, phaseElapsed) {
   if (snapshot.status !== 'running' && snapshot.status !== 'paused') {
     breathingAnimation?.cancel()
     breathingAnimation = null
+    breathingAnimationPhase = null
     breathingOrb.style.transform = 'scale(.76)'
     return
   }
 
-  if (!breathingAnimation) {
+  const phase = inhaling ? 'inhale' : 'exhale'
+  if (breathingAnimationPhase !== phase) {
+    breathingAnimation?.cancel()
+
+    const startScale = inhaling ? .76 : 1.48
+    const endScale = inhaling ? 1.48 : .76
+    breathingOrb.style.transform = `scale(${startScale})`
+
     breathingAnimation = breathingOrb.animate(
       [
-        { transform: 'scale(.76)', offset: 0, easing: 'ease-in-out' },
-        { transform: 'scale(1.48)', offset: .5, easing: 'ease-in-out' },
-        { transform: 'scale(.76)', offset: 1 }
+        { transform: `scale(${startScale})` },
+        { transform: `scale(${endScale})` }
       ],
       {
-        duration: 10000,
-        iterations: Infinity,
-        fill: 'both'
+        duration: 5000,
+        easing: 'ease-in-out',
+        fill: 'forwards'
       }
     )
+    breathingAnimationPhase = phase
   }
 
-  if (snapshot.status === 'paused' && breathingAnimation.playState === 'running') {
+  // Keep the visual phase aligned with the session clock, including pauses
+  // and any delay between the session tick and the browser animation.
+  breathingAnimation.currentTime = Math.min(5000, phaseElapsed * 1000)
+  if (snapshot.status === 'paused') {
     breathingAnimation.pause()
-  } else if (snapshot.status === 'running' && breathingAnimation.playState === 'paused') {
+  } else if (breathingAnimation.playState !== 'running') {
     breathingAnimation.play()
   }
 }
@@ -1184,9 +1199,8 @@ function renderBreathingGuide(snapshot) {
 
   if (!enabled) return
 
-  syncBreathingOrb(snapshot)
-
   if (!active) {
+    syncBreathingOrb(snapshot, false, 0)
     breathingOrb.classList.remove('is-inhaling', 'is-paused')
     breathingOrb.classList.add('is-exhaling')
     breathingInstruction.textContent =
@@ -1199,6 +1213,7 @@ function renderBreathingGuide(snapshot) {
   const cyclePosition = snapshot.elapsedSeconds % 10
   const inhaling = cyclePosition < 5
   const phaseElapsed = inhaling ? cyclePosition : cyclePosition - 5
+  syncBreathingOrb(snapshot, inhaling, phaseElapsed)
   const secondsRemaining = Math.max(1, Math.ceil(5 - phaseElapsed))
 
   breathingOrb.classList.toggle('is-inhaling', inhaling)
