@@ -1138,64 +1138,6 @@ function formatDriftTime(seconds) {
   return `${String(minutes).padStart(2, '0')}:${String(wholeSeconds % 60).padStart(2, '0')}`
 }
 
-/** @type {Animation | null} */
-let breathingAnimation = null
-/** @type {'inhale' | 'exhale' | null} */
-let breathingAnimationPhase = null
-
-/**
- * Animate one breathing phase at a time, following the same phase-based
- * Web Animations approach used by Beyond.
- * @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed'}} snapshot
- * @param {boolean} inhaling
- * @param {number} phaseElapsed
- */
-function syncBreathingOrb(snapshot, inhaling, phaseElapsed) {
-  if (snapshot.status !== 'running' && snapshot.status !== 'paused') {
-    breathingAnimation?.cancel()
-    breathingAnimation = null
-    breathingAnimationPhase = null
-    breathingOrb.style.transform = 'scale(.76)'
-    return
-  }
-
-  const phase = inhaling ? 'inhale' : 'exhale'
-  if (breathingAnimationPhase !== phase) {
-    breathingAnimation?.cancel()
-
-    const startScale = inhaling ? .76 : 1.48
-    const endScale = inhaling ? 1.48 : .76
-    breathingOrb.style.transform = `scale(${startScale})`
-
-    breathingAnimation = breathingOrb.animate(
-      [
-        { transform: `scale(${startScale})` },
-        { transform: `scale(${endScale})` }
-      ],
-      {
-        duration: 5000,
-        easing: 'ease-in-out',
-        fill: 'forwards'
-      }
-    )
-    breathingAnimation.currentTime = Math.min(5000, phaseElapsed * 1000)
-    breathingAnimationPhase = phase
-  }
-
-  // The animation is created above whenever a new phase begins.
-  // Keep a local non-null reference for strict JSDoc/TypeScript checking.
-  const animation = breathingAnimation
-  if (!animation) return
-
-  // Seek only when a phase begins. Re-seeking on every 250 ms session
-  // update would make the compositor animation visibly step.
-  if (snapshot.status === 'paused' && animation.playState === 'running') {
-    animation.currentTime = Math.min(5000, phaseElapsed * 1000)
-    animation.pause()
-  } else if (snapshot.status === 'running' && animation.playState === 'paused') {
-    animation.play()
-  }
-}
 /** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot */
 function renderBreathingGuide(snapshot) {
   const active = snapshot.status === 'running' || snapshot.status === 'paused'
@@ -1206,9 +1148,7 @@ function renderBreathingGuide(snapshot) {
   if (!enabled) return
 
   if (!active) {
-    syncBreathingOrb(snapshot, false, 0)
-    breathingOrb.classList.remove('is-inhaling', 'is-paused')
-    breathingOrb.classList.add('is-exhaling')
+    breathingOrb.classList.remove('is-inhaling', 'is-exhaling', 'is-paused')
     breathingInstruction.textContent =
       snapshot.status === 'completed' ? 'SESSION COMPLETE' :
       snapshot.status === 'stopped' ? 'TAKE YOUR TIME' : 'READY TO BREATHE'
@@ -1219,7 +1159,6 @@ function renderBreathingGuide(snapshot) {
   const cyclePosition = snapshot.elapsedSeconds % 10
   const inhaling = cyclePosition < 5
   const phaseElapsed = inhaling ? cyclePosition : cyclePosition - 5
-  syncBreathingOrb(snapshot, inhaling, phaseElapsed)
   const secondsRemaining = Math.max(1, Math.ceil(5 - phaseElapsed))
 
   breathingOrb.classList.toggle('is-inhaling', inhaling)
