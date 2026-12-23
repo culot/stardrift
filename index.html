@@ -76,6 +76,13 @@
     <button class="section-toggle" type="button" aria-expanded="true" aria-controls="driftModeContent">DRIFT MODE</button>
     <div class="section-content" id="driftModeContent">
     <p class="drift-description">A quiet journey through space, at your own pace.</p>
+    <div class="breathing-guide" aria-label="Guided breathing, five seconds in and five seconds out">
+      <div class="breathing-orbit" aria-hidden="true">
+        <div id="breathingOrb" class="breathing-orb"></div>
+      </div>
+      <div class="breathing-instruction" id="breathingInstruction" aria-live="polite">READY TO BREATHE</div>
+      <div class="breathing-countdown" id="breathingCountdown">5 · 5 RHYTHM</div>
+    </div>
     <div class="drift-setup">
       <label for="driftDestination">JOURNEY</label>
       <select id="driftDestination">
