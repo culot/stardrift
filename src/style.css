@@ -691,6 +691,10 @@ button.active {
    Drift Mode breathing guide
    ========================================== */
 
+.breathing-guide[hidden] {
+  display: none;
+}
+
 .breathing-guide {
   display: grid;
   justify-items: center;
