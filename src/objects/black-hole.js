@@ -53,27 +53,66 @@ export function createBlackHole() {
       uniform float uTime;
       varying vec3 vLocalPosition;
 
+      float hash21(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+
+      float noise21(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        float a = hash21(i);
+        float b = hash21(i + vec2(1.0, 0.0));
+        float c = hash21(i + vec2(0.0, 1.0));
+        float d = hash21(i + vec2(1.0, 1.0));
+        return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+      }
+
+      float fbm(vec2 p) {
+        float value = 0.0;
+        float amplitude = 0.5;
+        for (int i = 0; i < 4; i++) {
+          value += noise21(p) * amplitude;
+          p = p * 2.03 + vec2(17.1, 9.2);
+          amplitude *= 0.5;
+        }
+        return value;
+      }
+
       void main() {
         float radius = length(vLocalPosition.xy);
         float angle = atan(vLocalPosition.y, vLocalPosition.x);
-        float innerFade = smoothstep(0.225, 0.29, radius);
-        float outerFade = 1.0 - smoothstep(0.73, 0.86, radius);
-        float turbulenceA = sin(angle * 19.0 - radius * 76.0 + uTime * 1.4);
-        float turbulenceB = sin(angle * 37.0 + radius * 43.0 - uTime * 0.8);
-        float filaments = 0.78 + 0.13 * turbulenceA + 0.09 * turbulenceB;
-        float innerHeat = exp(-pow((radius - 0.31) * 7.0, 2.0));
-        float doppler = 0.58 + 0.42 * (0.5 + 0.5 * cos(angle - 1.1));
-        float alpha = innerFade * outerFade * filaments * doppler;
 
-        vec3 outerColor = vec3(0.72, 0.12, 0.025);
-        vec3 middleColor = vec3(1.0, 0.34, 0.055);
-        vec3 hotColor = vec3(1.0, 0.83, 0.48);
-        float heatMix = 1.0 - smoothstep(0.27, 0.43, radius);
-        vec3 color = mix(outerColor, middleColor, smoothstep(0.42, 0.68, filaments));
-        color = mix(color, hotColor, clamp(innerHeat * 0.78 + heatMix * 0.18, 0.0, 0.92));
-        gl_FragColor = vec4(color, alpha * 0.88);
+        float innerFade = smoothstep(0.225, 0.275, radius);
+        float outerFade = 1.0 - smoothstep(0.70, 0.86, radius);
+
+        // Slowly orbiting, irregular plasma structures replace the old
+        // intersecting sine waves that produced a conspicuous checkerboard.
+        float warp = (noise21(vec2(angle * 2.4, radius * 8.0)) - 0.5) * 0.42;
+        float flowAngle = angle - uTime * 0.11 + warp;
+        vec2 flow = vec2(flowAngle * 3.2, radius * 10.0 - uTime * 0.16);
+        float clouds = fbm(flow);
+        float fineStructure = noise21(flow * 3.1 + vec2(4.7, -uTime * 0.08));
+        float plasma = clamp(clouds * 1.35 + fineStructure * 0.22, 0.0, 1.0);
+
+        // A hot inner rim and a strongly asymmetric Doppler-brightened side.
+        float innerHeat = exp(-pow((radius - 0.295) * 17.0, 2.0));
+        float approachingSide = 0.5 + 0.5 * cos(angle - 1.0);
+        float doppler = 0.24 + 0.76 * pow(approachingSide, 1.7);
+        float brightness = (0.28 + plasma * 0.92 + innerHeat * 0.48) * doppler;
+
+        vec3 deepRed = vec3(0.20, 0.018, 0.004);
+        vec3 orange = vec3(1.00, 0.16, 0.018);
+        vec3 gold = vec3(1.00, 0.66, 0.27);
+        vec3 color = mix(deepRed, orange, smoothstep(0.12, 0.72, brightness));
+        color = mix(color, gold, clamp(innerHeat * 0.82 + plasma * 0.12, 0.0, 0.88));
+
+        float alpha = innerFade * outerFade * (0.30 + plasma * 0.70) * doppler;
+        gl_FragColor = vec4(color * (0.62 + brightness * 0.82), alpha * 0.90);
       }
-    `,
+    `
     transparent: true,
     blending: THREE.AdditiveBlending,
     side: THREE.DoubleSide,
