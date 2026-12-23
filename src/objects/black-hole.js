@@ -68,7 +68,7 @@ export function createBlackHole() {
         vec3 outerColor = vec3(0.72, 0.12, 0.025);
         vec3 middleColor = vec3(1.0, 0.34, 0.055);
         vec3 hotColor = vec3(1.0, 0.83, 0.48);
-        float heatMix = smoothstep(0.43, 0.27, radius);
+        float heatMix = 1.0 - smoothstep(0.27, 0.43, radius);
         vec3 color = mix(outerColor, middleColor, smoothstep(0.42, 0.68, filaments));
         color = mix(color, hotColor, clamp(innerHeat * 0.78 + heatMix * 0.18, 0.0, 0.92));
         gl_FragColor = vec4(color, alpha * 0.88);
@@ -128,8 +128,8 @@ export function createBlackHole() {
     group,
     update(elapsedSeconds) {
       diskMaterial.uniforms.uTime.value = elapsedSeconds
-      disk.rotation.y = elapsedSeconds * 0.035
-      halo.rotation.y = -elapsedSeconds * 0.012
+      disk.rotation.z = elapsedSeconds * 0.035
+      halo.rotation.z = -elapsedSeconds * 0.012
     }
   }
 }
