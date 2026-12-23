@@ -9,6 +9,7 @@ import { queryGaiaSource } from './data/gaia-archive.js'
 import { deepSpaceObjects, kuiperBeltConfig, heliopauseConfig } from './data/deep-space.js'
 import { createDriftSession } from './drift/session.js'
 import { createAmbientSound } from './drift/ambient-sound.js'
+import { createDriftTravel } from './drift/travel.js'
 
 /**
  * Get a required DOM element.
@@ -1101,6 +1102,7 @@ updateViewButtons()
    to this controller in their respective implementation steps. */
 const driftSession = createDriftSession()
 const ambientSound = createAmbientSound()
+const driftTravel = createDriftTravel(camera, controls)
 const ambientSoundEnabled = /** @type {HTMLInputElement} */ (
   getRequiredElement('#driftAmbientSoundEnabled')
 )
@@ -1255,6 +1257,7 @@ function renderDriftSession(snapshot) {
     `${formatDriftTime(snapshot.elapsedSeconds)} / ${formatDriftTime(snapshot.durationSeconds)}`
 
   const active = snapshot.status === 'running' || snapshot.status === 'paused'
+  controls.enabled = snapshot.status !== 'running'
   driftDestination.disabled = active
   driftDuration.disabled = active
   driftStartButton.hidden = active
@@ -1285,15 +1288,70 @@ ambientSoundEnabled.addEventListener('change', () => {
 driftSession.subscribe(renderDriftSession)
 renderDriftSession(driftSession.getSnapshot())
 
+/**
+ * Build a slow, scenic route through the selected view. The first waypoint is
+ * the current camera pose, so starting a journey never causes a camera jump.
+ * @param {'galaxy' | 'solar'} destination
+ * @returns {{position: THREE.Vector3, target: THREE.Vector3}[]}
+ */
+function buildDriftRoute(destination) {
+  const route = [{
+    position: camera.position.clone(),
+    target: controls.target.clone()
+  }]
+
+  if (destination === 'solar') {
+    const direction = new THREE.Vector3(.22, .42, 1).normalize()
+    const names = ['Sun', 'Earth', 'Jupiter', 'Saturn', 'Neptune', 'Kuiper Belt', 'Voyager 1']
+    for (const name of names) {
+      const item = solarTargets.find(target => target.name === name)
+      if (!item) continue
+      const distance = name === 'Kuiper Belt' ? 15
+        : item.position.length() > 100 ? 13
+        : item.position.length() > 30 ? 7
+        : item.position.length() > 8 ? 4.5
+        : Math.max(2.2, item.size * 8)
+      route.push({
+        position: item.position.clone().add(direction.clone().multiplyScalar(distance)),
+        target: item.position.clone()
+      })
+    }
+    return route
+  }
+
+  const landmarks = [
+    new THREE.Vector3(-6.2, .15, 1.1),
+    new THREE.Vector3(-2.8, -.12, 2.4),
+    new THREE.Vector3(1.4, .08, 2.0),
+    new THREE.Vector3(5.2, -.18, .8),
+    new THREE.Vector3(2.8, .12, -2.0),
+    new THREE.Vector3(-2.4, -.08, -2.5),
+    new THREE.Vector3(-8.122, .0208, 0)
+  ]
+  for (const point of landmarks) {
+    const offset = new THREE.Vector3(.12, .62, 1).normalize().multiplyScalar(3.2)
+    route.push({ position: point.clone().add(offset), target: point.clone() })
+  }
+  return route
+}
+
 driftStartButton.addEventListener('click', () => {
-  driftSession.start({
-    destination: driftDestination.value,
-    durationMinutes: Number(driftDuration.value)
-  })
+  const destination = /** @type {'galaxy' | 'solar'} */ (driftDestination.value)
+  ++cameraAnimationToken
+  viewTransitioning = false
+  if (destination === 'solar' && viewMode !== 'solar') enterSolarSystem(false)
+  if (destination === 'galaxy' && viewMode !== 'galaxy') exitSolarSystem(false)
+
+  const durationMinutes = Number(driftDuration.value)
+  driftTravel.start(buildDriftRoute(destination), durationMinutes * 60)
+  driftSession.start({ destination, durationMinutes })
 })
 driftPauseButton.addEventListener('click', () => driftSession.pause())
 driftResumeButton.addEventListener('click', () => driftSession.resume())
-driftStopButton.addEventListener('click', () => driftSession.stop())
+driftStopButton.addEventListener('click', () => {
+  driftTravel.stop()
+  driftSession.stop()
+})
 
 
 /* Independently collapsible sidebar sections. */
@@ -1657,6 +1715,10 @@ function animate() {
   requestAnimationFrame(animate)
 
   if (sunSurface) sunSurface.rotation.y += .00088
+  const driftSnapshot = driftSession.getSnapshot()
+  if (driftSnapshot.status === 'running' || driftSnapshot.status === 'paused' || driftSnapshot.status === 'completed') {
+    driftTravel.update(driftSnapshot.elapsedSeconds)
+  }
   controls.update()
   renderer.render(scene, camera)
 }
