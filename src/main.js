@@ -8,6 +8,7 @@ import { createCosmicBackground } from './data/cosmic-background.js'
 import { queryGaiaSource } from './data/gaia-archive.js'
 import { deepSpaceObjects, kuiperBeltConfig, heliopauseConfig } from './data/deep-space.js'
 import { createDriftSession } from './drift/session.js'
+import { createAmbientSound } from './drift/ambient-sound.js'
 
 /**
  * Get a required DOM element.
@@ -1099,6 +1100,10 @@ updateViewButtons()
 /* Drift Mode session lifecycle. Travel, breathing and audio will subscribe
    to this controller in their respective implementation steps. */
 const driftSession = createDriftSession()
+const ambientSound = createAmbientSound()
+const ambientSoundEnabled = /** @type {HTMLInputElement} */ (
+  getRequiredElement('#driftAmbientSoundEnabled')
+)
 const driftDestination = /** @type {HTMLSelectElement} */ (
   getRequiredElement('#driftDestination')
 )
@@ -1226,6 +1231,16 @@ function renderBreathingGuide(snapshot) {
 /** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot */
 function renderDriftSession(snapshot) {
   renderBreathingGuide(snapshot)
+
+  if (snapshot.status === 'running' && ambientSoundEnabled.checked) {
+    void ambientSound.start().catch((error) => {
+      console.warn('Unable to start Drift Mode ambient sound:', error)
+    })
+  } else if (snapshot.status === 'paused') {
+    ambientSound.pause()
+  } else {
+    ambientSound.stop()
+  }
   const destinationName = snapshot.destination === 'solar' ? 'SOLAR SYSTEM' : 'GALAXY'
   const statusLabels = {
     idle: 'READY WHEN YOU ARE',
@@ -1254,6 +1269,17 @@ function renderDriftSession(snapshot) {
 
 breathingEnabled.addEventListener('change', () => {
   renderBreathingGuide(driftSession.getSnapshot())
+})
+
+ambientSoundEnabled.addEventListener('change', () => {
+  const snapshot = driftSession.getSnapshot()
+  if (snapshot.status === 'running' && ambientSoundEnabled.checked) {
+    void ambientSound.start().catch((error) => {
+      console.warn('Unable to start Drift Mode ambient sound:', error)
+    })
+  } else {
+    ambientSound.stop()
+  }
 })
 
 driftSession.subscribe(renderDriftSession)
@@ -1629,17 +1655,6 @@ addEventListener('resize', () => {
 
 function animate() {
   requestAnimationFrame(animate)
-
-  // Diagnostic: temporarily stop WebGL rendering during Drift Mode.
-  // This isolates whether continuous galaxy rendering is starving the
-  // browser compositor while the CSS breathing animation is running.
-  const driftStatus = driftSession.getSnapshot().status
-  if (
-    breathingEnabled.checked &&
-    (driftStatus === 'running' || driftStatus === 'paused')
-  ) {
-    return
-  }
 
   if (sunSurface) sunSurface.rotation.y += .00088
   controls.update()
