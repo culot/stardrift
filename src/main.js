@@ -1106,7 +1106,6 @@ const driftDuration = /** @type {HTMLSelectElement} */ (
   getRequiredElement('#driftDuration')
 )
 const driftSessionStatus = getRequiredElement('#driftSessionStatus')
-const sidebar = getRequiredElement('#sidebar')
 const driftElapsed = getRequiredElement('#driftElapsed')
 const breathingOrb = /** @type {HTMLElement} */ (
   getRequiredElement('#breathingOrb')
@@ -1230,7 +1229,6 @@ function renderDriftSession(snapshot) {
     `${formatDriftTime(snapshot.elapsedSeconds)} / ${formatDriftTime(snapshot.durationSeconds)}`
 
   const active = snapshot.status === 'running' || snapshot.status === 'paused'
-  sidebar.classList.toggle('drift-animation-test', active)
   driftDestination.disabled = active
   driftDuration.disabled = active
   driftStartButton.hidden = active
