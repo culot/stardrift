@@ -1138,7 +1138,6 @@ function formatDriftTime(seconds) {
   return `${String(minutes).padStart(2, '0')}:${String(wholeSeconds % 60).padStart(2, '0')}`
 }
 
-/** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot */
 function updateBreathingOrb() {
   if (!breathingEnabled.checked) return
 
