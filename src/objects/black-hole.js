@@ -20,20 +20,76 @@ export function createBlackHole() {
   shadow.name = 'Black-hole shadow'
   group.add(shadow)
 
-  // A thin, bright ring suggests the strongly lensed photon ring.
+  // The photon ring is deliberately uneven: Doppler brightening and small
+  // brightness variations keep it from reading as a perfect graphic outline.
+  const photonRingMaterial = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 } },
+    vertexShader: `
+      varying float vAngle;
+      varying float vTube;
+      void main() {
+        vec3 p = position;
+        vAngle = atan(position.y, position.x);
+        vTube = length(position.xy) - 0.205;
+        float irregularity = sin(vAngle * 7.0 + 0.8) * 0.0018
+          + sin(vAngle * 13.0 - 1.4) * 0.0010;
+        p.xy += normalize(position.xy) * irregularity;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      varying float vAngle;
+      varying float vTube;
+      void main() {
+        float approaching = 0.30 + 0.70 * pow(
+          0.5 + 0.5 * cos(vAngle - 1.0), 1.8
+        );
+        float variation = 0.84 + 0.10 * sin(vAngle * 9.0 + uTime * 0.08)
+          + 0.06 * sin(vAngle * 17.0 - 0.3);
+        float edge = 1.0 - smoothstep(0.008, 0.013, abs(vTube));
+        float brightness = approaching * variation * edge;
+        vec3 color = mix(vec3(1.0, 0.48, 0.20), vec3(1.0, 0.88, 0.66),
+          clamp(brightness, 0.0, 1.0));
+        gl_FragColor = vec4(color, brightness * 0.88);
+      }
+    `,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    toneMapped: false
+  })
   const photonRing = new THREE.Mesh(
-    new THREE.TorusGeometry(0.205, 0.012, 10, 160),
-    new THREE.MeshBasicMaterial({
-      color: 0xffd9a0,
-      transparent: true,
-      opacity: 0.92,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    })
+    new THREE.TorusGeometry(0.205, 0.012, 10, 192),
+    photonRingMaterial
   )
-  photonRing.name = 'Photon ring · illustrative'
+  photonRing.name = 'Photon ring · irregular lensed emission'
   photonRing.rotation.x = Math.PI / 2
   group.add(photonRing)
+
+  // Secondary lensed images of the far-side disk. These offset arcs are a
+  // stylised stand-in for light bent over and under the black-hole shadow.
+  const lensedArcs = []
+  for (const [index, y, rotation, opacity] of [
+    [0, 0.205, 0.22, 0.34],
+    [1, -0.205, Math.PI + 0.58, 0.24]
+  ]) {
+    const arc = new THREE.Mesh(
+      new THREE.TorusGeometry(0.255, 0.022, 8, 96, 2.05),
+      new THREE.MeshBasicMaterial({
+        color: index === 0 ? 0xffbd78 : 0xff7138,
+        transparent: true,
+        opacity,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    )
+    arc.name = index === 0 ? 'Upper lensed disk image' : 'Lower lensed disk image'
+    arc.rotation.set(Math.PI / 2, 0, rotation)
+    arc.position.y = y
+    group.add(arc)
+    lensedArcs.push(arc)
+  }
 
   // The accretion disk lies in the galactic plane. Its shader combines
   // turbulent filaments, a hot inner edge and a directional brightness boost.
@@ -167,8 +223,11 @@ export function createBlackHole() {
     group,
     update(elapsedSeconds) {
       diskMaterial.uniforms.uTime.value = elapsedSeconds
+      photonRingMaterial.uniforms.uTime.value = elapsedSeconds
       disk.rotation.z = elapsedSeconds * 0.035
       halo.rotation.z = -elapsedSeconds * 0.012
+      lensedArcs[0].rotation.z = 0.22 + Math.sin(elapsedSeconds * 0.035) * 0.025
+      lensedArcs[1].rotation.z = Math.PI + 0.58 - Math.sin(elapsedSeconds * 0.028) * 0.02
     }
   }
 }
