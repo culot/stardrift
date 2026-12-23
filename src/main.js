@@ -1141,6 +1141,7 @@ function formatDriftTime(seconds) {
 /** @type {Animation | null} */
 let breathingAnimation = null
 let breathingPhaseKey = ''
+let breathingWasPaused = false
 
 /**
  * Use the Web Animations API for compositor-driven breathing motion.
@@ -1151,6 +1152,7 @@ function syncBreathingOrb(snapshot) {
     breathingAnimation?.cancel()
     breathingAnimation = null
     breathingPhaseKey = ''
+    breathingWasPaused = false
     breathingOrb.style.transform = 'scale(.76)'
     return
   }
@@ -1181,10 +1183,18 @@ function syncBreathingOrb(snapshot) {
     )
   }
 
-  if (breathingAnimation) {
     breathingAnimation.currentTime = phaseElapsed * 1000
-    if (snapshot.status === 'paused') breathingAnimation.pause()
-    else breathingAnimation.play()
+    breathingWasPaused = false
+  }
+
+  if (breathingAnimation && snapshot.status === 'paused') {
+    breathingAnimation.currentTime = phaseElapsed * 1000
+    breathingAnimation.pause()
+    breathingWasPaused = true
+  } else if (breathingAnimation && breathingWasPaused) {
+    breathingAnimation.currentTime = phaseElapsed * 1000
+    breathingAnimation.play()
+    breathingWasPaused = false
   }
 }
 
@@ -1197,18 +1207,17 @@ function renderBreathingGuide(snapshot) {
 
   if (!enabled) return
 
+  syncBreathingOrb(snapshot)
+
   if (!active) {
     breathingOrb.classList.remove('is-inhaling', 'is-paused')
     breathingOrb.classList.add('is-exhaling')
-    breathingOrb.style.transform = 'scale(.76)'
     breathingInstruction.textContent =
       snapshot.status === 'completed' ? 'SESSION COMPLETE' :
       snapshot.status === 'stopped' ? 'TAKE YOUR TIME' : 'READY TO BREATHE'
     breathingCountdown.textContent = '5 SECONDS IN · 5 SECONDS OUT'
     return
   }
-
-  syncBreathingOrb(snapshot)
 
   const cyclePosition = snapshot.elapsedSeconds % 10
   const inhaling = cyclePosition < 5
