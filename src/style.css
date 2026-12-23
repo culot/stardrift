@@ -659,6 +659,76 @@ button.active {
 }
 
 
+/* ==========================================
+   Drift Mode breathing guide
+   ========================================== */
+
+.breathing-guide {
+  display: grid;
+  justify-items: center;
+  margin: 15px 0 17px;
+  padding: 13px 10px 11px;
+  border: 1px solid rgba(65, 167, 220, .2);
+  background: radial-gradient(ellipse at center, rgba(28, 83, 119, .18), rgba(5, 20, 38, .08) 72%);
+}
+
+.breathing-orbit {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border: 1px solid rgba(104, 197, 235, .18);
+  border-radius: 50%;
+  box-shadow: 0 0 24px rgba(49, 160, 211, .08), inset 0 0 18px rgba(49, 160, 211, .06);
+}
+
+.breathing-orb {
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(160, 231, 255, .9);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, rgba(196, 244, 255, .95), rgba(89, 190, 235, .72) 38%, rgba(39, 117, 173, .35) 72%, rgba(26, 78, 124, .12));
+  box-shadow: 0 0 15px rgba(92, 207, 255, .5), 0 0 34px rgba(52, 158, 220, .22), inset 0 0 12px rgba(220, 249, 255, .25);
+  transform: scale(.76);
+  transition: transform .28s linear, box-shadow .6s ease;
+  will-change: transform;
+}
+
+.breathing-orb.is-inhaling {
+  transform: scale(1.48);
+  box-shadow: 0 0 20px rgba(112, 220, 255, .62), 0 0 42px rgba(52, 158, 220, .3), inset 0 0 15px rgba(220, 249, 255, .32);
+}
+
+.breathing-orb.is-exhaling {
+  transform: scale(.76);
+}
+
+.breathing-orb.is-paused {
+  transition: none;
+}
+
+.breathing-instruction {
+  margin-top: 11px;
+  color: #bceeff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+
+.breathing-countdown {
+  margin-top: 3px;
+  color: #829fb9;
+  font: 10px ui-monospace, monospace;
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breathing-orb {
+    transition: none;
+  }
+}
+
 /* Collapsible primary sidebar sections */
 .section-toggle {
   display: flex;
