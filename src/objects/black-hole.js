@@ -67,30 +67,6 @@ export function createBlackHole() {
   photonRing.rotation.x = Math.PI / 2
   group.add(photonRing)
 
-  // Secondary lensed images of the far-side disk. These offset arcs are a
-  // stylised stand-in for light bent over and under the black-hole shadow.
-  const lensedArcs = []
-  for (const [index, y, rotation, opacity] of [
-    [0, 0.205, 0.22, 0.34],
-    [1, -0.205, Math.PI + 0.58, 0.24]
-  ]) {
-    const arc = new THREE.Mesh(
-      new THREE.TorusGeometry(0.255, 0.022, 8, 96, 2.05),
-      new THREE.MeshBasicMaterial({
-        color: index === 0 ? 0xffbd78 : 0xff7138,
-        transparent: true,
-        opacity,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-      })
-    )
-    arc.name = index === 0 ? 'Upper lensed disk image' : 'Lower lensed disk image'
-    arc.rotation.set(Math.PI / 2, 0, rotation)
-    arc.position.y = y
-    group.add(arc)
-    lensedArcs.push(arc)
-  }
-
   // The accretion disk lies in the galactic plane. Its shader combines
   // turbulent filaments, a hot inner edge and a directional brightness boost.
   const diskGeometry = new THREE.RingGeometry(0.225, 0.86, 256, 24)
@@ -226,8 +202,6 @@ export function createBlackHole() {
       photonRingMaterial.uniforms.uTime.value = elapsedSeconds
       disk.rotation.z = elapsedSeconds * 0.035
       halo.rotation.z = -elapsedSeconds * 0.012
-      lensedArcs[0].rotation.z = 0.22 + Math.sin(elapsedSeconds * 0.035) * 0.025
-      lensedArcs[1].rotation.z = Math.PI + 0.58 - Math.sin(elapsedSeconds * 0.028) * 0.02
     }
   }
 }
