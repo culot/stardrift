@@ -23,8 +23,9 @@
     </nav>
   </section>
 
-  <section id="search" class="sidebar-section">
-    <strong>SEARCH</strong>
+  <section id="search" class="sidebar-section collapsible-section">
+    <button class="section-toggle" type="button" aria-expanded="true" aria-controls="searchContent">SEARCH</button>
+    <div class="section-content" id="searchContent">
     <div class="search-row">
       <input id="searchInput" type="search"
         autocomplete="off" spellcheck="false"
@@ -32,10 +33,12 @@
       <button id="searchButton">GO</button>
     </div>
     <div id="searchResult"></div>
+    </div>
   </section>
 
-  <section id="controls" class="sidebar-section">
-    <strong>VIEW &amp; LAYERS</strong>
+  <section id="controls" class="sidebar-section collapsible-section">
+    <button class="section-toggle" type="button" aria-expanded="true" aria-controls="controlsContent">VIEW &amp; LAYERS</button>
+    <div class="section-content" id="controlsContent">
     <div class="view-hierarchy" aria-label="Choose a view">
       <button id="galaxyView" class="active" type="button" aria-pressed="true">GALAXY</button>
       <div class="view-connector" aria-hidden="true">↓</div>
@@ -66,10 +69,12 @@
         </optgroup>
       </select>
     </div>
+    </div>
   </section>
 
-  <section id="driftMode" class="sidebar-section">
-    <strong>DRIFT MODE</strong>
+  <section id="driftMode" class="sidebar-section collapsible-section">
+    <button class="section-toggle" type="button" aria-expanded="true" aria-controls="driftModeContent">DRIFT MODE</button>
+    <div class="section-content" id="driftModeContent">
     <p class="drift-description">A quiet journey through space, at your own pace.</p>
     <div class="drift-setup">
       <label for="driftDestination">JOURNEY</label>
@@ -92,6 +97,7 @@
       <button id="driftPause" type="button" hidden>PAUSE</button>
       <button id="driftResume" type="button" hidden>RESUME</button>
       <button id="driftStop" type="button" hidden>END</button>
+    </div>
     </div>
   </section>
 
