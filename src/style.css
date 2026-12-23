@@ -720,22 +720,31 @@ button.active {
   background: radial-gradient(circle at 38% 34%, rgba(196, 244, 255, .95), rgba(89, 190, 235, .72) 38%, rgba(39, 117, 173, .35) 72%, rgba(26, 78, 124, .12));
   box-shadow: 0 0 15px rgba(92, 207, 255, .5), 0 0 34px rgba(52, 158, 220, .22), inset 0 0 12px rgba(220, 249, 255, .25);
   transform: scale(.76);
-  transition: box-shadow .6s ease;
-  will-change: transform;
+  animation: none;
 }
 
 .breathing-orb.is-inhaling {
+  animation: breathing-inhale 5s ease-in-out both;
   box-shadow: 0 0 20px rgba(112, 220, 255, .62), 0 0 42px rgba(52, 158, 220, .3), inset 0 0 15px rgba(220, 249, 255, .32);
 }
 
 .breathing-orb.is-exhaling {
-  /* The exact scale is driven continuously by the shared session clock. */
+  animation: breathing-exhale 5s ease-in-out both;
 }
 
 .breathing-orb.is-paused {
-  transition: none;
+  animation-play-state: paused;
 }
 
+@keyframes breathing-inhale {
+  from { transform: scale(.76); }
+  to { transform: scale(1.48); }
+}
+
+@keyframes breathing-exhale {
+  from { transform: scale(1.48); }
+  to { transform: scale(.76); }
+}
 .breathing-instruction {
   margin-top: 11px;
   color: #bceeff;
@@ -753,8 +762,10 @@ button.active {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .breathing-orb {
-    transition: none;
+  .breathing-orb.is-inhaling,
+  .breathing-orb.is-exhaling {
+    animation: none;
+    transform: scale(.76);
   }
 }
 
