@@ -10,6 +10,7 @@ import { deepSpaceObjects, kuiperBeltConfig, heliopauseConfig } from './data/dee
 import { createDriftSession } from './drift/session.js'
 import { createAmbientSound } from './drift/ambient-sound.js'
 import { createDriftTravel } from './drift/travel.js'
+import { createBlackHole } from './objects/black-hole.js'
 
 /**
  * Get a required DOM element.
@@ -745,7 +746,8 @@ function addDeepSpaceObjects() {
 }
 
 addDeepSpaceObjects();
-addMarker(0,0,0,0x7de4ff,.19,'Sagittarius A*');
+const blackHole = createBlackHole();
+markerGroup.add(blackHole.group);
 addMarker(-8.122,.0208,0,0xffdf91,.13,'Sun');
 
 const status = /** @type {HTMLElement} */ (
@@ -1715,6 +1717,7 @@ function animate() {
   requestAnimationFrame(animate)
 
   if (sunSurface) sunSurface.rotation.y += .00088
+  blackHole.update(performance.now() / 1000)
   const driftSnapshot = driftSession.getSnapshot()
   if (driftSnapshot.status === 'running' || driftSnapshot.status === 'paused' || driftSnapshot.status === 'completed') {
     driftTravel.update(driftSnapshot.elapsedSeconds)
