@@ -1138,21 +1138,54 @@ function formatDriftTime(seconds) {
   return `${String(minutes).padStart(2, '0')}:${String(wholeSeconds % 60).padStart(2, '0')}`
 }
 
-function updateBreathingOrb() {
-  if (!breathingEnabled.checked) return
+/** @type {Animation | null} */
+let breathingAnimation = null
+let breathingPhaseKey = ''
 
-  const snapshot = driftSession.getSnapshot()
-  if (snapshot.status !== 'running') return
+/**
+ * Use the Web Animations API for compositor-driven breathing motion.
+ * @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot
+ */
+function syncBreathingOrb(snapshot) {
+  if (snapshot.status !== 'running' && snapshot.status !== 'paused') {
+    breathingAnimation?.cancel()
+    breathingAnimation = null
+    breathingPhaseKey = ''
+    breathingOrb.style.transform = 'scale(.76)'
+    return
+  }
 
   const cyclePosition = snapshot.elapsedSeconds % 10
   const inhaling = cyclePosition < 5
   const phaseElapsed = inhaling ? cyclePosition : cyclePosition - 5
-  const progress = Math.min(1, Math.max(0, phaseElapsed / 5))
-  const scale = inhaling
-    ? .76 + (1.48 - .76) * progress
-    : 1.48 - (1.48 - .76) * progress
+  const phaseKey = `${Math.floor(snapshot.elapsedSeconds / 10)}-${inhaling ? 'inhale' : 'exhale'}`
 
-  breathingOrb.style.transform = `scale(${scale})`
+  if (phaseKey !== breathingPhaseKey) {
+    breathingAnimation?.cancel()
+    breathingPhaseKey = phaseKey
+
+    const startScale = inhaling ? .76 : 1.48
+    const endScale = inhaling ? 1.48 : .76
+
+    breathingOrb.style.transform = `scale(${startScale})`
+    breathingAnimation = breathingOrb.animate(
+      [
+        { transform: `scale(${startScale})` },
+        { transform: `scale(${endScale})` }
+      ],
+      {
+        duration: 5000,
+        easing: 'ease-in-out',
+        fill: 'forwards'
+      }
+    )
+  }
+
+  if (breathingAnimation) {
+    breathingAnimation.currentTime = phaseElapsed * 1000
+    if (snapshot.status === 'paused') breathingAnimation.pause()
+    else breathingAnimation.play()
+  }
 }
 
 /** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot */
@@ -1174,6 +1207,8 @@ function renderBreathingGuide(snapshot) {
     breathingCountdown.textContent = '5 SECONDS IN · 5 SECONDS OUT'
     return
   }
+
+  syncBreathingOrb(snapshot)
 
   const cyclePosition = snapshot.elapsedSeconds % 10
   const inhaling = cyclePosition < 5
@@ -1595,7 +1630,7 @@ addEventListener('resize', () => {
   }
 })
 
-function animate(){requestAnimationFrame(animate);if(sunSurface)sunSurface.rotation.y+=.00088;updateBreathingOrb();controls.update();renderer.render(scene,camera)}animate();
+function animate(){requestAnimationFrame(animate);if(sunSurface)sunSurface.rotation.y+=.00088;controls.update();renderer.render(scene,camera)}animate();
 
 const sidebar = /** @type {HTMLElement} */ (
   getRequiredElement('#sidebar')
