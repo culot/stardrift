@@ -82,6 +82,7 @@ export function createBlackHole() {
     depthWrite: false,
     toneMapped: false
   })
+  /** @type {THREE.Mesh[]} */
   const lensedArcs = []
   for (let i = 0; i < 2; i++) {
     const arc = new THREE.Mesh(
@@ -187,6 +188,7 @@ export function createBlackHole() {
 
   // Three very thin, vertically separated plasma sheets provide a restrained
   // volumetric impression without replacing the detailed primary disk.
+  /** @type {{ mesh: THREE.Mesh, material: THREE.ShaderMaterial }[]} */
   const volumeLayers = []
   for (let i = 0; i < 3; i++) {
     const layerMaterial = new THREE.ShaderMaterial({
