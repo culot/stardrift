@@ -105,7 +105,7 @@ export function createAmbientSound() {
       state = 'stopped'
       throw error
     }
-    if (state === 'running') fadeTo(0.34)
+    if (state === 'running') fadeTo(0.7)
   }
 
   function pause() {
