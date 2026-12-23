@@ -20,59 +20,6 @@ export function createBlackHole() {
   shadow.name = 'Black-hole shadow'
   group.add(shadow)
 
-  // Gravitationally lensed emission is represented by separated plasma arcs,
-  // not a complete torus. Their uneven paths and varied widths avoid a
-  // mechanically perfect outline around the black-hole shadow.
-  const photonRing = new THREE.Group()
-  photonRing.name = 'Photon ring · broken lensed emission'
-
-  const photonArcSpecs = [
-    { start: 0.12, end: 0.92, tube: 0.0065, opacity: 0.82, color: 0xffb06a },
-    { start: 1.18, end: 2.05, tube: 0.0090, opacity: 0.94, color: 0xffd5a2 },
-    { start: 2.42, end: 3.18, tube: 0.0050, opacity: 0.66, color: 0xff7a36 },
-    { start: 3.48, end: 4.36, tube: 0.0070, opacity: 0.78, color: 0xffa45b },
-    { start: 4.72, end: 5.52, tube: 0.0085, opacity: 0.88, color: 0xffd0a0 },
-    { start: 5.72, end: 6.05, tube: 0.0040, opacity: 0.48, color: 0xff7430 }
-  ]
-
-  photonArcSpecs.forEach((spec, arcIndex) => {
-    /** @type {THREE.Vector3[]} */
-    const points = []
-    const pointCount = 56
-    for (let i = 0; i <= pointCount; i++) {
-      const t = i / pointCount
-      const angle = spec.start + (spec.end - spec.start) * t
-      const irregularity = Math.sin(angle * 3.1 + arcIndex * 1.7) * 0.006
-        + Math.sin(angle * 8.3 - arcIndex * 0.9) * 0.003
-        + Math.sin(angle * 17.0 + arcIndex * 2.4) * 0.0015
-      const radius = 0.205 + irregularity
-      const height = Math.sin(angle * 4.7 + arcIndex * 1.3) * 0.005
-        + Math.sin(angle * 10.5 - arcIndex) * 0.002
-      points.push(new THREE.Vector3(
-        Math.cos(angle) * radius,
-        Math.sin(angle) * radius,
-        height
-      ))
-    }
-
-    const curve = new THREE.CatmullRomCurve3(points)
-    const geometry = new THREE.TubeGeometry(curve, 72, spec.tube, 5, false)
-    const material = new THREE.MeshBasicMaterial({
-      color: spec.color,
-      transparent: true,
-      opacity: spec.opacity,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      toneMapped: false
-    })
-    const arc = new THREE.Mesh(geometry, material)
-    arc.name = `Lensed plasma arc ${arcIndex + 1}`
-    photonRing.add(arc)
-  })
-
-  photonRing.rotation.x = Math.PI / 2
-  group.add(photonRing)
-
   // The accretion disk lies in the galactic plane. Its shader combines
   // turbulent filaments, a hot inner edge and a directional brightness boost.
   const diskGeometry = new THREE.RingGeometry(0.225, 0.86, 256, 24)
@@ -210,7 +157,6 @@ export function createBlackHole() {
     group,
     update(elapsedSeconds) {
       diskMaterial.uniforms.uTime.value = elapsedSeconds
-      photonRing.rotation.z = elapsedSeconds * 0.035
       disk.rotation.z = elapsedSeconds * 0.035
     }
   }
