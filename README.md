@@ -34,9 +34,10 @@ Explore the Milky Way and beyond.
   - [ ] Add **Drift Mode**, a coordinated experience for quiet space journeys, guided breathing and procedural ambient sound.
     - [X] Introduce a reusable session controller with start, pause, resume, stop and duration tracking. (23 Dec 2026)
     - [X] Add an optional guided breathing guide with a 5-second inhale / 5-second exhale rhythm, pause/resume support and session controls. (23 Dec 2026)
-    - [ ] Generate continuous ambient sound procedurally with the Web Audio API.
+    - [X] Generate continuous ambient sound procedurally with the Web Audio API. (23 Dec 2026)
       - Design direction: a continuous, evolving soundscape inspired by the ambient approaches associated with Drouot and Sombrun, exploring a gentle ~4 Hz binaural-beat layer (headphones required) alongside organic tones and textures. This is an experimental listening experience, not a promise of altered states.
     - [ ] Add automatic Galaxy and Solar System journeys, coordinated with existing camera transitions.
+      - Initial implementation: session-clock-driven camera waypoints with smooth interpolation, pause/resume support and manual navigation disabled while travelling; awaiting local testing.
 
 </details>
 
