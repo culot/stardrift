@@ -86,6 +86,7 @@ export function createAmbientSound() {
     }
   }
 
+  /** @param {number} target */
   function fadeTo(target) {
     if (!context || !masterGain) return
     masterGain.gain.cancelScheduledValues(context.currentTime)
