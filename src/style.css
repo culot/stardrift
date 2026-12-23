@@ -710,11 +710,6 @@ button.active {
   border: 1px solid rgba(104, 197, 235, .18);
   border-radius: 50%;
   box-shadow: 0 0 24px rgba(49, 160, 211, .08), inset 0 0 18px rgba(49, 160, 211, .06);
-
-  /* Temporary Firefox diagnostic: isolate the breathing animation's paint layer. */
-  contain: layout paint;
-  isolation: isolate;
-  transform: translateZ(0);
 }
 
 .breathing-orb {
