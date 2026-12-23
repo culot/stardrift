@@ -1131,7 +1131,9 @@ const driftStopButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#driftStop')
 )
 
+/** @type {Animation | null} */
 let breathingAnimation = null
+/** @type {'inhale' | 'exhale' | null} */
 let breathingAnimationPhase = null
 
 /** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot @param {boolean} inhaling @param {number} phaseElapsed */
