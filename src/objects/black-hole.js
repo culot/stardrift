@@ -181,21 +181,6 @@ export function createBlackHole() {
   disk.rotation.x = Math.PI / 2
   group.add(disk)
 
-  // A very faint outer halo separates the disk from the surrounding star field.
-  const halo = new THREE.Mesh(
-    new THREE.TorusGeometry(0.57, 0.075, 12, 160),
-    new THREE.MeshBasicMaterial({
-      color: 0xff6a26,
-      transparent: true,
-      opacity: 0.12,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    })
-  )
-  halo.name = 'Accretion glow'
-  halo.rotation.x = Math.PI / 2
-  group.add(halo)
-
   const labelCanvas = document.createElement('canvas')
   labelCanvas.width = 512
   labelCanvas.height = 96
@@ -225,7 +210,6 @@ export function createBlackHole() {
       diskMaterial.uniforms.uTime.value = elapsedSeconds
       photonRingMaterial.uniforms.uTime.value = elapsedSeconds
       disk.rotation.z = elapsedSeconds * 0.035
-      halo.rotation.z = -elapsedSeconds * 0.012
     }
   }
 }
