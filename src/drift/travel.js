@@ -5,6 +5,35 @@ import * as THREE from 'three'
  */
 
 /**
+ * Round sharp waypoint corners before building the spline. Catmull-Rom
+ * guarantees positional continuity, but a route that doubles back sharply
+ * can still produce an uncomfortable change of travel direction.
+ * @param {THREE.Vector3[]} points
+ * @returns {THREE.Vector3[]}
+ */
+function softenRoute(points) {
+  let result = points.map(point => point.clone())
+
+  // Two gentle corner-cutting passes preserve the route's overall shape
+  // while removing abrupt reversals between neighbouring waypoints.
+  for (let pass = 0; pass < 2; pass += 1) {
+    if (result.length < 3) break
+
+    const softened = [result[0].clone()]
+    for (let index = 0; index < result.length - 1; index += 1) {
+      const start = result[index]
+      const end = result[index + 1]
+      softened.push(start.clone().lerp(end, .2))
+      softened.push(start.clone().lerp(end, .8))
+    }
+    softened.push(result[result.length - 1].clone())
+    result = softened
+  }
+
+  return result
+}
+
+/**
  * Continuous camera travel driven by the Drift Mode session clock.
  * Catmull-Rom splines keep motion flowing through waypoints; a slow orbital
  * component adds gentle parallax and changing viewpoints around the route.
@@ -26,12 +55,12 @@ export function createDriftTravel(camera, controls) {
   function start(route, duration) {
     if (route.length < 2) throw new Error('A Drift Mode route needs at least two waypoints.')
     cameraPath = new THREE.CatmullRomCurve3(
-      route.map(point => point.position.clone()),
+      softenRoute(route.map(point => point.position)),
       false,
       'centripetal'
     )
     targetPath = new THREE.CatmullRomCurve3(
-      route.map(point => point.target.clone()),
+      softenRoute(route.map(point => point.target)),
       false,
       'centripetal'
     )
