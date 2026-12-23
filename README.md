@@ -31,8 +31,11 @@ Explore the Milky Way and beyond.
     - [X] Add a sparse inter-arm stellar population, preserving the contrast between denser spiral arms and the less-populated regions between them.
     - [X] Adjust the Gaia-star legend colour to make it visibly distinct from the procedural stars and closer to the reddish appearance of the Gaia population in the galaxy view.
   - [ ] potentially integrate Python-based scientific calculations if we eventually need them.
-  - [ ] add a cardiac coherence / breathing mode to automatically travel the milky way and perform breathing exercises
-  (with generated sound such as Drouot's cardiosmose or Sombrun's TCAI).
+  - [ ] Add **Drift Mode**, a coordinated experience for quiet space journeys, guided breathing and procedural ambient sound.
+    - [X] Introduce a reusable session controller with start, pause, resume, stop and duration tracking. (23 Dec 2026)
+    - [ ] Add a guided breathing module with an adjustable 5-second inhale / 5-second exhale default.
+    - [ ] Generate continuous ambient sound procedurally with the Web Audio API.
+    - [ ] Add automatic Galaxy and Solar System journeys, coordinated with existing camera transitions.
 
 </details>
 
