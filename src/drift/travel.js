@@ -76,7 +76,7 @@ export function createDriftTravel(camera, controls) {
 
     const progress = Math.min(1, Math.max(0, elapsedSeconds / durationSeconds))
     const cameraPoint = cameraPath.getPointAt(progress)
-    const targetPoint = targetPath.getPointAt(progress)
+    const focusPoint = targetPath.getPointAt(progress)
 
     // A slow, multi-axis orbit changes the viewing angle without stopping
     // forward travel. Its amplitude fades in/out to keep the endpoints calm.
@@ -87,8 +87,20 @@ export function createDriftTravel(camera, controls) {
     cameraPoint.y += Math.sin(orbitAngle * .7) * orbitRadius * .55
     cameraPoint.z += Math.sin(orbitAngle) * orbitRadius
 
+    // Keep the camera's gaze aligned with its direction of travel. Looking
+    // only at an independent target spline can make the viewpoint whip around
+    // when that spline bends differently from the camera path.
+    const travelDirection = cameraPath.getTangentAt(progress)
+    const focusDirection = focusPoint.clone().sub(cameraPoint)
+    const focusDistance = Math.max(1, focusDirection.length())
+    focusDirection.normalize()
+    const viewingDirection = travelDirection
+      .multiplyScalar(.7)
+      .add(focusDirection.multiplyScalar(.3))
+      .normalize()
+
     camera.position.copy(cameraPoint)
-    controls.target.copy(targetPoint)
+    controls.target.copy(cameraPoint).addScaledVector(viewingDirection, focusDistance)
   }
 
   function stop() {
