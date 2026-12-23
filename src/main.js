@@ -1168,6 +1168,19 @@ driftPauseButton.addEventListener('click', () => driftSession.pause())
 driftResumeButton.addEventListener('click', () => driftSession.resume())
 driftStopButton.addEventListener('click', () => driftSession.stop())
 
+
+/* Independently collapsible sidebar sections. */
+document.querySelectorAll('.collapsible-section .section-toggle').forEach((toggle) => {
+  toggle.addEventListener('click', () => {
+    const isExpanded = toggle.getAttribute('aria-expanded') === 'true'
+    const section = toggle.closest('.collapsible-section')
+    if (!section) return
+
+    toggle.setAttribute('aria-expanded', String(!isExpanded))
+    section.classList.toggle('is-collapsed', isExpanded)
+  })
+})
+
 // Gaia DR3 lookup: the compact display binary intentionally does not store source_id.
 const searchInput = /** @type {HTMLInputElement} */ (
   getRequiredElement('#searchInput')
