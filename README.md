@@ -35,6 +35,7 @@ Explore the Milky Way and beyond.
     - [X] Introduce a reusable session controller with start, pause, resume, stop and duration tracking. (23 Dec 2026)
     - [X] Add an optional guided breathing guide with a 5-second inhale / 5-second exhale rhythm, pause/resume support and session controls. (23 Dec 2026)
     - [ ] Generate continuous ambient sound procedurally with the Web Audio API.
+      - Design direction: a continuous, evolving soundscape inspired by the ambient approaches associated with Drouot and Sombrun, exploring a gentle ~4 Hz binaural-beat layer (headphones required) alongside organic tones and textures. This is an experimental listening experience, not a promise of altered states.
     - [ ] Add automatic Galaxy and Solar System journeys, coordinated with existing camera transitions.
 
 </details>
