@@ -584,3 +584,76 @@ button.active {
   color: #e5f6ff;
   background: #07182b;
 }
+
+
+/* ==========================================
+   Drift Mode session controls
+   ========================================== */
+
+.drift-description {
+  margin: -2px 0 12px;
+  color: #a9bfd2;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.drift-setup {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.drift-setup label {
+  margin-top: 5px;
+  color: #9edfff;
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+
+.drift-setup select {
+  width: 100%;
+  padding: 9px;
+  color: #e5f6ff;
+  background: rgba(5, 23, 43, .9);
+  border: 1px solid rgba(67, 145, 190, .55);
+  border-radius: 0;
+  font: 11px ui-sans-serif, system-ui, sans-serif;
+}
+
+.drift-setup select:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px #36b9ed44;
+}
+
+.drift-session-status {
+  margin-top: 13px;
+  color: #83cfe9;
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+
+.drift-elapsed {
+  margin-top: 4px;
+  color: #e0f6ff;
+  font: 600 18px/1.4 ui-monospace, monospace;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.drift-session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.drift-session-actions button[hidden] {
+  display: none;
+}
+
+.drift-session-actions button:disabled,
+.drift-setup select:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
