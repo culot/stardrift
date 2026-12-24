@@ -1043,9 +1043,9 @@ function focusSelectedObject(name) {
     const direction = camera.position.clone().sub(controls.target)
     if (direction.lengthSq() < .001) direction.set(0, .45, 1)
     direction.normalize()
-    const cameraDistance = cluster.name === 'Omega Centauri' || cluster.name === '47 Tucanae'
-      ? .72
-      : cluster.name === 'Hyades' ? .22 : .16
+    const cameraDistance = cluster.name === 'Omega Centauri' ? .30
+      : cluster.name === '47 Tucanae' ? .24
+      : .045
     animateCamera(point.clone().add(direction.multiplyScalar(cameraDistance)), point, undefined, 65)
     showObjectInfo(cluster.name, cluster.description)
     status.textContent = 'GALAXY · STAR CLUSTER: ' + cluster.name.toUpperCase()
