@@ -14,31 +14,31 @@ const COMET_DATA = [
     name: '1P/Halley',
     aliases: ['Halley', "Halley's Comet", 'Halley Comet'],
     description: 'Halley’s Comet · short-period comet with an orbital period of about 75–76 years. Its orbit is strongly retrograde (inclination about 162°). The displayed position and orbital phase are illustrative.',
-    a: 17.8, e: .967, inclination: 162.3, node: 58.4, phase: 2.1, color: 0x9bdcff, scale: 1, focusSize: .078
+    a: 17.8, e: .967, inclination: 162.3, node: 58.4, phase: 2.1, color: 0x9bdcff, scale: 1, focusSize: .029
   },
   {
     name: '2P/Encke',
     aliases: ['Encke', "Encke's Comet"],
     description: 'Comet Encke · short-period comet with an orbital period of about 3.3 years. Its relatively compact orbit brings it close to the Sun. The displayed position and orbital phase are illustrative.',
-    a: 2.22, e: .848, inclination: 11.8, node: 334.6, phase: 4.3, color: 0xffd69a, scale: 1, focusSize: .059
+    a: 2.22, e: .848, inclination: 11.8, node: 334.6, phase: 4.3, color: 0xffd69a, scale: 1, focusSize: .022
   },
   {
     name: '67P/Churyumov–Gerasimenko',
     aliases: ['67P', '67P/Churyumov-Gerasimenko', 'Churyumov-Gerasimenko', 'Churyumov–Gerasimenko', 'Rosetta comet'],
     description: '67P/Churyumov–Gerasimenko · Jupiter-family comet visited by ESA’s Rosetta spacecraft. Its orbital period is about 6.45 years. The displayed position and orbital phase are illustrative.',
-    a: 3.46, e: .641, inclination: 7.0, node: 50.1, phase: 1.4, color: 0xb9e8d8, scale: 1, focusSize: .065
+    a: 3.46, e: .641, inclination: 7.0, node: 50.1, phase: 1.4, color: 0xb9e8d8, scale: 1, focusSize: .024
   },
   {
     name: 'C/1995 O1 (Hale–Bopp)',
     aliases: ['C/1995 O1', 'Hale-Bopp', 'Hale–Bopp', 'Hale Bopp'],
     description: 'Comet Hale–Bopp · spectacular long-period comet visible to the naked eye in 1997. Its orbit is extremely elongated; the displayed aphelion is compressed and perihelion expanded to fit the Solar System view. Position and phase are illustrative.',
-    a: 186, e: .995, inclination: 89.4, node: 282.5, phase: 2.8, color: 0xc7dfff, scale: .148, focusSize: .085
+    a: 186, e: .995, inclination: 89.4, node: 282.5, phase: 2.8, color: 0xc7dfff, scale: .148, focusSize: .032
   },
   {
     name: 'C/2020 F3 (NEOWISE)',
     aliases: ['NEOWISE', 'Comet NEOWISE', 'C/2020 F3'],
     description: 'Comet NEOWISE · bright naked-eye comet of 2020. Its long-period orbit is highly elongated; the displayed aphelion is compressed and perihelion expanded in this view. Position and phase are illustrative.',
-    a: 255, e: .999, inclination: 128.9, node: 61.0, phase: 5.1, color: 0xa9d9ff, scale: .108, focusSize: .078
+    a: 255, e: .999, inclination: 128.9, node: 61.0, phase: 5.1, color: 0xa9d9ff, scale: .108, focusSize: .029
   }
 ]
 
