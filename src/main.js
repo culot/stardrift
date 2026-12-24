@@ -1,8 +1,5 @@
 import './style.css'
 import { createI18n } from './i18n.js'
-
-const i18n = createI18n()
-const t = i18n.t
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import { galactocentricFromGaia } from './data/gaia.js'
@@ -17,6 +14,9 @@ import { createDriftTravel } from './drift/travel.js'
 import { createBlackHole } from './objects/black-hole.js'
 import { createComets } from './objects/comets.js'
 import { createStarClusters } from './objects/star-clusters.js'
+
+const i18n = createI18n()
+const t = i18n.t
 
 /**
  * Get a required DOM element.
@@ -1381,11 +1381,11 @@ function renderDriftSession(snapshot) {
   }
   const destinationName = snapshot.destination === 'solar' ? 'SOLAR SYSTEM' : 'GALAXY'
   const statusLabels = {
-    idle: 'READY WHEN YOU ARE',
-    running: `SESSION ACTIVE · ${destinationName}`,
-    paused: 'JOURNEY PAUSED',
-    stopped: 'JOURNEY ENDED',
-    completed: 'JOURNEY COMPLETE'
+    idle: t('READY WHEN YOU ARE'),
+    running: `${t('SESSION ACTIVE')} · ${t(destinationName)}`,
+    paused: t('JOURNEY PAUSED'),
+    stopped: t('JOURNEY ENDED'),
+    completed: t('JOURNEY COMPLETE')
   }
 
   driftSessionStatus.textContent = statusLabels[snapshot.status]
@@ -1402,8 +1402,8 @@ function renderDriftSession(snapshot) {
   driftStopButton.hidden = !active
   driftStartButton.textContent =
     snapshot.status === 'completed' || snapshot.status === 'stopped'
-      ? 'START ANOTHER JOURNEY'
-      : 'BEGIN JOURNEY'
+      ? t('START ANOTHER JOURNEY')
+      : t('BEGIN JOURNEY')
 }
 
 breathingEnabled.addEventListener('change', () => {
