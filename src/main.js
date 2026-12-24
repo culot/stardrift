@@ -11,6 +11,7 @@ import { createDriftSession } from './drift/session.js'
 import { createAmbientSound } from './drift/ambient-sound.js'
 import { createDriftTravel } from './drift/travel.js'
 import { createBlackHole } from './objects/black-hole.js'
+import { createComets } from './objects/comets.js'
 
 /**
  * Get a required DOM element.
@@ -586,6 +587,8 @@ function addSolarSystem(){
 
 addSolarSystem();
 
+const comets = createComets(THREE, solarSystem, textTexture)
+
 /**
  * Build a compact, recognizable spacecraft silhouette from simple Three.js
  * primitives. Dimensions are illustrative and intentionally exaggerated.
@@ -926,6 +929,9 @@ function populateSolarTargets() {
   registerSolarTarget('Moon', moonPosition, .045, 'Earth’s natural satellite · mean distance from Earth about 384,400 km (0.00257 AU). Its size and orbital separation are exaggerated for visibility.')
   registerSolarTarget('Kuiper Belt', new THREE.Vector3((kuiperBeltConfig.innerRadius + kuiperBeltConfig.outerRadius) / 2, 0, 0), 55, 'Illustrative population of small icy bodies between roughly 30 and 55 AU.')
   registerSolarTarget('Heliopause', new THREE.Vector3(heliopauseConfig.radius, 0, 0), 1, 'Approximate outer boundary of the heliosphere. No wireframe is drawn in this view.')
+  for (const comet of comets.objects) {
+    registerSolarTarget(comet.name, comet.position, comet.focusSize, comet.description)
+  }
   for (const item of deepSpaceObjects) {
     registerSolarTarget(item.name, new THREE.Vector3(...item.position), item.size, item.description)
   }
@@ -1516,6 +1522,16 @@ async function locateSearch() {
   const deepSpaceMatch = deepSpaceObjects.find(item =>
     item.name.toLowerCase() === key || item.aliases.some(alias => alias.toLowerCase() === key)
   )
+  const cometMatch = comets.objects.find(item =>
+    item.name.toLowerCase() === key || item.aliases.some(alias => alias.toLowerCase() === key)
+  )
+  if (cometMatch) {
+    enterSolarSystem(false)
+    showSearchMessage('Located ' + cometMatch.name + ' · Solar System view')
+    showObjectInfo(cometMatch.name, cometMatch.description)
+    focusSolarTarget(cometMatch.name)
+    return
+  }
   if (deepSpaceMatch) {
     enterSolarSystem(false)
     showSearchMessage('Located ' + deepSpaceMatch.name + ' · Solar System view')
@@ -1559,7 +1575,7 @@ async function locateSearch() {
 
   if (!/^\d{5,20}$/.test(raw)) {
     showSearchMessage(
-      'Enter a Gaia DR3 source_id, Sun, Sgr A*, Pluto, Charon, Voyager 1/2, or New Horizons.',
+      'Enter a Gaia DR3 source_id, Sun, Sgr A*, a planet, comet, Pluto, Charon, or spacecraft.',
       true
     )
     return
@@ -1767,6 +1783,7 @@ function animate() {
   requestAnimationFrame(animate)
 
   if (sunSurface) sunSurface.rotation.y += .00088
+  comets.update(performance.now() / 1000)
   blackHole.update(performance.now() / 1000)
   const driftSnapshot = driftSession.getSnapshot()
   if (driftSnapshot.status === 'running' || driftSnapshot.status === 'paused' || driftSnapshot.status === 'completed') {
