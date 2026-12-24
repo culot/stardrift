@@ -10,42 +10,54 @@
 
 <aside id="sidebar" class="panel">
   <header class="sidebar-head">
-    <h1>STARDRIFT</h1>
-    <div class="sub">MILKY WAY EXPLORER</div>
+    <div class="sidebar-brand">
+      <div><h1>STARDRIFT</h1><div class="sub" data-i18n="MILKY WAY EXPLORER">MILKY WAY EXPLORER</div></div>
+      <button id="settingsToggle" class="settings-toggle" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settingsPanel" title="Settings">⚙</button>
+    </div>
   </header>
 
-  <section id="showerThoughts" aria-label="Shower thoughts">
-    <div class="thought-heading"><span aria-hidden="true">✧</span> A MOMENT TO WONDER</div>
+  <section id="settingsPanel" class="settings-panel" hidden>
+    <div class="settings-title" data-i18n="SETTINGS">SETTINGS</div>
+    <label for="languageSelect" data-i18n="LANGUAGE">LANGUAGE</label>
+    <select id="languageSelect" aria-label="Language">
+      <option value="en">🇬🇧 English</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="de">🇩🇪 Deutsch</option>
+    </select>
+  </section>
+
+  <section id="showerThoughts" aria-label="Shower thoughts" data-i18n-aria="SHOWER THOUGHTS">
+    <div class="thought-heading"><span aria-hidden="true">✧</span> <span data-i18n="A MOMENT TO WONDER">A MOMENT TO WONDER</span></div>
     <p id="thoughtText" aria-live="polite">The Sun takes roughly 230 million years to complete one orbit around the Milky Way.</p>
-    <nav class="thought-navigation" aria-label="Thought navigation">
-      <button id="previousThought" type="button" aria-label="Previous thought">‹</button>
-      <button id="nextThought" type="button" aria-label="Next thought">›</button>
+    <nav class="thought-navigation" aria-label="Thought navigation" data-i18n-aria="THOUGHT NAVIGATION">
+      <button id="previousThought" type="button" aria-label="Previous thought" data-i18n-aria="PREVIOUS THOUGHT">‹</button>
+      <button id="nextThought" type="button" aria-label="Next thought" data-i18n-aria="NEXT THOUGHT">›</button>
     </nav>
   </section>
 
   <section id="search" class="sidebar-section collapsible-section">
-    <button class="section-toggle" type="button" aria-expanded="true" aria-controls="searchContent">SEARCH</button>
+    <button class="section-toggle" type="button" aria-expanded="true" aria-controls="searchContent" data-i18n="SEARCH">SEARCH</button>
     <div class="section-content" id="searchContent">
     <div class="search-row">
       <input id="searchInput" type="search"
         autocomplete="off" spellcheck="false"
-        placeholder="Gaia DR3 source_id… or object name">
-      <button id="searchButton">GO</button>
+        placeholder="Gaia DR3 source_id… or object name" data-i18n-placeholder="Gaia DR3 source_id… or object name">
+      <button id="searchButton" data-i18n="GO">GO</button>
     </div>
     <div id="searchResult"></div>
     </div>
   </section>
 
   <section id="controls" class="sidebar-section collapsible-section">
-    <button class="section-toggle" type="button" aria-expanded="true" aria-controls="controlsContent">VIEW &amp; LAYERS</button>
+    <button class="section-toggle" type="button" aria-expanded="true" aria-controls="controlsContent" data-i18n="VIEW & LAYERS">VIEW &amp; LAYERS</button>
     <div class="section-content" id="controlsContent">
-    <div class="view-hierarchy" aria-label="Choose a view">
-      <button id="galaxyView" class="active" type="button" aria-pressed="true">GALAXY</button>
+    <div class="view-hierarchy" aria-label="Choose a view" data-i18n-aria="CHOOSE A VIEW">
+      <button id="galaxyView" class="active" type="button" aria-pressed="true" data-i18n="GALAXY">GALAXY</button>
       <div class="view-connector" aria-hidden="true">↓</div>
-      <button id="solarSystemView" type="button" aria-pressed="false">SOLAR SYSTEM</button>
+      <button id="solarSystemView" type="button" aria-pressed="false" data-i18n="SOLAR SYSTEM">SOLAR SYSTEM</button>
     </div>
     <div class="solar-object-control">
-      <label for="solarObjectSelect">OBJECT TO FOCUS</label>
+      <label for="solarObjectSelect" data-i18n="OBJECT TO FOCUS">OBJECT TO FOCUS</label>
       <select id="solarObjectSelect">
         <option value="">Select an object…</option>
         <optgroup label="Galaxy landmarks">
@@ -87,17 +99,17 @@
   </section>
 
   <section id="driftMode" class="sidebar-section collapsible-section">
-    <button class="section-toggle" type="button" aria-expanded="true" aria-controls="driftModeContent">DRIFT MODE</button>
+    <button class="section-toggle" type="button" aria-expanded="true" aria-controls="driftModeContent" data-i18n="DRIFT MODE">DRIFT MODE</button>
     <div class="section-content" id="driftModeContent">
-    <p class="drift-description">A quiet journey through space, at your own pace.</p>
+    <p class="drift-description" data-i18n="A quiet journey through space, at your own pace.">A quiet journey through space, at your own pace.</p>
     <label class="drift-option">
       <input id="driftBreathingEnabled" type="checkbox" checked>
-      <span>GUIDED BREATHING</span>
+      <span data-i18n="GUIDED BREATHING">GUIDED BREATHING</span>
     </label>
 
     <label class="drift-option">
       <input id="driftAmbientSoundEnabled" type="checkbox">
-      <span>AMBIENT SOUND</span>
+      <span data-i18n="AMBIENT SOUND">AMBIENT SOUND</span>
     </label>
     <div class="breathing-guide" aria-label="Guided breathing, five seconds in and five seconds out">
       <div class="breathing-orbit" aria-hidden="true">
@@ -107,12 +119,12 @@
       <div class="breathing-countdown" id="breathingCountdown">5 · 5 RHYTHM</div>
     </div>
     <div class="drift-setup">
-      <label for="driftDestination">JOURNEY</label>
+      <label for="driftDestination" data-i18n="JOURNEY">JOURNEY</label>
       <select id="driftDestination">
         <option value="galaxy">Galaxy</option>
         <option value="solar">Solar System</option>
       </select>
-      <label for="driftDuration">SESSION LENGTH</label>
+      <label for="driftDuration" data-i18n="SESSION LENGTH">SESSION LENGTH</label>
       <select id="driftDuration">
         <option value="5" selected>5 minutes</option>
         <option value="10">10 minutes</option>
@@ -123,30 +135,30 @@
     <div id="driftSessionStatus" class="drift-session-status" aria-live="polite">READY WHEN YOU ARE</div>
     <div id="driftElapsed" class="drift-elapsed">00:00 / 05:00</div>
     <div class="drift-session-actions">
-      <button id="driftStart" type="button">BEGIN JOURNEY</button>
-      <button id="driftPause" type="button" hidden>PAUSE</button>
-      <button id="driftResume" type="button" hidden>RESUME</button>
-      <button id="driftStop" type="button" hidden>END</button>
+      <button id="driftStart" type="button" data-i18n="BEGIN JOURNEY">BEGIN JOURNEY</button>
+      <button id="driftPause" type="button" hidden data-i18n="PAUSE">PAUSE</button>
+      <button id="driftResume" type="button" hidden data-i18n="RESUME">RESUME</button>
+      <button id="driftStop" type="button" hidden data-i18n="END">END</button>
     </div>
     </div>
   </section>
 
   <section id="inspect" class="sidebar-section">
-    <strong>OBJECT INFORMATION</strong>
-    <div id="inspectName">No object selected</div>
-    <p id="inspectText">Select a star or another object to inspect it.</p>
+    <strong data-i18n="OBJECT INFORMATION">OBJECT INFORMATION</strong>
+    <div id="inspectName" data-i18n="No object selected">No object selected</div>
+    <p id="inspectText" data-i18n="Select a star or another object to inspect it.">Select a star or another object to inspect it.</p>
   </section>
 
   <section id="legend" class="sidebar-section">
-    <strong>MAP LEGEND</strong>
+    <strong data-i18n="MAP LEGEND">MAP LEGEND</strong>
 
     <div class="legendrow">
       <i class="dot" style="color:#e87968;background:#e87968"></i>
-      Gaia DR3 catalogue stars
+      <span data-i18n="Gaia DR3 catalogue stars">Gaia DR3 catalogue stars</span>
     </div>
     <div class="legendrow">
       <i class="dot" style="color:#78b8ff;background:#78b8ff"></i>
-      Procedural spiral-arm stars
+      <span data-i18n="Procedural spiral-arm stars">Procedural spiral-arm stars</span>
     </div>
     <div class="legendrow">
       <i class="dot" style="color:#7de4ff;background:#7de4ff"></i>
@@ -154,11 +166,11 @@
     </div>
     <div class="legendrow">
       <i class="dot" style="color:#9bdcff;background:#9bdcff"></i>
-      Famous comets and illustrative tails
+      <span data-i18n="Famous comets and illustrative tails">Famous comets and illustrative tails</span>
     </div>
     <div class="legendrow">
       <i class="dot" style="color:#ffd9a1;background:#ffd9a1"></i>
-      Globular and open star clusters
+      <span data-i18n="Globular and open star clusters">Globular and open star clusters</span>
     </div>
 
     <div id="scale">
@@ -172,7 +184,7 @@
     </div>
 
     <div class="legend-note">
-      Planet and comet scales are illustrative; comet orbits and tails are schematic.
+      <span data-i18n="Planet and comet scales are illustrative; comet orbits and tails are schematic.">Planet and comet scales are illustrative; comet orbits and tails are schematic.</span>
     </div>
 
     <div id="status">INITIALIZING 3D ENGINE…</div>
