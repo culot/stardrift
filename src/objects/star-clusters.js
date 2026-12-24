@@ -62,7 +62,7 @@ export function createStarClusters(THREE, parent, textTexture) {
       // The galactic overview spans thousands of light-years. Magnify only
       // each cluster's internal member distribution so its structure remains
       // legible at that scale; catalogue centre positions remain untouched.
-      const visualScale = cluster.type === 'globular' ? 8 : 10
+      const visualScale = cluster.type === 'globular' ? 3 : 3
       const spread = cluster.radius * radial * visualScale
       const x = gaussian(random) * spread * (cluster.type === 'globular' ? 0.48 : 0.72)
       const y = gaussian(random) * spread * (cluster.type === 'globular' ? 0.48 : 0.58)
@@ -95,7 +95,7 @@ export function createStarClusters(THREE, parent, textTexture) {
         void main() {
           vColor = color;
           vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          gl_PointSize = clamp((${cluster.type === 'globular' ? '2.5' : '2.2'}) * uPixelRatio, 1.0, 4.0);
+          gl_PointSize = clamp((${cluster.type === 'globular' ? '3.8' : '3.4'}) * uPixelRatio, 2.0, 8.0);
           gl_Position = projectionMatrix * mv;
         }`,
       fragmentShader: `varying vec3 vColor;
@@ -107,14 +107,16 @@ export function createStarClusters(THREE, parent, textTexture) {
           gl_FragColor = vec4(vColor * (0.82 + core * 0.62), 0.88 + core * 0.12);
         }`,
       transparent: true,
+      depthTest: false,
       depthWrite: false,
       vertexColors: true,
-      blending: THREE.NormalBlending
+      blending: THREE.AdditiveBlending
     })
 
     const points = new THREE.Points(geometry, material)
     points.name = cluster.name
     points.frustumCulled = false
+    points.renderOrder = 12
     points.userData.name = cluster.name
     points.userData.description = cluster.description
     parent.add(points)
