@@ -50,6 +50,7 @@ export function generateProceduralStars(count = 36000, seed = 0x5a17d) {
   }
 
   /** Laplace-distributed height for the extended thick disk. */
+  /** @param {number} scale */
   function laplace(scale) {
     const value = random() - 0.5
     return -scale * Math.sign(value) * Math.log(1 - 2 * Math.abs(value))
