@@ -42,6 +42,7 @@ function gaussian(random) {
  * @returns {Array<{name: string, aliases: string[], type: 'globular' | 'open', position: import('three').Vector3, description: string}>}
  */
 export function createStarClusters(THREE, parent, textTexture) {
+  /** @type {Array<{name: string, aliases: string[], type: 'globular' | 'open', position: import('three').Vector3, description: string}>} */
   const entries = []
 
   for (let clusterIndex = 0; clusterIndex < CLUSTERS.length; clusterIndex++) {
@@ -96,8 +97,9 @@ export function createStarClusters(THREE, parent, textTexture) {
     if (!spriteContext) throw new Error('Could not create star-cluster sprite.')
     const glow = spriteContext.createRadialGradient(32, 32, 0, 32, 32, 32)
     glow.addColorStop(0, 'rgba(255,255,255,1)')
-    glow.addColorStop(0.18, 'rgba(255,255,255,0.96)')
-    glow.addColorStop(0.55, 'rgba(255,255,255,0.42)')
+    glow.addColorStop(0.10, 'rgba(255,255,255,0.92)')
+    glow.addColorStop(0.24, 'rgba(255,255,255,0.28)')
+    glow.addColorStop(0.38, 'rgba(255,255,255,0)')
     glow.addColorStop(1, 'rgba(255,255,255,0)')
     spriteContext.fillStyle = glow
     spriteContext.fillRect(0, 0, 64, 64)
@@ -106,12 +108,12 @@ export function createStarClusters(THREE, parent, textTexture) {
     spriteTexture.magFilter = THREE.LinearFilter
 
     const material = new THREE.PointsMaterial({
-      size: cluster.type === 'globular' ? 0.105 : 0.035,
+      size: cluster.type === 'globular' ? 0.058 : 0.024,
       map: spriteTexture,
       vertexColors: true,
       transparent: true,
-      opacity: 1,
-      alphaTest: 0.015,
+      opacity: 0.92,
+      alphaTest: 0.06,
       sizeAttenuation: true,
       depthTest: false,
       depthWrite: false,
