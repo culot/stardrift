@@ -1602,10 +1602,11 @@ async function locateSearch() {
   )
 
   if (clusterMatch) {
-    if (viewMode === 'solar') exitSolarSystem(false)
-    markSearchPoint(clusterMatch.position, clusterMatch.name, 0xffd69a)
+    // Use the same close-up camera framing as the object selector. A generic
+    // search-marker fly-to preserves the overview distance and leaves clusters
+    // effectively invisible at galactic scale.
+    focusSelectedObject(clusterMatch.name)
     showSearchMessage('Located ' + clusterMatch.name + ' · Star cluster')
-    showObjectInfo(clusterMatch.name, clusterMatch.description)
     return
   }
 
