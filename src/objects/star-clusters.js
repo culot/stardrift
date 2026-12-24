@@ -39,7 +39,7 @@ function gaussian(random) {
  * @param {typeof import('three')} THREE
  * @param {import('three').Group} parent
  * @param {(text: string) => import('three').CanvasTexture} textTexture
- * @returns {Array<{name: string, aliases: string[], position: import('three').Vector3, description: string}>}
+ * @returns {Array<{name: string, aliases: string[], type: 'globular' | 'open', position: import('three').Vector3, description: string}>}
  */
 export function createStarClusters(THREE, parent, textTexture) {
   const entries = []
@@ -87,29 +87,34 @@ export function createStarClusters(THREE, parent, textTexture) {
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
     geometry.setAttribute('color', new THREE.BufferAttribute(colours, 3))
 
-    const material = new THREE.ShaderMaterial({
-      uniforms: { uPixelRatio: { value: Math.min(devicePixelRatio, 2) } },
-      vertexShader: `attribute vec3 color;
-        varying vec3 vColor;
-        uniform float uPixelRatio;
-        void main() {
-          vColor = color;
-          vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          gl_PointSize = clamp((${cluster.type === 'globular' ? '12.0' : '9.0'}) * uPixelRatio / max(-mv.z, 0.12), 2.0, 22.0);
-          gl_Position = projectionMatrix * mv;
-        }`,
-      fragmentShader: `varying vec3 vColor;
-        void main() {
-          vec2 p = gl_PointCoord - vec2(0.5);
-          float r = length(p) * 2.0;
-          if (r > 1.0) discard;
-          float core = 1.0 - smoothstep(0.12, 0.78, r);
-          gl_FragColor = vec4(vColor * (0.82 + core * 0.62), 0.88 + core * 0.12);
-        }`,
+    // A soft radial sprite keeps every member visible on all WebGL devices.
+    // PointsMaterial also provides reliable perspective size attenuation.
+    const spriteCanvas = document.createElement('canvas')
+    spriteCanvas.width = 64
+    spriteCanvas.height = 64
+    const spriteContext = spriteCanvas.getContext('2d')
+    if (!spriteContext) throw new Error('Could not create star-cluster sprite.')
+    const glow = spriteContext.createRadialGradient(32, 32, 0, 32, 32, 32)
+    glow.addColorStop(0, 'rgba(255,255,255,1)')
+    glow.addColorStop(0.18, 'rgba(255,255,255,0.96)')
+    glow.addColorStop(0.55, 'rgba(255,255,255,0.42)')
+    glow.addColorStop(1, 'rgba(255,255,255,0)')
+    spriteContext.fillStyle = glow
+    spriteContext.fillRect(0, 0, 64, 64)
+    const spriteTexture = new THREE.CanvasTexture(spriteCanvas)
+    spriteTexture.minFilter = THREE.LinearFilter
+    spriteTexture.magFilter = THREE.LinearFilter
+
+    const material = new THREE.PointsMaterial({
+      size: cluster.type === 'globular' ? 0.105 : 0.035,
+      map: spriteTexture,
+      vertexColors: true,
       transparent: true,
+      opacity: 1,
+      alphaTest: 0.015,
+      sizeAttenuation: true,
       depthTest: false,
       depthWrite: false,
-      vertexColors: true,
       blending: THREE.AdditiveBlending
     })
 
@@ -136,6 +141,7 @@ export function createStarClusters(THREE, parent, textTexture) {
     entries.push({
       name: cluster.name,
       aliases: cluster.aliases,
+      type: cluster.type,
       position: centre,
       description: cluster.description
     })
