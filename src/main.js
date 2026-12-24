@@ -1502,6 +1502,7 @@ settingsToggle.addEventListener('click', () => {
 })
 languageSelect.addEventListener('change', () => {
   i18n.setLanguage(languageSelect.value)
+  renderDriftSession(driftSession.getSnapshot())
 })
 
 /* Independently collapsible sidebar sections. */
