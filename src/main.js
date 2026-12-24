@@ -426,12 +426,12 @@ function addSolarSystem(){
     depthWrite: false,
     depthTest: true
   }));
-  corona.scale.set(1.75, 1.75, 1);
+  corona.scale.set(1.35, 1.35, 1);
   corona.raycast = () => {};
   solarSystem.add(corona);
 
   const sun=new THREE.Mesh(
-    new THREE.SphereGeometry(.42,64,48),
+    new THREE.SphereGeometry(.32,64,48),
     new THREE.MeshBasicMaterial({ map: createSunTexture() })
   );
   sun.userData.name='Sun';
@@ -756,7 +756,7 @@ function addDeepSpaceObjects() {
 addDeepSpaceObjects();
 const blackHole = createBlackHole();
 markerGroup.add(blackHole.group);
-addMarker(-8.122,.0208,0,0xffdf91,.13,'Sun');
+addMarker(-8.122,.0208,0,0xffdf91,.09,'Sun');
 
 const status = /** @type {HTMLElement} */ (
   getRequiredElement('#status')
@@ -906,7 +906,7 @@ function registerSolarTarget(name, position, size, description) {
 }
 
 function populateSolarTargets() {
-  registerSolarTarget('Sun', new THREE.Vector3(0, 0, 0), .42, 'The star at the centre of our Solar System.')
+  registerSolarTarget('Sun', new THREE.Vector3(0, 0, 0), .32, 'The star at the centre of our Solar System.')
   const planets = [
     { name: 'Mercury', a: .387, displayA: .68, size: .075, angle: .4 },
     { name: 'Venus', a: .723, displayA: .98, size: .12, angle: 2.1 },
