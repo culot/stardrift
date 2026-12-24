@@ -27,7 +27,7 @@ function randomGenerator(seed) {
   }
 }
 
-/** @param {number} random */
+/** @param {() => number} random */
 function gaussian(random) {
   const u = Math.max(1e-8, random())
   const v = random()
@@ -35,7 +35,7 @@ function gaussian(random) {
 }
 
 /**
- * Add a restrained point-cloud representation of notable Milky Way clusters.
+ * Add a legible point-cloud representation of notable Milky Way clusters.
  * @param {typeof import('three')} THREE
  * @param {import('three').Group} parent
  * @param {(text: string) => import('three').CanvasTexture} textTexture
@@ -59,7 +59,11 @@ export function createStarClusters(THREE, parent, textTexture) {
       const radial = cluster.type === 'globular'
         ? Math.pow(random(), 1.65)
         : Math.pow(random(), 0.72)
-      const spread = cluster.radius * radial
+      // The galactic overview spans thousands of light-years. Magnify only
+      // each cluster's internal member distribution so its structure remains
+      // legible at that scale; catalogue centre positions remain untouched.
+      const visualScale = cluster.type === 'globular' ? 8 : 10
+      const spread = cluster.radius * radial * visualScale
       const x = gaussian(random) * spread * (cluster.type === 'globular' ? 0.48 : 0.72)
       const y = gaussian(random) * spread * (cluster.type === 'globular' ? 0.48 : 0.58)
       const z = gaussian(random) * spread * (cluster.type === 'globular' ? 0.48 : 0.72)
@@ -91,7 +95,7 @@ export function createStarClusters(THREE, parent, textTexture) {
         void main() {
           vColor = color;
           vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          gl_PointSize = clamp((${cluster.type === 'globular' ? '1.65' : '1.9'}) * uPixelRatio, 1.0, 4.0);
+          gl_PointSize = clamp((${cluster.type === 'globular' ? '2.5' : '2.2'}) * uPixelRatio, 1.0, 4.0);
           gl_Position = projectionMatrix * mv;
         }`,
       fragmentShader: `varying vec3 vColor;
@@ -100,7 +104,7 @@ export function createStarClusters(THREE, parent, textTexture) {
           float r = length(p) * 2.0;
           if (r > 1.0) discard;
           float core = 1.0 - smoothstep(0.12, 0.78, r);
-          gl_FragColor = vec4(vColor * (0.72 + core * 0.42), 0.76 + core * 0.24);
+          gl_FragColor = vec4(vColor * (0.82 + core * 0.62), 0.88 + core * 0.12);
         }`,
       transparent: true,
       depthWrite: false,
