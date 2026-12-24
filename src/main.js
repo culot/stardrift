@@ -1,4 +1,8 @@
 import './style.css'
+import { createI18n } from './i18n.js'
+
+const i18n = createI18n()
+const t = i18n.t
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import { galactocentricFromGaia } from './data/gaia.js'
@@ -1339,9 +1343,9 @@ function renderBreathingGuide(snapshot) {
     syncBreathingOrb(snapshot, false, 0)
     breathingOrb.classList.remove('is-inhaling', 'is-exhaling', 'is-paused')
     breathingInstruction.textContent =
-      snapshot.status === 'completed' ? 'SESSION COMPLETE' :
-      snapshot.status === 'stopped' ? 'TAKE YOUR TIME' : 'READY TO BREATHE'
-    breathingCountdown.textContent = '5 SECONDS IN · 5 SECONDS OUT'
+      snapshot.status === 'completed' ? t('SESSION COMPLETE') :
+      snapshot.status === 'stopped' ? t('TAKE YOUR TIME') : t('READY TO BREATHE')
+    breathingCountdown.textContent = t('5 SECONDS IN · 5 SECONDS OUT')
     return
   }
 
@@ -1355,11 +1359,11 @@ function renderBreathingGuide(snapshot) {
   breathingOrb.classList.toggle('is-exhaling', !inhaling)
   breathingOrb.classList.toggle('is-paused', snapshot.status === 'paused')
   breathingInstruction.textContent =
-    snapshot.status === 'paused' ? 'PAUSED' : inhaling ? 'INHALE' : 'EXHALE'
+    snapshot.status === 'paused' ? t('PAUSED') : inhaling ? t('INHALE') : t('EXHALE')
   breathingCountdown.textContent =
     snapshot.status === 'paused'
-      ? 'RESUME WHEN READY'
-      : `${secondsRemaining} SECONDS`
+      ? t('RESUME WHEN READY')
+      : t('{seconds} SECONDS').replace('{seconds}', String(secondsRemaining))
 }
 
 /** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot */
@@ -1485,6 +1489,20 @@ driftStopButton.addEventListener('click', () => {
   driftSession.stop()
 })
 
+
+/* Settings: language changes apply immediately and are remembered locally. */
+const settingsToggle = /** @type {HTMLButtonElement} */ (getRequiredElement('#settingsToggle'))
+const settingsPanel = /** @type {HTMLElement} */ (getRequiredElement('#settingsPanel'))
+const languageSelect = /** @type {HTMLSelectElement} */ (getRequiredElement('#languageSelect'))
+languageSelect.value = i18n.getLanguage()
+settingsToggle.addEventListener('click', () => {
+  const expanded = settingsToggle.getAttribute('aria-expanded') === 'true'
+  settingsToggle.setAttribute('aria-expanded', String(!expanded))
+  settingsPanel.hidden = expanded
+})
+languageSelect.addEventListener('change', () => {
+  i18n.setLanguage(languageSelect.value)
+})
 
 /* Independently collapsible sidebar sections. */
 document.querySelectorAll('.collapsible-section .section-toggle').forEach((toggle) => {
