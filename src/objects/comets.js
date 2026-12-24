@@ -161,7 +161,11 @@ export function createComets(THREE, solarSystem, textTexture) {
 
     solarSystem.add(group)
     const meanAnomaly = data.phase
-    const eccentricAnomaly = meanAnomaly
+    let eccentricAnomaly = meanAnomaly
+    for (let iteration = 0; iteration < 6; iteration++) {
+      eccentricAnomaly -= (eccentricAnomaly - e * Math.sin(eccentricAnomaly) - meanAnomaly) /
+        (1 - e * Math.cos(eccentricAnomaly))
+    }
     const localPosition = new THREE.Vector3(
       a * (Math.cos(eccentricAnomaly) - e),
       0,
@@ -200,8 +204,8 @@ export function createComets(THREE, solarSystem, textTexture) {
       const comaSize = item.data.focusSize * (3.2 + activity * 5.2)
       item.coma.scale.set(comaSize, comaSize, 1)
 
-      const ionLength = .45 + activity * 3.2
-      const dustLength = .35 + activity * 2.3
+      const ionLength = (.45 + activity * 3.2) * pulse
+      const dustLength = (.35 + activity * 2.3) * pulse
       item.ionTail.scale.set(1, ionLength, 1)
       item.dustTail.scale.set(1, dustLength, 1)
       item.ionTail.position.copy(sunDirection.clone().multiplyScalar(ionLength * .5 + item.data.focusSize))
