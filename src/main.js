@@ -12,6 +12,7 @@ import { createAmbientSound } from './drift/ambient-sound.js'
 import { createDriftTravel } from './drift/travel.js'
 import { createBlackHole } from './objects/black-hole.js'
 import { createComets } from './objects/comets.js'
+import { createStarClusters } from './objects/star-clusters.js'
 
 /**
  * Get a required DOM element.
@@ -916,6 +917,9 @@ function loadProceduralStarLayer() {
 
 loadProceduralStarLayer();
 
+// Notable globular and open clusters are a distinct, individually searchable layer.
+const starClusters = createStarClusters(THREE, galaxy, textTexture)
+
 /**
  * @param {THREE.Vector3} position
  * @param {THREE.Vector3} target
@@ -1573,6 +1577,20 @@ async function locateSearch() {
   if (!raw) return
 
   const key = raw.toLowerCase()
+
+  const clusterMatch = starClusters.find(cluster =>
+    cluster.name.toLowerCase() === key ||
+    cluster.aliases.some(alias => alias.toLowerCase() === key)
+  )
+
+  if (clusterMatch) {
+    if (viewMode === 'solar') exitSolarSystem(false)
+    markSearchPoint(clusterMatch.position, clusterMatch.name, 0xffd69a)
+    showSearchMessage('Located ' + clusterMatch.name + ' · Star cluster')
+    showObjectInfo(clusterMatch.name, clusterMatch.description)
+    return
+  }
+
 
   const deepSpaceMatch = deepSpaceObjects.find(item =>
     item.name.toLowerCase() === key || item.aliases.some(alias => alias.toLowerCase() === key)
