@@ -7,6 +7,7 @@ import { galactocentricFromGaiaDistance } from '../data/gaia.js'
  * heliocentric distances. Cluster members are deterministic visual samples,
  * not individually catalogued stars or a dynamical simulation.
  */
+/** @type {Array<{name: string, aliases: string[], type: 'globular' | 'open', ra: number, dec: number, distance: number, count: number, radius: number, colour: number, description: string}>} */
 const CLUSTERS = [
   { name: 'Omega Centauri', aliases: ['omega cen', 'ngc 5139'], type: 'globular', ra: 201.697, dec: -47.476, distance: 5.2, count: 1900, radius: 0.030, colour: 0xffd9a1, description: 'Omega Centauri (NGC 5139) is the most massive known globular cluster associated with the Milky Way. Its dense, ancient stellar population is represented here by a deterministic illustrative star sample.' },
   { name: '47 Tucanae', aliases: ['47 tuc', 'ngc 104'], type: 'globular', ra: 6.023, dec: -72.081, distance: 4.5, count: 1650, radius: 0.024, colour: 0xffd5a0, description: '47 Tucanae (NGC 104) is a massive, bright globular cluster in Tucana, notable for its compact and richly populated core. The rendered members are illustrative samples.' },
