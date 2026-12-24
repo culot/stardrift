@@ -70,6 +70,9 @@ let starPositions = null
 /** @type {Float32Array | null} */
 let starMeta = null
 
+/** @type {Uint32Array | null} */
+let starRenderIndices = null
+
 
 /**
  * @param {Float32Array} positions
@@ -769,18 +772,44 @@ async function loadGaia() {
     starPositions = catalogue.positions
     starMeta = catalogue.metadata
 
-    starPoints = makePointCloud(
-      catalogue.positions,
-      catalogue.colors,
-      .045,
-      0.28
-    )
+    // Deterministically thin the rendered cloud while retaining the complete
+    // Gaia catalogue for source metadata and accurate object inspection.
+    const selected = []
+    const totalStars = catalogue.count
+    for (let index = 0; index < totalStars; index++) {
+      const x = catalogue.positions[index * 3] ?? 0
+      const y = catalogue.positions[index * 3 + 1] ?? 0
+      const z = catalogue.positions[index * 3 + 2] ?? 0
+      const radius = Math.hypot(x, y, z)
+      const radial = Math.min(1, radius / 12)
+      const outerWeight = radial * radial * (3 - 2 * radial)
+      const keepProbability = 0.18 + outerWeight * 0.52
 
-    starPoints.name = 'Gaia DR3'
-    // The catalogue's vertical spread dominates the schematic galaxy view.
-    // Flatten only its rendered group; stored galactocentric coordinates and
-    // selected-star information remain unchanged.
-    starGroup.scale.y = 0.62
+      // Integer hash: stable across reloads and independent of runtime RNG.
+      let hash = (index + 1) >>> 0
+      hash = Math.imul(hash ^ (hash >>> 16), 0x7feb352d)
+      hash = Math.imul(hash ^ (hash >>> 15), 0x846ca68b)
+      hash = (hash ^ (hash >>> 16)) >>> 0
+      if (hash / 4294967296 < keepProbability) selected.push(index)
+    }
+
+    starRenderIndices = Uint32Array.from(selected)
+    const renderPositions = new Float32Array(selected.length * 3)
+    const renderColors = new Float32Array(selected.length * 3)
+    for (let renderIndex = 0; renderIndex < selected.length; renderIndex++) {
+      const sourceIndex = selected[renderIndex] ?? 0
+      for (let axis = 0; axis < 3; axis++) {
+        renderPositions[renderIndex * 3 + axis] =
+          catalogue.positions[sourceIndex * 3 + axis] ?? 0
+        renderColors[renderIndex * 3 + axis] =
+          catalogue.colors[sourceIndex * 3 + axis] ?? 1
+      }
+    }
+
+    starPoints = makePointCloud(renderPositions, renderColors, .045, 0.42)
+    starPoints.name = 'Gaia DR3 · sampled rendering'
+    // Compress only the displayed layer; catalogue coordinates stay intact.
+    starGroup.scale.y = 0.52
     starGroup.add(starPoints)
 
     status.textContent =
@@ -1677,12 +1706,13 @@ renderer.domElement.addEventListener('click',ev=>{
   if (i === undefined) return
 
   if (hit.object === starPoints && starPositions && starMeta) {
-    const meta = i * 2
+    const sourceIndex = starRenderIndices?.[i] ?? i
+    const meta = sourceIndex * 2
 
     const p = new THREE.Vector3(
-      starPositions[i * 3],
-      starPositions[i * 3 + 1],
-      starPositions[i * 3 + 2]
+      starPositions[sourceIndex * 3],
+      starPositions[sourceIndex * 3 + 1],
+      starPositions[sourceIndex * 3 + 2]
     )
 
     showObjectInfo(
