@@ -12,19 +12,8 @@
   <header class="sidebar-head">
     <div class="sidebar-brand">
       <div><h1>STARDRIFT</h1><div class="sub" data-i18n="MILKY WAY EXPLORER">MILKY WAY EXPLORER</div></div>
-      <button id="settingsToggle" class="settings-toggle" type="button" aria-label="Settings" data-i18n-aria="SETTINGS" aria-expanded="false" aria-controls="settingsPanel" title="Settings">⚙</button>
     </div>
   </header>
-
-  <section id="settingsPanel" class="settings-panel" hidden>
-    <div class="settings-title" data-i18n="SETTINGS">SETTINGS</div>
-    <label for="languageSelect" data-i18n="LANGUAGE">LANGUAGE</label>
-    <select id="languageSelect" aria-label="Language" data-i18n-aria="LANGUAGE">
-      <option value="en">🇬🇧 English</option>
-      <option value="fr">🇫🇷 Français</option>
-      <option value="de">🇩🇪 Deutsch</option>
-    </select>
-  </section>
 
   <section id="showerThoughts" aria-label="Shower thoughts" data-i18n-aria="SHOWER THOUGHTS">
     <div class="thought-heading"><span aria-hidden="true">✧</span> <span data-i18n="A MOMENT TO WONDER">A MOMENT TO WONDER</span></div>
@@ -189,6 +178,19 @@
 
     <div id="status">INITIALIZING 3D ENGINE…</div>
   </section>
+
+  <div class="sidebar-settings-footer">
+    <section id="settingsPanel" class="settings-panel" hidden>
+      <div class="settings-title" data-i18n="SETTINGS">SETTINGS</div>
+      <label for="languageSelect" data-i18n="LANGUAGE">LANGUAGE</label>
+      <select id="languageSelect" aria-label="Language" data-i18n-aria="LANGUAGE">
+        <option value="en">🇬🇧 English</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="de">🇩🇪 Deutsch</option>
+      </select>
+    </section>
+    <button id="settingsToggle" class="settings-toggle" type="button" aria-label="Settings" data-i18n-aria="SETTINGS" aria-expanded="false" aria-controls="settingsPanel" title="Settings">⚙ <span data-i18n="SETTINGS">SETTINGS</span></button>
+  </div>
 </aside>
 
 <button id="sidebarToggle" type="button" aria-label="Collapse sidebar" aria-controls="sidebar" aria-expanded="true">‹</button>
