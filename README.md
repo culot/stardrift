@@ -93,6 +93,8 @@ The Solar System view includes the eight planets, Pluto and Charon, an illustrat
 
 The spacecraft radial distances are rounded reference snapshots for 21 December 2026 (Voyager 1: about 172.7 AU; Voyager 2: about 144.8 AU; New Horizons: about 66.35 AU). Their displayed 3D directions are schematic placements, not precision ephemerides. Pluto and Charon positions are likewise illustrative; Charon's separation is exaggerated. The Kuiper Belt is a procedural visual population, not a measured object catalogue. These layers are offline and deterministic.
 
+The Solar System also includes five famous comets: 1P/Halley, 2P/Encke, 67P/Churyumov–Gerasimenko, C/1995 O1 (Hale–Bopp) and C/2020 F3 (NEOWISE). Their orbital eccentricities and perihelion distances are representative reference values, but displayed phases are fixed illustrative placements rather than current ephemerides. To keep the long-period comets within the scene, their aphelia are compressed to about 55 AU and very small perihelia are expanded beyond the visually enlarged Sun. Comet nuclei are exaggerated; comae and anti-solar dust/ion tails are illustrative animated effects, not physical simulations.
+
 Sources for spacecraft context:
 - NASA/JPL Horizons: <https://ssd.jpl.nasa.gov/horizons/>
 - NASA Voyager mission position overview: <https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/>
