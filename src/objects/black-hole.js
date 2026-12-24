@@ -15,7 +15,7 @@ export function createBlackHole() {
   // The event horizon is represented by a perfectly dark sphere.
   const shadow = new THREE.Mesh(
     new THREE.SphereGeometry(0.15, 48, 32),
-    new THREE.MeshBasicMaterial({ color: 0x000000, depthTest: false })
+    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, depthTest: false, depthWrite: false })
   )
   shadow.name = 'Black-hole shadow'
   shadow.renderOrder = 1000
