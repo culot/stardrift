@@ -854,8 +854,63 @@ function loadProceduralStarLayer() {
   points.name = 'Procedural spiral-arm stars'
   proceduralStarGroup.add(points)
 
+  // A separate, very restrained dust layer adds subtle extinction along
+  // the inner edges of the spiral arms without obscuring the star field.
+  const dustGeometry = new THREE.BufferGeometry()
+  dustGeometry.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(catalogue.dustPositions, 3)
+  )
+  dustGeometry.setAttribute(
+    'color',
+    new THREE.Float32BufferAttribute(catalogue.dustColors, 3)
+  )
+
+  const dustMaterial = new THREE.ShaderMaterial({
+    uniforms: {
+      uPixelRatio: { value: Math.min(devicePixelRatio, 2) },
+      uViewportHeight: { value: innerHeight },
+      uPointSize: { value: 0.34 }
+    },
+    vertexShader: `attribute vec3 color;
+      varying vec3 vColor;
+      uniform float uPixelRatio;
+      uniform float uViewportHeight;
+      uniform float uPointSize;
+      void main() {
+        vColor = color;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        float focal = uViewportHeight / (2.0 * tan(radians(48.0) * 0.5));
+        gl_PointSize = clamp(
+          uPointSize * focal / max(0.1, -mv.z) * uPixelRatio,
+          2.0,
+          20.0
+        );
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `varying vec3 vColor;
+      void main() {
+        vec2 p = gl_PointCoord - vec2(0.5);
+        float r = length(p) * 2.0;
+        if (r > 1.0) discard;
+        float edge = 1.0 - smoothstep(0.12, 1.0, r);
+        gl_FragColor = vec4(vColor, edge * 0.16);
+      }`,
+    transparent: true,
+    depthWrite: false,
+    depthTest: true,
+    vertexColors: true,
+    blending: THREE.NormalBlending
+  })
+
+  const dust = new THREE.Points(dustGeometry, dustMaterial)
+  dust.name = 'Subtle interstellar dust lanes'
+  dust.frustumCulled = false
+  dust.renderOrder = 2
+  proceduralStarGroup.add(dust)
+
   console.info(
-    `Procedural spiral-arm stars: ${catalogue.count.toLocaleString('en-US')} generated`
+    `Procedural spiral-arm stars: ${catalogue.count.toLocaleString('en-US')} generated; ${catalogue.dustPositions.length / 3} dust samples`
   )
 }
 
