@@ -1034,6 +1034,24 @@ function focusSolarTarget(name) {
  * @param {string} name
  */
 function focusSelectedObject(name) {
+  const cluster = starClusters.find((item) =>
+    item.name === name || item.aliases.some((alias) => alias.toLowerCase() === name.toLowerCase())
+  )
+  if (cluster) {
+    if (viewMode === 'solar') exitSolarSystem(false)
+    const point = cluster.position.clone()
+    const direction = camera.position.clone().sub(controls.target)
+    if (direction.lengthSq() < .001) direction.set(0, .45, 1)
+    direction.normalize()
+    const cameraDistance = cluster.name === 'Omega Centauri' || cluster.name === '47 Tucanae'
+      ? .72
+      : cluster.name === 'Hyades' ? .22 : .16
+    animateCamera(point.clone().add(direction.multiplyScalar(cameraDistance)), point, undefined, 65)
+    showObjectInfo(cluster.name, cluster.description)
+    status.textContent = 'GALAXY · STAR CLUSTER: ' + cluster.name.toUpperCase()
+    return
+  }
+
   if (name === 'Sagittarius A*') {
     if (viewMode === 'solar') exitSolarSystem(false)
     const point = new THREE.Vector3(0, 0, 0)
