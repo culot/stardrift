@@ -774,6 +774,10 @@ async function loadGaia() {
     )
 
     starPoints.name = 'Gaia DR3'
+    // The catalogue's vertical spread dominates the schematic galaxy view.
+    // Flatten only its rendered group; stored galactocentric coordinates and
+    // selected-star information remain unchanged.
+    starGroup.scale.y = 0.62
     starGroup.add(starPoints)
 
     status.textContent =
