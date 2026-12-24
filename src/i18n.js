@@ -1,5 +1,14 @@
+/** @type {Record<string, Record<string, string>>} */
 const translations = {
   en: {},
+  fr: {
+    "SESSION COMPLETE":"SESSION TERMINÉE","TAKE YOUR TIME":"PRENEZ VOTRE TEMPS","READY TO BREATHE":"PRÊT À RESPIRER",
+    "5 SECONDS IN · 5 SECONDS OUT":"5 SECONDES D'INSPIRATION · 5 SECONDES D'EXPIRATION",
+    "PAUSED":"EN PAUSE","INHALE":"INSPIREZ","EXHALE":"EXPIREZ","RESUME WHEN READY":"REPRENEZ QUAND VOUS VOULEZ",
+    "{seconds} SECONDS":"{seconds} SECONDES","READY WHEN YOU ARE":"PRÊT QUAND VOUS LE SEREZ",
+    "SESSION ACTIVE":"SESSION EN COURS","JOURNEY PAUSED":"VOYAGE EN PAUSE","JOURNEY ENDED":"VOYAGE TERMINÉ",
+    "JOURNEY COMPLETE":"VOYAGE ACHEVÉ","START ANOTHER JOURNEY":"COMMENCER UN AUTRE VOYAGE"
+  },
   fr: {
     "MILKY WAY EXPLORER":"EXPLORATEUR DE LA VOIE LACTÉE","SETTINGS":"PARAMÈTRES","LANGUAGE":"LANGUE",
     "A MOMENT TO WONDER":"UN INSTANT POUR S'ÉMERVEILLER","SEARCH":"RECHERCHE","GO":"OK",
@@ -19,6 +28,13 @@ const translations = {
     "Gaia DR3 source_id… or object name":"source_id Gaia DR3… ou nom d'objet"
   },
   de: {
+    "SESSION COMPLETE":"SITZUNG ABGESCHLOSSEN","TAKE YOUR TIME":"LASS DIR ZEIT","READY TO BREATHE":"BEREIT ZUM ATMEN",
+    "5 SECONDS IN · 5 SECONDS OUT":"5 SEKUNDEN EINATMEN · 5 SEKUNDEN AUSATMEN",
+    "PAUSED":"PAUSIERT","INHALE":"EINATMEN","EXHALE":"AUSATMEN","RESUME WHEN READY":"WEITER, WENN DU BEREIT BIST",
+    "{seconds} SECONDS":"{seconds} SEKUNDEN","READY WHEN YOU ARE":"BEREIT, WENN DU ES BIST",
+    "SESSION ACTIVE":"SITZUNG LÄUFT","JOURNEY PAUSED":"REISE PAUSIERT","JOURNEY ENDED":"REISE BEENDET",
+    "JOURNEY COMPLETE":"REISE ABGESCHLOSSEN","START ANOTHER JOURNEY":"NEUE REISE BEGINNEN"
+  },
     "MILKY WAY EXPLORER":"MILCHSTRASSEN-EXPLORER","SETTINGS":"EINSTELLUNGEN","LANGUAGE":"SPRACHE",
     "A MOMENT TO WONDER":"EIN MOMENT ZUM STAUNEN","SEARCH":"SUCHE","GO":"LOS",
     "VIEW & LAYERS":"ANSICHT & EBENEN","GALAXY":"GALAXIE","SOLAR SYSTEM":"SONNENSYSTEM",
@@ -40,6 +56,7 @@ const translations = {
 
 /** Create a small, offline-first translation controller for the interface. */
 export function createI18n() {
+  /** @type {'en' | 'fr' | 'de'} */
   let language = "en";
   try {
     const saved = localStorage.getItem("stardrift.language");
@@ -51,6 +68,7 @@ export function createI18n() {
     language = "en";
   }
 
+  /** @param {string} value */
   function t(value) {
     return translations[language][value] || value;
   }
@@ -71,6 +89,7 @@ export function createI18n() {
     });
   }
 
+  /** @param {string} nextLanguage */
   function setLanguage(nextLanguage) {
     if (nextLanguage !== "en" && nextLanguage !== "fr" && nextLanguage !== "de") return;
     language = nextLanguage;
