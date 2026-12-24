@@ -9,7 +9,7 @@
  *
  * @param {number} count
  * @param {number} seed
- * @returns {{ positions: Float32Array, colors: Float32Array, count: number }}
+ * @returns {{ positions: Float32Array, colors: Float32Array, dustPositions: Float32Array, dustColors: Float32Array, count: number }}
  */
 export function generateProceduralStars(count = 36000, seed = 0x5a17d) {
   let state = seed >>> 0
@@ -95,6 +95,9 @@ export function generateProceduralStars(count = 36000, seed = 0x5a17d) {
 
   const positions = new Float32Array(count * 3)
   const colors = new Float32Array(count * 3)
+  const dustCount = Math.floor(count * 0.22)
+  const dustPositions = new Float32Array(dustCount * 3)
+  const dustColors = new Float32Array(dustCount * 3)
 
   for (let i = 0; i < count; i++) {
     /** @type {keyof typeof palettes} */
@@ -108,8 +111,16 @@ export function generateProceduralStars(count = 36000, seed = 0x5a17d) {
       const radius = diskRadius(2.75, innerDiskRadius, outerRadius)
       const armStart = arms[Math.floor(random() * arms.length)] ?? 0
       const centreAngle = armStart + Math.log(radius / 2.5) / pitch
-      const scatteredRadius = radius + gaussian() * (0.10 + radius * 0.012)
-      const angle = centreAngle + gaussian() * (0.075 + radius * 0.0045)
+      // Star-forming regions create irregular knots along otherwise diffuse arms.
+      // Their phase varies by arm and radius, avoiding evenly spaced repetitions.
+      const densityWave = 0.5 + 0.5 * Math.sin(
+        Math.log(radius / 2.5) * 5.1 + armStart * 1.73
+      )
+      const inKnot = random() < 0.16 + densityWave * 0.30
+      const radialSpread = inKnot ? 0.045 + radius * 0.004 : 0.095 + radius * 0.010
+      const angularSpread = inKnot ? 0.032 + radius * 0.002 : 0.070 + radius * 0.004
+      const scatteredRadius = radius + gaussian() * radialSpread
+      const angle = centreAngle + gaussian() * angularSpread
       x = scatteredRadius * Math.cos(angle)
       z = scatteredRadius * Math.sin(angle)
       y = gaussian() * (0.045 + radius * 0.0035)
@@ -164,5 +175,25 @@ export function generateProceduralStars(count = 36000, seed = 0x5a17d) {
     colors[offset + 2] = color[2]
   }
 
-  return { positions, colors, count }
+  // Narrow, slightly inner-offset dust lanes trace the leading edges of the arms.
+  // They are rendered separately with a restrained translucent material.
+  for (let i = 0; i < dustCount; i++) {
+    const radius = diskRadius(2.8, innerDiskRadius, outerRadius)
+    const armStart = arms[Math.floor(random() * arms.length)] ?? 0
+    const centreAngle = armStart + Math.log(radius / 2.5) / pitch
+    const laneRadius = radius - (0.10 + random() * 0.16)
+    const angle = centreAngle + gaussian() * (0.025 + radius * 0.0025)
+    const offset = i * 3
+
+    dustPositions[offset] = laneRadius * Math.cos(angle)
+    dustPositions[offset + 1] = gaussian() * (0.025 + radius * 0.002)
+    dustPositions[offset + 2] = laneRadius * Math.sin(angle)
+
+    const tint = random()
+    dustColors[offset] = 0.010 + tint * 0.006
+    dustColors[offset + 1] = 0.007 + tint * 0.004
+    dustColors[offset + 2] = 0.009 + tint * 0.006
+  }
+
+  return { positions, colors, dustPositions, dustColors, count }
 }
