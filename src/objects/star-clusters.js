@@ -95,7 +95,7 @@ export function createStarClusters(THREE, parent, textTexture) {
         void main() {
           vColor = color;
           vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          gl_PointSize = clamp((${cluster.type === 'globular' ? '3.8' : '3.4'}) * uPixelRatio, 2.0, 8.0);
+          gl_PointSize = clamp((${cluster.type === 'globular' ? '12.0' : '9.0'}) * uPixelRatio / max(-mv.z, 0.12), 2.0, 22.0);
           gl_Position = projectionMatrix * mv;
         }`,
       fragmentShader: `varying vec3 vColor;
