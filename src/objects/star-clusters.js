@@ -63,7 +63,10 @@ export function createStarClusters(THREE, parent, textTexture) {
       const x = gaussian(random) * spread * (cluster.type === 'globular' ? 0.48 : 0.72)
       const y = gaussian(random) * spread * (cluster.type === 'globular' ? 0.48 : 0.58)
       const z = gaussian(random) * spread * (cluster.type === 'globular' ? 0.48 : 0.72)
-      positions[i * 3] = centre.x + x
+      const pairOffset = cluster.name === 'Double Cluster'
+        ? (i < cluster.count / 2 ? -1 : 1) * cluster.radius * 0.62
+        : 0
+      positions[i * 3] = centre.x + x + pairOffset
       positions[i * 3 + 1] = centre.y + y
       positions[i * 3 + 2] = centre.z + z
 
