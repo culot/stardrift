@@ -143,7 +143,7 @@ function addMarker(x,y,z,color,size,label){
  const mesh=new THREE.Mesh(new THREE.SphereGeometry(size,16,12),new THREE.MeshBasicMaterial({color}));
  mesh.position.set(x,y,z);markerGroup.add(mesh);
  const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:textTexture(label),transparent:true,depthWrite:false}));
- sprite.position.set(x,y+size*2.8,z);sprite.scale.set(Math.max(1.1,label.length*.12),.28,1);markerGroup.add(sprite);
+ sprite.position.set(x,y+size*2.8,z);sprite.scale.set(Math.max(.75,label.length*.09),.22,1);markerGroup.add(sprite);
 }
 
 /**
@@ -756,7 +756,7 @@ function addDeepSpaceObjects() {
 addDeepSpaceObjects();
 const blackHole = createBlackHole();
 markerGroup.add(blackHole.group);
-addMarker(-8.122,.0208,0,0xffdf91,.09,'Sun');
+addMarker(-8.122,.0208,0,0xffdf91,.04,'Sun');
 
 const status = /** @type {HTMLElement} */ (
   getRequiredElement('#status')
