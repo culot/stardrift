@@ -40,7 +40,7 @@ Explore the Milky Way and beyond.
       - Initial implementation: continuous Catmull-Rom camera paths with gentle multi-axis orbital movement; local testing and pacing refinement pending.
     - [ ] Add famous comets to the Solar System, including 1P/Halley, with illustrative orbital paths, nuclei and evolving coma/tails.
     - [ ] Add internationalization (i18n), initially supporting French and German, with room for additional languages.
-    - [ ] Improve the density and spatial distribution of procedural stars so they complement the Gaia DR3 star population more naturally.
+    - [X] Improve the density and spatial distribution of procedural stars so they complement the Gaia DR3 star population more naturally. (24 Dec 2026)
     - [X] Replace the plain blue Sagittarius A* sphere with a black-hole rendering inspired by NASA's visualization, featuring a dark shadow and a luminous, turbulent accretion disk. Keep the rendering focused on the shadow and disk; omit the optional photon ring for a cleaner, more natural appearance. (23 Dec 2026)
 
 </details>
