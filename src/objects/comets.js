@@ -3,8 +3,9 @@
  *
  * Orbital eccentricities and perihelion distances are representative published
  * values. To keep long-period comets visible beside the planets, each orbit is
- * uniformly compressed to a maximum displayed radius of about 55 AU. The
- * displayed phase is illustrative, not an ephemeris for the current date.
+ * compressed to a maximum displayed radius of about 55 AU, with perihelia
+ * kept outside the oversized Sun for legibility. Displayed phases are
+ * illustrative, not ephemerides for the current date.
  */
 
 /** @type {{name:string, aliases:string[], description:string, a:number, e:number, inclination:number, node:number, phase:number, color:number, scale:number, focusSize:number}[]} */
@@ -68,8 +69,10 @@ export function createComets(THREE, solarSystem, textTexture) {
     const group = new THREE.Group()
     group.name = data.name
 
-    const a = data.a * data.scale
-    const e = data.e
+    const displayedAphelion = Math.min(data.a * (1 + data.e) * data.scale, 55)
+    const displayedPerihelion = Math.max(data.a * (1 - data.e) * data.scale, .55)
+    const a = (displayedAphelion + displayedPerihelion) / 2
+    const e = (displayedAphelion - displayedPerihelion) / (displayedAphelion + displayedPerihelion)
     const b = a * Math.sqrt(1 - e * e)
     const rotation = new THREE.Euler(
       THREE.MathUtils.degToRad(data.inclination),
@@ -90,6 +93,9 @@ export function createComets(THREE, solarSystem, textTexture) {
     )
     orbit.name = data.name + ' orbit'
     solarSystem.add(orbit)
+
+    group.userData.name = data.name
+    group.userData.description = data.description
 
     const nucleus = new THREE.Mesh(
       new THREE.IcosahedronGeometry(data.focusSize, 1),
