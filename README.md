@@ -30,8 +30,8 @@ Explore the Milky Way and beyond.
     - [X] Broaden and soften the procedural spiral arms so they blend naturally with the Gaia star distribution rather than appearing as thin lines.
     - [X] Add a sparse inter-arm stellar population, preserving the contrast between denser spiral arms and the less-populated regions between them.
     - [X] Adjust the Gaia-star legend colour to make it visibly distinct from the procedural stars and closer to the reddish appearance of the Gaia population in the galaxy view.
-  - [ ] Refine the galactic spiral arms with more natural density variations, softer transitions and subtle interstellar dust structures.
-  - [ ] Add notable globular and open star clusters, with distinctive visual appearances.
+  - [X] Refine the galactic spiral arms with more natural density variations, softer transitions and subtle interstellar dust structures. (24 Dec 2026)
+  - [X] Add notable globular and open star clusters, with distinctive visual appearances. (24 Dec 2026)
   - [ ] Add famous emission and reflection nebulae, plus interstellar cloud structures to increase galactic depth and colour.
   - [ ] potentially integrate Python-based scientific calculations if we eventually need them.
   - [ ] Add **Drift Mode**, a coordinated experience for quiet space journeys, guided breathing and procedural ambient sound.
@@ -89,6 +89,10 @@ The four spiral-arm curves are schematic logarithmic guides, not measured physic
 The prototype bundles the Reid et al. (2019) maser anchors locally in `public/data/masers/masers.json`,
 so they are available without an internet connection. The current maser layer is still a simple point overlay,
 not a full arm-classified scientific visualization.
+
+### Star clusters
+
+The galaxy view includes deterministic illustrative member-star samples for Omega Centauri and 47 Tucanae, plus the Pleiades, Hyades, Beehive Cluster, Double Cluster, Wild Duck Cluster and Jewel Box Cluster. Globular clusters use compact, centrally concentrated distributions; open clusters use looser stellar associations. Their reference centres are positioned from published-style equatorial coordinates and heliocentric distances, transformed into the scene's galactocentric coordinate system. Individual rendered members are procedural visual samples, not Gaia source records or a dynamical model. Cluster names and common catalogue designations can be entered in Search.
 
 ### Solar System and deep-space references
 
