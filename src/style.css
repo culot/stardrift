@@ -814,3 +814,14 @@ button.active {
   padding-top: 14px;
   padding-bottom: 14px;
 }
+
+
+/* Sidebar settings and language selector */
+.sidebar-brand { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.settings-toggle { flex:0 0 30px; width:30px; height:30px; padding:0; margin-top:1px; display:grid; place-items:center; clip-path:none; font-size:17px; letter-spacing:0; color:#8edcf5; }
+.settings-panel { margin:0 3px 12px; padding:12px; border:1px solid rgba(65,167,220,.28); background:rgba(5,23,43,.62); }
+.settings-panel[hidden] { display:none; }
+.settings-title { margin-bottom:10px; color:#9edfff; font-size:10px; font-weight:700; letter-spacing:.14em; }
+.settings-panel label { display:block; margin-bottom:6px; color:var(--muted); font-size:9px; letter-spacing:.12em; }
+.settings-panel select { width:100%; padding:8px 9px; color:#e5f6ff; background:rgba(5,23,43,.9); border:1px solid rgba(67,145,190,.55); border-radius:0; font:11px ui-sans-serif,system-ui,sans-serif; }
+.settings-panel select:focus-visible { outline:1px solid var(--cyan); outline-offset:2px; }
