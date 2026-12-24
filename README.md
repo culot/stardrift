@@ -4,7 +4,7 @@ Explore the Milky Way and beyond.
 
 ## Roadmap
 
-<details open>
+<details>
 <summary>Project roadmap</summary>
 
 - [X] Migrate the initial javascript prototype to Electron + Vite + Three.js. (18 dec 2026)
@@ -30,6 +30,9 @@ Explore the Milky Way and beyond.
     - [X] Broaden and soften the procedural spiral arms so they blend naturally with the Gaia star distribution rather than appearing as thin lines.
     - [X] Add a sparse inter-arm stellar population, preserving the contrast between denser spiral arms and the less-populated regions between them.
     - [X] Adjust the Gaia-star legend colour to make it visibly distinct from the procedural stars and closer to the reddish appearance of the Gaia population in the galaxy view.
+  - [ ] Refine the galactic spiral arms with more natural density variations, softer transitions and subtle interstellar dust structures.
+  - [ ] Add notable globular and open star clusters, with distinctive visual appearances.
+  - [ ] Add famous emission and reflection nebulae, plus interstellar cloud structures to increase galactic depth and colour.
   - [ ] potentially integrate Python-based scientific calculations if we eventually need them.
   - [ ] Add **Drift Mode**, a coordinated experience for quiet space journeys, guided breathing and procedural ambient sound.
     - [X] Introduce a reusable session controller with start, pause, resume, stop and duration tracking. (23 Dec 2026)
