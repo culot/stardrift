@@ -92,7 +92,7 @@ not a full arm-classified scientific visualization.
 
 ### Star clusters
 
-The galaxy view includes deterministic illustrative member-star samples for Omega Centauri and 47 Tucanae, plus the Pleiades, Hyades, Beehive Cluster, Double Cluster, Wild Duck Cluster and Jewel Box Cluster. Globular clusters use compact, centrally concentrated distributions; open clusters use looser stellar associations. Their reference centres are positioned from published-style equatorial coordinates and heliocentric distances, transformed into the scene's galactocentric coordinate system. Individual rendered members are procedural visual samples, not Gaia source records or a dynamical model. Cluster names and common catalogue designations can be entered in Search.
+The galaxy view includes deterministic illustrative member-star samples for Omega Centauri and 47 Tucanae, plus the Pleiades, Hyades, Beehive Cluster, Double Cluster, Wild Duck Cluster and Jewel Box Cluster. Globular clusters use compact, centrally concentrated distributions; open clusters use looser stellar associations. Their reference centres are positioned from published-style equatorial coordinates and heliocentric distances, transformed into the scene's galactocentric coordinate system. Individual rendered members are procedural visual samples, not Gaia source records or a dynamical model. Their internal distributions are visually magnified so the clusters remain discernible in the galaxy-wide view; their reference centre positions are not shifted. Cluster names and common catalogue designations can be entered in Search.
 
 ### Solar System and deep-space references
 
