@@ -62,7 +62,7 @@ export function createStarClusters(THREE, parent, textTexture) {
       // The galactic overview spans thousands of light-years. Magnify only
       // each cluster's internal member distribution so its structure remains
       // legible at that scale; catalogue centre positions remain untouched.
-      const visualScale = cluster.type === 'globular' ? 3 : 3
+      const visualScale = 3
       const spread = cluster.radius * radial * visualScale
       const x = gaussian(random) * spread * (cluster.type === 'globular' ? 0.48 : 0.72)
       const y = gaussian(random) * spread * (cluster.type === 'globular' ? 0.48 : 0.58)
