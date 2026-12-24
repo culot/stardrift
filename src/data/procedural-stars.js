@@ -55,11 +55,6 @@ export function generateProceduralStars(count = 36000, seed = 0x5a17d) {
     return -scale * Math.sign(value) * Math.log(1 - 2 * Math.abs(value))
   }
 
-  /** Return the signed shortest angular difference in [-PI, PI]. */
-  function angleDifference(a, b) {
-    return Math.atan2(Math.sin(a - b), Math.cos(a - b))
-  }
-
   const arms = [0.25, 2.05, 3.8, 5.45]
   const pitch = Math.tan(12.5 * Math.PI / 180)
   const innerDiskRadius = 1.7
