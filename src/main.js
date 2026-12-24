@@ -1709,7 +1709,8 @@ renderer.domElement.addEventListener('click',ev=>{
     if (!object) return
     const name=object.userData.name;
 
-    const distance=object.position.length();
+    const worldPosition = object.getWorldPosition(new THREE.Vector3())
+    const distance = worldPosition.length();
     const details = object.userData.description ||
       `Solar System object<br>Distance from Sun: ${distance.toFixed(3)} AU`
 
