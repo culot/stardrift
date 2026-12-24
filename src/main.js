@@ -79,13 +79,15 @@ let starRenderIndices = null
  * @param {Float32Array | null} colors
  * @param {number} [sizes]
  * @param {number} [brightness]
+ * @param {THREE.Blending} [blending]
+ * @param {number} [haloStrength]
  */
-function makePointCloud(positions,colors,sizes=1.0,brightness=1.0){
+function makePointCloud(positions,colors,sizes=1.0,brightness=1.0,blending=THREE.AdditiveBlending,haloStrength=.18){
  const geo=new THREE.BufferGeometry();
  geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
  if(colors)geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
  const mat=new THREE.ShaderMaterial({
-  uniforms:{uPixelRatio:{value:Math.min(devicePixelRatio,2)},uViewportHeight:{value:innerHeight},uPointSize:{value:sizes*2.0},uBrightness:{value:brightness}},
+  uniforms:{uPixelRatio:{value:Math.min(devicePixelRatio,2)},uViewportHeight:{value:innerHeight},uPointSize:{value:sizes*2.0},uBrightness:{value:brightness},uHaloStrength:{value:haloStrength}},
 
 vertexShader:`attribute vec3 color; varying vec3 vColor;
  uniform float uPixelRatio; uniform float uViewportHeight; uniform float uPointSize;
@@ -99,6 +101,7 @@ vertexShader:`attribute vec3 color; varying vec3 vColor;
 
 fragmentShader:`varying vec3 vColor;
  uniform float uBrightness;
+ uniform float uHaloStrength;
  void main(){
    vec2 q=gl_PointCoord-vec2(0.5);
    float r=length(q)*2.0;
@@ -107,13 +110,13 @@ fragmentShader:`varying vec3 vColor;
    // Bright stellar core with a soft outer falloff.
    float core=1.0-smoothstep(0.0,0.42,r);
    float halo=1.0-smoothstep(0.15,1.0,r);
-   float alpha=core*0.95+halo*0.18;
+   float alpha=core*0.95+halo*uHaloStrength;
 
    vec3 color=vColor*(0.75+core*0.65)*uBrightness;
    gl_FragColor=vec4(color,alpha*uBrightness);
  }`,
 
-  transparent:true,depthWrite:false,vertexColors:false,blending:THREE.AdditiveBlending
+  transparent:true,depthWrite:false,vertexColors:false,blending
  });
  const points=new THREE.Points(geo,mat);points.frustumCulled=false;return points;
 }
@@ -806,7 +809,17 @@ async function loadGaia() {
       }
     }
 
-    starPoints = makePointCloud(renderPositions, renderColors, .045, 0.42)
+    // Gaia points use restrained alpha blending rather than additive blending:
+    // overlapping catalogue stars must remain individually legible, not build
+    // into a saturated white bulge.
+    starPoints = makePointCloud(
+      renderPositions,
+      renderColors,
+      .022,
+      0.68,
+      THREE.NormalBlending,
+      0.025
+    )
     starPoints.name = 'Gaia DR3 · sampled rendering'
     // Compress only the displayed layer; catalogue coordinates stay intact.
     starGroup.scale.y = 0.52
