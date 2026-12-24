@@ -49,6 +49,7 @@ const COMET_DATA = [
  */
 export function createComets(THREE, solarSystem, textTexture) {
   const objects = []
+  /** @type {Array<{data: typeof COMET_DATA[number], group: import('three').Group, coma: import('three').Sprite, ionTail: import('three').Mesh, dustTail: import('three').Mesh, rotation: import('three').Euler, a: number, b: number, e: number, phase: number}>} */
   const animated = []
 
   const comaCanvas = document.createElement('canvas')
