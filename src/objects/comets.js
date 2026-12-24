@@ -24,20 +24,20 @@ const COMET_DATA = [
   },
   {
     name: '67P/Churyumov–Gerasimenko',
-    aliases: ['67P', 'Churyumov-Gerasimenko', 'Churyumov–Gerasimenko', 'Rosetta comet'],
+    aliases: ['67P', '67P/Churyumov-Gerasimenko', 'Churyumov-Gerasimenko', 'Churyumov–Gerasimenko', 'Rosetta comet'],
     description: '67P/Churyumov–Gerasimenko · Jupiter-family comet visited by ESA’s Rosetta spacecraft. Its orbital period is about 6.45 years. The displayed position and orbital phase are illustrative.',
     a: 3.46, e: .641, inclination: 7.0, node: 50.1, phase: 1.4, color: 0xb9e8d8, scale: 1, focusSize: .10
   },
   {
     name: 'C/1995 O1 (Hale–Bopp)',
-    aliases: ['Hale-Bopp', 'Hale–Bopp', 'Hale Bopp'],
-    description: 'Comet Hale–Bopp · spectacular long-period comet visible to the naked eye in 1997. Its orbit is extremely elongated; the displayed orbit is uniformly compressed to fit the Solar System view. Position and phase are illustrative.',
+    aliases: ['C/1995 O1', 'Hale-Bopp', 'Hale–Bopp', 'Hale Bopp'],
+    description: 'Comet Hale–Bopp · spectacular long-period comet visible to the naked eye in 1997. Its orbit is extremely elongated; the displayed aphelion is compressed and perihelion expanded to fit the Solar System view. Position and phase are illustrative.',
     a: 186, e: .995, inclination: 89.4, node: 282.5, phase: 2.8, color: 0xc7dfff, scale: .148, focusSize: .13
   },
   {
     name: 'C/2020 F3 (NEOWISE)',
     aliases: ['NEOWISE', 'Comet NEOWISE', 'C/2020 F3'],
-    description: 'Comet NEOWISE · bright naked-eye comet of 2020. Its long-period orbit is highly elongated and uniformly compressed in this view. Position and orbital phase are illustrative.',
+    description: 'Comet NEOWISE · bright naked-eye comet of 2020. Its long-period orbit is highly elongated; the displayed aphelion is compressed and perihelion expanded in this view. Position and phase are illustrative.',
     a: 255, e: .999, inclination: 128.9, node: 61.0, phase: 5.1, color: 0xa9d9ff, scale: .108, focusSize: .12
   }
 ]
