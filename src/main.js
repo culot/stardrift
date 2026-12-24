@@ -75,13 +75,14 @@ let starMeta = null
  * @param {Float32Array} positions
  * @param {Float32Array | null} colors
  * @param {number} [sizes]
+ * @param {number} [brightness]
  */
-function makePointCloud(positions,colors,sizes=1.0){
+function makePointCloud(positions,colors,sizes=1.0,brightness=1.0){
  const geo=new THREE.BufferGeometry();
  geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
  if(colors)geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
  const mat=new THREE.ShaderMaterial({
-  uniforms:{uPixelRatio:{value:Math.min(devicePixelRatio,2)},uViewportHeight:{value:innerHeight},uPointSize:{value:sizes*2.0}},
+  uniforms:{uPixelRatio:{value:Math.min(devicePixelRatio,2)},uViewportHeight:{value:innerHeight},uPointSize:{value:sizes*2.0},uBrightness:{value:brightness}},
 
 vertexShader:`attribute vec3 color; varying vec3 vColor;
  uniform float uPixelRatio; uniform float uViewportHeight; uniform float uPointSize;
@@ -94,6 +95,7 @@ vertexShader:`attribute vec3 color; varying vec3 vColor;
  }`,
 
 fragmentShader:`varying vec3 vColor;
+ uniform float uBrightness;
  void main(){
    vec2 q=gl_PointCoord-vec2(0.5);
    float r=length(q)*2.0;
@@ -104,8 +106,8 @@ fragmentShader:`varying vec3 vColor;
    float halo=1.0-smoothstep(0.15,1.0,r);
    float alpha=core*0.95+halo*0.18;
 
-   vec3 color=vColor*(0.75+core*0.65);
-   gl_FragColor=vec4(color,alpha);
+   vec3 color=vColor*(0.75+core*0.65)*uBrightness;
+   gl_FragColor=vec4(color,alpha*uBrightness);
  }`,
 
   transparent:true,depthWrite:false,vertexColors:false,blending:THREE.AdditiveBlending
@@ -770,7 +772,8 @@ async function loadGaia() {
     starPoints = makePointCloud(
       catalogue.positions,
       catalogue.colors,
-      .055
+      .045,
+      0.28
     )
 
     starPoints.name = 'Gaia DR3'
