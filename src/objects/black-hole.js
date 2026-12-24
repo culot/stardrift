@@ -15,9 +15,10 @@ export function createBlackHole() {
   // The event horizon is represented by a perfectly dark sphere.
   const shadow = new THREE.Mesh(
     new THREE.SphereGeometry(0.15, 48, 32),
-    new THREE.MeshBasicMaterial({ color: 0x000000 })
+    new THREE.MeshBasicMaterial({ color: 0x000000, depthTest: false })
   )
   shadow.name = 'Black-hole shadow'
+  shadow.renderOrder = 1000
   group.add(shadow)
 
   // The accretion disk lies in the galactic plane. Its shader combines
@@ -122,11 +123,13 @@ export function createBlackHole() {
     blending: THREE.AdditiveBlending,
     side: THREE.DoubleSide,
     depthWrite: false,
+    depthTest: false,
     toneMapped: false
   })
 
   const disk = new THREE.Mesh(diskGeometry, diskMaterial)
   disk.name = 'Turbulent accretion disk'
+  disk.renderOrder = 1000
   disk.rotation.x = Math.PI / 2
   group.add(disk)
 
@@ -146,9 +149,11 @@ export function createBlackHole() {
   const label = new THREE.Sprite(new THREE.SpriteMaterial({
     map: labelTexture,
     transparent: true,
-    depthWrite: false
+    depthWrite: false,
+    depthTest: false
   }))
   label.name = 'Sagittarius A* label'
+  label.renderOrder = 1001
   label.position.set(0, 1.12, 0)
   label.scale.set(1.15, 0.22, 1)
   group.add(label)
