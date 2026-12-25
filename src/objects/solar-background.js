@@ -21,9 +21,9 @@ export function createSolarBackground() {
   }
 
   const layers = [
-    { count: 420, radius: 282, size: [0.8, 1.25], brightness: [0.22, 0.42] },
-    { count: 300, radius: 294, size: [0.9, 1.55], brightness: [0.25, 0.48] },
-    { count: 180, radius: 306, size: [1.0, 1.9], brightness: [0.28, 0.56] }
+    { count: 420, radius: 860, size: [0.8, 1.25], brightness: [0.22, 0.42] },
+    { count: 300, radius: 930, size: [0.9, 1.55], brightness: [0.25, 0.48] },
+    { count: 180, radius: 1000, size: [1.0, 1.9], brightness: [0.28, 0.56] }
   ]
   const count = layers.reduce((sum, layer) => sum + layer.count, 0)
   const positions = new Float32Array(count * 3)
