@@ -226,6 +226,7 @@ const naturalSatellites = [
   { name:'Nereid', parent:'Neptune', orbitRadius:.82, size:.025, angle:3.7, distanceKm:5513400, description:'A small moon of Neptune with an unusually eccentric orbit. Mean orbital distance: about 5,513,400 km. Its size and orbital separation are exaggerated.' }
 ]
 
+/** @param {string} name */
 function createPlanetTexture(name) {
   const canvas = document.createElement('canvas')
   canvas.width = 1024
