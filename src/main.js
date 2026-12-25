@@ -1639,7 +1639,7 @@ function activateSolarSystemView() {
   updateObjectFocusOptions()
 
   camera.near = .001;
-  camera.far = 320;
+  camera.far = 1200;
   camera.updateProjectionMatrix();
 
   controls.minDistance = .2;
