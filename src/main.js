@@ -985,7 +985,7 @@ function populateSolarTargets() {
   ]
   for (const p of planets) {
     const displayPosition = new THREE.Vector3(Math.cos(p.angle) * p.displayA, 0, Math.sin(p.angle) * p.displayA)
-    registerSolarTarget(p.name, displayPosition, p.size, `Planet · mean orbital distance ${p.a.toFixed(3)} AU. Inner-system spacing is visually expanded.`)
+    registerSolarTarget(p.name, displayPosition, p.size, t('Planet · mean orbital distance {distance} AU. Inner-system spacing is visually expanded.').replace('{distance}', p.a.toFixed(3)))
   }
   const earthPosition = new THREE.Vector3(Math.cos(4) * 1.35, 0, Math.sin(4) * 1.35)
   const moonPosition = earthPosition.clone().add(new THREE.Vector3(Math.cos(.85) * .22, 0, Math.sin(.85) * .22))
@@ -1502,6 +1502,8 @@ settingsToggle.addEventListener('click', () => {
 })
 languageSelect.addEventListener('change', () => {
   i18n.setLanguage(languageSelect.value)
+  showThought(thoughtHistory[thoughtHistoryPosition])
+  if (currentObjectDetails) showObjectInfo(currentObjectDetails.name, currentObjectDetails.details)
   renderDriftSession(driftSession.getSnapshot())
 })
 
@@ -1790,9 +1792,12 @@ const inspect = /** @type {HTMLElement} */ (
  * @param {string} name
  * @param {string} details
  */
+let currentObjectDetails = null
+
 function showObjectInfo(name, details) {
+  currentObjectDetails = { name, details }
   inspectName.textContent = name
-  inspectText.innerHTML = details
+  inspectText.innerHTML = t(details)
   inspect.style.display = 'block'
 }
 
@@ -1821,7 +1826,7 @@ renderer.domElement.addEventListener('click',ev=>{
     const worldPosition = object.getWorldPosition(new THREE.Vector3())
     const distance = worldPosition.length();
     const details = object.userData.description ||
-      `Solar System object<br>Distance from Sun: ${distance.toFixed(3)} AU`
+      t('Solar System object<br>Distance from Sun: {distance} AU').replace('{distance}', distance.toFixed(3))
 
     showObjectInfo(name, details);
     return;
@@ -1994,7 +1999,7 @@ function showThought(index) {
 
   window.clearTimeout(thoughtChangeTimeout);
   thoughtChangeTimeout = window.setTimeout(() => {
-    thoughtText.textContent = showerThoughts[index];
+    thoughtText.textContent = t(showerThoughts[index]);
     thoughtText.classList.remove('is-changing');
   }, 250);
 }
