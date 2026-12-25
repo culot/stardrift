@@ -36,13 +36,9 @@ Explore the Milky Way and beyond.
     - [X] Add an inclined elliptical guide for Pluto's solar orbit and a local barycentric guide for the Pluto-Charon binary, documenting their illustrative scale and fixed snapshot positions.
     - [ ] Enrich the Solar System background with a distant star field and subtle depth cues, without competing with nearby objects.
     - [ ] Review the visual balance of the Sun, planets, moons, comets, spacecraft and background at both system-wide and close-up camera distances.
-  - [ ] Expand the Solar System with major natural satellites of the outer planets and Mars, including distinctive surface textures and appropriately scaled, illustrative orbits:
-    - Mars: Phobos and Deimos.
-    - Jupiter: Io, Europa, Ganymede and Callisto.
-    - Saturn: Titan, Enceladus, Mimas, Tethys, Dione, Rhea and Iapetus.
-    - Uranus: Miranda, Ariel, Umbriel, Titania and Oberon.
-    - Neptune: Triton and Nereid.
-    - Begin with these well-known moons rather than attempting to render every known satellite; the currently known moon counts (Mars 2, Jupiter 115, Saturn 293, Uranus 29 and Neptune 16) provide context and may change as discoveries are confirmed.
+  - [X] Expand the Solar System with major natural satellites of Mars and the outer planets, including distinctive surface textures, labels, selectable targets and illustrative orbital guides. (25 Dec 2026)
+    - Included: Phobos and Deimos; Io, Europa, Ganymede and Callisto; Mimas, Enceladus, Tethys, Dione, Rhea, Titan and Iapetus; Miranda, Ariel, Umbriel, Titania and Oberon; Triton and Nereid.
+  - [ ] Enrich planet and moon information panels with more substantial scientific context and distinctive facts, such as Io's volcanism, Europa's subsurface ocean, Enceladus's plumes, Titan's methane lakes and Miranda's dramatic cliffs.
   - [ ] Generalize the Earth-sky experience into a **Planetary** surface view, retaining Earth as the default destination and adding selectable surface locations on the Moon, Mercury, Venus and Mars:
     - [ ] Add a destination selector for Earth, Moon, Mercury, Venus and Mars; only bodies with a solid or accessible surface are included.
     - [ ] Adapt the ground, horizon, lighting and atmospheric treatment to each destination, using suitable surface textures rather than reusing Earth's grass.
