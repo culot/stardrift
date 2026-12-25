@@ -1057,6 +1057,18 @@ function focusSolarTarget(name) {
  * @param {string} name
  */
 function focusSelectedObject(name) {
+  if (viewMode === 'earth') {
+    const target = earthFocusTargets.find(item => item.name === name)
+    if (!target) return
+    const direction = new THREE.Vector3(
+      target.direction.x, target.direction.y, target.direction.z
+    )
+    animateCamera(camera.position.clone(), direction, undefined, 48)
+    showObjectInfo(target.name, target.description)
+    status.textContent = 'EARTH · FOCUS: ' + target.name.toUpperCase()
+    return
+  }
+
   const cluster = starClusters.find((item) =>
     item.name === name || item.aliases.some((alias) => alias.toLowerCase() === name.toLowerCase())
   )
@@ -1171,6 +1183,7 @@ function activateSolarSystemView() {
   controls.enablePan = true;
   galaxy.visible = false;
   solarSystem.visible = true;
+  updateObjectFocusOptions()
 
   camera.near = .001;
   camera.far = 260;
@@ -1220,6 +1233,7 @@ function activateGalaxyViewAtSun() {
   controls.enablePan = true;
   solarSystem.visible = false;
   galaxy.visible = true;
+  updateObjectFocusOptions()
 
   camera.near = .01;
   camera.far = 260;
@@ -1299,6 +1313,45 @@ const compassNeedle = /** @type {HTMLDivElement} */ (earthCompass.querySelector(
 const solarObjectSelect = /** @type {HTMLSelectElement} */ (
   getRequiredElement('#solarObjectSelect')
 )
+/** @type {{name:string, type:string, direction:{x:number,y:number,z:number}, description:string}[]} */
+let earthFocusTargets = []
+/** @type {HTMLOptGroupElement | null} */
+let earthFocusGroup = null
+
+function updateObjectFocusOptions() {
+  const groups = Array.from(solarObjectSelect.querySelectorAll('optgroup'))
+  const galaxyGroup = groups.find(group => group.dataset.i18nLabel === 'Galaxy landmarks')
+  const clusterGroup = groups.find(group => group.dataset.i18nLabel === 'Star clusters')
+
+  if (viewMode === 'earth') {
+    for (const group of groups) group.hidden = true
+    if (earthFocusGroup) earthFocusGroup.remove()
+    earthFocusGroup = document.createElement('optgroup')
+    earthFocusGroup.label = t('Constellations and nebulae')
+    earthFocusTargets = earthSky.getFocusTargets(observerCoordinates)
+    for (const target of earthFocusTargets) {
+      const option = document.createElement('option')
+      option.value = target.name
+      option.textContent = target.name
+      earthFocusGroup.appendChild(option)
+    }
+    solarObjectSelect.appendChild(earthFocusGroup)
+  } else {
+    if (earthFocusGroup) {
+      earthFocusGroup.remove()
+      earthFocusGroup = null
+    }
+    earthFocusTargets = []
+    for (const group of groups) {
+      const isGalaxy = group === galaxyGroup
+      const isCluster = group === clusterGroup
+      group.hidden = viewMode === 'galaxy'
+        ? !isGalaxy
+        : isGalaxy || isCluster
+    }
+  }
+  solarObjectSelect.value = ''
+}
 
 function updateViewButtons() {
   const galaxyActive = viewMode === 'galaxy'
@@ -1635,6 +1688,7 @@ applyObserverLocationButton.addEventListener('click', () => {
   observerCoordinates.latitude = latitude
   observerCoordinates.longitude = longitude
   earthSky.updateObserver(observerCoordinates)
+  if (viewMode === 'earth') updateObjectFocusOptions()
   try {
     localStorage.setItem('stardrift.observer.latitude', String(latitude))
     localStorage.setItem('stardrift.observer.longitude', String(longitude))
