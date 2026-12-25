@@ -299,7 +299,7 @@ function createPlanetTexture(name) {
       Titan:['#9b5425','#d58b43','#efc17a'], Enceladus:['#aeb9c1','#e6edf0','#ffffff'],
       Mimas:['#55585a','#96999b','#c7c7c2'], Tethys:['#8c9295','#c6cbcc','#e8e9e5'],
       Dione:['#686b6b','#aeb4b4','#d9dddd'], Rhea:['#66615b','#aaa49a','#d7d1c6'],
-      Iapetus:['#302d2a','#827d73','#c9c5b9'], Miranda:['#626a70','#aebbc0','#e0e5e5'],
+      Iapetus:['#302d2a','#827d73','#c9c5b9'], Pluto:['#68483b','#a77c63','#d9c8ad'], Charon:['#57524d','#aaa49b','#d5d0c7'], Miranda:['#626a70','#aebbc0','#e0e5e5'],
       Ariel:['#8a8e8c','#c7cfca','#eceee8'], Umbriel:['#37383b','#777a7b','#aaaead'],
       Titania:['#6d7779','#b5c0bf','#e0e5df'], Oberon:['#555b60','#9da7a8','#d0d5d1'],
       Triton:['#8e8582','#c9c0b9','#e9e3dc'], Nereid:['#62616a','#aaa7a7','#d8d4cd']
@@ -428,6 +428,62 @@ function createPlanetTexture(name) {
       ctx.fillStyle='rgba(25,23,22,.72)';ctx.fillRect(0,0,w*.48,h)
       ctx.fillStyle='rgba(238,231,214,.22)'
       for(let i=0;i<170;i++){const x=w*.5+random()*w*.5,y=random()*h,r=2+random()*17;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+    } else if (name === 'Pluto') {
+      // Pluto's subdued reddish-brown terrain and pale nitrogen-ice heart.
+      // The broad heart is deliberately softened so it reads as geology,
+      // not as a graphic symbol, when wrapped around the sphere.
+      for (let i=0;i<95;i++) {
+        const x=random()*w,y=random()*h,rx=18+random()*105,ry=8+random()*42
+        ctx.fillStyle=random()>.48?'rgba(75,42,34,.16)':'rgba(224,198,166,.14)'
+        ctx.beginPath();ctx.ellipse(x,y,rx,ry,random()*Math.PI,0,Math.PI*2);ctx.fill()
+      }
+      const heart = ctx.createRadialGradient(w*.43,h*.48,8,w*.43,h*.48,w*.22)
+      heart.addColorStop(0,'rgba(239,229,207,.96)')
+      heart.addColorStop(.58,'rgba(225,211,187,.88)')
+      heart.addColorStop(1,'rgba(211,190,164,0)')
+      ctx.fillStyle=heart
+      ctx.beginPath()
+      ctx.moveTo(w*.43,h*.62)
+      ctx.bezierCurveTo(w*.37,h*.56,w*.27,h*.49,w*.29,h*.39)
+      ctx.bezierCurveTo(w*.31,h*.29,w*.41,h*.31,w*.44,h*.40)
+      ctx.bezierCurveTo(w*.49,h*.29,w*.60,h*.30,w*.62,h*.40)
+      ctx.bezierCurveTo(w*.64,h*.49,w*.53,h*.57,w*.43,h*.62)
+      ctx.fill()
+      // Low-contrast dark equatorial terrain and scattered impact scars.
+      const band=ctx.createLinearGradient(0,h*.57,0,h*.78)
+      band.addColorStop(0,'rgba(76,43,35,0)')
+      band.addColorStop(.5,'rgba(76,43,35,.23)')
+      band.addColorStop(1,'rgba(76,43,35,0)')
+      ctx.fillStyle=band;ctx.fillRect(0,h*.55,w,h*.25)
+      for(let i=0;i<145;i++) {
+        const x=random()*w,y=random()*h,r=2+random()*13
+        ctx.fillStyle='rgba(67,48,42,.13)'
+        ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+        ctx.strokeStyle='rgba(239,222,199,.16)';ctx.lineWidth=1+random()*1.3
+        ctx.beginPath();ctx.arc(x-r*.12,y-r*.12,r*.78,0,Math.PI*2);ctx.stroke()
+      }
+    } else if (name === 'Charon') {
+      // Charon's water-ice crust is pale and neutral, with the reddish
+      // Mordor Macula concentrated around its north polar region.
+      const cap=ctx.createRadialGradient(w*.5,h*.075,4,w*.5,h*.075,w*.22)
+      cap.addColorStop(0,'rgba(111,55,43,.78)')
+      cap.addColorStop(.48,'rgba(137,77,59,.55)')
+      cap.addColorStop(1,'rgba(137,77,59,0)')
+      ctx.fillStyle=cap;ctx.fillRect(0,0,w,h*.42)
+      for(let i=0;i<210;i++) {
+        const x=random()*w,y=random()*h,r=2+random()*17
+        ctx.fillStyle=random()>.5?'rgba(55,52,49,.15)':'rgba(246,242,231,.18)'
+        ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+        ctx.strokeStyle='rgba(54,52,49,.18)';ctx.lineWidth=1+random()*1.2
+        ctx.beginPath();ctx.arc(x-r*.12,y-r*.12,r*.78,0,Math.PI*2);ctx.stroke()
+      }
+      // A restrained trace of the great equatorial fracture system.
+      ctx.strokeStyle='rgba(65,62,59,.2)';ctx.lineWidth=5
+      ctx.beginPath()
+      ctx.moveTo(w*.08,h*.55)
+      ctx.bezierCurveTo(w*.32,h*.48,w*.53,h*.62,w*.72,h*.54)
+      ctx.bezierCurveTo(w*.84,h*.49,w*.92,h*.52,w,h*.47)
+      ctx.stroke()
     } else if (naturalSatellites.some((moon) => moon.name === name)) {
       for(let i=0;i<230;i++) {
         const x=random()*w,y=random()*h,r=2+random()*22
@@ -843,14 +899,23 @@ const comets = createComets(THREE, solarSystem, textTexture)
  * @param {THREE.ColorRepresentation} accent
  * @returns {THREE.Group}
  */
-function createSpacecraftModel(kind, accent) {
+function createSpacecraftModel(kind, accent, name = '') {
   const craft = new THREE.Group()
   const gold = new THREE.MeshStandardMaterial({ color: 0xc5a66b, metalness: .62, roughness: .48 })
   const darkGold = new THREE.MeshStandardMaterial({ color: 0x806b4b, metalness: .55, roughness: .55 })
   const panelMaterial = new THREE.MeshStandardMaterial({ color: 0x244d78, metalness: .35, roughness: .42, side: THREE.DoubleSide })
   const accentMaterial = new THREE.MeshBasicMaterial({ color: accent })
   if (kind === 'planet') {
-    const sphere = new THREE.Mesh(new THREE.SphereGeometry(.48, 24, 18), new THREE.MeshStandardMaterial({ color: accent, roughness: .85 }))
+    const sphere = new THREE.Mesh(
+      new THREE.SphereGeometry(.48, 32, 24),
+      new THREE.MeshStandardMaterial({
+        map: createPlanetTexture(name),
+        color: 0xffffff,
+        roughness: .92,
+        metalness: 0
+      })
+    )
+    sphere.userData.name = name
     craft.add(sphere)
     return craft
   }
@@ -971,7 +1036,7 @@ function addDeepSpaceObjects() {
   boundary.name = 'Heliopause (approximate boundary)'
   solarSystem.add(boundary)
   for (const item of deepSpaceObjects) {
-    const spacecraft = createSpacecraftModel(item.kind, item.color)
+    const spacecraft = createSpacecraftModel(item.kind, item.color, item.name)
     if (item.kind === 'planet') spacecraft.scale.setScalar(item.size / .48)
     spacecraft.position.set(item.position[0], item.position[1], item.position[2])
     spacecraft.userData.name = item.name
