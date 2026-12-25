@@ -1112,6 +1112,7 @@ function activateEarthSkyView() {
   solarSystem.visible = false;
   cosmicBackground.visible = false;
   earthSky.group.visible = true;
+  earthSky.setConstellationsVisible(constellationOverlayInput.checked);
   camera.near = .01;
   camera.far = 180;
   camera.updateProjectionMatrix();
@@ -1294,7 +1295,7 @@ const earthSkyViewButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#earthSkyView')
 )
 const earthCompass = /** @type {HTMLDivElement} */ (getRequiredElement('#earthCompass'))
-const compassArrow = /** @type {HTMLSpanElement} */ (earthCompass.querySelector('.compass-arrow'))
+const compassNeedle = /** @type {HTMLDivElement} */ (earthCompass.querySelector('.compass-needle'))
 const solarObjectSelect = /** @type {HTMLSelectElement} */ (
   getRequiredElement('#solarObjectSelect')
 )
@@ -1612,6 +1613,8 @@ const applyObserverLocationButton = /** @type {HTMLButtonElement} */ (getRequire
 languageSelect.value = i18n.getLanguage()
 observerLatitudeInput.value = String(observerCoordinates.latitude)
 observerLongitudeInput.value = String(observerCoordinates.longitude)
+constellationOverlayInput.checked = true
+earthSky.setConstellationsVisible(true)
 constellationOverlayInput.addEventListener('change', () => {
   earthSky.setConstellationsVisible(constellationOverlayInput.checked)
 })
@@ -2067,7 +2070,7 @@ function animate() {
     const screenX = north.dot(cameraRight)
     const screenY = north.dot(horizontalForward)
     const angle = Math.atan2(screenX, screenY) * 180 / Math.PI
-    compassArrow.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`
+    compassNeedle.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`
   }
   renderer.render(scene, camera)
 }
