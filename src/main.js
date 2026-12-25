@@ -14,6 +14,7 @@ import { createDriftTravel } from './drift/travel.js'
 import { createBlackHole } from './objects/black-hole.js'
 import { createComets } from './objects/comets.js'
 import { createStarClusters } from './objects/star-clusters.js'
+import { createEarthSky } from './objects/earth-sky.js'
 
 const i18n = createI18n()
 const t = i18n.t
@@ -60,6 +61,9 @@ const markerGroup=new THREE.Group();galaxy.add(markerGroup);
 const solarSystem=new THREE.Group();
 solarSystem.visible=false;
 scene.add(solarSystem);
+const earthSky = createEarthSky(THREE, { latitude: 49.6116, longitude: 6.1319 });
+earthSky.group.visible = false;
+scene.add(earthSky.group);
 let viewMode='galaxy';
 let viewTransitioning=false;
 let cameraAnimationToken=0;
@@ -1084,9 +1088,33 @@ const galacticSunPosition = new THREE.Vector3(-8.122, .0208, 0);
 const galaxyViewOffset = new THREE.Vector3(0, 13.5, 23.4);
 const solarSystemViewPosition = new THREE.Vector3(0, 12, 40);
 
+/** Activate the observer-centred sky dome at the surface of the Earth. */
+function activateEarthSkyView() {
+  ++cameraAnimationToken;
+  viewTransitioning = false;
+  viewMode = 'earth';
+  galaxy.visible = false;
+  solarSystem.visible = false;
+  earthSky.group.visible = true;
+  camera.near = .01;
+  camera.far = 180;
+  camera.updateProjectionMatrix();
+  controls.enablePan = false;
+  controls.minDistance = .98;
+  controls.maxDistance = 1.02;
+  camera.position.set(0, 0, 0);
+  controls.target.set(0, 0, -1);
+  controls.update();
+  scale.innerHTML = 'EARTH-SKY VIEW<br>LOCAL HORIZON · BRIGHT STARS';
+  status.textContent = 'EARTH SKY · OBSERVER: LUXEMBOURG';
+  updateViewButtons();
+}
+
 /** Apply the local Solar System scene and its camera after reaching the Sun. */
 function activateSolarSystemView() {
   viewMode = 'solar';
+  earthSky.group.visible = false;
+  controls.enablePan = true;
   galaxy.visible = false;
   solarSystem.visible = true;
 
@@ -1133,6 +1161,8 @@ function enterSolarSystem(animate = true) {
 /** Apply the Galaxy scene with the camera arriving close to the Sun. */
 function activateGalaxyViewAtSun() {
   viewMode = 'galaxy';
+  earthSky.group.visible = false;
+  controls.enablePan = true;
   solarSystem.visible = false;
   galaxy.visible = true;
 
@@ -1206,20 +1236,32 @@ const galaxyViewButton = /** @type {HTMLButtonElement} */ (
 const solarSystemViewButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#solarSystemView')
 )
+const earthSkyViewButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#earthSkyView')
+)
 const solarObjectSelect = /** @type {HTMLSelectElement} */ (
   getRequiredElement('#solarObjectSelect')
 )
 
 function updateViewButtons() {
   const galaxyActive = viewMode === 'galaxy'
+  const solarActive = viewMode === 'solar'
+  const earthActive = viewMode === 'earth'
   galaxyViewButton.classList.toggle('active', galaxyActive)
-  solarSystemViewButton.classList.toggle('active', !galaxyActive)
+  solarSystemViewButton.classList.toggle('active', solarActive)
+  earthSkyViewButton.classList.toggle('active', earthActive)
   galaxyViewButton.setAttribute('aria-pressed', String(galaxyActive))
-  solarSystemViewButton.setAttribute('aria-pressed', String(!galaxyActive))
+  solarSystemViewButton.setAttribute('aria-pressed', String(solarActive))
+  earthSkyViewButton.setAttribute('aria-pressed', String(earthActive))
 }
 
 galaxyViewButton.addEventListener('click', () => {
-  exitSolarSystem()
+  if (viewMode === 'earth') {
+    activateGalaxyViewAtSun()
+    setGalaxyCamera()
+  } else {
+    exitSolarSystem()
+  }
   updateViewButtons()
 })
 
@@ -1227,6 +1269,7 @@ solarSystemViewButton.addEventListener('click', () => {
   enterSolarSystem()
   updateViewButtons()
 })
+earthSkyViewButton.addEventListener('click', activateEarthSkyView)
 
 solarObjectSelect.addEventListener('change', () => {
   if (solarObjectSelect.value) focusSelectedObject(solarObjectSelect.value)
