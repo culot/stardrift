@@ -34,7 +34,8 @@ Explore the Milky Way and beyond.
   - [ ] Add an Earth-sky view: begin near the surface, looking outward into the sky, with a seamless, immersive transition from the ground to the Solar System and then the Galaxy.
     - Represent the sky as seen by an observer on Earth, using accurate celestial directions rather than placing the stars near one another in 3D space.
     - Explore a convincing horizon, atmospheric sky treatment and gradual camera transitions between Earth, Solar System and Galaxy views.
-  - [ ] Highlight the zodiacal constellations in the Earth-sky view, with optional constellation lines and names.
+  - [ ] Highlight the zodiacal constellations in the Earth-sky view.
+    - Make the constellation overlay optional: when enabled, draw subtle lines between principal stars and show constellation names; when disabled, hide all constellation-identification markers and labels while retaining the stars themselves for a natural, unobstructed sky.
     - Project the real 3D positions of the constituent stars onto the apparent sky, making clear that stars forming a constellation can be vastly different distances from Earth.
     - Consider including Ophiuchus alongside the traditional twelve zodiac constellations, with a clear distinction between astronomical constellations and astrological signs.
   - [X] Add notable globular and open star clusters, with distinctive visual appearances. (24 Dec 2026)
