@@ -89,26 +89,35 @@ export function createEarthSky(THREE, observer) {
   const group = new THREE.Group()
   group.name = 'Earth sky'
   const radius = 85
-  const date = observer.date || new Date()
-  const siderealHours = localSiderealTime(date, observer.longitude)
-  const positions = []
-  const colors = []
-  const sizes = []
+  const geometry = new THREE.BufferGeometry()
+  let starCount = 0
 
-  for (const star of brightStars) {
-    const direction = equatorialToLocal(star.ra, star.dec, observer.latitude, siderealHours)
-    if (direction.y <= 0.015) continue
-    const visualSize = Math.max(1.3, 5.2 - star.magnitude * 1.15)
-    positions.push(direction.x * radius, direction.y * radius, direction.z * radius)
-    const color = new THREE.Color(star.color)
-    colors.push(color.r, color.g, color.b)
-    sizes.push(visualSize)
+  /** @param {{latitude:number, longitude:number, date?:Date}} nextObserver */
+  function updateObserver(nextObserver) {
+    const date = nextObserver.date || new Date()
+    const siderealHours = localSiderealTime(date, nextObserver.longitude)
+    const positions = []
+    const colors = []
+    const sizes = []
+
+    for (const star of brightStars) {
+      const direction = equatorialToLocal(star.ra, star.dec, nextObserver.latitude, siderealHours)
+      if (direction.y <= 0.015) continue
+      const visualSize = Math.max(1.3, 5.2 - star.magnitude * 1.15)
+      positions.push(direction.x * radius, direction.y * radius, direction.z * radius)
+      const color = new THREE.Color(star.color)
+      colors.push(color.r, color.g, color.b)
+      sizes.push(visualSize)
+    }
+
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
+    geometry.setAttribute('size', new THREE.Float32BufferAttribute(sizes, 1))
+    geometry.computeBoundingSphere()
+    starCount = positions.length / 3
   }
 
-  const geometry = new THREE.BufferGeometry()
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
-  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
-  geometry.setAttribute('size', new THREE.Float32BufferAttribute(sizes, 1))
+  updateObserver(observer)
   const material = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -155,5 +164,5 @@ export function createEarthSky(THREE, observer) {
   horizonGlow.rotation.x = Math.PI / 2
   group.add(horizonGlow)
 
-  return { group, starCount: positions.length / 3 }
+  return { group, updateObserver, get starCount() { return starCount } }
 }
