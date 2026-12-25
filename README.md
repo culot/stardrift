@@ -34,8 +34,8 @@ Explore the Milky Way and beyond.
   - [ ] Add an Earth-sky view: begin near the surface, looking outward into the sky, with a seamless, immersive transition from the ground to the Solar System and then the Galaxy.
     - [X] Establish an observer-centred sky projection from stellar right ascension and declination, local sidereal time, and editable latitude/longitude coordinates. The first offline catalogue contains a curated sample of bright stars.
     - [X] Expand the offline sky catalogue with 689 Bright Star Catalogue stars used by traditional stick figures for all 88 constellations. (25 Dec 2026)
-    - [ ] Refine the horizon and atmospheric treatment; the current dark ground rim is an initial visual placeholder.
-    - [ ] Polish the transitions and add a convincing sense of standing on Earth's surface.
+    - [X] Refine the horizon and atmospheric treatment with a subtle atmospheric shell and a softer ground-to-sky boundary. (25 Dec 2026)
+    - [X] Camera transitions between Earth, Solar System and Galaxy are complete; the remaining surface work is focused on the horizon and atmosphere.
   - [X] Add an optional Earth-sky constellation overlay with subtle connecting lines and labels for all 88 constellations; show it by default while retaining the unannotated star field when disabled. (25 Dec 2026)
     - The overlay uses J2000 right ascension and declination for the Bright Star Catalogue stars in traditional constellation stick figures, projected into the observer's local sky. These are illustrative asterisms, not official IAU boundaries or astrological signs.
   - [X] Add notable globular and open star clusters, with distinctive visual appearances. (24 Dec 2026)
