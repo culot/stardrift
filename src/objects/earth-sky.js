@@ -146,7 +146,6 @@ export function createEarthSky(THREE, observer) {
     new THREE.MeshBasicMaterial({ color: 0x07121d, side: THREE.BackSide })
   )
   horizon.position.y = -0.15
-  horizon.rotation.x = Math.PI
   group.add(horizon)
 
   const horizonGlow = new THREE.Mesh(
