@@ -888,39 +888,38 @@ button.active {
   border-radius: 50%;
   background: rgba(5, 13, 23, .48);
   box-shadow: 0 0 18px rgba(30, 75, 110, .16);
-  color: rgba(213, 230, 240, .82);
   pointer-events: none;
   backdrop-filter: blur(5px);
 }
 .earth-compass[hidden] { display: none; }
-.earth-compass .compass-north {
-  position: absolute;
-  top: 5px;
-  left: 50%;
-  transform: translateX(-50%);
-  font: 9px ui-monospace, monospace;
-  letter-spacing: .08em;
-}
-.earth-compass .compass-arrow {
-  position: absolute;
-  top: 51%;
-  left: 50%;
-  color: #e6a77c;
-  font-size: 19px;
-  line-height: 1;
-  transform-origin: 50% 50%;
-  text-shadow: 0 0 8px rgba(230, 167, 124, .55);
-}
-.earth-compass .compass-centre {
+.compass-needle {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: rgba(220, 235, 244, .8);
+  width: 13px;
+  height: 42px;
   transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+}
+.compass-needle-north,
+.compass-needle-south {
+  position: absolute;
+  left: 0;
+  width: 13px;
+  height: 21px;
+}
+.compass-needle-north {
+  top: 0;
+  background: #e46f65;
+  clip-path: polygon(50% 0, 100% 100%, 50% 82%, 0 100%);
+  filter: drop-shadow(0 0 4px rgba(228, 111, 101, .55));
+}
+.compass-needle-south {
+  bottom: 0;
+  background: #73889a;
+  clip-path: polygon(0 0, 50% 18%, 100% 0, 50% 100%);
 }
 @media (max-width: 600px) {
   .earth-compass { top: 14px; right: 14px; width: 48px; height: 48px; }
+  .compass-needle { transform: translate(-50%, -50%) scale(.86); }
 }
