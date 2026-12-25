@@ -2028,8 +2028,18 @@ addEventListener('resize', () => {
   }
 })
 
+let lastEarthSkyMinute = -1
+
 function animate() {
   requestAnimationFrame(animate)
+
+  if (earthSky.group.visible) {
+    const minute = Math.floor(Date.now() / 60000)
+    if (minute !== lastEarthSkyMinute) {
+      earthSky.updateObserver({ ...observerCoordinates, date: new Date() })
+      lastEarthSkyMinute = minute
+    }
+  }
 
   if (sunSurface) sunSurface.rotation.y += .00088
   comets.update(performance.now() / 1000)
