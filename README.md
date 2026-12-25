@@ -33,10 +33,11 @@ Explore the Milky Way and beyond.
   - [X] Refine the galactic spiral arms with more natural density variations, softer transitions and subtle interstellar dust structures. (24 Dec 2026)
   - [ ] Add an Earth-sky view: begin near the surface, looking outward into the sky, with a seamless, immersive transition from the ground to the Solar System and then the Galaxy.
     - [X] Establish an observer-centred sky projection from stellar right ascension and declination, local sidereal time, and editable latitude/longitude coordinates. The first offline catalogue contains a curated sample of bright stars.
-    - [ ] Expand the stellar catalogue and refine the horizon and atmospheric treatment; the current dark ground rim is an initial visual placeholder.
+    - [X] Expand the offline sky catalogue with 689 Bright Star Catalogue stars used by traditional stick figures for all 88 constellations. (25 Dec 2026)
+    - [ ] Refine the horizon and atmospheric treatment; the current dark ground rim is an initial visual placeholder.
     - [ ] Polish the transitions and add a convincing sense of standing on Earth's surface.
-  - [X] Add an optional Earth-sky constellation overlay with subtle connecting lines and labels; retain the unannotated star field when disabled. Include Ophiuchus alongside the twelve zodiac constellations. (25 Dec 2026)
-    - The overlay uses each named star's own J2000 right ascension and declination, projected independently into the observer's local sky. The connecting patterns are illustrative asterisms, not constellation boundaries or astrological signs.
+  - [X] Add an optional Earth-sky constellation overlay with subtle connecting lines and labels for all 88 constellations; show it by default while retaining the unannotated star field when disabled. (25 Dec 2026)
+    - The overlay uses J2000 right ascension and declination for the Bright Star Catalogue stars in traditional constellation stick figures, projected into the observer's local sky. These are illustrative asterisms, not official IAU boundaries or astrological signs.
   - [X] Add notable globular and open star clusters, with distinctive visual appearances. (24 Dec 2026)
   - [ ] Add famous emission and reflection nebulae, plus interstellar cloud structures to increase galactic depth and colour. (Planned: recognizable structures such as Orion, Carina, Eagle, Lagoon and Pleiades reflection nebulosity, with restrained, layered gas/dust rendering.)
   - [ ] potentially integrate Python-based scientific calculations if we eventually need them.
@@ -130,6 +131,8 @@ The source catalogue stores Galactic Cartesian coordinates `(X, Y, Z)`. In the T
   - TAP service: <https://gea.esac.esa.int/tap-server/tap/sync>
 - **Milky Way field-star binary and reference implementation**: <https://github.com/hertjo/milky-way-sim>
 - **Reid et al. (2019)**, *Trigonometric Parallaxes of High-Mass Star Forming Regions: Our View of the Milky Way*, ApJ 885, 131; VizieR catalogue J/ApJ/885/131.
+- **Constellation stick figures**: Marc van der Sluys, [ConstellationLines](https://github.com/MarcvdSluys/ConstellationLines), CC BY 4.0, DOI [10.5281/zenodo.10397192](https://doi.org/10.5281/zenodo.10397192).
+- **Constellation star positions and magnitudes**: HYG Database v3 / Yale Bright Star Catalogue, CC BY-SA 2.5; [HYG-Database](https://github.com/astronexus/HYG-Database).
 
 The upstream repository describes its code as MIT-licensed and its bundled Gaia-derived data as CC-BY-SA; retain the relevant attribution and licence notices when redistributing data. The Stardrift prototype does not bundle the remote astronomical catalogues.
 
