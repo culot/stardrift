@@ -35,10 +35,8 @@ Explore the Milky Way and beyond.
     - [X] Establish an observer-centred sky projection from stellar right ascension and declination, local sidereal time, and editable latitude/longitude coordinates. The first offline catalogue contains a curated sample of bright stars.
     - [ ] Expand the stellar catalogue and refine the horizon and atmospheric treatment; the current dark ground rim is an initial visual placeholder.
     - [ ] Polish the transitions and add a convincing sense of standing on Earth's surface.
-  - [ ] Highlight the zodiacal constellations in the Earth-sky view.
-    - Make the constellation overlay optional: when enabled, draw subtle lines between principal stars and show constellation names; when disabled, hide all constellation-identification markers and labels while retaining the stars themselves for a natural, unobstructed sky.
-    - Project the real 3D positions of the constituent stars onto the apparent sky, making clear that stars forming a constellation can be vastly different distances from Earth.
-    - Consider including Ophiuchus alongside the traditional twelve zodiac constellations, with a clear distinction between astronomical constellations and astrological signs.
+  - [X] Add an optional Earth-sky constellation overlay with subtle connecting lines and labels; retain the unannotated star field when disabled. Include Ophiuchus alongside the twelve zodiac constellations. (25 Dec 2026)
+    - The overlay uses each named star's own J2000 right ascension and declination, projected independently into the observer's local sky. The connecting patterns are illustrative asterisms, not constellation boundaries or astrological signs.
   - [X] Add notable globular and open star clusters, with distinctive visual appearances. (24 Dec 2026)
   - [ ] Add famous emission and reflection nebulae, plus interstellar cloud structures to increase galactic depth and colour. (Planned: recognizable structures such as Orion, Carina, Eagle, Lagoon and Pleiades reflection nebulosity, with restrained, layered gas/dust rendering.)
   - [ ] potentially integrate Python-based scientific calculations if we eventually need them.
