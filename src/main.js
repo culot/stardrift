@@ -1133,7 +1133,9 @@ function activateEarthSkyView() {
   controls.minDistance = .98;
   controls.maxDistance = 1.02;
   camera.position.set(0, 0, 0);
-  controls.target.set(0, 0, -1);
+  // A gentle upward pitch keeps the horizon low in the frame and gives the sky
+  // most of the view, while retaining a clear sense of standing on the ground.
+  controls.target.set(0, 0.38, -1);
   controls.update();
   scale.innerHTML = 'EARTH-SKY VIEW<br>LOCAL HORIZON · BRIGHT STARS';
   status.textContent = 'EARTH · OBSERVER: ' + observerCoordinates.latitude.toFixed(4) + ', ' + observerCoordinates.longitude.toFixed(4);
@@ -1366,6 +1368,18 @@ function updateViewButtons() {
   earthSkyViewButton.setAttribute('aria-pressed', String(earthActive))
 }
 
+/** Highlight the destination view immediately while its transition is running.
+ * @param {'galaxy'|'solar'|'earth'} destination
+ */
+function highlightViewButton(destination) {
+  galaxyViewButton.classList.toggle('active', destination === 'galaxy')
+  solarSystemViewButton.classList.toggle('active', destination === 'solar')
+  earthSkyViewButton.classList.toggle('active', destination === 'earth')
+  galaxyViewButton.setAttribute('aria-pressed', String(destination === 'galaxy'))
+  solarSystemViewButton.setAttribute('aria-pressed', String(destination === 'solar'))
+  earthSkyViewButton.setAttribute('aria-pressed', String(destination === 'earth'))
+}
+
 galaxyViewButton.addEventListener('click', () => {
   if (viewMode === 'earth') {
     controls.minDistance = .12
@@ -1392,7 +1406,10 @@ solarSystemViewButton.addEventListener('click', () => {
   }
   updateViewButtons()
 })
-earthSkyViewButton.addEventListener('click', () => enterEarthSkyView())
+earthSkyViewButton.addEventListener('click', () => {
+  highlightViewButton('earth')
+  enterEarthSkyView()
+})
 
 solarObjectSelect.addEventListener('change', () => {
   if (solarObjectSelect.value) focusSelectedObject(solarObjectSelect.value)
