@@ -304,8 +304,8 @@ export function createEarthSky(THREE, observer) {
       toneMapped: false
     }))
     sprite.scale.set(
-      radius * Math.tan(nebula.width * Math.PI / 360),
-      radius * Math.tan(nebula.height * Math.PI / 360),
+      2 * radius * Math.tan(nebula.width * Math.PI / 360),
+      2 * radius * Math.tan(nebula.height * Math.PI / 360),
       1
     )
     sprite.renderOrder = 1.5
