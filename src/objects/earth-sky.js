@@ -47,9 +47,39 @@ const brightStars = [
   { name: 'Markab', ra: 23.0793, dec: 15.2053, magnitude: 2.49, color: 0xd7e5ff },
   { name: 'Alpheratz', ra: 0.1398, dec: 29.0904, magnitude: 2.06, color: 0xd7e5ff },
   { name: 'Enif', ra: 21.7364, dec: 9.875, magnitude: 2.39, color: 0xffd9aa },
-  { name: 'Menkalinan', ra: 6.3827, dec: 44.9474, magnitude: 1.9, color: 0xffe2bd }
+  { name: 'Menkalinan', ra: 6.3827, dec: 44.9474, magnitude: 1.9, color: 0xffe2bd },
+  { name: 'Hamal', ra: 2.1195, dec: 23.4624, magnitude: 2.0, color: 0xffc98c },
+  { name: 'Sheratan', ra: 1.9107, dec: 20.8080, magnitude: 2.6, color: 0xd7e5ff },
+  { name: 'Acubens', ra: 8.9748, dec: 11.8577, magnitude: 4.3, color: 0xd7e5ff },
+  { name: 'Zubenelgenubi', ra: 14.8479, dec: -16.0418, magnitude: 2.8, color: 0xffe2bd },
+  { name: 'Zubeneschamali', ra: 15.2834, dec: -9.3829, magnitude: 2.6, color: 0xbdd7ff },
+  { name: 'Shaula', ra: 17.5601, dec: -37.1038, magnitude: 1.6, color: 0xbdd7ff },
+  { name: 'Kaus Australis', ra: 18.4029, dec: -34.3846, magnitude: 1.8, color: 0xbdd7ff },
+  { name: 'Nunki', ra: 18.9211, dec: -26.2967, magnitude: 2.0, color: 0xbdd7ff },
+  { name: 'Dabih', ra: 20.3502, dec: -14.7814, magnitude: 3.1, color: 0xffd9aa },
+  { name: 'Deneb Algedi', ra: 21.7840, dec: -16.1273, magnitude: 2.8, color: 0xd7e5ff },
+  { name: 'Sadalmelik', ra: 22.0964, dec: -0.3198, magnitude: 3.0, color: 0xffd9aa },
+  { name: 'Sadalsuud', ra: 21.5259, dec: -5.5712, magnitude: 2.9, color: 0xffd9aa },
+  { name: 'Alrescha', ra: 2.0341, dec: 2.7638, magnitude: 3.8, color: 0xffe2bd },
+  { name: 'Sabik', ra: 17.1729, dec: -15.7249, magnitude: 2.4, color: 0xd7e5ff }
 ]
 
+
+const zodiacalConstellations = [
+  { name: 'Aries', lines: [['Hamal', 'Sheratan']] },
+  { name: 'Taurus', lines: [['Aldebaran', 'Elnath']] },
+  { name: 'Gemini', lines: [['Castor', 'Pollux'], ['Pollux', 'Alhena']] },
+  { name: 'Cancer', lines: [['Alhena', 'Acubens']] },
+  { name: 'Leo', lines: [['Regulus', 'Denebola']] },
+  { name: 'Virgo', lines: [['Spica', 'Denebola']] },
+  { name: 'Libra', lines: [['Zubenelgenubi', 'Zubeneschamali']] },
+  { name: 'Scorpius', lines: [['Antares', 'Shaula']] },
+  { name: 'Sagittarius', lines: [['Kaus Australis', 'Nunki']] },
+  { name: 'Capricornus', lines: [['Dabih', 'Deneb Algedi']] },
+  { name: 'Aquarius', lines: [['Sadalmelik', 'Sadalsuud']] },
+  { name: 'Pisces', lines: [['Alrescha', 'Alrescha']] },
+  { name: 'Ophiuchus', lines: [['Rasalhague', 'Sabik']] }
+]
 
 /**
  * Add a faint Milky Way band and a broad population of dimmer naked-eye stars.
@@ -135,7 +165,33 @@ export function createEarthSky(THREE, observer) {
   group.name = 'Earth sky'
   const radius = 85
   const geometry = new THREE.BufferGeometry()
+  const constellationGroup = new THREE.Group()
+  constellationGroup.name = 'Constellation overlay'
+  constellationGroup.visible = false
+  group.add(constellationGroup)
   let starCount = 0
+
+  function makeConstellationLabel(name) {
+    const canvas = document.createElement('canvas')
+    canvas.width = 256
+    canvas.height = 64
+    const context = canvas.getContext('2d')
+    if (context) {
+      context.font = '26px sans-serif'
+      context.textAlign = 'center'
+      context.textBaseline = 'middle'
+      context.fillStyle = 'rgba(190, 216, 235, 0.9)'
+      context.shadowColor = 'rgba(100, 160, 210, 0.5)'
+      context.shadowBlur = 8
+      context.fillText(name.toUpperCase(), 128, 32)
+    }
+    const texture = new THREE.CanvasTexture(canvas)
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: texture, transparent: true, depthWrite: false, opacity: 0.78
+    }))
+    sprite.scale.set(5.2, 1.3, 1)
+    return sprite
+  }
 
   /** @param {{latitude:number, longitude:number, date?:Date}} nextObserver */
   function updateObserver(nextObserver) {
@@ -144,10 +200,12 @@ export function createEarthSky(THREE, observer) {
     const positions = []
     const colors = []
     const sizes = []
+    const visibleDirections = new Map()
 
     for (const star of [...brightStars, ...proceduralStars]) {
       const direction = equatorialToLocal(star.ra, star.dec, nextObserver.latitude, siderealHours)
       if (direction.y <= 0.015) continue
+      if (brightStars.includes(star)) visibleDirections.set(star.name, direction.clone())
       const visualSize = Math.max(1.1, 5.2 - star.magnitude * 1.05)
       positions.push(direction.x * radius, direction.y * radius, direction.z * radius)
       const color = new THREE.Color(star.color)
@@ -160,6 +218,48 @@ export function createEarthSky(THREE, observer) {
     geometry.setAttribute('size', new THREE.Float32BufferAttribute(sizes, 1))
     geometry.computeBoundingSphere()
     starCount = positions.length / 3
+
+    for (const child of constellationGroup.children) {
+      if (child instanceof THREE.Mesh || child instanceof THREE.LineSegments || child instanceof THREE.Sprite) {
+        child.geometry?.dispose?.()
+        if (child.material) {
+          const materials = Array.isArray(child.material) ? child.material : [child.material]
+          for (const item of materials) {
+            if (item.map) item.map.dispose()
+            item.dispose()
+          }
+        }
+      }
+    }
+    constellationGroup.clear()
+
+    const linePositions = []
+    for (const constellation of zodiacalConstellations) {
+      const visibleMembers = []
+      for (const [from, to] of constellation.lines) {
+        const a = visibleDirections.get(from)
+        const b = visibleDirections.get(to)
+        if (!a || !b || from === to) continue
+        linePositions.push(a.x * radius, a.y * radius, a.z * radius)
+        linePositions.push(b.x * radius, b.y * radius, b.z * radius)
+        visibleMembers.push(a, b)
+      }
+      if (visibleMembers.length) {
+        const centre = visibleMembers.reduce((sum, point) => sum.add(point), new THREE.Vector3())
+          .multiplyScalar(1 / visibleMembers.length)
+        const label = makeConstellationLabel(constellation.name)
+        label.position.copy(centre.multiplyScalar(radius * 1.08))
+        constellationGroup.add(label)
+      }
+    }
+    if (linePositions.length) {
+      const lineGeometry = new THREE.BufferGeometry()
+      lineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3))
+      const lineMaterial = new THREE.LineBasicMaterial({
+        color: 0x8eabc2, transparent: true, opacity: 0.34, depthWrite: false
+      })
+      constellationGroup.add(new THREE.LineSegments(lineGeometry, lineMaterial))
+    }
   }
 
   updateObserver(observer)
@@ -288,5 +388,9 @@ export function createEarthSky(THREE, observer) {
   horizonGlow.rotation.x = Math.PI / 2
   group.add(horizonGlow)
 
-  return { group, updateObserver, update, get starCount() { return starCount } }
+  function setConstellationsVisible(visible) {
+    constellationGroup.visible = Boolean(visible)
+  }
+
+  return { group, updateObserver, update, setConstellationsVisible, get starCount() { return starCount } }
 }
