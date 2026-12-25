@@ -359,8 +359,8 @@ export function createEarthSky(THREE, observer) {
   /** @param {string} name */
   function makeConstellationLabel(name) {
     const canvas = document.createElement('canvas')
-    canvas.width = 256
-    canvas.height = 64
+    canvas.width = 512
+    canvas.height = 96
     const context = canvas.getContext('2d')
     if (context) {
       context.font = '42px sans-serif'
@@ -373,7 +373,7 @@ export function createEarthSky(THREE, observer) {
     }
     const texture = new THREE.CanvasTexture(canvas)
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: texture, transparent: true, depthWrite: false, opacity: 0.78
+      map: texture, transparent: true, depthWrite: false, opacity: 0.86, toneMapped: false
     }))
     sprite.scale.set(9.2, 1.72, 1)
     return sprite
