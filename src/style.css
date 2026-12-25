@@ -860,3 +860,19 @@ button.active {
 .settings-panel input:focus-visible { outline:1px solid var(--cyan); outline-offset:2px; }
 .observer-settings { margin-top: 15px; padding-top: 12px; border-top: 1px solid rgba(65,167,220,.2); }
 .observer-settings button { width:100%; margin-top:2px; }
+.observer-settings .observer-overlay-toggle {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:11px 0 2px;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:.12em;
+  cursor:pointer;
+}
+.observer-settings .observer-overlay-toggle input {
+  width:auto;
+  margin:0;
+  padding:0;
+  accent-color:var(--cyan);
+}
