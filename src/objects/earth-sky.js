@@ -339,8 +339,43 @@ export function createEarthSky(THREE, observer) {
       }
     `
   })
+  // A thin atmospheric shell softens the transition between the ground and
+  // the night sky. It is deliberately broad and low-contrast rather than a
+  // bright, geometrically perfect ring.
+  const atmosphere = new THREE.Mesh(
+    new THREE.SphereGeometry(radius * 1.003, 64, 32, 0, Math.PI * 2, 0, Math.PI / 2),
+    new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+        varying float vHeight;
+        void main() {
+          vHeight = normalize(position).y;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying float vHeight;
+        void main() {
+          float horizon = 1.0 - smoothstep(0.015, 0.34, vHeight);
+          float haze = pow(horizon, 2.0);
+          float upperVeil = (1.0 - smoothstep(0.0, 0.9, vHeight)) * 0.018;
+          vec3 horizonColor = vec3(0.20, 0.34, 0.46);
+          vec3 zenithColor = vec3(0.035, 0.075, 0.13);
+          vec3 color = mix(zenithColor, horizonColor, haze);
+          float alpha = 0.17 * haze + upperVeil;
+          gl_FragColor = vec4(color, alpha);
+        }
+      `
+    })
+  )
+  atmosphere.renderOrder = 1
+  group.add(atmosphere)
+
   const stars = new THREE.Points(geometry, material)
   stars.frustumCulled = false
+  stars.renderOrder = 2
   group.add(stars)
 
   const horizon = new THREE.Mesh(
@@ -428,13 +463,6 @@ export function createEarthSky(THREE, observer) {
   const update = (time) => {
     horizon.material.uniforms.uTime.value = time
   }
-
-  const horizonGlow = new THREE.Mesh(
-    new THREE.TorusGeometry(radius * 1.001, .055, 5, 160),
-    new THREE.MeshBasicMaterial({ color: 0x426b55, transparent: true, opacity: .28 })
-  )
-  horizonGlow.rotation.x = Math.PI / 2
-  group.add(horizonGlow)
 
   /** @param {boolean} visible */
   function setConstellationsVisible(visible) {
