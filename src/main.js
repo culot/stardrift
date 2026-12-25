@@ -15,6 +15,7 @@ import { createBlackHole } from './objects/black-hole.js'
 import { createComets } from './objects/comets.js'
 import { createStarClusters } from './objects/star-clusters.js'
 import { createEarthSky } from './objects/earth-sky.js'
+import { createSolarBackground } from './objects/solar-background.js'
 
 const i18n = createI18n()
 const t = i18n.t
@@ -63,6 +64,9 @@ const solarSystem=new THREE.Group();
 solarSystem.scale.setScalar(SOLAR_DISPLAY_SCALE)
 solarSystem.visible=false;
 scene.add(solarSystem);
+const solarBackground = createSolarBackground();
+solarBackground.visible = false;
+scene.add(solarBackground);
 const observerCoordinates = (() => {
   const fallback = { latitude: 49.6116, longitude: 6.1319 };
   try {
@@ -1566,6 +1570,7 @@ function activateEarthSkyView() {
   viewMode = 'earth';
   galaxy.visible = false;
   solarSystem.visible = false;
+  solarBackground.visible = false;
   cosmicBackground.visible = false;
   earthSky.group.visible = true;
   earthSky.setConstellationsVisible(constellationOverlayInput.checked);
@@ -1630,6 +1635,7 @@ function activateSolarSystemView() {
   controls.enablePan = true;
   galaxy.visible = false;
   solarSystem.visible = true;
+  solarBackground.visible = true;
   updateObjectFocusOptions()
 
   camera.near = .001;
@@ -1679,6 +1685,7 @@ function activateGalaxyViewAtSun() {
   cosmicBackground.visible = true;
   controls.enablePan = true;
   solarSystem.visible = false;
+  solarBackground.visible = false;
   galaxy.visible = true;
   updateObjectFocusOptions()
 
