@@ -198,7 +198,7 @@
         <input id="observerLongitude" type="number" min="-180" max="180" step="0.0001" value="6.1319">
         <button id="applyObserverLocation" type="button" data-i18n="APPLY LOCATION">APPLY LOCATION</button>
         <label class="observer-overlay-toggle">
-          <input id="constellationOverlay" type="checkbox">
+          <input id="constellationOverlay" type="checkbox" checked>
           <span data-i18n="SHOW CONSTELLATIONS">SHOW CONSTELLATIONS</span>
         </label>
       </div>
@@ -208,10 +208,11 @@
 </aside>
 
 <button id="sidebarToggle" type="button" aria-label="Collapse sidebar" aria-controls="sidebar" aria-expanded="true">‹</button>
-<div id="earthCompass" class="earth-compass" role="img" aria-label="Compass showing north relative to the current view" hidden>
-  <span class="compass-north">N</span>
-  <span class="compass-arrow" aria-hidden="true">▲</span>
-  <span class="compass-centre" aria-hidden="true"></span>
+<div id="earthCompass" class="earth-compass" role="img" aria-label="Compass needle: red points north, dark points south" hidden>
+  <div class="compass-needle" aria-hidden="true">
+    <span class="compass-needle-north"></span>
+    <span class="compass-needle-south"></span>
+  </div>
 </div>
 
 
