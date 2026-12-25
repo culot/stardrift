@@ -32,7 +32,8 @@ Explore the Milky Way and beyond.
     - [X] Adjust the Gaia-star legend colour to make it visibly distinct from the procedural stars and closer to the reddish appearance of the Gaia population in the galaxy view.
   - [X] Refine the galactic spiral arms with more natural density variations, softer transitions and subtle interstellar dust structures. (24 Dec 2026)
   - [ ] Refine the Solar System's visual presentation:
-    - [ ] Give Pluto and Charon distinctive surface textures, including Pluto's bright Sputnik Planitia region and Charon's reddish Mordor Macula, guided by New Horizons observations.
+    - [X] Give Pluto and Charon distinctive surface textures, including Pluto's bright Sputnik Planitia region and Charon's reddish Mordor Macula, guided by New Horizons observations.
+    - [X] Add an inclined elliptical guide for Pluto's solar orbit and a local barycentric guide for the Pluto-Charon binary, documenting their illustrative scale and fixed snapshot positions.
     - [ ] Enrich the Solar System background with a distant star field and subtle depth cues, without competing with nearby objects.
     - [ ] Review the visual balance of the Sun, planets, moons, comets, spacecraft and background at both system-wide and close-up camera distances.
   - [ ] Expand the Solar System with major natural satellites of the outer planets and Mars, including distinctive surface textures and appropriately scaled, illustrative orbits:
