@@ -1122,7 +1122,7 @@ function activateEarthSkyView() {
   controls.target.set(0, 0, -1);
   controls.update();
   scale.innerHTML = 'EARTH-SKY VIEW<br>LOCAL HORIZON · BRIGHT STARS';
-  status.textContent = 'EARTH SKY · OBSERVER: ' + observerCoordinates.latitude.toFixed(4) + ', ' + observerCoordinates.longitude.toFixed(4);
+  status.textContent = 'EARTH · OBSERVER: ' + observerCoordinates.latitude.toFixed(4) + ', ' + observerCoordinates.longitude.toFixed(4);
   updateViewButtons();
 }
 
@@ -2034,6 +2034,7 @@ function animate() {
   requestAnimationFrame(animate)
 
   if (earthSky.group.visible) {
+    earthSky.update(performance.now() / 1000)
     const minute = Math.floor(Date.now() / 60000)
     if (minute !== lastEarthSkyMinute) {
       earthSky.updateObserver({ ...observerCoordinates, date: new Date() })
