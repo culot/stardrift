@@ -1293,6 +1293,8 @@ const solarSystemViewButton = /** @type {HTMLButtonElement} */ (
 const earthSkyViewButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#earthSkyView')
 )
+const earthCompass = /** @type {HTMLDivElement} */ (getRequiredElement('#earthCompass'))
+const compassArrow = /** @type {HTMLSpanElement} */ (earthCompass.querySelector('.compass-arrow'))
 const solarObjectSelect = /** @type {HTMLSelectElement} */ (
   getRequiredElement('#solarObjectSelect')
 )
@@ -2054,6 +2056,17 @@ function animate() {
     driftTravel.update(driftSnapshot.elapsedSeconds)
   }
   controls.update()
+  earthCompass.hidden = viewMode !== 'earth'
+  if (viewMode === 'earth') {
+    camera.updateMatrixWorld()
+    const north = new THREE.Vector3(0, 0, -1)
+    const cameraRight = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0)
+    const cameraUp = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1)
+    const screenX = north.dot(cameraRight)
+    const screenY = north.dot(cameraUp)
+    const angle = Math.atan2(screenX, screenY) * 180 / Math.PI
+    compassArrow.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`
+  }
   renderer.render(scene, camera)
 }
 animate();
