@@ -21,9 +21,9 @@ export function createSolarBackground() {
   }
 
   const layers = [
-    { count: 420, radius: 860, size: [0.8, 1.25], brightness: [0.22, 0.42] },
-    { count: 300, radius: 930, size: [0.9, 1.55], brightness: [0.25, 0.48] },
-    { count: 180, radius: 1000, size: [1.0, 1.9], brightness: [0.28, 0.56] }
+    { count: 1100, radius: 310, size: [1.1, 1.8], brightness: [0.48, 0.72] },
+    { count: 900, radius: 345, size: [1.2, 2.2], brightness: [0.55, 0.82] },
+    { count: 600, radius: 380, size: [1.3, 2.6], brightness: [0.62, 0.92] }
   ]
   const count = layers.reduce((sum, layer) => sum + layer.count, 0)
   const positions = new Float32Array(count * 3)
@@ -107,7 +107,7 @@ export function createSolarBackground() {
   })
 
   const stars = new THREE.Points(geometry, material)
-  stars.name = 'Distant stars · three depth layers'
+  stars.name = 'Distant stars · three visible depth layers'
   stars.frustumCulled = false
   stars.renderOrder = -10
   group.add(stars)
