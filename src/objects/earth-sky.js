@@ -363,19 +363,19 @@ export function createEarthSky(THREE, observer) {
     canvas.height = 64
     const context = canvas.getContext('2d')
     if (context) {
-      context.font = '26px sans-serif'
+      context.font = '42px sans-serif'
       context.textAlign = 'center'
       context.textBaseline = 'middle'
-      context.fillStyle = 'rgba(190, 216, 235, 0.9)'
-      context.shadowColor = 'rgba(100, 160, 210, 0.5)'
-      context.shadowBlur = 8
-      context.fillText(name.toUpperCase(), 128, 32)
+      context.fillStyle = 'rgba(220, 235, 248, 0.92)'
+      context.shadowColor = 'rgba(105, 175, 220, 0.8)'
+      context.shadowBlur = 12
+      context.fillText(name.toUpperCase(), 256, 48)
     }
     const texture = new THREE.CanvasTexture(canvas)
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
       map: texture, transparent: true, depthWrite: false, opacity: 0.78
     }))
-    sprite.scale.set(5.2, 1.3, 1)
+    sprite.scale.set(9.2, 1.72, 1)
     return sprite
   }
 
@@ -648,6 +648,7 @@ export function createEarthSky(THREE, observer) {
   /**
    * Return currently visible constellations and nebulae as local sky directions.
    * @param {{latitude:number, longitude:number, date?:Date}} nextObserver
+   * @returns {{name:string, type:string, direction:{x:number,y:number,z:number}, description:string}[]}
    */
   function getFocusTargets(nextObserver) {
     const date = nextObserver.date || new Date()
@@ -699,6 +700,7 @@ export function createEarthSky(THREE, observer) {
     update,
     setConstellationsVisible,
     setNebulaNamesVisible,
+    getFocusTargets,
     get starCount() { return starCount }
   }
 }
