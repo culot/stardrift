@@ -2065,7 +2065,7 @@ async function locateSearch() {
 
   if (!/^\d{5,20}$/.test(raw)) {
     showSearchMessage(
-      'Enter a Gaia DR3 source_id, Sun, Sgr A*, a planet, comet, Pluto, Charon, or spacecraft.',
+      'Enter a Gaia DR3 source_id, Sun, Sgr A*, a planet or moon, comet, Pluto, Charon, or spacecraft.',
       true
     )
     return
