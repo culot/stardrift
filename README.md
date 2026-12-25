@@ -31,6 +31,18 @@ Explore the Milky Way and beyond.
     - [X] Add a sparse inter-arm stellar population, preserving the contrast between denser spiral arms and the less-populated regions between them.
     - [X] Adjust the Gaia-star legend colour to make it visibly distinct from the procedural stars and closer to the reddish appearance of the Gaia population in the galaxy view.
   - [X] Refine the galactic spiral arms with more natural density variations, softer transitions and subtle interstellar dust structures. (24 Dec 2026)
+  - [ ] Expand the Solar System with major natural satellites of the outer planets and Mars, including distinctive surface textures and appropriately scaled, illustrative orbits:
+    - Mars: Phobos and Deimos.
+    - Jupiter: Io, Europa, Ganymede and Callisto.
+    - Saturn: Titan, Enceladus, Mimas, Tethys, Dione, Rhea and Iapetus.
+    - Uranus: Miranda, Ariel, Umbriel, Titania and Oberon.
+    - Neptune: Triton and Nereid.
+    - Begin with these well-known moons rather than attempting to render every known satellite; the currently known moon counts (Mars 2, Jupiter 115, Saturn 293, Uranus 29 and Neptune 16) provide context and may change as discoveries are confirmed.
+  - [ ] Generalize the Earth-sky experience into a **Planetary** surface view, retaining Earth as the default destination and adding selectable surface locations on the Moon, Mercury, Venus and Mars:
+    - [ ] Add a destination selector for Earth, Moon, Mercury, Venus and Mars; only bodies with a solid or accessible surface are included.
+    - [ ] Adapt the ground, horizon, lighting and atmospheric treatment to each destination, using suitable surface textures rather than reusing Earth's grass.
+    - [ ] Adapt the visible sky to the selected body's environment, including its atmosphere (or lack of one), local horizon and astronomical objects.
+    - [ ] Reuse the observer-centred sky projection, object focus and label controls where they make sense, while preserving Earth's current experience as the reference implementation.
   - [X] Add an Earth-sky view: begin near the surface, looking outward into the sky, with a seamless, immersive transition from the ground to the Solar System and then the Galaxy. (25 Dec 2026)
     - [X] Establish an observer-centred sky projection from stellar right ascension and declination, local sidereal time, and editable latitude/longitude coordinates. The first offline catalogue contains a curated sample of bright stars.
     - [X] Expand the offline sky catalogue with 689 Bright Star Catalogue stars used by traditional stick figures for all 88 constellations. (25 Dec 2026)
