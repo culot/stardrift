@@ -58,7 +58,9 @@ const starGroup=new THREE.Group();galaxy.add(starGroup);
 const proceduralStarGroup=new THREE.Group();galaxy.add(proceduralStarGroup);
 const markerGroup=new THREE.Group();galaxy.add(markerGroup);
 // Separate local coordinate system: 1 scene unit = 1 AU.
+const SOLAR_DISPLAY_SCALE = 1.25
 const solarSystem=new THREE.Group();
+solarSystem.scale.setScalar(SOLAR_DISPLAY_SCALE)
 solarSystem.visible=false;
 scene.add(solarSystem);
 const observerCoordinates = (() => {
@@ -537,19 +539,19 @@ function addSolarSystem(){
     depthWrite: false,
     depthTest: true
   }));
-  corona.scale.set(1.35, 1.35, 1);
+  corona.scale.set(2.4, 2.4, 1);
   corona.raycast = () => {};
   solarSystem.add(corona);
 
   const sun=new THREE.Mesh(
-    new THREE.SphereGeometry(.32,64,48),
+    new THREE.SphereGeometry(.72,64,48),
     new THREE.MeshBasicMaterial({ map: createSunTexture() })
   );
   sun.userData.name='Sun';
   sunSurface = sun;
   solarSystem.add(sun);
 
-  const glow=new THREE.PointLight(0xffd18a,3,100);
+  const glow=new THREE.PointLight(0xffd18a,3,180);
   solarSystem.add(glow);
   solarSystem.add(
     new THREE.AmbientLight(0xffffff,.45)
@@ -557,14 +559,14 @@ function addSolarSystem(){
 
   const planets=[
     // displayA gently expands the crowded inner system; a retains the real mean AU distance.
-    {name:'Mercury',a:.387,displayA:.68,size:.075,color:0xb5a99b,angle:.4},
-    {name:'Venus',a:.723,displayA:.98,size:.12,color:0xe6c18a,angle:2.1},
-    {name:'Earth',a:1.000,displayA:1.35,size:.13,color:0x4b9de8,angle:4.0},
-    {name:'Mars',a:1.524,displayA:1.90,size:.10,color:0xd66b4e,angle:5.2},
-    {name:'Jupiter',a:5.203,displayA:5.203,size:.28,color:0xd9ad83,angle:1.2},
-    {name:'Saturn',a:9.537,displayA:9.537,size:.24,color:0xe3d09b,angle:3.2},
-    {name:'Uranus',a:19.19,displayA:19.19,size:.19,color:0x8bd6df,angle:4.6},
-    {name:'Neptune',a:30.07,displayA:30.07,size:.19,color:0x527de0,angle:5.8}
+    {name:'Mercury',a:.387,displayA:1.65,size:.035,color:0xb5a99b,angle:.4},
+    {name:'Venus',a:.723,displayA:2.35,size:.05,color:0xe6c18a,angle:2.1},
+    {name:'Earth',a:1.000,displayA:3.1,size:.055,color:0x4b9de8,angle:4.0},
+    {name:'Mars',a:1.524,displayA:4.2,size:.045,color:0xd66b4e,angle:5.2},
+    {name:'Jupiter',a:5.203,displayA:6.0,size:.12,color:0xd9ad83,angle:1.2},
+    {name:'Saturn',a:9.537,displayA:10.0,size:.105,color:0xe3d09b,angle:3.2},
+    {name:'Uranus',a:19.19,displayA:18.0,size:.075,color:0x8bd6df,angle:4.6},
+    {name:'Neptune',a:30.07,displayA:28.0,size:.075,color:0x527de0,angle:5.8}
   ];
 
   /** @type {Map<string, THREE.Vector3>} */
@@ -623,7 +625,7 @@ function addSolarSystem(){
       solarSystem.add(moonOrbit)
 
       const moon = new THREE.Mesh(
-        new THREE.SphereGeometry(.045, 24, 18),
+        new THREE.SphereGeometry(.025, 24, 18),
         new THREE.MeshStandardMaterial({
           map: createPlanetTexture('Moon'),
           roughness: .96,
@@ -673,7 +675,7 @@ function addSolarSystem(){
     // Saturn's rings.
     if(p.name==='Saturn'){
       const rings=new THREE.Mesh(
-        new THREE.RingGeometry(.34,.52,64),
+        new THREE.RingGeometry(.14,.29,96),
         new THREE.MeshBasicMaterial({
           color:0xc8b38e,
           side:THREE.DoubleSide,
@@ -712,7 +714,7 @@ function addSolarSystem(){
     solarSystem.add(orbit)
 
     const moon = new THREE.Mesh(
-      new THREE.SphereGeometry(moonData.size, 24, 18),
+      new THREE.SphereGeometry(moonData.size * .65, 24, 18),
       new THREE.MeshStandardMaterial({
         map: createPlanetTexture(moonData.name),
         roughness: .94,
@@ -732,7 +734,7 @@ function addSolarSystem(){
       })
     )
     label.position.copy(moonPosition)
-    label.position.y += moonData.size * 2.8 + .035
+    label.position.y += moonData.size * .65 * 2.8 + .035
     label.scale.set(.88, .17, 1)
     solarSystem.add(label)
   }
@@ -1127,20 +1129,25 @@ const solarTargets = []
  * @param {string} description
  */
 function registerSolarTarget(name, position, size, description) {
-  solarTargets.push({ name, position: position.clone(), size, description })
+  solarTargets.push({
+    name,
+    position: position.clone().multiplyScalar(SOLAR_DISPLAY_SCALE),
+    size: size * SOLAR_DISPLAY_SCALE,
+    description
+  })
 }
 
 function populateSolarTargets() {
-  registerSolarTarget('Sun', new THREE.Vector3(0, 0, 0), .32, 'The star at the centre of our Solar System.')
+  registerSolarTarget('Sun', new THREE.Vector3(0, 0, 0), .72, 'The star at the centre of our Solar System.')
   const planets = [
-    { name: 'Mercury', a: .387, displayA: .68, size: .075, angle: .4 },
-    { name: 'Venus', a: .723, displayA: .98, size: .12, angle: 2.1 },
-    { name: 'Earth', a: 1, displayA: 1.35, size: .13, angle: 4 },
-    { name: 'Mars', a: 1.524, displayA: 1.90, size: .10, angle: 5.2 },
-    { name: 'Jupiter', a: 5.203, displayA: 5.203, size: .28, angle: 1.2 },
-    { name: 'Saturn', a: 9.537, displayA: 9.537, size: .24, angle: 3.2 },
-    { name: 'Uranus', a: 19.19, displayA: 19.19, size: .19, angle: 4.6 },
-    { name: 'Neptune', a: 30.07, displayA: 30.07, size: .19, angle: 5.8 }
+    { name: 'Mercury', a: .387, displayA: 1.65, size: .035, angle: .4 },
+    { name: 'Venus', a: .723, displayA: 2.35, size: .05, angle: 2.1 },
+    { name: 'Earth', a: 1, displayA: 3.1, size: .055, angle: 4 },
+    { name: 'Mars', a: 1.524, displayA: 4.2, size: .045, angle: 5.2 },
+    { name: 'Jupiter', a: 5.203, displayA: 6.0, size: .12, angle: 1.2 },
+    { name: 'Saturn', a: 9.537, displayA: 10.0, size: .105, angle: 3.2 },
+    { name: 'Uranus', a: 19.19, displayA: 18.0, size: .075, angle: 4.6 },
+    { name: 'Neptune', a: 30.07, displayA: 28.0, size: .075, angle: 5.8 }
   ]
   for (const p of planets) {
     const displayPosition = new THREE.Vector3(Math.cos(p.angle) * p.displayA, 0, Math.sin(p.angle) * p.displayA)
@@ -1148,7 +1155,7 @@ function populateSolarTargets() {
   }
   const earthPosition = new THREE.Vector3(Math.cos(4) * 1.35, 0, Math.sin(4) * 1.35)
   const moonPosition = earthPosition.clone().add(new THREE.Vector3(Math.cos(.85) * .22, 0, Math.sin(.85) * .22))
-  registerSolarTarget('Moon', moonPosition, .045, 'Earth’s natural satellite · mean distance from Earth about 384,400 km (0.00257 AU). Its size and orbital separation are exaggerated for visibility.')
+  registerSolarTarget('Moon', moonPosition, .025, 'Earth’s natural satellite · mean distance from Earth about 384,400 km (0.00257 AU). Its size and orbital separation are exaggerated for visibility.')
   const planetPositions = new Map(planets.map((p) => [
     p.name,
     new THREE.Vector3(Math.cos(p.angle) * p.displayA, 0, Math.sin(p.angle) * p.displayA)
@@ -1159,7 +1166,7 @@ function populateSolarTargets() {
     const moonPosition = parentPosition.clone().add(
       new THREE.Vector3(Math.cos(moon.angle) * moon.orbitRadius, 0, Math.sin(moon.angle) * moon.orbitRadius)
     )
-    registerSolarTarget(moon.name, moonPosition, moon.size, moon.description)
+    registerSolarTarget(moon.name, moonPosition, moon.size * .65, moon.description)
   }
   registerSolarTarget('Kuiper Belt', new THREE.Vector3((kuiperBeltConfig.innerRadius + kuiperBeltConfig.outerRadius) / 2, 0, 0), 55, 'Illustrative population of small icy bodies between roughly 30 and 55 AU.')
   registerSolarTarget('Heliopause', new THREE.Vector3(heliopauseConfig.radius, 0, 0), 1, 'Approximate outer boundary of the heliosphere. No wireframe is drawn in this view.')
@@ -1189,12 +1196,12 @@ function focusSolarTarget(name) {
   direction.normalize()
 
   const distanceFromSun = target.position.length()
-  const viewDistance = name === 'Heliopause' ? 34
+  const viewDistance = (name === 'Heliopause' ? 34
     : name === 'Kuiper Belt' ? 15
     : distanceFromSun > 100 ? 13
     : distanceFromSun > 30 ? 7
     : distanceFromSun > 8 ? 4.5
-    : Math.max(2.2, target.size * 8)
+    : Math.max(2.2, target.size * 8)) * SOLAR_DISPLAY_SCALE
 
   const cameraPosition = target.position.clone().add(direction.multiplyScalar(viewDistance))
   animateCamera(cameraPosition, target.position)
@@ -1265,7 +1272,7 @@ function focusSelectedObject(name) {
 
 const galacticSunPosition = new THREE.Vector3(-8.122, .0208, 0);
 const galaxyViewOffset = new THREE.Vector3(0, 13.5, 23.4);
-const solarSystemViewPosition = new THREE.Vector3(0, 12, 40);
+const solarSystemViewPosition = new THREE.Vector3(0, 15, 50);
 
 /** Activate the observer-centred sky dome at the surface of the Earth. */
 function activateEarthSkyView() {
@@ -1341,20 +1348,20 @@ function activateSolarSystemView() {
   updateObjectFocusOptions()
 
   camera.near = .001;
-  camera.far = 260;
+  camera.far = 320;
   camera.updateProjectionMatrix();
 
   controls.minDistance = .2;
-  controls.maxDistance = 220;
+  controls.maxDistance = 260;
 
   scale.innerHTML =
-    'SOLAR SYSTEM VIEW<br>INNER ORBITS EXPANDED';
+    'SOLAR SYSTEM VIEW<br>ILLUSTRATIVE SCALE';
 
   camera.position.copy(solarSystemViewPosition);
   controls.target.set(0, 0, 0);
   controls.update();
 
-  status.textContent = 'SOLAR SYSTEM · PLANET SIZES EXAGGERATED';
+  status.textContent = 'SOLAR SYSTEM · ILLUSTRATIVE PLANETARY SCALE';
   updateViewButtons();
 }
 
@@ -1785,11 +1792,11 @@ function buildDriftRoute(destination) {
     for (const name of names) {
       const item = solarTargets.find(target => target.name === name)
       if (!item) continue
-      const distance = name === 'Kuiper Belt' ? 15
+      const distance = (name === 'Kuiper Belt' ? 15
         : item.position.length() > 100 ? 13
         : item.position.length() > 30 ? 7
         : item.position.length() > 8 ? 4.5
-        : Math.max(2.2, item.size * 8)
+        : Math.max(2.2, item.size * 8)) * SOLAR_DISPLAY_SCALE
       route.push({
         position: item.position.clone().add(direction.clone().multiplyScalar(distance)),
         target: item.position.clone()
