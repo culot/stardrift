@@ -336,13 +336,13 @@ export function createEarthSky(THREE, observer) {
     canvas.height = 96
     const context = canvas.getContext('2d')
     if (context) {
-      context.font = '32px sans-serif'
+      context.font = '42px sans-serif'
       context.textAlign = 'center'
       context.textBaseline = 'middle'
       context.fillStyle = 'rgba(220, 235, 248, 0.92)'
       context.shadowColor = 'rgba(105, 175, 220, 0.8)'
       context.shadowBlur = 12
-      context.fillText(name, 256, 48)
+      context.fillText(name.toUpperCase(), 256, 48)
     }
     const texture = new THREE.CanvasTexture(canvas)
     const label = new THREE.Sprite(new THREE.SpriteMaterial({
@@ -352,7 +352,7 @@ export function createEarthSky(THREE, observer) {
       opacity: 0.86,
       toneMapped: false
     }))
-    label.scale.set(6.4, 1.2, 1)
+    label.scale.set(9.2, 1.72, 1)
     return label
   }
 
@@ -643,6 +643,54 @@ export function createEarthSky(THREE, observer) {
     for (const { sprite, label } of nebulaSprites) {
       label.visible = showNebulaNames && sprite.visible
     }
+  }
+
+  /**
+   * Return currently visible constellations and nebulae as local sky directions.
+   * @param {{latitude:number, longitude:number, date?:Date}} nextObserver
+   */
+  function getFocusTargets(nextObserver) {
+    const date = nextObserver.date || new Date()
+    const siderealHours = localSiderealTime(date, nextObserver.longitude)
+    const targets = []
+
+    for (const constellation of constellationFigures) {
+      const memberIds = new Set(constellation.edges.flat())
+      const directions = []
+      for (const id of memberIds) {
+        const star = constellationStars.find(item => item.id === id)
+        if (!star) continue
+        directions.push(equatorialToLocal(
+          star.ra, star.dec, nextObserver.latitude, siderealHours
+        ))
+      }
+      if (!directions.length) continue
+      const centre = directions.reduce(
+        (sum, direction) => sum.add(direction),
+        new THREE.Vector3()
+      ).normalize()
+      if (centre.y <= 0.015) continue
+      targets.push({
+        name: constellation.name,
+        type: 'constellation',
+        direction: { x: centre.x, y: centre.y, z: centre.z },
+        description: `Traditional star pattern in the constellation of ${constellation.name}.`
+      })
+    }
+
+    for (const nebula of nebulae) {
+      const direction = equatorialToLocal(
+        nebula.ra, nebula.dec, nextObserver.latitude, siderealHours
+      )
+      if (direction.y <= 0.015) continue
+      targets.push({
+        name: nebula.name,
+        type: 'nebula',
+        direction: { x: direction.x, y: direction.y, z: direction.z },
+        description: `A diffuse interstellar cloud in the direction of ${nebula.name}.`
+      })
+    }
+    return targets.sort((a, b) => a.name.localeCompare(b.name))
   }
 
   return {
