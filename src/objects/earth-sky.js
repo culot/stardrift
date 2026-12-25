@@ -237,19 +237,19 @@ export function createEarthSky(THREE, observer) {
 
     for (const star of constellationStars) {
       const direction = equatorialToLocal(
-        star.ra / 15, star.dec, nextObserver.latitude, siderealHours
+        star.ra, star.dec, nextObserver.latitude, siderealHours
       )
       if (direction.y > 0.015) visibleDirections.set(star.id, direction)
     }
 
     const catalogueStars = constellationStars
       .filter(star => !brightStars.some(bright =>
-        Math.abs(bright.ra - star.ra / 15) < 0.002
+        Math.abs(bright.ra - star.ra) < 0.002
         && Math.abs(bright.dec - star.dec) < 0.02
       ))
       .map(star => ({
         name: `HR ${star.id}`,
-        ra: star.ra / 15,
+        ra: star.ra,
         dec: star.dec,
         magnitude: star.mag,
         color: star.mag < 1.5 ? 0xffe6c8 : 0xd7e5ff
