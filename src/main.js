@@ -429,37 +429,70 @@ function createPlanetTexture(name) {
       ctx.fillStyle='rgba(238,231,214,.22)'
       for(let i=0;i<170;i++){const x=w*.5+random()*w*.5,y=random()*h,r=2+random()*17;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
     } else if (name === 'Pluto') {
-      // Pluto's subdued reddish-brown terrain and pale nitrogen-ice heart.
-      // The broad heart is deliberately softened so it reads as geology,
-      // not as a graphic symbol, when wrapped around the sphere.
-      for (let i=0;i<95;i++) {
-        const x=random()*w,y=random()*h,rx=18+random()*105,ry=8+random()*42
-        ctx.fillStyle=random()>.48?'rgba(75,42,34,.16)':'rgba(224,198,166,.14)'
+      // Tombaugh Regio: an irregular bright region, not a clean heart icon.
+      // Its western lobe (Sputnik Planitia) is a broad, comparatively smooth
+      // nitrogen-ice basin; the eastern lobe is rougher and more mottled.
+      for (let i=0;i<150;i++) {
+        const x=random()*w,y=random()*h,rx=14+random()*92,ry=7+random()*34
+        ctx.fillStyle=random()>.48?'rgba(75,42,34,.17)':'rgba(224,198,166,.12)'
         ctx.beginPath();ctx.ellipse(x,y,rx,ry,random()*Math.PI,0,Math.PI*2);ctx.fill()
       }
-      const heart = ctx.createRadialGradient(w*.43,h*.48,8,w*.43,h*.48,w*.22)
-      heart.addColorStop(0,'rgba(239,229,207,.96)')
-      heart.addColorStop(.58,'rgba(225,211,187,.88)')
-      heart.addColorStop(1,'rgba(211,190,164,0)')
-      ctx.fillStyle=heart
+
+      ctx.save()
       ctx.beginPath()
-      ctx.moveTo(w*.43,h*.62)
-      ctx.bezierCurveTo(w*.37,h*.56,w*.27,h*.49,w*.29,h*.39)
-      ctx.bezierCurveTo(w*.31,h*.29,w*.41,h*.31,w*.44,h*.40)
-      ctx.bezierCurveTo(w*.49,h*.29,w*.60,h*.30,w*.62,h*.40)
-      ctx.bezierCurveTo(w*.64,h*.49,w*.53,h*.57,w*.43,h*.62)
+      ctx.moveTo(w*.445,h*.655)
+      ctx.bezierCurveTo(w*.405,h*.615,w*.285,h*.535,w*.275,h*.435)
+      ctx.bezierCurveTo(w*.263,h*.345,w*.325,h*.302,w*.385,h*.337)
+      ctx.bezierCurveTo(w*.414,h*.352,w*.43,h*.383,w*.445,h*.397)
+      ctx.bezierCurveTo(w*.49,h*.345,w*.548,h*.315,w*.602,h*.355)
+      ctx.bezierCurveTo(w*.663,h*.401,w*.637,h*.493,w*.592,h*.535)
+      ctx.bezierCurveTo(w*.548,h*.582,w*.482,h*.628,w*.445,h*.655)
+      ctx.closePath()
+      ctx.clip()
+
+      const ice=ctx.createLinearGradient(w*.28,h*.34,w*.61,h*.62)
+      ice.addColorStop(0,'rgba(226,215,195,.93)')
+      ice.addColorStop(.48,'rgba(239,230,210,.96)')
+      ice.addColorStop(1,'rgba(198,177,151,.88)')
+      ctx.fillStyle=ice;ctx.fillRect(w*.25,h*.29,w*.43,h*.39)
+
+      // Sputnik Planitia: broad, softly bounded western basin.
+      ctx.fillStyle='rgba(241,234,216,.52)'
+      ctx.beginPath()
+      ctx.moveTo(w*.292,h*.433)
+      ctx.bezierCurveTo(w*.29,h*.365,w*.345,h*.338,w*.397,h*.378)
+      ctx.bezierCurveTo(w*.432,h*.405,w*.426,h*.49,w*.397,h*.555)
+      ctx.bezierCurveTo(w*.36,h*.588,w*.306,h*.535,w*.292,h*.433)
       ctx.fill()
+
+      // Subtle cellular convection patterns in the nitrogen ice.
+      for(let i=0;i<48;i++) {
+        const x=w*(.30+random()*.13),y=h*(.375+random()*.19)
+        const rx=5+random()*16,ry=4+random()*10
+        ctx.strokeStyle=random()>.5?'rgba(166,151,128,.15)':'rgba(255,249,232,.28)'
+        ctx.lineWidth=.8+random()*.8
+        ctx.beginPath();ctx.ellipse(x,y,rx,ry,random()*.5,0,Math.PI*2);ctx.stroke()
+      }
+
+      // The eastern lobe is brighter than the surrounding terrain, but rougher.
+      for(let i=0;i<75;i++) {
+        const x=w*(.46+random()*.16),y=h*(.365+random()*.19),r=2+random()*13
+        ctx.fillStyle=random()>.5?'rgba(255,245,222,.19)':'rgba(137,112,91,.13)'
+        ctx.beginPath();ctx.ellipse(x,y,r*1.5,r,random()*Math.PI,0,Math.PI*2);ctx.fill()
+      }
+      ctx.restore()
+
       // Low-contrast dark equatorial terrain and scattered impact scars.
       const band=ctx.createLinearGradient(0,h*.57,0,h*.78)
       band.addColorStop(0,'rgba(76,43,35,0)')
-      band.addColorStop(.5,'rgba(76,43,35,.23)')
+      band.addColorStop(.5,'rgba(76,43,35,.20)')
       band.addColorStop(1,'rgba(76,43,35,0)')
       ctx.fillStyle=band;ctx.fillRect(0,h*.55,w,h*.25)
-      for(let i=0;i<145;i++) {
-        const x=random()*w,y=random()*h,r=2+random()*13
-        ctx.fillStyle='rgba(67,48,42,.13)'
+      for(let i=0;i<170;i++) {
+        const x=random()*w,y=random()*h,r=2+random()*12
+        ctx.fillStyle='rgba(67,48,42,.12)'
         ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
-        ctx.strokeStyle='rgba(239,222,199,.16)';ctx.lineWidth=1+random()*1.3
+        ctx.strokeStyle='rgba(239,222,199,.14)';ctx.lineWidth=1+random()*1.2
         ctx.beginPath();ctx.arc(x-r*.12,y-r*.12,r*.78,0,Math.PI*2);ctx.stroke()
       }
     } else if (name === 'Charon') {
