@@ -1318,8 +1318,8 @@ const solarObjectSelect = /** @type {HTMLSelectElement} */ (
 )
 /** @type {{name:string, type:string, direction:{x:number,y:number,z:number}, description:string}[]} */
 let earthFocusTargets = []
-/** @type {HTMLOptGroupElement | null} */
-let earthFocusGroup = null
+/** @type {HTMLOptGroupElement[]} */
+let earthFocusGroups = []
 
 function updateObjectFocusOptions() {
   const groups = Array.from(solarObjectSelect.querySelectorAll('optgroup'))
@@ -1328,22 +1328,29 @@ function updateObjectFocusOptions() {
 
   if (viewMode === 'earth') {
     for (const group of groups) group.hidden = true
-    if (earthFocusGroup) earthFocusGroup.remove()
-    earthFocusGroup = document.createElement('optgroup')
-    earthFocusGroup.label = t('Constellations and nebulae')
+    for (const group of earthFocusGroups) group.remove()
+    earthFocusGroups = [
+      document.createElement('optgroup'),
+      document.createElement('optgroup')
+    ]
+    earthFocusGroups[0].label = t('CONSTELLATIONS')
+    earthFocusGroups[1].label = t('NEBULAE')
     earthFocusTargets = earthSky.getFocusTargets(observerCoordinates)
     for (const target of earthFocusTargets) {
       const option = document.createElement('option')
       option.value = target.name
       option.textContent = target.name
-      earthFocusGroup.appendChild(option)
+      const group = target.type === 'constellation'
+        ? earthFocusGroups[0]
+        : earthFocusGroups[1]
+      group.appendChild(option)
     }
-    solarObjectSelect.appendChild(earthFocusGroup)
+    for (const group of earthFocusGroups) {
+      if (group.childElementCount > 0) solarObjectSelect.appendChild(group)
+    }
   } else {
-    if (earthFocusGroup) {
-      earthFocusGroup.remove()
-      earthFocusGroup = null
-    }
+    for (const group of earthFocusGroups) group.remove()
+    earthFocusGroups = []
     earthFocusTargets = []
     for (const group of groups) {
       const isGalaxy = group === galaxyGroup
