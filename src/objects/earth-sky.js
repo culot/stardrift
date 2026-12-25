@@ -1,6 +1,7 @@
 // @ts-check
 
 import * as THREE from 'three'
+import { constellationStars, constellationFigures } from '../data/constellations.js'
 
 /**
  * Bright-star subset for the first Earth-sky rendering milestone.
@@ -111,21 +112,6 @@ const brightStars = [
 ]
 
 
-const zodiacalConstellations = [
-  { name: 'Aries', lines: [['Hamal', 'Sheratan'], ['Sheratan', 'Mesarthim']] },
-  { name: 'Taurus', lines: [['Aldebaran', 'Ain'], ['Ain', 'Elnath'], ['Aldebaran', 'Alcyone'], ['Alcyone', 'Electra'], ['Electra', 'Maia'], ['Maia', 'Merope'], ['Merope', 'Taygeta']] },
-  { name: 'Gemini', lines: [['Castor', 'Menkalinan'], ['Menkalinan', 'Alhena'], ['Pollux', 'Wasat'], ['Wasat', 'Mebsuta'], ['Mebsuta', 'Alhena'], ['Castor', 'Pollux']] },
-  { name: 'Cancer', lines: [['Asellus Borealis', 'Asellus Australis'], ['Asellus Australis', 'Acubens'], ['Asellus Borealis', 'Iota Cancri']] },
-  { name: 'Leo', lines: [['Regulus', 'Algieba'], ['Algieba', 'Zosma'], ['Zosma', 'Denebola'], ['Regulus', 'Chertan'], ['Chertan', 'Denebola']] },
-  { name: 'Virgo', lines: [['Spica', 'Porrima'], ['Porrima', 'Vindemiatrix'], ['Porrima', 'Zavijava'], ['Zavijava', 'Heze']] },
-  { name: 'Libra', lines: [['Zubenelgenubi', 'Zubeneschamali'], ['Zubeneschamali', 'Brachium']] },
-  { name: 'Scorpius', lines: [['Dschubba', 'Antares'], ['Antares', 'Sargas'], ['Sargas', 'Shaula'], ['Shaula', 'Lesath']] },
-  { name: 'Sagittarius', lines: [['Kaus Media', 'Kaus Australis'], ['Kaus Media', 'Kaus Borealis'], ['Kaus Australis', 'Alnasl'], ['Alnasl', 'Nunki'], ['Nunki', 'Ascella']] },
-  { name: 'Capricornus', lines: [['Algedi', 'Dabih'], ['Dabih', 'Nashira'], ['Nashira', 'Deneb Algedi'], ['Deneb Algedi', 'Omega Capricorni']] },
-  { name: 'Aquarius', lines: [['Sadalmelik', 'Sadalsuud'], ['Sadalsuud', 'Ancha'], ['Ancha', 'Skat'], ['Skat', 'Sadachbia']] },
-  { name: 'Pisces', lines: [['Alrescha', 'Gamma Piscium'], ['Gamma Piscium', 'Iota Piscium'], ['Alrescha', 'Fumalsamakah']] },
-  { name: 'Ophiuchus', lines: [['Rasalhague', 'Cebalrai'], ['Cebalrai', 'Marfik'], ['Rasalhague', 'Yed Prior'], ['Yed Prior', 'Yed Posterior'], ['Yed Posterior', 'Sabik']] }
-]
 
 /**
  * Add a faint Milky Way band and a broad population of dimmer naked-eye stars.
@@ -249,10 +235,29 @@ export function createEarthSky(THREE, observer) {
     const sizes = []
     const visibleDirections = new Map()
 
-    for (const star of [...brightStars, ...proceduralStars]) {
+    for (const star of constellationStars) {
+      const direction = equatorialToLocal(
+        star.ra / 15, star.dec, nextObserver.latitude, siderealHours
+      )
+      if (direction.y > 0.015) visibleDirections.set(star.id, direction)
+    }
+
+    const catalogueStars = constellationStars
+      .filter(star => !brightStars.some(bright =>
+        Math.abs(bright.ra - star.ra / 15) < 0.002
+        && Math.abs(bright.dec - star.dec) < 0.02
+      ))
+      .map(star => ({
+        name: `HR ${star.id}`,
+        ra: star.ra / 15,
+        dec: star.dec,
+        magnitude: star.mag,
+        color: star.mag < 1.5 ? 0xffe6c8 : 0xd7e5ff
+      }))
+
+    for (const star of [...brightStars, ...catalogueStars, ...proceduralStars]) {
       const direction = equatorialToLocal(star.ra, star.dec, nextObserver.latitude, siderealHours)
       if (direction.y <= 0.015) continue
-      if (brightStars.includes(star)) visibleDirections.set(star.name, direction.clone())
       const visualSize = Math.max(1.1, 5.2 - star.magnitude * 1.05)
       positions.push(direction.x * radius, direction.y * radius, direction.z * radius)
       const color = new THREE.Color(star.color)
@@ -278,9 +283,9 @@ export function createEarthSky(THREE, observer) {
     constellationGroup.clear()
 
     const linePositions = []
-    for (const constellation of zodiacalConstellations) {
+    for (const constellation of constellationFigures) {
       const visibleMembers = []
-      for (const [from, to] of constellation.lines) {
+      for (const [from, to] of constellation.edges) {
         const a = visibleDirections.get(from)
         const b = visibleDirections.get(to)
         if (!a || !b || from === to) continue
@@ -305,7 +310,6 @@ export function createEarthSky(THREE, observer) {
       constellationGroup.add(new THREE.LineSegments(lineGeometry, lineMaterial))
     }
   }
-
   updateObserver(observer)
   const material = new THREE.ShaderMaterial({
     transparent: true,
