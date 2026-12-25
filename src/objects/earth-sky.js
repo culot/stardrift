@@ -202,12 +202,19 @@ function makeNebulaTexture(tint, seed) {
 
   const image = context.createImageData(size, size)
 
-  /** @param {number} x @param {number} y */
+  /**
+   * @param {number} x
+   * @param {number} y
+   */
   const hash = (x, y) => {
     const value = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453
     return value - Math.floor(value)
   }
-  /** @param {number} x @param {number} y @param {number} scale */
+  /**
+   * @param {number} x
+   * @param {number} y
+   * @param {number} scale
+   */
   const smoothNoise = (x, y, scale) => {
     const px = x * scale
     const py = y * scale
