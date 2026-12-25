@@ -2061,9 +2061,11 @@ function animate() {
     camera.updateMatrixWorld()
     const north = new THREE.Vector3(0, 0, -1)
     const cameraRight = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0)
-    const cameraUp = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1)
+    const horizontalForward = controls.target.clone().sub(camera.position)
+    horizontalForward.y = 0
+    if (horizontalForward.lengthSq() > 1e-8) horizontalForward.normalize()
     const screenX = north.dot(cameraRight)
-    const screenY = north.dot(cameraUp)
+    const screenY = north.dot(horizontalForward)
     const angle = Math.atan2(screenX, screenY) * 180 / Math.PI
     compassArrow.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`
   }
