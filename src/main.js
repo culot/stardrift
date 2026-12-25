@@ -198,6 +198,34 @@ function textTexture(text){
  * @param {string} name
  * @returns {THREE.CanvasTexture}
  */
+/**
+ * Major natural satellites shown in the Solar System view.
+ * Orbital radii, sizes and phases are deliberately exaggerated for legibility.
+ * @type {{name:string,parent:string,orbitRadius:number,size:number,angle:number,distanceKm:number,description:string}[]}
+ */
+const naturalSatellites = [
+  { name:'Phobos', parent:'Mars', orbitRadius:.19, size:.026, angle:.55, distanceKm:9376, description:'Mars’s larger moon. Mean orbital distance: about 9,376 km. Its size and orbital separation are exaggerated.' },
+  { name:'Deimos', parent:'Mars', orbitRadius:.31, size:.022, angle:2.35, distanceKm:23463, description:'Mars’s smaller, outer moon. Mean orbital distance: about 23,463 km. Its size and orbital separation are exaggerated.' },
+  { name:'Io', parent:'Jupiter', orbitRadius:.43, size:.052, angle:.25, distanceKm:421700, description:'Jupiter’s volcanically active moon, covered with sulphur-rich deposits. Mean orbital distance: about 421,700 km. Its size and orbital separation are exaggerated.' },
+  { name:'Europa', parent:'Jupiter', orbitRadius:.57, size:.047, angle:1.55, distanceKm:671100, description:'Jupiter’s icy moon, whose fractured crust may conceal a global subsurface ocean. Mean orbital distance: about 671,100 km. Its size and orbital separation are exaggerated.' },
+  { name:'Ganymede', parent:'Jupiter', orbitRadius:.75, size:.061, angle:2.85, distanceKm:1070400, description:'The largest moon in the Solar System, with its own magnetic field. Mean orbital distance: about 1,070,400 km. Its size and orbital separation are exaggerated.' },
+  { name:'Callisto', parent:'Jupiter', orbitRadius:.98, size:.054, angle:4.35, distanceKm:1882700, description:'Jupiter’s heavily cratered outer Galilean moon. Mean orbital distance: about 1,882,700 km. Its size and orbital separation are exaggerated.' },
+  { name:'Mimas', parent:'Saturn', orbitRadius:.38, size:.025, angle:.15, distanceKm:185539, description:'A small icy moon of Saturn, famous for the enormous Herschel crater. Mean orbital distance: about 185,539 km. Its size and orbital separation are exaggerated.' },
+  { name:'Enceladus', parent:'Saturn', orbitRadius:.48, size:.031, angle:1.05, distanceKm:237948, description:'A bright icy moon of Saturn that ejects water-rich plumes from fractures near its south pole. Mean orbital distance: about 237,948 km. Its size and orbital separation are exaggerated.' },
+  { name:'Tethys', parent:'Saturn', orbitRadius:.59, size:.032, angle:2.0, distanceKm:294619, description:'An icy Saturnian moon marked by the vast Odysseus crater and Ithaca Chasma. Mean orbital distance: about 294,619 km. Its size and orbital separation are exaggerated.' },
+  { name:'Dione', parent:'Saturn', orbitRadius:.70, size:.034, angle:2.9, distanceKm:377396, description:'An icy moon of Saturn with bright wispy terrain and heavily cratered regions. Mean orbital distance: about 377,396 km. Its size and orbital separation are exaggerated.' },
+  { name:'Rhea', parent:'Saturn', orbitRadius:.83, size:.038, angle:3.8, distanceKm:527108, description:'Saturn’s second-largest moon, an ancient icy world covered in craters. Mean orbital distance: about 527,108 km. Its size and orbital separation are exaggerated.' },
+  { name:'Titan', parent:'Saturn', orbitRadius:1.04, size:.056, angle:4.75, distanceKm:1221870, description:'Saturn’s largest moon, wrapped in a dense orange atmosphere and home to lakes and seas of liquid methane and ethane. Mean orbital distance: about 1,221,870 km. Its size and orbital separation are exaggerated.' },
+  { name:'Iapetus', parent:'Saturn', orbitRadius:1.39, size:.034, angle:5.65, distanceKm:3560820, description:'A distant Saturnian moon with a striking contrast between a dark leading hemisphere and a bright trailing hemisphere. Mean orbital distance: about 3,560,820 km. Its size and orbital separation are exaggerated.' },
+  { name:'Miranda', parent:'Uranus', orbitRadius:.32, size:.025, angle:.35, distanceKm:129900, description:'A small icy moon of Uranus with dramatic cliffs and unusually varied terrain. Mean orbital distance: about 129,900 km. Its size and orbital separation are exaggerated.' },
+  { name:'Ariel', parent:'Uranus', orbitRadius:.43, size:.030, angle:1.45, distanceKm:190900, description:'An icy moon of Uranus with bright fault valleys and evidence of past resurfacing. Mean orbital distance: about 190,900 km. Its size and orbital separation are exaggerated.' },
+  { name:'Umbriel', parent:'Uranus', orbitRadius:.54, size:.030, angle:2.55, distanceKm:266000, description:'A dark, heavily cratered icy moon of Uranus. Mean orbital distance: about 266,000 km. Its size and orbital separation are exaggerated.' },
+  { name:'Titania', parent:'Uranus', orbitRadius:.66, size:.038, angle:3.65, distanceKm:436300, description:'The largest moon of Uranus, with large canyons and ancient impact craters. Mean orbital distance: about 436,300 km. Its size and orbital separation are exaggerated.' },
+  { name:'Oberon', parent:'Uranus', orbitRadius:.79, size:.036, angle:4.8, distanceKm:583500, description:'A distant, heavily cratered icy moon of Uranus. Mean orbital distance: about 583,500 km. Its size and orbital separation are exaggerated.' },
+  { name:'Triton', parent:'Neptune', orbitRadius:.43, size:.045, angle:1.0, distanceKm:354800, description:'Neptune’s large retrograde moon, with a frigid nitrogen-ice surface and active geyser-like plumes. Mean orbital distance: about 354,800 km. Its size and orbital separation are exaggerated.' },
+  { name:'Nereid', parent:'Neptune', orbitRadius:.82, size:.025, angle:3.7, distanceKm:5513400, description:'A small moon of Neptune with an unusually eccentric orbit. Mean orbital distance: about 5,513,400 km. Its size and orbital separation are exaggerated.' }
+]
+
 function createPlanetTexture(name) {
   const canvas = document.createElement('canvas')
   canvas.width = 1024
@@ -261,13 +289,70 @@ function createPlanetTexture(name) {
     const palettes={
       Mercury:['#554f4a','#a59a8b','#d0c2ae'], Venus:['#a87943','#d9b978','#f0d9a1'],
       Mars:['#713c2d','#c46b48','#e3a06d'], Moon:['#55585c','#96999b','#c9c7bf'], Saturn:['#9a8055','#d8c49a','#eadbb5'],
-      Uranus:['#4c9ba8','#8bd2d8','#b4e8e8'], Neptune:['#17428d','#2865c2','#6097e5']
+      Uranus:['#4c9ba8','#8bd2d8','#b4e8e8'], Neptune:['#17428d','#2865c2','#6097e5'],
+      Phobos:['#292725','#625c54','#918779'], Deimos:['#514a43','#8a8176','#b0a698'],
+      Io:['#9d4b19','#e4b54d','#f2d47b'], Europa:['#8e8174','#d8d0bb','#f2ead8'],
+      Ganymede:['#4d4942','#8e8170','#c1b6a2'], Callisto:['#302f2e','#68625b','#9c9488'],
+      Titan:['#9b5425','#d58b43','#efc17a'], Enceladus:['#aeb9c1','#e6edf0','#ffffff'],
+      Mimas:['#55585a','#96999b','#c7c7c2'], Tethys:['#8c9295','#c6cbcc','#e8e9e5'],
+      Dione:['#686b6b','#aeb4b4','#d9dddd'], Rhea:['#66615b','#aaa49a','#d7d1c6'],
+      Iapetus:['#302d2a','#827d73','#c9c5b9'], Miranda:['#626a70','#aebbc0','#e0e5e5'],
+      Ariel:['#8a8e8c','#c7cfca','#eceee8'], Umbriel:['#37383b','#777a7b','#aaaead'],
+      Titania:['#6d7779','#b5c0bf','#e0e5df'], Oberon:['#555b60','#9da7a8','#d0d5d1'],
+      Triton:['#8e8582','#c9c0b9','#e9e3dc'], Nereid:['#62616a','#aaa7a7','#d8d4cd']
     }
     const colors=palettes[name]||['#777','#aaa','#ddd']
     const gradient=ctx.createLinearGradient(0,0,0,h)
     gradient.addColorStop(0,colors[0]); gradient.addColorStop(.48,colors[1]); gradient.addColorStop(1,colors[2])
     ctx.fillStyle=gradient; ctx.fillRect(0,0,w,h)
-    if(name==='Moon') {
+    if (name === 'Io') {
+      for (let i=0;i<240;i++) {
+        const x=random()*w, y=random()*h, rx=4+random()*48, ry=3+random()*28
+        ctx.fillStyle=['rgba(92,35,16,.48)','rgba(238,190,75,.48)','rgba(245,224,151,.42)','rgba(65,49,38,.3)'][Math.floor(random()*4)]
+        ctx.beginPath(); ctx.ellipse(x,y,rx,ry,random()*Math.PI,0,Math.PI*2); ctx.fill()
+      }
+      for (let i=0;i<34;i++) {
+        const x=random()*w,y=random()*h,r=4+random()*18
+        const stain=ctx.createRadialGradient(x,y,1,x,y,r)
+        stain.addColorStop(0,'rgba(49,34,25,.45)'); stain.addColorStop(1,'rgba(49,34,25,0)')
+        ctx.fillStyle=stain;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+      }
+    } else if (name === 'Europa' || name === 'Enceladus' || name === 'Ariel') {
+      for(let i=0;i<150;i++) {
+        const x=random()*w,y=random()*h
+        ctx.strokeStyle=name==='Europa'?'rgba(130,72,48,.32)':'rgba(104,126,139,.28)'
+        ctx.lineWidth=1+random()*3
+        ctx.beginPath();ctx.moveTo(x,y)
+        ctx.bezierCurveTo(x+(random()-.5)*100,y-35+random()*70,x+(random()-.5)*180,y-35+random()*70,x+(random()-.5)*250,y-35+random()*70)
+        ctx.stroke()
+      }
+      for(let i=0;i<90;i++) {
+        const x=random()*w,y=random()*h,r=2+random()*13
+        ctx.fillStyle='rgba(75,77,76,.12)';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+      }
+    } else if (name === 'Titan') {
+      for(let i=0;i<130;i++) {
+        const x=random()*w,y=random()*h
+        ctx.strokeStyle=random()>.5?'rgba(255,209,127,.17)':'rgba(91,48,23,.12)'
+        ctx.lineWidth=5+random()*22;ctx.beginPath();ctx.moveTo(x,y)
+        ctx.bezierCurveTo(x+45,y-28,x+90,y+25,x+150,y-8);ctx.stroke()
+      }
+      const haze=ctx.createLinearGradient(0,0,0,h)
+      haze.addColorStop(0,'rgba(255,204,117,.2)');haze.addColorStop(.5,'rgba(255,229,169,.03)');haze.addColorStop(1,'rgba(95,48,24,.2)')
+      ctx.fillStyle=haze;ctx.fillRect(0,0,w,h)
+    } else if (name === 'Iapetus') {
+      ctx.fillStyle='rgba(25,23,22,.72)';ctx.fillRect(0,0,w*.48,h)
+      ctx.fillStyle='rgba(238,231,214,.22)'
+      for(let i=0;i<170;i++){const x=w*.5+random()*w*.5,y=random()*h,r=2+random()*17;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+    } else if (naturalSatellites.some((moon) => moon.name === name)) {
+      for(let i=0;i<230;i++) {
+        const x=random()*w,y=random()*h,r=2+random()*22
+        ctx.fillStyle=random()>.5?'rgba(35,37,39,.2)':'rgba(244,239,226,.16)'
+        ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+        ctx.strokeStyle='rgba(32,34,36,.2)';ctx.lineWidth=1.2
+        ctx.beginPath();ctx.arc(x,y,r*.76,0,Math.PI*2);ctx.stroke()
+      }
+    } else if(name==='Moon') {
       for(let i=0;i<520;i++) {
         const x=random()*w,y=random()*h,r=2+random()*24
         ctx.fillStyle=random()>.5?'rgba(35,38,42,.22)':'rgba(238,235,224,.18)'
@@ -481,6 +566,9 @@ function addSolarSystem(){
     {name:'Neptune',a:30.07,displayA:30.07,size:.19,color:0x527de0,angle:5.8}
   ];
 
+  /** @type {Map<string, THREE.Vector3>} */
+  const planetPositions = new Map()
+
   for(const p of planets){
     // Circular orbit guides use the display spacing shown in this view.
     const orbit=new THREE.Mesh(
@@ -512,6 +600,7 @@ function addSolarSystem(){
     );
     planet.userData.name=p.name;
     solarSystem.add(planet);
+    planetPositions.set(p.name, planet.position.clone())
 
     if (p.name === 'Earth') {
       const moonOrbitRadius = .22
@@ -595,6 +684,56 @@ function addSolarSystem(){
       rings.position.copy(planet.position);
       solarSystem.add(rings);
     }
+  }
+
+  // Add the named major moons with individual procedural surface maps.
+  for (const moonData of naturalSatellites) {
+    const parentPosition = planetPositions.get(moonData.parent)
+    if (!parentPosition) continue
+    const moonPosition = parentPosition.clone().add(
+      new THREE.Vector3(
+        Math.cos(moonData.angle) * moonData.orbitRadius,
+        0,
+        Math.sin(moonData.angle) * moonData.orbitRadius
+      )
+    )
+    const orbit = new THREE.Mesh(
+      new THREE.RingGeometry(moonData.orbitRadius - .0025, moonData.orbitRadius + .0025, 96),
+      new THREE.MeshBasicMaterial({
+        color: 0x7893a8,
+        transparent: true,
+        opacity: .3,
+        side: THREE.DoubleSide
+      })
+    )
+    orbit.rotation.x = -Math.PI / 2
+    orbit.position.copy(parentPosition)
+    solarSystem.add(orbit)
+
+    const moon = new THREE.Mesh(
+      new THREE.SphereGeometry(moonData.size, 24, 18),
+      new THREE.MeshStandardMaterial({
+        map: createPlanetTexture(moonData.name),
+        roughness: .94,
+        metalness: 0
+      })
+    )
+    moon.position.copy(moonPosition)
+    moon.userData.name = moonData.name
+    moon.userData.description = moonData.description
+    solarSystem.add(moon)
+
+    const label = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: textTexture(moonData.name.toUpperCase()),
+        transparent: true,
+        depthWrite: false
+      })
+    )
+    label.position.copy(moonPosition)
+    label.position.y += moonData.size * 2.8 + .035
+    label.scale.set(.88, .17, 1)
+    solarSystem.add(label)
   }
 
   const sunLabel=new THREE.Sprite(
@@ -1009,6 +1148,18 @@ function populateSolarTargets() {
   const earthPosition = new THREE.Vector3(Math.cos(4) * 1.35, 0, Math.sin(4) * 1.35)
   const moonPosition = earthPosition.clone().add(new THREE.Vector3(Math.cos(.85) * .22, 0, Math.sin(.85) * .22))
   registerSolarTarget('Moon', moonPosition, .045, 'Earth’s natural satellite · mean distance from Earth about 384,400 km (0.00257 AU). Its size and orbital separation are exaggerated for visibility.')
+  const planetPositions = new Map(planets.map((p) => [
+    p.name,
+    new THREE.Vector3(Math.cos(p.angle) * p.displayA, 0, Math.sin(p.angle) * p.displayA)
+  ]))
+  for (const moon of naturalSatellites) {
+    const parentPosition = planetPositions.get(moon.parent)
+    if (!parentPosition) continue
+    const moonPosition = parentPosition.clone().add(
+      new THREE.Vector3(Math.cos(moon.angle) * moon.orbitRadius, 0, Math.sin(moon.angle) * moon.orbitRadius)
+    )
+    registerSolarTarget(moon.name, moonPosition, moon.size, moon.description)
+  }
   registerSolarTarget('Kuiper Belt', new THREE.Vector3((kuiperBeltConfig.innerRadius + kuiperBeltConfig.outerRadius) / 2, 0, 0), 55, 'Illustrative population of small icy bodies between roughly 30 and 55 AU.')
   registerSolarTarget('Heliopause', new THREE.Vector3(heliopauseConfig.radius, 0, 0), 1, 'Approximate outer boundary of the heliosphere. No wireframe is drawn in this view.')
   for (const comet of comets.objects) {
