@@ -190,6 +190,14 @@
         <option value="fr">🇫🇷 Français</option>
         <option value="de">🇩🇪 Deutsch</option>
       </select>
+      <div class="observer-settings">
+        <div class="settings-title" data-i18n="OBSERVER LOCATION">OBSERVER LOCATION</div>
+        <label for="observerLatitude" data-i18n="LATITUDE">LATITUDE</label>
+        <input id="observerLatitude" type="number" min="-90" max="90" step="0.0001" value="49.6116">
+        <label for="observerLongitude" data-i18n="LONGITUDE">LONGITUDE</label>
+        <input id="observerLongitude" type="number" min="-180" max="180" step="0.0001" value="6.1319">
+        <button id="applyObserverLocation" type="button" data-i18n="APPLY LOCATION">APPLY LOCATION</button>
+      </div>
     </section>
     <button id="settingsToggle" class="settings-toggle" type="button" aria-label="Settings" data-i18n-aria="SETTINGS" aria-expanded="false" aria-controls="settingsPanel" title="Settings">⚙ <span data-i18n="SETTINGS">SETTINGS</span></button>
   </div>
