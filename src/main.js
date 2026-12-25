@@ -1788,12 +1788,13 @@ const inspect = /** @type {HTMLElement} */ (
   getRequiredElement('#inspect')
 )
 
+/** @type {{ name: string, details: string } | null} */
+let currentObjectDetails = null
+
 /**
  * @param {string} name
  * @param {string} details
  */
-let currentObjectDetails = null
-
 function showObjectInfo(name, details) {
   currentObjectDetails = { name, details }
   inspectName.textContent = name
