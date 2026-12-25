@@ -1058,7 +1058,7 @@ function focusSolarTarget(name) {
  */
 function focusSelectedObject(name) {
   if (viewMode === 'earth') {
-    const target = earthFocusTargets.find(item => item.name === name)
+    const target = earthSky.getFocusTargets(observerCoordinates).find(item => item.name === name)
     if (!target) return
     const direction = new THREE.Vector3(
       target.direction.x, target.direction.y, target.direction.z
@@ -1125,6 +1125,7 @@ function activateEarthSkyView() {
   cosmicBackground.visible = false;
   earthSky.group.visible = true;
   earthSky.setConstellationsVisible(constellationOverlayInput.checked);
+  updateObjectFocusOptions()
   camera.near = .01;
   camera.far = 180;
   camera.updateProjectionMatrix();
@@ -1396,6 +1397,7 @@ earthSkyViewButton.addEventListener('click', () => enterEarthSkyView())
 solarObjectSelect.addEventListener('change', () => {
   if (solarObjectSelect.value) focusSelectedObject(solarObjectSelect.value)
 })
+updateObjectFocusOptions()
 updateViewButtons()
 
 
