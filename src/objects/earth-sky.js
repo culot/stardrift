@@ -257,6 +257,7 @@ export function createEarthSky(THREE, observer) {
   horizon.position.y = -0.15
   group.add(horizon)
 
+  /** @param {number} time */
   const update = (time) => {
     horizon.material.uniforms.uTime.value = time
   }
