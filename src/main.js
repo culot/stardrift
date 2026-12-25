@@ -974,6 +974,98 @@ function createSpacecraftModel(kind, accent, name = '') {
   return craft
 }
 
+/**
+ * Draw the Pluto-Charon binary orbit guides.
+ *
+ * Pluto's heliocentric path uses its measured semimajor axis, eccentricity
+ * and inclination. Its orientation is fitted through the current illustrative
+ * Pluto marker so the guide remains visually connected to the fixed snapshot.
+ * Charon's local orbit is shown around the displayed system barycentre; its
+ * separation is intentionally exaggerated along with the bodies themselves.
+ * @param {THREE.Vector3} plutoPosition
+ * @param {THREE.Vector3} charonPosition
+ */
+function addPlutoCharonOrbitGuides(plutoPosition, charonPosition) {
+  const guideMaterial = new THREE.LineBasicMaterial({
+    color: 0x668ba8,
+    transparent: true,
+    opacity: .42,
+    depthWrite: false
+  })
+
+  // Pluto's heliocentric orbit: a = 39.4817 AU, e = 0.2488, i = 17.14°.
+  const semiMajorAxis = 39.4817
+  const eccentricity = .2488
+  const inclination = THREE.MathUtils.degToRad(17.14)
+  const semiMinorAxis = semiMajorAxis * Math.sqrt(1 - eccentricity * eccentricity)
+  const radius = plutoPosition.length()
+  const cosineEccentricAnomaly = THREE.MathUtils.clamp(
+    (1 - radius / semiMajorAxis) / eccentricity,
+    -1,
+    1
+  )
+  const eccentricAnomaly = Math.acos(cosineEccentricAnomaly)
+  const ellipseX = semiMajorAxis * (Math.cos(eccentricAnomaly) - eccentricity)
+  const ellipseZ = semiMinorAxis * Math.sin(eccentricAnomaly)
+  const ellipseAngle = Math.atan2(ellipseZ, ellipseX)
+
+  // Build an orbital plane with the measured inclination that contains the
+  // current schematic Pluto position. This avoids a detached-looking guide.
+  const radial = plutoPosition.clone().normalize()
+  const horizontalLength = Math.hypot(radial.x, radial.z)
+  const horizontalX = radial.x / horizontalLength
+  const horizontalZ = radial.z / horizontalLength
+  const alpha = -Math.cos(inclination) * radial.y
+  const beta = Math.sqrt(Math.max(0, Math.sin(inclination) ** 2 - alpha ** 2))
+  const tangentX = -horizontalZ
+  const tangentZ = horizontalX
+  const normal = new THREE.Vector3(
+    alpha * horizontalX + beta * tangentX,
+    Math.cos(inclination),
+    alpha * horizontalZ + beta * tangentZ
+  ).normalize()
+  const inPlane = normal.clone().cross(radial).normalize()
+  const perihelion = radial.clone().multiplyScalar(Math.cos(ellipseAngle))
+    .addScaledVector(inPlane, -Math.sin(ellipseAngle))
+  const transverse = normal.clone().cross(perihelion).normalize()
+
+  const heliocentricPoints = []
+  for (let index = 0; index <= 360; index++) {
+    const anomaly = index / 360 * Math.PI * 2
+    const x = semiMajorAxis * (Math.cos(anomaly) - eccentricity)
+    const z = semiMinorAxis * Math.sin(anomaly)
+    heliocentricPoints.push(
+      perihelion.clone().multiplyScalar(x).addScaledVector(transverse, z)
+    )
+  }
+  const plutoOrbit = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(heliocentricPoints),
+    guideMaterial.clone()
+  )
+  plutoOrbit.name = 'Pluto heliocentric orbit (inclined elliptical guide)'
+  solarSystem.add(plutoOrbit)
+
+  // Pluto and Charon orbit their common barycentre. The displayed separation
+  // is deliberately enlarged, so this local circular guide is illustrative.
+  const barycentre = plutoPosition.clone().add(charonPosition).multiplyScalar(.5)
+  const binaryRadius = plutoPosition.distanceTo(charonPosition) * .5
+  const binaryPoints = []
+  for (let index = 0; index < 128; index++) {
+    const angle = index / 128 * Math.PI * 2
+    binaryPoints.push(new THREE.Vector3(
+      barycentre.x + Math.cos(angle) * binaryRadius,
+      barycentre.y,
+      barycentre.z + Math.sin(angle) * binaryRadius
+    ))
+  }
+  const charonOrbit = new THREE.LineLoop(
+    new THREE.BufferGeometry().setFromPoints(binaryPoints),
+    guideMaterial.clone()
+  )
+  charonOrbit.name = 'Pluto-Charon barycentric orbit (illustrative scale)'
+  solarSystem.add(charonOrbit)
+}
+
 function addDeepSpaceObjects() {
   const beltGeometry = new THREE.BufferGeometry()
   const beltPositions = []
@@ -1050,6 +1142,15 @@ function addDeepSpaceObjects() {
     label.scale.set(Math.max(1.6, item.label.length * .13), .32, 1)
     solarSystem.add(label)
   }
+  const pluto = deepSpaceObjects.find((item) => item.name === 'Pluto')
+  const charon = deepSpaceObjects.find((item) => item.name === 'Charon')
+  if (pluto && charon) {
+    addPlutoCharonOrbitGuides(
+      new THREE.Vector3(...pluto.position),
+      new THREE.Vector3(...charon.position)
+    )
+  }
+
   const crossings = [
     { name: 'Voyager 1 heliopause crossing · 2012', position: [108, 48, 37] },
     { name: 'Voyager 2 heliopause crossing · 2018', position: [-72, -91, -43] }
