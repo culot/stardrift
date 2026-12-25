@@ -39,7 +39,7 @@ const scene=new THREE.Scene(); scene.background=new THREE.Color(0x050812);
 /** @type {THREE.Mesh | null} */
 let sunSurface = null;
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,250);
-createCosmicBackground(camera)
+const cosmicBackground = createCosmicBackground(camera)
 scene.add(camera)
 camera.position.set(0,13.5,23.4);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
@@ -1095,6 +1095,7 @@ function activateEarthSkyView() {
   viewMode = 'earth';
   galaxy.visible = false;
   solarSystem.visible = false;
+  cosmicBackground.visible = false;
   earthSky.group.visible = true;
   camera.near = .01;
   camera.far = 180;
@@ -1114,6 +1115,7 @@ function activateEarthSkyView() {
 function activateSolarSystemView() {
   viewMode = 'solar';
   earthSky.group.visible = false;
+  cosmicBackground.visible = true;
   controls.enablePan = true;
   galaxy.visible = false;
   solarSystem.visible = true;
@@ -1162,6 +1164,7 @@ function enterSolarSystem(animate = true) {
 function activateGalaxyViewAtSun() {
   viewMode = 'galaxy';
   earthSky.group.visible = false;
+  cosmicBackground.visible = true;
   controls.enablePan = true;
   solarSystem.visible = false;
   galaxy.visible = true;
