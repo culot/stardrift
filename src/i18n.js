@@ -261,6 +261,10 @@ export function createI18n() {
       const key = element.getAttribute("data-i18n");
       if (key) element.textContent = t(key);
     });
+    document.querySelectorAll("[data-i18n-label]").forEach((element) => {
+      const key = element.getAttribute("data-i18n-label");
+      if (key) element.setAttribute("label", t(key));
+    });
     document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
       const key = element.getAttribute("data-i18n-placeholder");
       if (key) element.setAttribute("placeholder", t(key));
