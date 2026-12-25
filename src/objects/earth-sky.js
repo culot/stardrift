@@ -66,24 +66,53 @@ const brightStars = [
   { name: 'Sadalmelik', ra: 22.0964, dec: -0.3198, magnitude: 3.0, color: 0xffd9aa },
   { name: 'Sadalsuud', ra: 21.5259, dec: -5.5712, magnitude: 2.9, color: 0xffd9aa },
   { name: 'Alrescha', ra: 2.0341, dec: 2.7638, magnitude: 3.8, color: 0xffe2bd },
-  { name: 'Sabik', ra: 17.1729, dec: -15.7249, magnitude: 2.4, color: 0xd7e5ff }
+  { name: 'Sabik', ra: 17.1729, dec: -15.7249, magnitude: 2.4, color: 0xd7e5ff },
+  { name: 'Almach', ra: 2.0650, dec: 42.3297, magnitude: 2.1, color: 0xffc98c },
+  { name: 'Mirach', ra: 1.1622, dec: 35.6206, magnitude: 2.1, color: 0xffc98c },
+  { name: 'Muphrid', ra: 13.9114, dec: 18.3977, magnitude: 2.7, color: 0xffe2bd },
+  { name: 'Zosma', ra: 11.2351, dec: 20.5237, magnitude: 2.6, color: 0xd7e5ff },
+  { name: 'Chertan', ra: 11.2373, dec: 15.4296, magnitude: 3.3, color: 0xd7e5ff },
+  { name: 'Kraz', ra: 12.5731, dec: -23.3968, magnitude: 3.7, color: 0xffd9aa },
+  { name: 'Gienah', ra: 12.2634, dec: -17.5419, magnitude: 2.6, color: 0xbdd7ff },
+  { name: 'Dschubba', ra: 16.0056, dec: -22.6217, magnitude: 2.3, color: 0xbdd7ff },
+  { name: 'Sargas', ra: 17.6219, dec: -42.9978, magnitude: 1.9, color: 0xffe2bd },
+  { name: 'Lesath', ra: 17.5127, dec: -37.2958, magnitude: 2.7, color: 0xbdd7ff },
+  { name: 'Ascella', ra: 19.0435, dec: -29.8801, magnitude: 2.6, color: 0xd7e5ff },
+  { name: 'Alnasl', ra: 18.0968, dec: -30.4241, magnitude: 3.0, color: 0xffd9aa },
+  { name: 'Nashira', ra: 21.6682, dec: -16.6623, magnitude: 3.7, color: 0xd7e5ff },
+  { name: 'Algedi', ra: 20.2941, dec: -12.5082, magnitude: 3.6, color: 0xffd9aa },
+  { name: 'Skat', ra: 22.9108, dec: -15.8208, magnitude: 3.3, color: 0xd7e5ff },
+  { name: 'Ancha', ra: 22.2806, dec: -7.7833, magnitude: 4.2, color: 0xffd9aa },
+  { name: 'Gamma Piscium', ra: 23.2861, dec: 3.2823, magnitude: 3.7, color: 0xffd9aa },
+  { name: 'Iota Piscium', ra: 23.6658, dec: 5.6263, magnitude: 4.1, color: 0xd7e5ff },
+  { name: 'Yed Prior', ra: 16.2391, dec: -3.6943, magnitude: 2.7, color: 0xffd9aa },
+  { name: 'Yed Posterior', ra: 16.3054, dec: -4.6925, magnitude: 3.2, color: 0xd7e5ff },
+  { name: 'Cebalrai', ra: 17.7245, dec: 4.5673, magnitude: 2.8, color: 0xffd9aa },
+  { name: 'Marfik', ra: 16.5152, dec: 1.9839, magnitude: 3.8, color: 0xd7e5ff },
+  { name: 'Ain', ra: 4.4769, dec: 19.1804, magnitude: 3.5, color: 0xffd9aa },
+  { name: 'Alcyone', ra: 3.7914, dec: 24.1051, magnitude: 2.9, color: 0xbdd7ff },
+  { name: 'Electra', ra: 3.7479, dec: 24.1133, magnitude: 3.7, color: 0xbdd7ff },
+  { name: 'Merope', ra: 3.7638, dec: 23.9484, magnitude: 4.2, color: 0xbdd7ff },
+  { name: 'Maia', ra: 3.7638, dec: 24.3678, magnitude: 3.9, color: 0xbdd7ff },
+  { name: 'Celaeno', ra: 3.7471, dec: 24.2894, magnitude: 5.4, color: 0xbdd7ff },
+  { name: 'Taygeta', ra: 3.7532, dec: 24.4673, magnitude: 4.3, color: 0xbdd7ff }
 ]
 
 
 const zodiacalConstellations = [
-  { name: 'Aries', lines: [['Hamal', 'Sheratan']] },
-  { name: 'Taurus', lines: [['Aldebaran', 'Elnath']] },
-  { name: 'Gemini', lines: [['Castor', 'Pollux'], ['Pollux', 'Alhena']] },
-  { name: 'Cancer', lines: [['Asellus Borealis', 'Asellus Australis'], ['Asellus Australis', 'Acubens']] },
-  { name: 'Leo', lines: [['Regulus', 'Denebola']] },
-  { name: 'Virgo', lines: [['Spica', 'Porrima'], ['Porrima', 'Vindemiatrix']] },
-  { name: 'Libra', lines: [['Zubenelgenubi', 'Zubeneschamali']] },
-  { name: 'Scorpius', lines: [['Antares', 'Shaula']] },
-  { name: 'Sagittarius', lines: [['Kaus Australis', 'Nunki']] },
-  { name: 'Capricornus', lines: [['Dabih', 'Deneb Algedi']] },
-  { name: 'Aquarius', lines: [['Sadalmelik', 'Sadalsuud']] },
-  { name: 'Pisces', lines: [['Alrescha', 'Fumalsamakah']] },
-  { name: 'Ophiuchus', lines: [['Rasalhague', 'Sabik']] }
+  { name: 'Aries', lines: [['Hamal', 'Sheratan'], ['Sheratan', 'Mesarthim']] },
+  { name: 'Taurus', lines: [['Aldebaran', 'Ain'], ['Ain', 'Elnath'], ['Aldebaran', 'Alcyone'], ['Alcyone', 'Electra'], ['Electra', 'Maia'], ['Maia', 'Merope'], ['Merope', 'Taygeta']] },
+  { name: 'Gemini', lines: [['Castor', 'Menkalinan'], ['Menkalinan', 'Alhena'], ['Pollux', 'Wasat'], ['Wasat', 'Mebsuta'], ['Mebsuta', 'Alhena'], ['Castor', 'Pollux']] },
+  { name: 'Cancer', lines: [['Asellus Borealis', 'Asellus Australis'], ['Asellus Australis', 'Acubens'], ['Asellus Borealis', 'Iota Cancri']] },
+  { name: 'Leo', lines: [['Regulus', 'Algieba'], ['Algieba', 'Zosma'], ['Zosma', 'Denebola'], ['Regulus', 'Chertan'], ['Chertan', 'Denebola']] },
+  { name: 'Virgo', lines: [['Spica', 'Porrima'], ['Porrima', 'Vindemiatrix'], ['Porrima', 'Zavijava'], ['Zavijava', 'Heze']] },
+  { name: 'Libra', lines: [['Zubenelgenubi', 'Zubeneschamali'], ['Zubeneschamali', 'Brachium']] },
+  { name: 'Scorpius', lines: [['Dschubba', 'Antares'], ['Antares', 'Sargas'], ['Sargas', 'Shaula'], ['Shaula', 'Lesath']] },
+  { name: 'Sagittarius', lines: [['Kaus Media', 'Kaus Australis'], ['Kaus Media', 'Kaus Borealis'], ['Kaus Australis', 'Alnasl'], ['Alnasl', 'Nunki'], ['Nunki', 'Ascella']] },
+  { name: 'Capricornus', lines: [['Algedi', 'Dabih'], ['Dabih', 'Nashira'], ['Nashira', 'Deneb Algedi'], ['Deneb Algedi', 'Omega Capricorni']] },
+  { name: 'Aquarius', lines: [['Sadalmelik', 'Sadalsuud'], ['Sadalsuud', 'Ancha'], ['Ancha', 'Skat'], ['Skat', 'Sadachbia']] },
+  { name: 'Pisces', lines: [['Alrescha', 'Gamma Piscium'], ['Gamma Piscium', 'Iota Piscium'], ['Alrescha', 'Fumalsamakah']] },
+  { name: 'Ophiuchus', lines: [['Rasalhague', 'Cebalrai'], ['Cebalrai', 'Marfik'], ['Rasalhague', 'Yed Prior'], ['Yed Prior', 'Yed Posterior'], ['Yed Posterior', 'Sabik']] }
 ]
 
 /**
@@ -176,6 +205,7 @@ export function createEarthSky(THREE, observer) {
   group.add(constellationGroup)
   let starCount = 0
 
+  /** @param {string} name */
   function makeConstellationLabel(name) {
     const canvas = document.createElement('canvas')
     canvas.width = 256
@@ -390,6 +420,7 @@ export function createEarthSky(THREE, observer) {
   horizonGlow.rotation.x = Math.PI / 2
   group.add(horizonGlow)
 
+  /** @param {boolean} visible */
   function setConstellationsVisible(visible) {
     constellationGroup.visible = Boolean(visible)
   }
