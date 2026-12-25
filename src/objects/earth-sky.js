@@ -220,15 +220,12 @@ export function createEarthSky(THREE, observer) {
     starCount = positions.length / 3
 
     for (const child of constellationGroup.children) {
-      if (child instanceof THREE.Mesh || child instanceof THREE.LineSegments || child instanceof THREE.Sprite) {
-        child.geometry?.dispose?.()
-        if (child.material) {
-          const materials = Array.isArray(child.material) ? child.material : [child.material]
-          for (const item of materials) {
-            if (item.map) item.map.dispose()
-            item.dispose()
-          }
-        }
+      if (child instanceof THREE.LineSegments) {
+        child.geometry.dispose()
+        child.material.dispose()
+      } else if (child instanceof THREE.Sprite) {
+        child.material.map?.dispose()
+        child.material.dispose()
       }
     }
     constellationGroup.clear()
