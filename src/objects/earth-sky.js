@@ -50,7 +50,10 @@ const brightStars = [
   { name: 'Menkalinan', ra: 6.3827, dec: 44.9474, magnitude: 1.9, color: 0xffe2bd }
 ]
 
-/** @param {Date} date @param {number} longitudeDegrees */
+/**
+ * @param {Date} date
+ * @param {number} longitudeDegrees
+ */
 function localSiderealTime(date, longitudeDegrees) {
   const jd = date.getTime() / 86400000 + 2440587.5
   const centuries = (jd - 2451545) / 36525
