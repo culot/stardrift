@@ -64,8 +64,10 @@ scene.add(solarSystem);
 const observerCoordinates = (() => {
   const fallback = { latitude: 49.6116, longitude: 6.1319 };
   try {
-    const latitude = Number(localStorage.getItem('stardrift.observer.latitude'));
-    const longitude = Number(localStorage.getItem('stardrift.observer.longitude'));
+    const storedLatitude = localStorage.getItem('stardrift.observer.latitude');
+    const storedLongitude = localStorage.getItem('stardrift.observer.longitude');
+    const latitude = storedLatitude === null ? NaN : Number(storedLatitude);
+    const longitude = storedLongitude === null ? NaN : Number(storedLongitude);
     return {
       latitude: Number.isFinite(latitude) && latitude >= -90 && latitude <= 90 ? latitude : fallback.latitude,
       longitude: Number.isFinite(longitude) && longitude >= -180 && longitude <= 180 ? longitude : fallback.longitude
