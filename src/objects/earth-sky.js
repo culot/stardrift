@@ -223,11 +223,15 @@ export function createEarthSky(THREE, observer) {
           float baseX = 0.18 + hash(cell + seedOffset + 3.7) * 0.64;
           float height = 0.28 + seed * 0.58;
           float lean = (hash(cell + seedOffset + 8.1) - 0.5) * 0.42;
-          float breeze = sin(uTime * 0.48 + cell.x * 0.11 + cell.y * 0.07 + seed * 6.283) * 0.12;
+          // A broad, faster breeze with a slower secondary gust makes the
+          // movement visible without making every blade sway in unison.
+          float phase = cell.x * 0.11 + cell.y * 0.07 + seed * 6.283;
+          float breeze = sin(uTime * 1.25 + phase) * 0.34
+            + sin(uTime * 0.72 + phase * 0.43) * 0.12;
           float y = uv.y;
           float bend = (lean + breeze) * y * y;
           float center = baseX + bend;
-          float width = mix(0.042, 0.006, y);
+          float width = mix(0.052, 0.008, y);
           float blade = 1.0 - smoothstep(width, width + 0.012, abs(uv.x - center));
           float vertical = smoothstep(0.0, 0.08, y) * (1.0 - smoothstep(height - 0.06, height, y));
           return blade * vertical;
@@ -240,12 +244,17 @@ export function createEarthSky(THREE, observer) {
           float variation = broad * 0.5 + fine * 0.5;
           vec3 ground = mix(vec3(0.008, 0.019, 0.012), vec3(0.018, 0.041, 0.023), clamp(variation * 0.5 + 0.5, 0.0, 1.0));
 
-          vec2 field = vUv * vec2(220.0, 110.0);
+          // More, finer grass: roughly 1.6x the cell density in each axis,
+          // with two independently shaped blades in every cell.
+          vec2 field = vUv * vec2(350.0, 175.0);
           vec2 cell = floor(field);
           vec2 local = fract(field);
           float blades = max(
             grassBlade(local, cell, 0.0),
-            grassBlade(local, cell, 17.3)
+            max(
+              grassBlade(local, cell, 17.3),
+              grassBlade(local, cell, 39.1)
+            )
           );
           vec3 bladeColor = mix(vec3(0.018, 0.045, 0.025), vec3(0.045, 0.085, 0.043), hash(cell + 5.2));
           ground = mix(ground, bladeColor, blades * 0.72);
