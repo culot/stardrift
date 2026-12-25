@@ -99,7 +99,9 @@ export function createSolarBackground() {
     `,
     transparent: true,
     depthWrite: false,
-    depthTest: true,
+    // The camera-attached cosmic sky writes depth across the whole view.
+    // These distant stars must render over that sky, but before solar objects.
+    depthTest: false,
     vertexColors: true,
     blending: THREE.AdditiveBlending
   })
