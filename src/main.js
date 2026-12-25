@@ -1609,14 +1609,20 @@ const languageSelect = /** @type {HTMLSelectElement} */ (getRequiredElement('#la
 const observerLatitudeInput = /** @type {HTMLInputElement} */ (getRequiredElement('#observerLatitude'))
 const observerLongitudeInput = /** @type {HTMLInputElement} */ (getRequiredElement('#observerLongitude'))
 const constellationOverlayInput = /** @type {HTMLInputElement} */ (getRequiredElement('#constellationOverlay'))
+const nebulaNamesOverlayInput = /** @type {HTMLInputElement} */ (getRequiredElement('#nebulaNamesOverlay'))
 const applyObserverLocationButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#applyObserverLocation'))
 languageSelect.value = i18n.getLanguage()
 observerLatitudeInput.value = String(observerCoordinates.latitude)
 observerLongitudeInput.value = String(observerCoordinates.longitude)
 constellationOverlayInput.checked = true
 earthSky.setConstellationsVisible(true)
+nebulaNamesOverlayInput.checked = false
+earthSky.setNebulaNamesVisible(false)
 constellationOverlayInput.addEventListener('change', () => {
   earthSky.setConstellationsVisible(constellationOverlayInput.checked)
+})
+nebulaNamesOverlayInput.addEventListener('change', () => {
+  earthSky.setNebulaNamesVisible(nebulaNamesOverlayInput.checked)
 })
 applyObserverLocationButton.addEventListener('click', () => {
   const latitude = Number(observerLatitudeInput.value)
