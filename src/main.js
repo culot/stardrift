@@ -1015,7 +1015,7 @@ function addPlutoCharonOrbitGuides(plutoPosition, charonPosition) {
   const horizontalLength = Math.hypot(radial.x, radial.z)
   const horizontalX = radial.x / horizontalLength
   const horizontalZ = radial.z / horizontalLength
-  const alpha = -Math.cos(inclination) * radial.y
+  const alpha = -Math.cos(inclination) * radial.y / horizontalLength
   const beta = Math.sqrt(Math.max(0, Math.sin(inclination) ** 2 - alpha ** 2))
   const tangentX = -horizontalZ
   const tangentZ = horizontalX
@@ -1146,8 +1146,8 @@ function addDeepSpaceObjects() {
   const charon = deepSpaceObjects.find((item) => item.name === 'Charon')
   if (pluto && charon) {
     addPlutoCharonOrbitGuides(
-      new THREE.Vector3(...pluto.position),
-      new THREE.Vector3(...charon.position)
+      new THREE.Vector3(pluto.position[0], pluto.position[1], pluto.position[2]),
+      new THREE.Vector3(charon.position[0], charon.position[1], charon.position[2])
     )
   }
 
