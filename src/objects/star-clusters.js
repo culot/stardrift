@@ -97,10 +97,10 @@ export function createStarClusters(THREE, parent, textTexture) {
     const spriteContext = spriteCanvas.getContext('2d')
     if (!spriteContext) throw new Error('Could not create star-cluster sprite.')
     const glow = spriteContext.createRadialGradient(32, 32, 0, 32, 32, 32)
-    glow.addColorStop(0, 'rgba(255,255,255,1)')
-    glow.addColorStop(0.10, 'rgba(255,255,255,0.92)')
-    glow.addColorStop(0.24, 'rgba(255,255,255,0.28)')
-    glow.addColorStop(0.38, 'rgba(255,255,255,0)')
+    glow.addColorStop(0, 'rgba(255,255,255,0.96)')
+    glow.addColorStop(0.07, 'rgba(255,255,255,0.78)')
+    glow.addColorStop(0.17, 'rgba(255,255,255,0.20)')
+    glow.addColorStop(0.29, 'rgba(255,255,255,0)')
     glow.addColorStop(1, 'rgba(255,255,255,0)')
     spriteContext.fillStyle = glow
     spriteContext.fillRect(0, 0, 64, 64)
@@ -109,16 +109,16 @@ export function createStarClusters(THREE, parent, textTexture) {
     spriteTexture.magFilter = THREE.LinearFilter
 
     const material = new THREE.PointsMaterial({
-      size: cluster.type === 'globular' ? 0.058 : 0.024,
+      size: cluster.type === 'globular' ? 0.032 : 0.016,
       map: spriteTexture,
       vertexColors: true,
       transparent: true,
-      opacity: 0.92,
-      alphaTest: 0.06,
+      opacity: 0.88,
+      alphaTest: 0.10,
       sizeAttenuation: true,
       depthTest: false,
       depthWrite: false,
-      blending: THREE.AdditiveBlending
+      blending: THREE.NormalBlending
     })
 
     const points = new THREE.Points(geometry, material)
@@ -135,7 +135,7 @@ export function createStarClusters(THREE, parent, textTexture) {
       depthWrite: false,
       opacity: 0.82
     }))
-    label.position.copy(centre).add(new THREE.Vector3(0, cluster.type === 'globular' ? cluster.radius * 1.8 : cluster.radius * 2.5, 0))
+    label.position.copy(centre).add(new THREE.Vector3(0, cluster.type === 'globular' ? cluster.radius * 4.2 : cluster.radius * 4.0, 0))
     label.scale.set(Math.max(0.55, cluster.name.length * 0.055), 0.13, 1)
     label.userData.name = cluster.name
     label.userData.description = cluster.description
