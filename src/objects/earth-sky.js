@@ -202,10 +202,12 @@ function makeNebulaTexture(tint, seed) {
 
   const image = context.createImageData(size, size)
 
+  /** @param {number} x @param {number} y */
   const hash = (x, y) => {
     const value = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453
     return value - Math.floor(value)
   }
+  /** @param {number} x @param {number} y @param {number} scale */
   const smoothNoise = (x, y, scale) => {
     const px = x * scale
     const py = y * scale
@@ -311,9 +313,41 @@ export function createEarthSky(THREE, observer) {
     sprite.renderOrder = 1.5
     sprite.userData.nebula = nebula.name
     nebulaGroup.add(sprite)
-    return { nebula, sprite }
+    const label = makeNebulaLabel(nebula.name)
+    label.visible = false
+    label.renderOrder = 1.8
+    nebulaGroup.add(label)
+    return { nebula, sprite, label }
   })
   let starCount = 0
+  let showNebulaNames = false
+
+  /** @param {string} name */
+  function makeNebulaLabel(name) {
+    const canvas = document.createElement('canvas')
+    canvas.width = 512
+    canvas.height = 96
+    const context = canvas.getContext('2d')
+    if (context) {
+      context.font = '32px sans-serif'
+      context.textAlign = 'center'
+      context.textBaseline = 'middle'
+      context.fillStyle = 'rgba(220, 235, 248, 0.92)'
+      context.shadowColor = 'rgba(105, 175, 220, 0.8)'
+      context.shadowBlur = 12
+      context.fillText(name, 256, 48)
+    }
+    const texture = new THREE.CanvasTexture(canvas)
+    const label = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: texture,
+      transparent: true,
+      depthWrite: false,
+      opacity: 0.86,
+      toneMapped: false
+    }))
+    label.scale.set(6.4, 1.2, 1)
+    return label
+  }
 
   /** @param {string} name */
   function makeConstellationLabel(name) {
@@ -347,15 +381,18 @@ export function createEarthSky(THREE, observer) {
     const sizes = []
     const visibleDirections = new Map()
 
-    for (const { nebula, sprite } of nebulaSprites) {
+    for (const { nebula, sprite, label } of nebulaSprites) {
       const direction = equatorialToLocal(
         nebula.ra, nebula.dec, nextObserver.latitude, siderealHours
       )
       // Keep the full cloud above the terrain horizon before displaying it.
       const angularMargin = Math.sin(Math.max(nebula.width, nebula.height) * Math.PI / 360)
       sprite.visible = direction.y > angularMargin + 0.025
+      label.visible = showNebulaNames && sprite.visible
       if (sprite.visible) {
-        sprite.position.copy(direction.multiplyScalar(radius * 1.006))
+        sprite.position.copy(direction.clone().multiplyScalar(radius * 1.006))
+        label.position.copy(direction.multiplyScalar(radius * 1.014))
+        label.position.y += 0.62
       }
     }
 
@@ -593,5 +630,20 @@ export function createEarthSky(THREE, observer) {
     constellationGroup.visible = Boolean(visible)
   }
 
-  return { group, updateObserver, update, setConstellationsVisible, get starCount() { return starCount } }
+  /** @param {boolean} visible */
+  function setNebulaNamesVisible(visible) {
+    showNebulaNames = Boolean(visible)
+    for (const { sprite, label } of nebulaSprites) {
+      label.visible = showNebulaNames && sprite.visible
+    }
+  }
+
+  return {
+    group,
+    updateObserver,
+    update,
+    setConstellationsVisible,
+    setNebulaNamesVisible,
+    get starCount() { return starCount }
+  }
 }
