@@ -1141,31 +1141,24 @@ function enterEarthSkyView(animate = true) {
   const earthTarget = solarTargets.find(item => item.name === 'Earth');
   const direction = new THREE.Vector3(.18, .42, 1).normalize();
 
-  const arriveAtEarth = () => {
-    if (!earthTarget) {
-      activateEarthSkyView();
-      viewTransitioning = false;
-      return;
-    }
-    const position = earthTarget.position.clone().add(direction.clone().multiplyScalar(1.8));
-    animateCamera(position, earthTarget.position, () => {
-      activateEarthSkyView();
-      viewTransitioning = false;
-    }, 65);
+  const finishAtEarth = () => {
+    activateEarthSkyView();
+    viewTransitioning = false;
   };
+  const earthPosition = earthTarget
+    ? earthTarget.position.clone().add(direction.clone().multiplyScalar(1.8))
+    : solarSystemViewPosition.clone();
+  const earthFocus = earthTarget ? earthTarget.position : new THREE.Vector3();
 
   if (viewMode === 'solar') {
-    const position = earthTarget
-      ? earthTarget.position.clone().add(direction.clone().multiplyScalar(1.8))
-      : solarSystemViewPosition.clone();
-    animateCamera(position, earthTarget ? earthTarget.position : new THREE.Vector3(), arriveAtEarth, 65);
+    animateCamera(earthPosition, earthFocus, finishAtEarth, 65);
     return;
   }
 
   const arrivalPosition = galacticSunPosition.clone().add(direction.clone().multiplyScalar(1.8));
   animateCamera(arrivalPosition, galacticSunPosition, () => {
     activateSolarSystemView();
-    arriveAtEarth();
+    animateCamera(earthPosition, earthFocus, finishAtEarth, 65);
   }, 70);
 }
 
@@ -1318,6 +1311,9 @@ function updateViewButtons() {
 
 galaxyViewButton.addEventListener('click', () => {
   if (viewMode === 'earth') {
+    controls.minDistance = .12
+    controls.maxDistance = 220
+    controls.enablePan = true
     animateCamera(solarSystemViewPosition, new THREE.Vector3(), () => {
       activateSolarSystemView()
       exitSolarSystem()
@@ -1330,6 +1326,9 @@ galaxyViewButton.addEventListener('click', () => {
 
 solarSystemViewButton.addEventListener('click', () => {
   if (viewMode === 'earth') {
+    controls.minDistance = .12
+    controls.maxDistance = 220
+    controls.enablePan = true
     animateCamera(solarSystemViewPosition, new THREE.Vector3(), activateSolarSystemView, 55)
   } else {
     enterSolarSystem()
