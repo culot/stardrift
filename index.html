@@ -48,12 +48,12 @@
     <div class="solar-object-control">
       <label for="solarObjectSelect" data-i18n="OBJECT TO FOCUS">OBJECT TO FOCUS</label>
       <select id="solarObjectSelect">
-        <option value="">Select an object…</option>
-        <optgroup label="Galaxy landmarks">
+        <option value="" data-i18n="Select an object…">Select an object…</option>
+        <optgroup label="Galaxy landmarks" data-i18n-label="Galaxy landmarks">
           <option>Sagittarius A*</option>
           <option>Sun</option>
         </optgroup>
-        <optgroup label="Star clusters">
+        <optgroup label="Star clusters" data-i18n-label="Star clusters">
           <option>Omega Centauri</option>
           <option>47 Tucanae</option>
           <option>Pleiades</option>
@@ -63,21 +63,21 @@
           <option>Wild Duck Cluster</option>
           <option>Jewel Box Cluster</option>
         </optgroup>
-        <optgroup label="Planets and moons">
+        <optgroup label="Planets and moons" data-i18n-label="Planets and moons">
           <option>Mercury</option><option>Venus</option><option>Earth</option><option>Moon</option><option>Mars</option>
           <option>Jupiter</option><option>Saturn</option><option>Uranus</option><option>Neptune</option>
         </optgroup>
-        <optgroup label="Dwarf planets &amp; small bodies">
+        <optgroup label="Dwarf planets &amp; small bodies" data-i18n-label="Dwarf planets & small bodies">
           <option>Pluto</option><option>Charon</option><option>Kuiper Belt</option>
         </optgroup>
-        <optgroup label="Comets">
+        <optgroup label="Comets" data-i18n-label="Comets">
           <option>1P/Halley</option><option>2P/Encke</option><option>67P/Churyumov–Gerasimenko</option>
           <option>C/1995 O1 (Hale–Bopp)</option><option>C/2020 F3 (NEOWISE)</option>
         </optgroup>
-        <optgroup label="Spacecraft">
+        <optgroup label="Spacecraft" data-i18n-label="Spacecraft">
           <option>Voyager 1</option><option>Voyager 2</option><option>New Horizons</option>
         </optgroup>
-        <optgroup label="Heliosphere">
+        <optgroup label="Heliosphere" data-i18n-label="Heliosphere">
           <option>Heliopause</option>
           <option>Voyager 1 heliopause crossing · 2012</option>
           <option>Voyager 2 heliopause crossing · 2018</option>
@@ -110,15 +110,15 @@
     <div class="drift-setup">
       <label for="driftDestination" data-i18n="JOURNEY">JOURNEY</label>
       <select id="driftDestination">
-        <option value="galaxy">Galaxy</option>
-        <option value="solar">Solar System</option>
+        <option value="galaxy" data-i18n="Galaxy">Galaxy</option>
+        <option value="solar" data-i18n="Solar System">Solar System</option>
       </select>
       <label for="driftDuration" data-i18n="SESSION LENGTH">SESSION LENGTH</label>
       <select id="driftDuration">
-        <option value="5" selected>5 minutes</option>
-        <option value="10">10 minutes</option>
-        <option value="15">15 minutes</option>
-        <option value="20">20 minutes</option>
+        <option value="5" selected data-i18n="5 minutes">5 minutes</option>
+        <option value="10" data-i18n="10 minutes">10 minutes</option>
+        <option value="15" data-i18n="15 minutes">15 minutes</option>
+        <option value="20" data-i18n="20 minutes">20 minutes</option>
       </select>
     </div>
     <div id="driftSessionStatus" class="drift-session-status" aria-live="polite">READY WHEN YOU ARE</div>
