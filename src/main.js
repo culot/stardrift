@@ -320,18 +320,99 @@ function createPlanetTexture(name) {
         stain.addColorStop(0,'rgba(49,34,25,.45)'); stain.addColorStop(1,'rgba(49,34,25,0)')
         ctx.fillStyle=stain;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
       }
-    } else if (name === 'Europa' || name === 'Enceladus' || name === 'Ariel') {
-      for(let i=0;i<150;i++) {
+    } else if (name === 'Europa' || name === 'Ariel') {
+      const fractureCount = name === 'Europa' ? 185 : 115
+      for(let i=0;i<fractureCount;i++) {
         const x=random()*w,y=random()*h
-        ctx.strokeStyle=name==='Europa'?'rgba(130,72,48,.32)':'rgba(104,126,139,.28)'
-        ctx.lineWidth=1+random()*3
+        ctx.strokeStyle=name==='Europa'
+          ? (random()>.72?'rgba(153,83,52,.38)':'rgba(130,72,48,.22)')
+          : 'rgba(104,126,139,.25)'
+        ctx.lineWidth=name==='Europa'?1+random()*2.2:1+random()*1.8
         ctx.beginPath();ctx.moveTo(x,y)
-        ctx.bezierCurveTo(x+(random()-.5)*100,y-35+random()*70,x+(random()-.5)*180,y-35+random()*70,x+(random()-.5)*250,y-35+random()*70)
+        const length = 65 + random()*210
+        ctx.bezierCurveTo(
+          x+length*.25,y-22+random()*44,
+          x+length*.7,y-28+random()*56,
+          x+length,y-12+random()*24
+        )
         ctx.stroke()
       }
       for(let i=0;i<90;i++) {
         const x=random()*w,y=random()*h,r=2+random()*13
         ctx.fillStyle='rgba(75,77,76,.12)';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+      }
+    } else if (name === 'Enceladus') {
+      // The conspicuous south-polar "tiger stripes" are long, nearly parallel
+      // fractures, rather than a globally random network.
+      for(let i=0;i<175;i++) {
+        const x=random()*w,y=random()*h,r=2+random()*15
+        ctx.fillStyle=random()>.5?'rgba(93,112,124,.09)':'rgba(255,255,255,.22)'
+        ctx.beginPath();ctx.ellipse(x,y,r,r*(.35+random()*.55),random()*Math.PI,0,Math.PI*2);ctx.fill()
+      }
+      ctx.save()
+      ctx.translate(w*.5,h*.88)
+      ctx.rotate(-.08)
+      for(let i=0;i<13;i++) {
+        const x=(i-6)*17
+        ctx.beginPath();ctx.moveTo(x,0)
+        ctx.bezierCurveTo(x-9,-42,x+12,-92,x+random()*9-4,-168-random()*35)
+        ctx.strokeStyle=i%3===0?'rgba(75,111,132,.72)':'rgba(112,139,153,.48)'
+        ctx.lineWidth=i%3===0?4:2.2
+        ctx.stroke()
+      }
+      ctx.restore()
+    } else if (name === 'Ganymede') {
+      // Broad, intersecting grooved terrain and older dark regions.
+      for(let i=0;i<22;i++) {
+        const x=random()*w,y=random()*h
+        ctx.save();ctx.translate(x,y);ctx.rotate((random()-.5)*.8)
+        ctx.strokeStyle=i%3===0?'rgba(45,42,39,.32)':'rgba(224,211,190,.28)'
+        ctx.lineWidth=5+random()*15
+        ctx.beginPath();ctx.moveTo(-180,0)
+        ctx.bezierCurveTo(-70,-18,65,20,190,-5);ctx.stroke()
+        ctx.restore()
+      }
+      for(let i=0;i<95;i++) {
+        const x=random()*w,y=random()*h,r=3+random()*20
+        ctx.fillStyle='rgba(39,36,33,.16)';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+      }
+    } else if (name === 'Callisto') {
+      // A dense, ancient impact landscape with overlapping subdued craters.
+      for(let i=0;i<470;i++) {
+        const x=random()*w,y=random()*h,r=2+random()*17
+        const shade=.08+random()*.13
+        ctx.fillStyle='rgba(30,29,28,'+shade+')'
+        ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+        ctx.strokeStyle='rgba(220,211,196,.16)';ctx.lineWidth=1+random()*1.4
+        ctx.beginPath();ctx.arc(x-r*.12,y-r*.12,r*.78,0,Math.PI*2);ctx.stroke()
+      }
+    } else if (name === 'Mimas') {
+      // A restrained but unmistakable Herschel crater, with a central peak.
+      const x=w*.34,y=h*.48,r=118
+      const rim=ctx.createRadialGradient(x-r*.18,y-r*.2,r*.58,x,y,r)
+      rim.addColorStop(0,'rgba(40,43,46,.04)')
+      rim.addColorStop(.72,'rgba(42,45,48,.12)')
+      rim.addColorStop(.88,'rgba(229,231,225,.42)')
+      rim.addColorStop(1,'rgba(43,46,49,.16)')
+      ctx.fillStyle=rim;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+      ctx.fillStyle='rgba(52,55,57,.48)';ctx.beginPath();ctx.arc(x,y,r*.67,0,Math.PI*2);ctx.fill()
+      ctx.fillStyle='rgba(210,214,211,.5)';ctx.beginPath();ctx.arc(x+5,y-3,13,0,Math.PI*2);ctx.fill()
+      for(let i=0;i<105;i++) {
+        const cx=random()*w,cy=random()*h,cr=2+random()*13
+        ctx.strokeStyle='rgba(45,48,50,.2)';ctx.lineWidth=1
+        ctx.beginPath();ctx.arc(cx,cy,cr,0,Math.PI*2);ctx.stroke()
+      }
+    } else if (name === 'Triton') {
+      // Pale nitrogen-ice plains with subtle pink-beige mottling and dark streaks.
+      for(let i=0;i<190;i++) {
+        const x=random()*w,y=random()*h,rx=8+random()*55,ry=4+random()*24
+        ctx.fillStyle=random()>.5?'rgba(241,220,207,.2)':'rgba(105,79,76,.12)'
+        ctx.beginPath();ctx.ellipse(x,y,rx,ry,random()*Math.PI,0,Math.PI*2);ctx.fill()
+      }
+      for(let i=0;i<24;i++) {
+        const x=random()*w,y=random()*h
+        ctx.strokeStyle='rgba(74,61,61,.2)';ctx.lineWidth=1+random()*2
+        ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+20,y-25,x+55,y-45);ctx.stroke()
       }
     } else if (name === 'Titan') {
       for(let i=0;i<130;i++) {
