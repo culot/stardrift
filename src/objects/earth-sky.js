@@ -50,6 +50,46 @@ const brightStars = [
   { name: 'Menkalinan', ra: 6.3827, dec: 44.9474, magnitude: 1.9, color: 0xffe2bd }
 ]
 
+
+/**
+ * Add a faint Milky Way band and a broad population of dimmer naked-eye stars.
+ * Galactic coordinates are rotated into the J2000 equatorial frame.
+ * @type {typeof brightStars}
+ */
+const proceduralStars = []
+let seed = 0x51a7d
+function random() {
+  seed = (1664525 * seed + 1013904223) >>> 0
+  return seed / 4294967296
+}
+
+for (let i = 0; i < 260; i++) {
+  const longitude = random() * Math.PI * 2
+  const inMilkyWay = random() < 0.78
+  const latitude = inMilkyWay
+    ? (random() + random() + random() + random() - 2) * 0.16
+    : Math.asin(random() * 2 - 1)
+  const cosLatitude = Math.cos(latitude)
+  const x = cosLatitude * Math.cos(longitude)
+  const y = cosLatitude * Math.sin(longitude)
+  const z = Math.sin(latitude)
+
+  // IAU Galactic-to-equatorial rotation matrix (J2000).
+  const equatorialX = -0.0548755604 * x - 0.8734370902 * y - 0.4838350155 * z
+  const equatorialY = 0.4941094279 * x - 0.4448296300 * y + 0.7469822445 * z
+  const equatorialZ = -0.8676661490 * x + 0.1980763734 * y + 0.4559837762 * z
+  const ra = (Math.atan2(equatorialY, equatorialX) * 12 / Math.PI + 24) % 24
+  const dec = Math.asin(Math.max(-1, Math.min(1, equatorialZ))) * 180 / Math.PI
+  const cool = random() < 0.58
+  proceduralStars.push({
+    name: `Field star ${i + 1}`,
+    ra,
+    dec,
+    magnitude: 2.4 + random() * 3.1,
+    color: cool ? 0xbfd7ff : 0xffdfbd
+  })
+}
+
 /**
  * @param {Date} date
  * @param {number} longitudeDegrees
@@ -87,7 +127,7 @@ function equatorialToLocal(raHours, decDegrees, latitudeDegrees, siderealHours) 
 /**
  * Create an offline-first local sky view. The catalogue is a bright-star
  * starter sample; constellation lines and labels are intentionally separate.
- * @param {typeof THREE} THREE
+ * @param {typeof import('three')} THREE
  * @param {{latitude:number, longitude:number, date?:Date}} observer
  */
 export function createEarthSky(THREE, observer) {
@@ -105,10 +145,10 @@ export function createEarthSky(THREE, observer) {
     const colors = []
     const sizes = []
 
-    for (const star of brightStars) {
+    for (const star of [...brightStars, ...proceduralStars]) {
       const direction = equatorialToLocal(star.ra, star.dec, nextObserver.latitude, siderealHours)
       if (direction.y <= 0.015) continue
-      const visualSize = Math.max(1.3, 5.2 - star.magnitude * 1.15)
+      const visualSize = Math.max(1.1, 5.2 - star.magnitude * 1.05)
       positions.push(direction.x * radius, direction.y * radius, direction.z * radius)
       const color = new THREE.Color(star.color)
       colors.push(color.r, color.g, color.b)
@@ -157,14 +197,41 @@ export function createEarthSky(THREE, observer) {
 
   const horizon = new THREE.Mesh(
     new THREE.SphereGeometry(radius * .999, 48, 24, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
-    new THREE.MeshBasicMaterial({ color: 0x07121d, side: THREE.BackSide })
+    new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      vertexShader: `
+        varying vec3 vGroundPosition;
+        void main() {
+          vGroundPosition = position;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vGroundPosition;
+        float hash(vec3 p) {
+          p = fract(p * 0.3183099 + vec3(0.1, 0.2, 0.3));
+          p *= 17.0;
+          return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+        }
+        void main() {
+          vec3 p = vGroundPosition * 0.19;
+          float broad = hash(floor(p * 0.32));
+          float fine = hash(floor(p * 2.8));
+          float variation = broad * 0.65 + fine * 0.35;
+          vec3 darkGrass = vec3(0.009, 0.025, 0.016);
+          vec3 softGrass = vec3(0.022, 0.052, 0.031);
+          vec3 ground = mix(darkGrass, softGrass, variation);
+          gl_FragColor = vec4(ground, 1.0);
+        }
+      `
+    })
   )
   horizon.position.y = -0.15
   group.add(horizon)
 
   const horizonGlow = new THREE.Mesh(
     new THREE.TorusGeometry(radius * 1.001, .055, 5, 160),
-    new THREE.MeshBasicMaterial({ color: 0x315e79, transparent: true, opacity: .48 })
+    new THREE.MeshBasicMaterial({ color: 0x426b55, transparent: true, opacity: .28 })
   )
   horizonGlow.rotation.x = Math.PI / 2
   group.add(horizonGlow)
