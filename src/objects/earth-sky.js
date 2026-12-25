@@ -199,28 +199,56 @@ export function createEarthSky(THREE, observer) {
     new THREE.SphereGeometry(radius * .999, 48, 24, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
     new THREE.ShaderMaterial({
       side: THREE.BackSide,
+      uniforms: { uTime: { value: 0 } },
       vertexShader: `
+        varying vec2 vUv;
         varying vec3 vGroundPosition;
         void main() {
+          vUv = uv;
           vGroundPosition = position;
           gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
         }
       `,
       fragmentShader: `
+        varying vec2 vUv;
         varying vec3 vGroundPosition;
-        float hash(vec3 p) {
-          p = fract(p * 0.3183099 + vec3(0.1, 0.2, 0.3));
-          p *= 17.0;
-          return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+        uniform float uTime;
+
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
         }
+
+        float grassBlade(vec2 uv, vec2 cell, float seedOffset) {
+          float seed = hash(cell + seedOffset);
+          float baseX = 0.18 + hash(cell + seedOffset + 3.7) * 0.64;
+          float height = 0.28 + seed * 0.58;
+          float lean = (hash(cell + seedOffset + 8.1) - 0.5) * 0.42;
+          float breeze = sin(uTime * 0.48 + cell.x * 0.11 + cell.y * 0.07 + seed * 6.283) * 0.12;
+          float y = uv.y;
+          float bend = (lean + breeze) * y * y;
+          float center = baseX + bend;
+          float width = mix(0.042, 0.006, y);
+          float blade = 1.0 - smoothstep(width, width + 0.012, abs(uv.x - center));
+          float vertical = smoothstep(0.0, 0.08, y) * (1.0 - smoothstep(height - 0.06, height, y));
+          return blade * vertical;
+        }
+
         void main() {
           vec3 p = vGroundPosition * 0.19;
-          float broad = hash(floor(p * 0.32));
-          float fine = hash(floor(p * 2.8));
-          float variation = broad * 0.65 + fine * 0.35;
-          vec3 darkGrass = vec3(0.009, 0.025, 0.016);
-          vec3 softGrass = vec3(0.022, 0.052, 0.031);
-          vec3 ground = mix(darkGrass, softGrass, variation);
+          float broad = sin(p.x * 0.7 + p.z * 0.31) * cos(p.z * 0.55 - p.y * 0.4);
+          float fine = hash(floor(vUv * vec2(180.0, 90.0)));
+          float variation = broad * 0.5 + fine * 0.5;
+          vec3 ground = mix(vec3(0.008, 0.019, 0.012), vec3(0.018, 0.041, 0.023), clamp(variation * 0.5 + 0.5, 0.0, 1.0));
+
+          vec2 field = vUv * vec2(220.0, 110.0);
+          vec2 cell = floor(field);
+          vec2 local = fract(field);
+          float blades = max(
+            grassBlade(local, cell, 0.0),
+            grassBlade(local, cell, 17.3)
+          );
+          vec3 bladeColor = mix(vec3(0.018, 0.045, 0.025), vec3(0.045, 0.085, 0.043), hash(cell + 5.2));
+          ground = mix(ground, bladeColor, blades * 0.72);
           gl_FragColor = vec4(ground, 1.0);
         }
       `
@@ -229,6 +257,10 @@ export function createEarthSky(THREE, observer) {
   horizon.position.y = -0.15
   group.add(horizon)
 
+  const update = (time) => {
+    horizon.material.uniforms.uTime.value = time
+  }
+
   const horizonGlow = new THREE.Mesh(
     new THREE.TorusGeometry(radius * 1.001, .055, 5, 160),
     new THREE.MeshBasicMaterial({ color: 0x426b55, transparent: true, opacity: .28 })
@@ -236,5 +268,5 @@ export function createEarthSky(THREE, observer) {
   horizonGlow.rotation.x = Math.PI / 2
   group.add(horizonGlow)
 
-  return { group, updateObserver, get starCount() { return starCount } }
+  return { group, updateObserver, update, get starCount() { return starCount } }
 }
