@@ -158,7 +158,7 @@ export function createEarthSky(THREE, observer) {
   group.add(horizon)
 
   const horizonGlow = new THREE.Mesh(
-    new THREE.TorusGeometry(radius * .998, .055, 5, 160),
+    new THREE.TorusGeometry(radius * 1.001, .055, 5, 160),
     new THREE.MeshBasicMaterial({ color: 0x315e79, transparent: true, opacity: .48 })
   )
   horizonGlow.rotation.x = Math.PI / 2
