@@ -1266,7 +1266,8 @@ galaxyViewButton.addEventListener('click', () => {
 })
 
 solarSystemViewButton.addEventListener('click', () => {
-  enterSolarSystem()
+  if (viewMode === 'earth') activateSolarSystemView()
+  else enterSolarSystem()
   updateViewButtons()
 })
 earthSkyViewButton.addEventListener('click', activateEarthSkyView)
