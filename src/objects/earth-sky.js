@@ -220,47 +220,40 @@ export function createEarthSky(THREE, observer) {
 
         float grassBlade(vec2 uv, vec2 cell, float seedOffset) {
           float seed = hash(cell + seedOffset);
-          // Randomized roots and blade directions break up the underlying
-          // shader cells, avoiding the repeated rows of a regular grass grid.
-          vec2 root = vec2(
-            0.08 + hash(cell + seedOffset + 3.7) * 0.84,
-            0.04 + hash(cell + seedOffset + 6.2) * 0.58
-          );
-          float angle = (hash(cell + seedOffset + 9.4) - 0.5) * 0.95;
-          vec2 delta = uv - root;
-          float along = delta.y * cos(angle) + delta.x * sin(angle);
-          float across = delta.x * cos(angle) - delta.y * sin(angle);
-          float height = 0.24 + seed * 0.72;
+          float rootX = 0.12 + hash(cell + seedOffset + 3.7) * 0.76;
+          float rootY = 0.015 + hash(cell + seedOffset + 6.2) * 0.12;
+          float height = 0.42 + seed * 0.52;
           float lean = (hash(cell + seedOffset + 8.1) - 0.5) * 0.34;
-          // A broad, faster breeze with a slower secondary gust makes the
-          // movement visible without making every blade sway in unison.
           float phase = cell.x * 0.11 + cell.y * 0.07 + seed * 6.283;
-          float breeze = sin(uTime * 1.25 + phase) * 0.34
-            + sin(uTime * 0.72 + phase * 0.43) * 0.12;
+          float breeze = sin(uTime * 0.9 + phase) * 0.20
+            + sin(uTime * 0.47 + phase * 0.43) * 0.08;
+          float along = uv.y - rootY;
+          float across = uv.x - rootX;
           float bend = (lean + breeze) * along * along;
-          // Keep blades wide enough to survive rasterization on modest GPUs.
-          float width = mix(0.105, 0.022, clamp(along / height, 0.0, 1.0));
-          float blade = 1.0 - smoothstep(width, width + 0.018, abs(across - bend));
-          float vertical = smoothstep(0.0, 0.035, along)
-            * (1.0 - smoothstep(height - 0.055, height, along));
-          float growsHere = step(0.16, seed);
-          return blade * vertical * growsHere;
+          float width = mix(0.052, 0.012, clamp(along / height, 0.0, 1.0));
+          float blade = 1.0 - smoothstep(width, width + 0.014, abs(across - bend));
+          float vertical = smoothstep(0.0, 0.045, along)
+            * (1.0 - smoothstep(height - 0.07, height, along));
+          return blade * vertical;
         }
-
         void main() {
           vec3 p = vGroundPosition * 0.19;
           float broad = sin(p.x * 0.7 + p.z * 0.31) * cos(p.z * 0.55 - p.y * 0.4);
           float fine = hash(floor(vUv * vec2(180.0, 90.0)));
           float variation = broad * 0.5 + fine * 0.5;
-          vec3 ground = mix(vec3(0.008, 0.019, 0.012), vec3(0.018, 0.041, 0.023), clamp(variation * 0.5 + 0.5, 0.0, 1.0));
 
-          // Fine cells provide detail, while randomized roots, orientations,
-          // and multi-scale patch density keep the grass visually organic.
-          vec2 field = vUv * vec2(165.0, 82.0);
+          // Keep the terrain visibly distinct from the night sky.
+          vec3 ground = mix(
+            vec3(0.012, 0.030, 0.016),
+            vec3(0.030, 0.066, 0.034),
+            clamp(variation * 0.5 + 0.5, 0.0, 1.0)
+          );
+
+          // Return to the proven UV-space blade layout, with randomized
+          // roots, heights and lean to avoid visible rows.
+          vec2 field = vUv * vec2(220.0, 110.0);
           vec2 cell = floor(field);
           vec2 local = fract(field);
-          float patch = hash(floor(cell * 0.13));
-          float patchDensity = smoothstep(0.04, 0.82, patch);
           float blades = max(
             grassBlade(local, cell, 0.0),
             max(
@@ -269,8 +262,12 @@ export function createEarthSky(THREE, observer) {
             )
           );
           float fineVariation = hash(cell + 5.2);
-          vec3 bladeColor = mix(vec3(0.025, 0.064, 0.031), vec3(0.085, 0.145, 0.060), fineVariation);
-          ground = mix(ground, bladeColor, blades * patchDensity * 0.92);
+          vec3 bladeColor = mix(
+            vec3(0.035, 0.085, 0.040),
+            vec3(0.105, 0.175, 0.072),
+            fineVariation
+          );
+          ground = mix(ground, bladeColor, blades * 0.94);
           gl_FragColor = vec4(ground, 1.0);
         }
       `
