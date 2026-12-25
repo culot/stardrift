@@ -1122,8 +1122,51 @@ function activateEarthSkyView() {
   controls.target.set(0, 0, -1);
   controls.update();
   scale.innerHTML = 'EARTH-SKY VIEW<br>LOCAL HORIZON · BRIGHT STARS';
-  status.textContent = 'EARTH SKY · OBSERVER: LUXEMBOURG';
+  status.textContent = 'EARTH SKY · OBSERVER: ' + observerCoordinates.latitude.toFixed(4) + ', ' + observerCoordinates.longitude.toFixed(4);
   updateViewButtons();
+}
+
+/**
+ * Approach the Sun and then the Earth before switching to the observer's sky.
+ * @param {boolean} [animate]
+ */
+function enterEarthSkyView(animate = true) {
+  if (viewMode === 'earth' || viewTransitioning) return;
+  if (!animate) {
+    activateEarthSkyView();
+    return;
+  }
+
+  viewTransitioning = true;
+  const earthTarget = solarTargets.find(item => item.name === 'Earth');
+  const direction = new THREE.Vector3(.18, .42, 1).normalize();
+
+  const arriveAtEarth = () => {
+    if (!earthTarget) {
+      activateEarthSkyView();
+      viewTransitioning = false;
+      return;
+    }
+    const position = earthTarget.position.clone().add(direction.clone().multiplyScalar(1.8));
+    animateCamera(position, earthTarget.position, () => {
+      activateEarthSkyView();
+      viewTransitioning = false;
+    }, 65);
+  };
+
+  if (viewMode === 'solar') {
+    const position = earthTarget
+      ? earthTarget.position.clone().add(direction.clone().multiplyScalar(1.8))
+      : solarSystemViewPosition.clone();
+    animateCamera(position, earthTarget ? earthTarget.position : new THREE.Vector3(), arriveAtEarth, 65);
+    return;
+  }
+
+  const arrivalPosition = galacticSunPosition.clone().add(direction.clone().multiplyScalar(1.8));
+  animateCamera(arrivalPosition, galacticSunPosition, () => {
+    activateSolarSystemView();
+    arriveAtEarth();
+  }, 70);
 }
 
 /** Apply the local Solar System scene and its camera after reaching the Sun. */
@@ -1275,8 +1318,10 @@ function updateViewButtons() {
 
 galaxyViewButton.addEventListener('click', () => {
   if (viewMode === 'earth') {
-    activateGalaxyViewAtSun()
-    setGalaxyCamera()
+    animateCamera(solarSystemViewPosition, new THREE.Vector3(), () => {
+      activateSolarSystemView()
+      exitSolarSystem()
+    }, 55)
   } else {
     exitSolarSystem()
   }
@@ -1284,11 +1329,14 @@ galaxyViewButton.addEventListener('click', () => {
 })
 
 solarSystemViewButton.addEventListener('click', () => {
-  if (viewMode === 'earth') activateSolarSystemView()
-  else enterSolarSystem()
+  if (viewMode === 'earth') {
+    animateCamera(solarSystemViewPosition, new THREE.Vector3(), activateSolarSystemView, 55)
+  } else {
+    enterSolarSystem()
+  }
   updateViewButtons()
 })
-earthSkyViewButton.addEventListener('click', activateEarthSkyView)
+earthSkyViewButton.addEventListener('click', () => enterEarthSkyView())
 
 solarObjectSelect.addEventListener('change', () => {
   if (solarObjectSelect.value) focusSelectedObject(solarObjectSelect.value)
