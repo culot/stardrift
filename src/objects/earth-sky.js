@@ -95,7 +95,19 @@ const brightStars = [
   { name: 'Merope', ra: 3.7638, dec: 23.9484, magnitude: 4.2, color: 0xbdd7ff },
   { name: 'Maia', ra: 3.7638, dec: 24.3678, magnitude: 3.9, color: 0xbdd7ff },
   { name: 'Celaeno', ra: 3.7471, dec: 24.2894, magnitude: 5.4, color: 0xbdd7ff },
-  { name: 'Taygeta', ra: 3.7532, dec: 24.4673, magnitude: 4.3, color: 0xbdd7ff }
+  { name: 'Taygeta', ra: 3.7532, dec: 24.4673, magnitude: 4.3, color: 0xbdd7ff },
+  { name: 'Mesarthim', ra: 1.8922, dec: 19.2939, magnitude: 3.9, color: 0xd7e5ff },
+  { name: 'Wasat', ra: 7.3354, dec: 21.9823, magnitude: 3.5, color: 0xd7e5ff },
+  { name: 'Mebsuta', ra: 6.7322, dec: 25.1311, magnitude: 3.1, color: 0xffe2bd },
+  { name: 'Iota Cancri', ra: 8.7783, dec: 28.7600, magnitude: 4.0, color: 0xffd9aa },
+  { name: 'Algieba', ra: 10.3329, dec: 19.8415, magnitude: 2.0, color: 0xffd9aa },
+  { name: 'Zavijava', ra: 11.8449, dec: 1.7647, magnitude: 3.6, color: 0xd7e5ff },
+  { name: 'Heze', ra: 13.5782, dec: -0.5958, magnitude: 3.4, color: 0xd7e5ff },
+  { name: 'Brachium', ra: 15.0678, dec: -25.2819, magnitude: 3.9, color: 0xffd9aa },
+  { name: 'Kaus Media', ra: 18.3499, dec: -29.8281, magnitude: 2.7, color: 0xffd9aa },
+  { name: 'Kaus Borealis', ra: 18.4662, dec: -25.4217, magnitude: 2.8, color: 0xffd9aa },
+  { name: 'Omega Capricorni', ra: 20.8637, dec: -26.9191, magnitude: 4.1, color: 0xffd9aa },
+  { name: 'Sadachbia', ra: 22.3609, dec: -1.3873, magnitude: 3.8, color: 0xd7e5ff }
 ]
 
 
