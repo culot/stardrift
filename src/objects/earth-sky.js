@@ -220,21 +220,30 @@ export function createEarthSky(THREE, observer) {
 
         float grassBlade(vec2 uv, vec2 cell, float seedOffset) {
           float seed = hash(cell + seedOffset);
-          float baseX = 0.18 + hash(cell + seedOffset + 3.7) * 0.64;
-          float height = 0.28 + seed * 0.58;
-          float lean = (hash(cell + seedOffset + 8.1) - 0.5) * 0.42;
+          // Randomized roots and blade directions break up the underlying
+          // shader cells, avoiding the repeated rows of a regular grass grid.
+          vec2 root = vec2(
+            0.08 + hash(cell + seedOffset + 3.7) * 0.84,
+            0.04 + hash(cell + seedOffset + 6.2) * 0.58
+          );
+          float angle = (hash(cell + seedOffset + 9.4) - 0.5) * 0.95;
+          vec2 delta = uv - root;
+          float along = delta.y * cos(angle) + delta.x * sin(angle);
+          float across = delta.x * cos(angle) - delta.y * sin(angle);
+          float height = 0.24 + seed * 0.72;
+          float lean = (hash(cell + seedOffset + 8.1) - 0.5) * 0.34;
           // A broad, faster breeze with a slower secondary gust makes the
           // movement visible without making every blade sway in unison.
           float phase = cell.x * 0.11 + cell.y * 0.07 + seed * 6.283;
           float breeze = sin(uTime * 1.25 + phase) * 0.34
             + sin(uTime * 0.72 + phase * 0.43) * 0.12;
-          float y = uv.y;
-          float bend = (lean + breeze) * y * y;
-          float center = baseX + bend;
-          float width = mix(0.052, 0.008, y);
-          float blade = 1.0 - smoothstep(width, width + 0.012, abs(uv.x - center));
-          float vertical = smoothstep(0.0, 0.08, y) * (1.0 - smoothstep(height - 0.06, height, y));
-          return blade * vertical;
+          float bend = (lean + breeze) * along * along;
+          float width = mix(0.034, 0.003, clamp(along / height, 0.0, 1.0));
+          float blade = 1.0 - smoothstep(width, width + 0.009, abs(across - bend));
+          float vertical = smoothstep(0.0, 0.035, along)
+            * (1.0 - smoothstep(height - 0.055, height, along));
+          float growsHere = step(0.16, seed);
+          return blade * vertical * growsHere;
         }
 
         void main() {
@@ -244,11 +253,13 @@ export function createEarthSky(THREE, observer) {
           float variation = broad * 0.5 + fine * 0.5;
           vec3 ground = mix(vec3(0.008, 0.019, 0.012), vec3(0.018, 0.041, 0.023), clamp(variation * 0.5 + 0.5, 0.0, 1.0));
 
-          // More, finer grass: roughly 1.6x the cell density in each axis,
-          // with two independently shaped blades in every cell.
+          // Fine cells provide detail, while randomized roots, orientations,
+          // and multi-scale patch density keep the grass visually organic.
           vec2 field = vUv * vec2(350.0, 175.0);
           vec2 cell = floor(field);
           vec2 local = fract(field);
+          float patch = hash(floor(cell * 0.13));
+          float patchDensity = smoothstep(0.04, 0.82, patch);
           float blades = max(
             grassBlade(local, cell, 0.0),
             max(
@@ -256,8 +267,9 @@ export function createEarthSky(THREE, observer) {
               grassBlade(local, cell, 39.1)
             )
           );
-          vec3 bladeColor = mix(vec3(0.018, 0.045, 0.025), vec3(0.045, 0.085, 0.043), hash(cell + 5.2));
-          ground = mix(ground, bladeColor, blades * 0.72);
+          float fineVariation = hash(cell + 5.2);
+          vec3 bladeColor = mix(vec3(0.014, 0.037, 0.021), vec3(0.052, 0.096, 0.047), fineVariation);
+          ground = mix(ground, bladeColor, blades * patchDensity * 0.76);
           gl_FragColor = vec4(ground, 1.0);
         }
       `
