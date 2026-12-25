@@ -14,6 +14,7 @@ import { createDriftTravel } from './drift/travel.js'
 import { createBlackHole } from './objects/black-hole.js'
 import { createComets } from './objects/comets.js'
 import { createStarClusters } from './objects/star-clusters.js'
+import { createEarthSky } from './objects/earth-sky.js'
 
 const i18n = createI18n()
 const t = i18n.t
@@ -38,7 +39,7 @@ const scene=new THREE.Scene(); scene.background=new THREE.Color(0x050812);
 /** @type {THREE.Mesh | null} */
 let sunSurface = null;
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,250);
-createCosmicBackground(camera)
+const cosmicBackground = createCosmicBackground(camera)
 scene.add(camera)
 camera.position.set(0,13.5,23.4);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
@@ -60,6 +61,24 @@ const markerGroup=new THREE.Group();galaxy.add(markerGroup);
 const solarSystem=new THREE.Group();
 solarSystem.visible=false;
 scene.add(solarSystem);
+const observerCoordinates = (() => {
+  const fallback = { latitude: 49.6116, longitude: 6.1319 };
+  try {
+    const storedLatitude = localStorage.getItem('stardrift.observer.latitude');
+    const storedLongitude = localStorage.getItem('stardrift.observer.longitude');
+    const latitude = storedLatitude === null ? NaN : Number(storedLatitude);
+    const longitude = storedLongitude === null ? NaN : Number(storedLongitude);
+    return {
+      latitude: Number.isFinite(latitude) && latitude >= -90 && latitude <= 90 ? latitude : fallback.latitude,
+      longitude: Number.isFinite(longitude) && longitude >= -180 && longitude <= 180 ? longitude : fallback.longitude
+    };
+  } catch {
+    return fallback;
+  }
+})();
+const earthSky = createEarthSky(THREE, observerCoordinates);
+earthSky.group.visible = false;
+scene.add(earthSky.group);
 let viewMode='galaxy';
 let viewTransitioning=false;
 let cameraAnimationToken=0;
@@ -1038,6 +1057,18 @@ function focusSolarTarget(name) {
  * @param {string} name
  */
 function focusSelectedObject(name) {
+  if (viewMode === 'earth') {
+    const target = earthSky.getFocusTargets(observerCoordinates).find(item => item.name === name)
+    if (!target) return
+    const direction = new THREE.Vector3(
+      target.direction.x, target.direction.y, target.direction.z
+    )
+    animateCamera(camera.position.clone(), direction, undefined, 48)
+    showObjectInfo(target.name, target.description)
+    status.textContent = 'EARTH · FOCUS: ' + target.name.toUpperCase()
+    return
+  }
+
   const cluster = starClusters.find((item) =>
     item.name === name || item.aliases.some((alias) => alias.toLowerCase() === name.toLowerCase())
   )
@@ -1084,11 +1115,78 @@ const galacticSunPosition = new THREE.Vector3(-8.122, .0208, 0);
 const galaxyViewOffset = new THREE.Vector3(0, 13.5, 23.4);
 const solarSystemViewPosition = new THREE.Vector3(0, 12, 40);
 
+/** Activate the observer-centred sky dome at the surface of the Earth. */
+function activateEarthSkyView() {
+  ++cameraAnimationToken;
+  viewTransitioning = false;
+  viewMode = 'earth';
+  galaxy.visible = false;
+  solarSystem.visible = false;
+  cosmicBackground.visible = false;
+  earthSky.group.visible = true;
+  earthSky.setConstellationsVisible(constellationOverlayInput.checked);
+  updateObjectFocusOptions()
+  camera.near = .01;
+  camera.far = 180;
+  camera.updateProjectionMatrix();
+  controls.enablePan = false;
+  controls.minDistance = .98;
+  controls.maxDistance = 1.02;
+  camera.position.set(0, 0, 0);
+  // A gentle upward pitch keeps the horizon low in the frame and gives the sky
+  // most of the view, while retaining a clear sense of standing on the ground.
+  controls.target.set(0, 0.38, -1);
+  controls.update();
+  scale.innerHTML = 'EARTH-SKY VIEW<br>LOCAL HORIZON · BRIGHT STARS';
+  status.textContent = 'EARTH · OBSERVER: ' + observerCoordinates.latitude.toFixed(4) + ', ' + observerCoordinates.longitude.toFixed(4);
+  updateViewButtons();
+}
+
+/**
+ * Approach the Sun and then the Earth before switching to the observer's sky.
+ * @param {boolean} [animate]
+ */
+function enterEarthSkyView(animate = true) {
+  if (viewMode === 'earth' || viewTransitioning) return;
+  if (!animate) {
+    activateEarthSkyView();
+    return;
+  }
+
+  viewTransitioning = true;
+  const earthTarget = solarTargets.find(item => item.name === 'Earth');
+  const direction = new THREE.Vector3(.18, .42, 1).normalize();
+
+  const finishAtEarth = () => {
+    activateEarthSkyView();
+    viewTransitioning = false;
+  };
+  const earthPosition = earthTarget
+    ? earthTarget.position.clone().add(direction.clone().multiplyScalar(1.8))
+    : solarSystemViewPosition.clone();
+  const earthFocus = earthTarget ? earthTarget.position : new THREE.Vector3();
+
+  if (viewMode === 'solar') {
+    animateCamera(earthPosition, earthFocus, finishAtEarth, 65);
+    return;
+  }
+
+  const arrivalPosition = galacticSunPosition.clone().add(direction.clone().multiplyScalar(1.8));
+  animateCamera(arrivalPosition, galacticSunPosition, () => {
+    activateSolarSystemView();
+    animateCamera(earthPosition, earthFocus, finishAtEarth, 65);
+  }, 70);
+}
+
 /** Apply the local Solar System scene and its camera after reaching the Sun. */
 function activateSolarSystemView() {
   viewMode = 'solar';
+  earthSky.group.visible = false;
+  cosmicBackground.visible = true;
+  controls.enablePan = true;
   galaxy.visible = false;
   solarSystem.visible = true;
+  updateObjectFocusOptions()
 
   camera.near = .001;
   camera.far = 260;
@@ -1133,8 +1231,12 @@ function enterSolarSystem(animate = true) {
 /** Apply the Galaxy scene with the camera arriving close to the Sun. */
 function activateGalaxyViewAtSun() {
   viewMode = 'galaxy';
+  earthSky.group.visible = false;
+  cosmicBackground.visible = true;
+  controls.enablePan = true;
   solarSystem.visible = false;
   galaxy.visible = true;
+  updateObjectFocusOptions()
 
   camera.near = .01;
   camera.far = 260;
@@ -1206,31 +1308,120 @@ const galaxyViewButton = /** @type {HTMLButtonElement} */ (
 const solarSystemViewButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#solarSystemView')
 )
+const earthSkyViewButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#earthSkyView')
+)
+const earthCompass = /** @type {HTMLDivElement} */ (getRequiredElement('#earthCompass'))
+const compassNeedle = /** @type {HTMLDivElement} */ (earthCompass.querySelector('.compass-needle'))
 const solarObjectSelect = /** @type {HTMLSelectElement} */ (
   getRequiredElement('#solarObjectSelect')
 )
+/** @type {{name:string, type:string, direction:{x:number,y:number,z:number}, description:string}[]} */
+let earthFocusTargets = []
+/** @type {HTMLOptGroupElement[]} */
+let earthFocusGroups = []
+
+function updateObjectFocusOptions() {
+  const groups = Array.from(solarObjectSelect.querySelectorAll('optgroup'))
+  const galaxyGroup = groups.find(group => group.dataset.i18nLabel === 'Galaxy landmarks')
+  const clusterGroup = groups.find(group => group.dataset.i18nLabel === 'Star clusters')
+
+  if (viewMode === 'earth') {
+    for (const group of groups) group.hidden = true
+    for (const group of earthFocusGroups) group.remove()
+    earthFocusGroups = [
+      document.createElement('optgroup'),
+      document.createElement('optgroup')
+    ]
+    earthFocusGroups[0].label = t('CONSTELLATIONS')
+    earthFocusGroups[1].label = t('NEBULAE')
+    earthFocusTargets = earthSky.getFocusTargets(observerCoordinates)
+    for (const target of earthFocusTargets) {
+      const option = document.createElement('option')
+      option.value = target.name
+      option.textContent = target.name
+      const group = target.type === 'constellation'
+        ? earthFocusGroups[0]
+        : earthFocusGroups[1]
+      group.appendChild(option)
+    }
+    for (const group of earthFocusGroups) {
+      if (group.childElementCount > 0) solarObjectSelect.appendChild(group)
+    }
+  } else {
+    for (const group of earthFocusGroups) group.remove()
+    earthFocusGroups = []
+    earthFocusTargets = []
+    for (const group of groups) {
+      const isGalaxy = group === galaxyGroup
+      const isCluster = group === clusterGroup
+      group.hidden = viewMode === 'galaxy'
+        ? !isGalaxy
+        : isGalaxy || isCluster
+    }
+  }
+  solarObjectSelect.value = ''
+}
 
 function updateViewButtons() {
   const galaxyActive = viewMode === 'galaxy'
+  const solarActive = viewMode === 'solar'
+  const earthActive = viewMode === 'earth'
   galaxyViewButton.classList.toggle('active', galaxyActive)
-  solarSystemViewButton.classList.toggle('active', !galaxyActive)
+  solarSystemViewButton.classList.toggle('active', solarActive)
+  earthSkyViewButton.classList.toggle('active', earthActive)
   galaxyViewButton.setAttribute('aria-pressed', String(galaxyActive))
-  solarSystemViewButton.setAttribute('aria-pressed', String(!galaxyActive))
+  solarSystemViewButton.setAttribute('aria-pressed', String(solarActive))
+  earthSkyViewButton.setAttribute('aria-pressed', String(earthActive))
+}
+
+/** Highlight the destination view immediately while its transition is running.
+ * @param {'galaxy'|'solar'|'earth'} destination
+ */
+function highlightViewButton(destination) {
+  galaxyViewButton.classList.toggle('active', destination === 'galaxy')
+  solarSystemViewButton.classList.toggle('active', destination === 'solar')
+  earthSkyViewButton.classList.toggle('active', destination === 'earth')
+  galaxyViewButton.setAttribute('aria-pressed', String(destination === 'galaxy'))
+  solarSystemViewButton.setAttribute('aria-pressed', String(destination === 'solar'))
+  earthSkyViewButton.setAttribute('aria-pressed', String(destination === 'earth'))
 }
 
 galaxyViewButton.addEventListener('click', () => {
-  exitSolarSystem()
+  if (viewMode === 'earth') {
+    controls.minDistance = .12
+    controls.maxDistance = 220
+    controls.enablePan = true
+    animateCamera(solarSystemViewPosition, new THREE.Vector3(), () => {
+      activateSolarSystemView()
+      exitSolarSystem()
+    }, 55)
+  } else {
+    exitSolarSystem()
+  }
   updateViewButtons()
 })
 
 solarSystemViewButton.addEventListener('click', () => {
-  enterSolarSystem()
+  if (viewMode === 'earth') {
+    controls.minDistance = .12
+    controls.maxDistance = 220
+    controls.enablePan = true
+    animateCamera(solarSystemViewPosition, new THREE.Vector3(), activateSolarSystemView, 55)
+  } else {
+    enterSolarSystem()
+  }
   updateViewButtons()
+})
+earthSkyViewButton.addEventListener('click', () => {
+  highlightViewButton('earth')
+  enterEarthSkyView()
 })
 
 solarObjectSelect.addEventListener('change', () => {
   if (solarObjectSelect.value) focusSelectedObject(solarObjectSelect.value)
 })
+updateObjectFocusOptions()
 updateViewButtons()
 
 
@@ -1494,7 +1685,44 @@ driftStopButton.addEventListener('click', () => {
 const settingsToggle = /** @type {HTMLButtonElement} */ (getRequiredElement('#settingsToggle'))
 const settingsPanel = /** @type {HTMLElement} */ (getRequiredElement('#settingsPanel'))
 const languageSelect = /** @type {HTMLSelectElement} */ (getRequiredElement('#languageSelect'))
+const observerLatitudeInput = /** @type {HTMLInputElement} */ (getRequiredElement('#observerLatitude'))
+const observerLongitudeInput = /** @type {HTMLInputElement} */ (getRequiredElement('#observerLongitude'))
+const constellationOverlayInput = /** @type {HTMLInputElement} */ (getRequiredElement('#constellationOverlay'))
+const nebulaNamesOverlayInput = /** @type {HTMLInputElement} */ (getRequiredElement('#nebulaNamesOverlay'))
+const applyObserverLocationButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#applyObserverLocation'))
 languageSelect.value = i18n.getLanguage()
+observerLatitudeInput.value = String(observerCoordinates.latitude)
+observerLongitudeInput.value = String(observerCoordinates.longitude)
+constellationOverlayInput.checked = true
+earthSky.setConstellationsVisible(true)
+nebulaNamesOverlayInput.checked = false
+earthSky.setNebulaNamesVisible(false)
+constellationOverlayInput.addEventListener('change', () => {
+  earthSky.setConstellationsVisible(constellationOverlayInput.checked)
+})
+nebulaNamesOverlayInput.addEventListener('change', () => {
+  earthSky.setNebulaNamesVisible(nebulaNamesOverlayInput.checked)
+})
+applyObserverLocationButton.addEventListener('click', () => {
+  const latitude = Number(observerLatitudeInput.value)
+  const longitude = Number(observerLongitudeInput.value)
+  if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90
+    || !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+    status.textContent = 'INVALID OBSERVER COORDINATES · LAT −90…90 · LON −180…180'
+    return
+  }
+  observerCoordinates.latitude = latitude
+  observerCoordinates.longitude = longitude
+  earthSky.updateObserver(observerCoordinates)
+  if (viewMode === 'earth') updateObjectFocusOptions()
+  try {
+    localStorage.setItem('stardrift.observer.latitude', String(latitude))
+    localStorage.setItem('stardrift.observer.longitude', String(longitude))
+  } catch {
+    // The current session still uses the updated coordinates if storage is unavailable.
+  }
+  status.textContent = 'OBSERVER LOCATION UPDATED · ' + latitude.toFixed(4) + ', ' + longitude.toFixed(4)
+})
 settingsToggle.addEventListener('click', () => {
   const expanded = settingsToggle.getAttribute('aria-expanded') === 'true'
   settingsToggle.setAttribute('aria-expanded', String(!expanded))
@@ -1895,8 +2123,19 @@ addEventListener('resize', () => {
   }
 })
 
+let lastEarthSkyMinute = -1
+
 function animate() {
   requestAnimationFrame(animate)
+
+  if (earthSky.group.visible) {
+    earthSky.update(performance.now() / 1000)
+    const minute = Math.floor(Date.now() / 60000)
+    if (minute !== lastEarthSkyMinute) {
+      earthSky.updateObserver({ ...observerCoordinates, date: new Date() })
+      lastEarthSkyMinute = minute
+    }
+  }
 
   if (sunSurface) sunSurface.rotation.y += .00088
   comets.update(performance.now() / 1000)
@@ -1906,6 +2145,19 @@ function animate() {
     driftTravel.update(driftSnapshot.elapsedSeconds)
   }
   controls.update()
+  earthCompass.hidden = viewMode !== 'earth'
+  if (viewMode === 'earth') {
+    camera.updateMatrixWorld()
+    const north = new THREE.Vector3(0, 0, -1)
+    const cameraRight = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0)
+    const horizontalForward = controls.target.clone().sub(camera.position)
+    horizontalForward.y = 0
+    if (horizontalForward.lengthSq() > 1e-8) horizontalForward.normalize()
+    const screenX = north.dot(cameraRight)
+    const screenY = north.dot(horizontalForward)
+    const angle = Math.atan2(screenX, screenY) * 180 / Math.PI
+    compassNeedle.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`
+  }
   renderer.render(scene, camera)
 }
 animate();

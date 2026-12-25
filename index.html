@@ -44,6 +44,8 @@
       <button id="galaxyView" class="active" type="button" aria-pressed="true" data-i18n="GALAXY">GALAXY</button>
       <div class="view-connector" aria-hidden="true">↓</div>
       <button id="solarSystemView" type="button" aria-pressed="false" data-i18n="SOLAR SYSTEM">SOLAR SYSTEM</button>
+      <div class="view-connector" aria-hidden="true">↓</div>
+      <button id="earthSkyView" type="button" aria-pressed="false" data-i18n="EARTH">EARTH</button>
     </div>
     <div class="solar-object-control">
       <label for="solarObjectSelect" data-i18n="OBJECT TO FOCUS">OBJECT TO FOCUS</label>
@@ -188,12 +190,34 @@
         <option value="fr">🇫🇷 Français</option>
         <option value="de">🇩🇪 Deutsch</option>
       </select>
+      <div class="observer-settings">
+        <div class="settings-title" data-i18n="OBSERVER LOCATION ON EARTH">OBSERVER LOCATION ON EARTH</div>
+        <label for="observerLatitude" data-i18n="LATITUDE">LATITUDE</label>
+        <input id="observerLatitude" type="number" min="-90" max="90" step="0.0001" value="49.6116">
+        <label for="observerLongitude" data-i18n="LONGITUDE">LONGITUDE</label>
+        <input id="observerLongitude" type="number" min="-180" max="180" step="0.0001" value="6.1319">
+        <button id="applyObserverLocation" type="button" data-i18n="APPLY LOCATION">APPLY LOCATION</button>
+        <label class="observer-overlay-toggle">
+          <input id="constellationOverlay" type="checkbox" checked>
+          <span data-i18n="SHOW CONSTELLATIONS">SHOW CONSTELLATIONS</span>
+        </label>
+        <label class="observer-overlay-toggle">
+          <input id="nebulaNamesOverlay" type="checkbox">
+          <span data-i18n="SHOW NEBULA NAMES">SHOW NEBULA NAMES</span>
+        </label>
+      </div>
     </section>
     <button id="settingsToggle" class="settings-toggle" type="button" aria-label="Settings" data-i18n-aria="SETTINGS" aria-expanded="false" aria-controls="settingsPanel" title="Settings">⚙ <span data-i18n="SETTINGS">SETTINGS</span></button>
   </div>
 </aside>
 
 <button id="sidebarToggle" type="button" aria-label="Collapse sidebar" aria-controls="sidebar" aria-expanded="true">‹</button>
+<div id="earthCompass" class="earth-compass" role="img" aria-label="Compass needle: red points north, dark points south" hidden>
+  <div class="compass-needle" aria-hidden="true">
+    <span class="compass-needle-north"></span>
+    <span class="compass-needle-south"></span>
+  </div>
+</div>
 
 
 
