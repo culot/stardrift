@@ -142,7 +142,7 @@ export function createEarthSky(THREE, observer) {
   group.add(stars)
 
   const horizon = new THREE.Mesh(
-    new THREE.SphereGeometry(radius * .999, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2),
+    new THREE.SphereGeometry(radius * .999, 48, 24, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
     new THREE.MeshBasicMaterial({ color: 0x07121d, side: THREE.BackSide })
   )
   horizon.position.y = -0.15
