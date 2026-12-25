@@ -439,6 +439,11 @@ function createPlanetTexture(name) {
       }
 
       ctx.save()
+      // Keep the geological feature modest in scale rather than letting it
+      // dominate the visible hemisphere like a graphic emblem.
+      ctx.translate(w*.445,h*.48)
+      ctx.scale(.82,.82)
+      ctx.translate(-w*.445,-h*.48)
       ctx.beginPath()
       ctx.moveTo(w*.445,h*.655)
       ctx.bezierCurveTo(w*.405,h*.615,w*.285,h*.535,w*.275,h*.435)
