@@ -187,6 +187,95 @@ function equatorialToLocal(raHours, decDegrees, latitudeDegrees, siderealHours) 
 }
 
 /**
+ * Deterministic, soft-edged cloud texture for an individual nebula.
+ * The layered value noise keeps the sky fully offline and avoids flat discs.
+ * @param {number[]} tint RGB colour components in the 0-255 range.
+ * @param {number} seed
+ */
+function makeNebulaTexture(tint, seed) {
+  const size = 192
+  const canvas = document.createElement('canvas')
+  canvas.width = size
+  canvas.height = size
+  const context = canvas.getContext('2d')
+  if (!context) return new THREE.Texture()
+
+  const image = context.createImageData(size, size)
+
+  const hash = (x, y) => {
+    const value = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453
+    return value - Math.floor(value)
+  }
+  const smoothNoise = (x, y, scale) => {
+    const px = x * scale
+    const py = y * scale
+    const ix = Math.floor(px)
+    const iy = Math.floor(py)
+    const fx = px - ix
+    const fy = py - iy
+    const sx = fx * fx * (3 - 2 * fx)
+    const sy = fy * fy * (3 - 2 * fy)
+    const a = hash(ix, iy)
+    const b = hash(ix + 1, iy)
+    const c = hash(ix, iy + 1)
+    const d = hash(ix + 1, iy + 1)
+    const top = a + (b - a) * sx
+    const bottom = c + (d - c) * sx
+    return top + (bottom - top) * sy
+  }
+
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const u = (x / (size - 1)) * 2 - 1
+      const v = (y / (size - 1)) * 2 - 1
+      const warpX = (smoothNoise(u + 2.4, v - 1.7, 3) - 0.5) * 0.24
+      const warpY = (smoothNoise(u - 3.1, v + 2.2, 3) - 0.5) * 0.24
+      const px = u + warpX
+      const py = v + warpY
+      const radius = Math.sqrt(px * px * 0.82 + py * py * 1.18)
+      const edgeNoise = smoothNoise(u + 4.1, v - 2.8, 5)
+      const edge = 1 - Math.min(1, Math.max(0, (radius - 0.48 - edgeNoise * 0.18) / 0.58))
+      const broad = smoothNoise(u + 0.7, v + 1.3, 4)
+      const medium = smoothNoise(u - 2.1, v + 3.7, 9)
+      const fine = smoothNoise(u + 5.2, v - 4.4, 19)
+      const clouds = broad * 0.46 + medium * 0.34 + fine * 0.20
+      const filaments = Math.max(0, (clouds - 0.30) / 0.70)
+      const core = Math.exp(-radius * radius * 2.2)
+      const density = edge * (0.12 + filaments * 0.88) * (0.55 + core * 0.45)
+      const dust = smoothNoise(u + 8.3, v - 6.1, 13)
+      const brightness = 0.42 + clouds * 0.72
+      const alpha = Math.min(0.72, density * (0.25 + core * 0.42))
+      const index = (y * size + x) * 4
+      const dustShade = dust < 0.28 ? 0.62 : 1
+      image.data[index] = Math.min(255, tint[0] * brightness * dustShade)
+      image.data[index + 1] = Math.min(255, tint[1] * brightness * dustShade)
+      image.data[index + 2] = Math.min(255, tint[2] * brightness * dustShade)
+      image.data[index + 3] = Math.round(alpha * 255)
+    }
+  }
+
+  context.putImageData(image, 0, 0)
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.colorSpace = THREE.SRGBColorSpace
+  texture.needsUpdate = true
+  return texture
+}
+
+/**
+ * Bright, recognizable nebulae and reflection-cloud regions.
+ * Coordinates are approximate J2000 right ascension (hours) and declination.
+ */
+const nebulae = [
+  { name: 'Orion Nebula', ra: 5.588, dec: -5.39, width: 1.15, height: 0.85, tint: [205, 132, 160], seed: 11 },
+  { name: 'Pleiades Reflection Nebula', ra: 3.79, dec: 24.12, width: 2.15, height: 1.35, tint: [112, 160, 220], seed: 23 },
+  { name: 'Lagoon Nebula', ra: 18.06, dec: -24.38, width: 1.55, height: 1.05, tint: [220, 126, 116], seed: 37 },
+  { name: 'Eagle Nebula', ra: 18.31, dec: -13.8, width: 1.15, height: 0.9, tint: [204, 139, 112], seed: 41 },
+  { name: 'Carina Nebula', ra: 10.75, dec: -59.87, width: 2.0, height: 1.45, tint: [216, 145, 165], seed: 53 },
+  { name: 'North America Nebula', ra: 20.97, dec: 44.5, width: 2.0, height: 1.35, tint: [112, 158, 204], seed: 67 },
+  { name: 'Rosette Nebula', ra: 6.53, dec: 5.0, width: 1.35, height: 1.15, tint: [205, 116, 128], seed: 79 }
+]
+
+/**
  * Create an offline-first local sky view. The catalogue is a bright-star
  * starter sample; constellation lines and labels are intentionally separate.
  * @param {typeof import('three')} THREE
@@ -201,6 +290,29 @@ export function createEarthSky(THREE, observer) {
   constellationGroup.name = 'Constellation overlay'
   constellationGroup.visible = false
   group.add(constellationGroup)
+  const nebulaGroup = new THREE.Group()
+  nebulaGroup.name = 'Nebulae and interstellar clouds'
+  group.add(nebulaGroup)
+  const nebulaSprites = nebulae.map(nebula => {
+    const texture = makeNebulaTexture(nebula.tint, nebula.seed)
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: texture,
+      transparent: true,
+      opacity: 0.58,
+      depthWrite: false,
+      blending: THREE.NormalBlending,
+      toneMapped: false
+    }))
+    sprite.scale.set(
+      radius * Math.tan(nebula.width * Math.PI / 360),
+      radius * Math.tan(nebula.height * Math.PI / 360),
+      1
+    )
+    sprite.renderOrder = 1.5
+    sprite.userData.nebula = nebula.name
+    nebulaGroup.add(sprite)
+    return { nebula, sprite }
+  })
   let starCount = 0
 
   /** @param {string} name */
@@ -234,6 +346,18 @@ export function createEarthSky(THREE, observer) {
     const colors = []
     const sizes = []
     const visibleDirections = new Map()
+
+    for (const { nebula, sprite } of nebulaSprites) {
+      const direction = equatorialToLocal(
+        nebula.ra, nebula.dec, nextObserver.latitude, siderealHours
+      )
+      // Keep the full cloud above the terrain horizon before displaying it.
+      const angularMargin = Math.sin(Math.max(nebula.width, nebula.height) * Math.PI / 360)
+      sprite.visible = direction.y > angularMargin + 0.025
+      if (sprite.visible) {
+        sprite.position.copy(direction.multiplyScalar(radius * 1.006))
+      }
+    }
 
     for (const star of constellationStars) {
       const direction = equatorialToLocal(
