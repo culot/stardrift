@@ -31,16 +31,22 @@ Explore the Milky Way and beyond.
     - [X] Add a sparse inter-arm stellar population, preserving the contrast between denser spiral arms and the less-populated regions between them.
     - [X] Adjust the Gaia-star legend colour to make it visibly distinct from the procedural stars and closer to the reddish appearance of the Gaia population in the galaxy view.
   - [X] Refine the galactic spiral arms with more natural density variations, softer transitions and subtle interstellar dust structures. (24 Dec 2026)
+  - [ ] Add an Earth-sky view: begin near the surface, looking outward into the sky, with a seamless, immersive transition from the ground to the Solar System and then the Galaxy.
+    - Represent the sky as seen by an observer on Earth, using accurate celestial directions rather than placing the stars near one another in 3D space.
+    - Explore a convincing horizon, atmospheric sky treatment and gradual camera transitions between Earth, Solar System and Galaxy views.
+  - [ ] Highlight the zodiacal constellations in the Earth-sky view, with optional constellation lines and names.
+    - Project the real 3D positions of the constituent stars onto the apparent sky, making clear that stars forming a constellation can be vastly different distances from Earth.
+    - Consider including Ophiuchus alongside the traditional twelve zodiac constellations, with a clear distinction between astronomical constellations and astrological signs.
   - [X] Add notable globular and open star clusters, with distinctive visual appearances. (24 Dec 2026)
-  - [ ] Add famous emission and reflection nebulae, plus interstellar cloud structures to increase galactic depth and colour.
+  - [ ] Add famous emission and reflection nebulae, plus interstellar cloud structures to increase galactic depth and colour. (Planned: recognizable structures such as Orion, Carina, Eagle, Lagoon and Pleiades reflection nebulosity, with restrained, layered gas/dust rendering.)
   - [ ] potentially integrate Python-based scientific calculations if we eventually need them.
   - [ ] Add **Drift Mode**, a coordinated experience for quiet space journeys, guided breathing and procedural ambient sound.
     - [X] Introduce a reusable session controller with start, pause, resume, stop and duration tracking. (23 Dec 2026)
     - [X] Add an optional guided breathing guide with a 5-second inhale / 5-second exhale rhythm, pause/resume support and session controls. (23 Dec 2026)
     - [X] Generate continuous ambient sound procedurally with the Web Audio API. (23 Dec 2026)
       - Design direction: a continuous, evolving soundscape inspired by the ambient approaches associated with Drouot and Sombrun, exploring a gentle ~4 Hz binaural-beat layer (headphones required) alongside organic tones and textures. This is an experimental listening experience, not a promise of altered states.
-    - [ ] Add automatic Galaxy and Solar System journeys, coordinated with existing camera transitions.
-      - Initial implementation: continuous Catmull-Rom camera paths with gentle multi-axis orbital movement; local testing and pacing refinement pending.
+    - [X] Add automatic Galaxy and Solar System journeys, coordinated with existing camera transitions. (25 Dec 2026)
+      - Continuous Catmull-Rom camera paths with gentle multi-axis orbital movement; further pacing refinements can be made if testing reveals issues.
     - [X] Add famous comets to the Solar System, including 1P/Halley, with illustrative orbital paths, nuclei and evolving coma/tails. (24 Dec 2026)
     - [X] Add internationalization (i18n), initially supporting French and German, with room for additional languages. (25 Dec 2026)
     - [X] Improve the density and spatial distribution of procedural stars so they complement the Gaia DR3 star population more naturally. (24 Dec 2026)
