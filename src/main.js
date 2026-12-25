@@ -1605,10 +1605,14 @@ const settingsPanel = /** @type {HTMLElement} */ (getRequiredElement('#settingsP
 const languageSelect = /** @type {HTMLSelectElement} */ (getRequiredElement('#languageSelect'))
 const observerLatitudeInput = /** @type {HTMLInputElement} */ (getRequiredElement('#observerLatitude'))
 const observerLongitudeInput = /** @type {HTMLInputElement} */ (getRequiredElement('#observerLongitude'))
+const constellationOverlayInput = /** @type {HTMLInputElement} */ (getRequiredElement('#constellationOverlay'))
 const applyObserverLocationButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#applyObserverLocation'))
 languageSelect.value = i18n.getLanguage()
 observerLatitudeInput.value = String(observerCoordinates.latitude)
 observerLongitudeInput.value = String(observerCoordinates.longitude)
+constellationOverlayInput.addEventListener('change', () => {
+  earthSky.setConstellationsVisible(constellationOverlayInput.checked)
+})
 applyObserverLocationButton.addEventListener('click', () => {
   const latitude = Number(observerLatitudeInput.value)
   const longitude = Number(observerLongitudeInput.value)
