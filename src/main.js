@@ -61,7 +61,20 @@ const markerGroup=new THREE.Group();galaxy.add(markerGroup);
 const solarSystem=new THREE.Group();
 solarSystem.visible=false;
 scene.add(solarSystem);
-const earthSky = createEarthSky(THREE, { latitude: 49.6116, longitude: 6.1319 });
+const observerCoordinates = (() => {
+  const fallback = { latitude: 49.6116, longitude: 6.1319 };
+  try {
+    const latitude = Number(localStorage.getItem('stardrift.observer.latitude'));
+    const longitude = Number(localStorage.getItem('stardrift.observer.longitude'));
+    return {
+      latitude: Number.isFinite(latitude) && latitude >= -90 && latitude <= 90 ? latitude : fallback.latitude,
+      longitude: Number.isFinite(longitude) && longitude >= -180 && longitude <= 180 ? longitude : fallback.longitude
+    };
+  } catch {
+    return fallback;
+  }
+})();
+const earthSky = createEarthSky(THREE, observerCoordinates);
 earthSky.group.visible = false;
 scene.add(earthSky.group);
 let viewMode='galaxy';
@@ -1541,7 +1554,31 @@ driftStopButton.addEventListener('click', () => {
 const settingsToggle = /** @type {HTMLButtonElement} */ (getRequiredElement('#settingsToggle'))
 const settingsPanel = /** @type {HTMLElement} */ (getRequiredElement('#settingsPanel'))
 const languageSelect = /** @type {HTMLSelectElement} */ (getRequiredElement('#languageSelect'))
+const observerLatitudeInput = /** @type {HTMLInputElement} */ (getRequiredElement('#observerLatitude'))
+const observerLongitudeInput = /** @type {HTMLInputElement} */ (getRequiredElement('#observerLongitude'))
+const applyObserverLocationButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#applyObserverLocation'))
 languageSelect.value = i18n.getLanguage()
+observerLatitudeInput.value = String(observerCoordinates.latitude)
+observerLongitudeInput.value = String(observerCoordinates.longitude)
+applyObserverLocationButton.addEventListener('click', () => {
+  const latitude = Number(observerLatitudeInput.value)
+  const longitude = Number(observerLongitudeInput.value)
+  if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90
+    || !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+    status.textContent = 'INVALID OBSERVER COORDINATES · LAT −90…90 · LON −180…180'
+    return
+  }
+  observerCoordinates.latitude = latitude
+  observerCoordinates.longitude = longitude
+  earthSky.updateObserver(observerCoordinates)
+  try {
+    localStorage.setItem('stardrift.observer.latitude', String(latitude))
+    localStorage.setItem('stardrift.observer.longitude', String(longitude))
+  } catch {
+    // The current session still uses the updated coordinates if storage is unavailable.
+  }
+  status.textContent = 'OBSERVER LOCATION UPDATED · ' + latitude.toFixed(4) + ', ' + longitude.toFixed(4)
+})
 settingsToggle.addEventListener('click', () => {
   const expanded = settingsToggle.getAttribute('aria-expanded') === 'true'
   settingsToggle.setAttribute('aria-expanded', String(!expanded))
