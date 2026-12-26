@@ -528,7 +528,7 @@ export function createEarthSky(THREE, observer) {
     if (moon.visible) {
       moon.position.copy(moonDirection.clone().multiplyScalar(radius * .992))
       moonMaterial.uniforms.uLightDirection.value.copy(
-        sunDirection.clone().sub(moonDirection).normalize()
+        sunDirection.clone().multiplyScalar(389).sub(moonDirection).normalize()
       )
     }
     const positions = []
