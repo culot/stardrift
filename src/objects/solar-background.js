@@ -37,7 +37,7 @@ export function createSolarBackground() {
     [195, 220, 255]
   ]
 
-  const starCount = 6500
+  const starCount = 5200
   for (let i = 0; i < starCount; i++) {
     // Uniformly distribute stars over the celestial sphere, not the image
     // rectangle, so the poles do not become artificially crowded.
@@ -46,10 +46,10 @@ export function createSolarBackground() {
     const x = longitude / (Math.PI * 2) * width
     const y = Math.acos(vertical) / Math.PI * height
     const palette = palettes[Math.floor(random() * palettes.length)] ?? palettes[0]
-    const brightness = 0.48 + random() * 0.52
-    const radius = random() < 0.025 ? 2.1 + random() * 1.1
-      : random() < 0.22 ? 1.35 + random() * 0.55
-        : 0.9 + random() * 0.45
+    const brightness = 0.30 + random() * 0.38
+    const radius = random() < 0.02 ? 1.65 + random() * 0.75
+      : random() < 0.20 ? 1.05 + random() * 0.45
+        : 0.65 + random() * 0.35
 
     if (radius > 2.0) {
       const glow = context.createRadialGradient(x, y, 0, x, y, radius * 3.8)

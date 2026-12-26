@@ -1155,9 +1155,21 @@ function addDeepSpaceObjects() {
   const belt = new THREE.Points(beltGeometry, beltMaterial)
   belt.name = 'Kuiper Belt (illustrative population)'
   solarSystem.add(belt)
-  // The heliopause remains available as a focusable reference, but its
-  // enclosing translucent shell is temporarily disabled while diagnosing
-  // the Solar System starfield visibility.
+  // A subtle, transparent heliosphere boundary adds context without
+  // obscuring the star-map background or nearby Solar System objects.
+  const boundary = new THREE.Mesh(
+    new THREE.SphereGeometry(heliopauseConfig.radius, 64, 40),
+    new THREE.MeshBasicMaterial({
+      color: 0x4b8db5,
+      transparent: true,
+      opacity: .018,
+      side: THREE.BackSide,
+      depthWrite: false,
+      depthTest: false
+    })
+  )
+  boundary.name = 'Heliopause (approximate boundary)'
+  solarSystem.add(boundary)
   for (const item of deepSpaceObjects) {
     const spacecraft = createSpacecraftModel(item.kind, item.color, item.name)
     if (item.kind === 'planet') spacecraft.scale.setScalar(item.size / .48)
