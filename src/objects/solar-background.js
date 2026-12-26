@@ -3,18 +3,25 @@
 import * as THREE from 'three'
 
 /**
- * Create a restrained, camera-relative star field for the Solar System view.
+ * Build a deterministic equirectangular star map for the Solar System sky.
  *
- * Keeping this layer attached to the camera makes it independent of the
- * planetary scene's scale and prevents nearby objects from occluding it.
+ * Using the scene background keeps the stars independent of camera clipping,
+ * planetary distances, depth testing, and the scale of the local scene.
  *
- * @param {THREE.PerspectiveCamera} camera
- * @returns {THREE.Group}
+ * @returns {THREE.CanvasTexture}
  */
-export function createSolarBackground(camera) {
-  const group = new THREE.Group()
-  group.name = 'Solar System star field'
-  camera.add(group)
+export function createSolarBackground() {
+  const width = 4096
+  const height = 2048
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+
+  const context = canvas.getContext('2d')
+  if (!context) throw new Error('Unable to create the Solar System star map.')
+
+  context.fillStyle = '#030711'
+  context.fillRect(0, 0, width, height)
 
   let state = 0x5a17d12f
   function random() {
@@ -22,87 +29,47 @@ export function createSolarBackground(camera) {
     return state / 4294967296
   }
 
-  const starCount = 2600
-  const radius = 900
-  const positions = new Float32Array(starCount * 3)
-  const colors = new Float32Array(starCount * 3)
-  const sizes = new Float32Array(starCount)
-  const brightness = new Float32Array(starCount)
-
   const palettes = [
-    [0.72, 0.82, 1.0],
-    [1.0, 0.88, 0.72],
-    [0.86, 0.91, 1.0],
-    [1.0, 0.97, 0.9]
+    [174, 202, 255],
+    [255, 220, 184],
+    [216, 229, 255],
+    [255, 250, 235],
+    [195, 220, 255]
   ]
 
+  const starCount = 6500
   for (let i = 0; i < starCount; i++) {
-    const y = random() * 2 - 1
-    const angle = random() * Math.PI * 2
-    const horizontal = Math.sqrt(1 - y * y)
-    const offset = i * 3
-
-    positions[offset] = Math.cos(angle) * horizontal * radius
-    positions[offset + 1] = y * radius
-    positions[offset + 2] = Math.sin(angle) * horizontal * radius
-
+    // Uniformly distribute stars over the celestial sphere, not the image
+    // rectangle, so the poles do not become artificially crowded.
+    const vertical = random() * 2 - 1
+    const longitude = random() * Math.PI * 2
+    const x = longitude / (Math.PI * 2) * width
+    const y = Math.acos(vertical) / Math.PI * height
     const palette = palettes[Math.floor(random() * palettes.length)] ?? palettes[0]
-    const tint = 0.82 + random() * 0.18
-    colors[offset] = palette[0] * tint
-    colors[offset + 1] = palette[1] * tint
-    colors[offset + 2] = palette[2] * tint
-    sizes[i] = 1.0 + random() * 1.5
-    brightness[i] = 0.42 + random() * 0.5
+    const brightness = 0.48 + random() * 0.52
+    const radius = random() < 0.025 ? 2.1 + random() * 1.1
+      : random() < 0.22 ? 1.35 + random() * 0.55
+        : 0.9 + random() * 0.45
+
+    if (radius > 2.0) {
+      const glow = context.createRadialGradient(x, y, 0, x, y, radius * 3.8)
+      glow.addColorStop(0, `rgba(${palette[0]}, ${palette[1]}, ${palette[2]}, ${brightness * 0.34})`)
+      glow.addColorStop(1, `rgba(${palette[0]}, ${palette[1]}, ${palette[2]}, 0)`)
+      context.fillStyle = glow
+      context.beginPath()
+      context.arc(x, y, radius * 3.8, 0, Math.PI * 2)
+      context.fill()
+    }
+
+    context.fillStyle = `rgba(${palette[0]}, ${palette[1]}, ${palette[2]}, ${brightness})`
+    context.beginPath()
+    context.arc(x, y, radius, 0, Math.PI * 2)
+    context.fill()
   }
 
-  const geometry = new THREE.BufferGeometry()
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
-  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
-  geometry.setAttribute('aSize', new THREE.Float32BufferAttribute(sizes, 1))
-  geometry.setAttribute('aBrightness', new THREE.Float32BufferAttribute(brightness, 1))
-
-  const material = new THREE.ShaderMaterial({
-    uniforms: {
-      uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) }
-    },
-    vertexShader: `
-      attribute vec3 color;
-      attribute float aSize;
-      attribute float aBrightness;
-      varying vec3 vColor;
-      varying float vBrightness;
-      uniform float uPixelRatio;
-      void main() {
-        vColor = color;
-        vBrightness = aBrightness;
-        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = aSize * uPixelRatio;
-        gl_Position = projectionMatrix * mvPosition;
-      }
-    `,
-    fragmentShader: `
-      varying vec3 vColor;
-      varying float vBrightness;
-      void main() {
-        vec2 point = gl_PointCoord - vec2(0.5);
-        float radius = length(point) * 2.0;
-        if (radius > 1.0) discard;
-        float edge = 1.0 - smoothstep(0.35, 1.0, radius);
-        gl_FragColor = vec4(vColor, edge * vBrightness);
-      }
-    `,
-    transparent: true,
-    depthWrite: false,
-    depthTest: true,
-    vertexColors: true,
-    blending: THREE.AdditiveBlending
-  })
-
-  const stars = new THREE.Points(geometry, material)
-  stars.name = 'Solar System distant stars'
-  stars.frustumCulled = false
-  stars.renderOrder = -1000
-  group.add(stars)
-
-  return group
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.mapping = THREE.EquirectangularReflectionMapping
+  texture.colorSpace = THREE.SRGBColorSpace
+  texture.name = 'Solar System star map'
+  return texture
 }
