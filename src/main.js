@@ -1616,7 +1616,13 @@ function enterMarsSurfaceView() {
     return;
   }
 
-  const arrival = viewMode === 'earth'
+  const leavingEarth = viewMode === 'earth';
+  if (leavingEarth) {
+    controls.minDistance = .12;
+    controls.maxDistance = 220;
+    controls.enablePan = true;
+  }
+  const arrival = leavingEarth
     ? solarSystemViewPosition.clone()
     : galacticSunPosition.clone().add(new THREE.Vector3(0, .8, 1.2));
   animateCamera(arrival, new THREE.Vector3(), () => {
