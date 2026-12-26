@@ -1408,3 +1408,118 @@ button.active {
   .storybook-highlight { animation: none; }
   .storybook-button { transition: none; }
 }
+
+
+/* Storybook cover choices are the two fireflies themselves. */
+.storybook-is-open #storybookOpen {
+  visibility: hidden;
+  pointer-events: none;
+}
+.storybook-cover-intro p {
+  margin-bottom: 0;
+}
+.storybook-cover-illustration {
+  height: 220px;
+}
+.storybook-firefly-choice {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 118px;
+  min-height: 120px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  clip-path: none;
+}
+.storybook-firefly-choice:hover .storybook-firefly,
+.storybook-firefly-choice:focus-visible .storybook-firefly {
+  filter: drop-shadow(0 0 15px rgba(255, 232, 161, .95));
+  transform: scale(1.13);
+}
+.storybook-firefly-choice:focus-visible {
+  outline: 1px solid rgba(245, 220, 159, .9);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+.storybook-firefly-choice .storybook-firefly {
+  position: relative;
+  inset: auto;
+  display: block;
+  transition: transform .2s ease, filter .2s ease;
+}
+.storybook-firefly-choice .storybook-firefly i {
+  display: block;
+}
+.firefly-luma {
+  left: 12%;
+  top: 44%;
+  transform: none;
+}
+.firefly-young {
+  right: 12%;
+  top: 54%;
+  transform: none;
+}
+.storybook-choice-name {
+  color: #f0dfb9;
+  font: italic 12px Georgia, serif;
+  text-shadow: 0 1px 5px #07111f;
+}
+.storybook-cover-bubble {
+  position: absolute;
+  width: 146px;
+  padding: 8px 9px;
+  border: 1px solid rgba(237, 211, 163, .8);
+  border-radius: 13px 13px 13px 3px;
+  color: #f5e8ce;
+  background: rgba(8, 21, 34, .94);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .28);
+  font: italic 11px/1.35 Georgia, serif;
+  text-align: center;
+  pointer-events: none;
+}
+.storybook-cover-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 20px;
+  width: 12px;
+  height: 12px;
+  border-right: 1px solid rgba(237, 211, 163, .8);
+  border-bottom: 1px solid rgba(237, 211, 163, .8);
+  background: #081522;
+  transform: rotate(45deg);
+}
+.bubble-luma {
+  left: -44px;
+  top: -57px;
+}
+.bubble-novi {
+  right: -40px;
+  top: -52px;
+  border-radius: 13px 13px 3px 13px;
+}
+.bubble-novi::after {
+  left: auto;
+  right: 20px;
+}
+.storybook-page {
+  background:
+    linear-gradient(90deg, rgba(20, 15, 10, .22), transparent 16%, transparent 84%, rgba(20, 15, 10, .22));
+}
+.storybook-page-paper {
+  border-radius: 3px;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, .42), inset 0 0 0 5px rgba(255, 255, 255, .18), 0 0 0 7px rgba(177, 142, 91, .12);
+}
+@media (max-width: 700px) {
+  .storybook-cover-illustration { height: 195px; }
+  .storybook-firefly-choice { width: 102px; }
+  .storybook-cover-bubble { width: 126px; font-size: 10px; }
+  .bubble-luma { left: -27px; top: -62px; }
+  .bubble-novi { right: -27px; top: -62px; }
+}
