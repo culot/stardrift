@@ -41,6 +41,7 @@ Explore the Milky Way and beyond.
   - [ ] Enrich planet and moon information panels with more substantial scientific context and distinctive facts, such as Io's volcanism, Europa's subsurface ocean, Enceladus's plumes, Titan's methane lakes and Miranda's dramatic cliffs.
   - [ ] Generalize the Earth-sky experience into a **Planetary** surface view, retaining Earth as the default destination and adding selectable surface locations on the Moon, Mercury, Venus and Mars:
     - [X] Add an illustrative Venus surface destination with volcanic plains, tessera-like distant uplands and a dense amber atmospheric haze; keep the cloud deck opaque so stars are not shown from the surface. (26 Dec 2026)
+    - [X] Add an illustrative Mercury surface destination with heavily cratered highlands, a sharply lit airless horizon and a black sky. (26 Dec 2026)
     - [ ] Add a destination selector for Earth, Moon, Mercury, Venus and Mars; only bodies with a solid or accessible surface are included.
     - [ ] Adapt the ground, horizon, lighting and atmospheric treatment to each destination, using suitable surface textures rather than reusing Earth's grass.
     - [ ] Adapt the visible sky to the selected body's environment, including its atmosphere (or lack of one), local horizon and astronomical objects.
