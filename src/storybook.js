@@ -25,10 +25,10 @@ export const storyPages = [
     id: 'earth-home',
     chapter: 1,
     chapterTitle: 'Home among the stars',
-    title: 'A little blue world',
+    title: 'Home beneath the stars',
     scene: 'earth',
-    luma: 'Look, little one. That is Earth — the place where you were born. From far away it looks like a tiny blue lantern, floating in an immense darkness.',
-    child: 'It looks so small from here. Is that really our home?',
+    luma: 'Look, little one. We are standing on Earth — the place where you were born. It is night here now. Above us stretches a sky full of stars, each one a distant sun.',
+    child: 'So all those tiny lights are suns? The sky is full of them!',
   },
   {
     id: 'earth-stars',
