@@ -153,11 +153,6 @@ for (let i = 0; i < 260; i++) {
 }
 
 /**
- * @param {Date} date
- * @param {number} longitudeDegrees
- */
-
-/**
  * Approximate geocentric equatorial coordinates for the Moon.
  * A compact orbital model is sufficient for a natural-looking sky placement.
  * @param {Date} date
@@ -220,6 +215,12 @@ function sunEquatorialCoordinates(date) {
   }
 }
 
+/**
+ * Calculate local mean sidereal time in hours.
+ * @param {Date} date
+ * @param {number} longitudeDegrees
+ * @returns {number}
+ */
 function localSiderealTime(date, longitudeDegrees) {
   const jd = date.getTime() / 86400000 + 2440587.5
   const centuries = (jd - 2451545) / 36525
