@@ -2018,3 +2018,57 @@ button.active {
  .storybook-firefly-choice { width:112px; min-height:130px; }
  .storybook-cover-illustration { height:205px; }
 }
+
+
+/* Use the supplied hand-drawn character artwork without circular cropping. */
+.storybook-orbit,
+.storybook-earth {
+  display: none !important;
+}
+.storybook-character-art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border: 0 !important;
+  border-radius: 0 !important;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, .48));
+}
+.storybook-page-firefly {
+  width: clamp(130px, 15vw, 220px);
+  height: clamp(130px, 15vw, 220px);
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+}
+.storybook-page-firefly .storybook-character-art {
+  border: 0 !important;
+}
+.storybook-firefly-choice .storybook-character-art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  border: 0 !important;
+}
+.storybook-page {
+  padding: 0 !important;
+}
+.storybook-book-spread {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 100%;
+  align-self: stretch;
+  padding: clamp(30px, 3.2vw, 48px);
+}
+@media (max-width: 760px) {
+  .storybook-book-spread {
+    padding: 26px 16px;
+  }
+  .storybook-page-firefly {
+    width: 76px;
+    height: 76px;
+    flex-basis: 76px;
+  }
+}

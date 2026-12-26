@@ -102,12 +102,12 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
           <span class="storybook-spark spark-two" aria-hidden="true">✦</span>
           <span class="storybook-spark spark-three" aria-hidden="true">·</span>
           <button class="storybook-firefly-choice firefly-luma" type="button" data-story-choice="begin" aria-label="Choose Luma and discover the story">
-            <img class="storybook-character-art cover-luma-art" src="./assets/storybook/luma.webp" alt="" />
+            <img class="storybook-character-art cover-luma-art" src="./assets/storybook/Luma.png" alt="" />
             <span class="storybook-cover-bubble bubble-luma">Come with me.<br>Let's discover!</span>
             <span class="storybook-choice-name">Luma</span>
           </button>
           <button class="storybook-firefly-choice firefly-young" type="button" data-story-choice="skip" aria-label="Choose Novi and explore on your own">
-            <img class="storybook-character-art cover-novi-art" src="./assets/storybook/novi.webp" alt="" />
+            <img class="storybook-character-art cover-novi-art" src="./assets/storybook/Novi.png" alt="" />
             <span class="storybook-cover-bubble bubble-novi">Or explore freely.<br>I'll be right here!</span>
             <span class="storybook-choice-name">Novi</span>
           </button>
@@ -130,7 +130,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
         <div class="storybook-spread-main">
           <aside class="storybook-character-panel luma-panel">
             <div class="storybook-page-firefly luma-page-firefly" aria-hidden="true">
-              <img class="storybook-character-art page-luma-art" src="./assets/storybook/luma.webp" alt="" />
+              <img class="storybook-character-art page-luma-art" src="./assets/storybook/Luma.png" alt="" />
             </div>
             <div class="storybook-speech luma-speech">
               <div class="storybook-speech-name">Luma</div>
@@ -146,7 +146,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
           </div>
           <aside class="storybook-character-panel novi-panel">
             <div class="storybook-page-firefly novi-page-firefly" aria-hidden="true">
-              <img class="storybook-character-art page-novi-art" src="./assets/storybook/novi.webp" alt="" />
+              <img class="storybook-character-art page-novi-art" src="./assets/storybook/Novi.png" alt="" />
             </div>
             <div class="storybook-speech novi-speech">
               <div class="storybook-speech-name">Novi</div>
