@@ -23,7 +23,7 @@ export function createSolarBackground(camera) {
   }
 
   const starCount = 2600
-  const radius = 180
+  const radius = 900
   const positions = new Float32Array(starCount * 3)
   const colors = new Float32Array(starCount * 3)
   const sizes = new Float32Array(starCount)
@@ -93,7 +93,7 @@ export function createSolarBackground(camera) {
     `,
     transparent: true,
     depthWrite: false,
-    depthTest: false,
+    depthTest: true,
     vertexColors: true,
     blending: THREE.AdditiveBlending
   })
