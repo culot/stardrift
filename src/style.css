@@ -1536,3 +1536,194 @@ button.active {
 .storybook-page-paper {
   cursor: default;
 }
+
+
+/* An open-book spread around the live, interactive Stardrift scene. */
+.storybook-page {
+  align-items: stretch;
+  justify-content: stretch;
+  padding: clamp(8px, 1.7vw, 24px);
+  background: rgba(5, 9, 15, .12);
+}
+.storybook-book-spread {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  padding: clamp(10px, 1.5vw, 22px);
+  border: 1px solid rgba(226, 202, 158, .88);
+  outline: 5px solid rgba(178, 139, 78, .22);
+  outline-offset: -10px;
+  background:
+    linear-gradient(90deg, rgba(239, 229, 207, .96) 0%, rgba(239, 229, 207, .90) 17%, rgba(239, 229, 207, .08) 30%, rgba(239, 229, 207, .08) 70%, rgba(239, 229, 207, .90) 83%, rgba(239, 229, 207, .96) 100%);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .35), inset 0 0 0 5px rgba(255,255,255,.2);
+  pointer-events: none;
+}
+.storybook-spread-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  padding: 0 clamp(4px, 1vw, 14px) 7px;
+  border-bottom: 1px solid rgba(133, 105, 66, .22);
+}
+.storybook-spread-main {
+  display: grid;
+  grid-template-columns: minmax(170px, .82fr) minmax(260px, 1.8fr) minmax(170px, .82fr);
+  align-items: stretch;
+  flex: 1;
+  min-height: 0;
+  gap: clamp(8px, 1.4vw, 20px);
+  padding: clamp(10px, 2vh, 24px) 0;
+}
+.storybook-character-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px, 1.8vh, 18px);
+  min-width: 0;
+  pointer-events: auto;
+}
+.storybook-page-firefly {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 72px;
+  filter: drop-shadow(0 0 12px rgba(227, 188, 105, .58));
+}
+.storybook-page-firefly .storybook-firefly {
+  position: relative;
+  inset: auto;
+  transform: scale(1.45);
+}
+.novi-page-firefly .storybook-firefly {
+  transform: scale(1.15);
+}
+.novi-page-firefly .storybook-firefly i {
+  background: linear-gradient(90deg, #8b8b59, #d9ef9a 48%, #7d9455);
+  box-shadow: 0 0 12px rgba(215, 244, 145, .85), 0 0 25px rgba(197, 230, 120, .5);
+}
+.storybook-speech {
+  width: min(100%, 255px);
+  padding: clamp(10px, 1.3vw, 16px);
+  border: 1px solid rgba(147, 120, 78, .38);
+  border-radius: 14px 14px 14px 3px;
+  color: #433a2d;
+  background: rgba(255, 252, 242, .94);
+  box-shadow: 0 7px 22px rgba(54, 42, 24, .12);
+  font: 13px/1.5 Georgia, serif;
+}
+.novi-speech {
+  border-radius: 14px 14px 3px 14px;
+  background: rgba(250, 246, 230, .94);
+}
+.storybook-speech-name {
+  margin-bottom: 6px;
+  color: #947447;
+  font: italic 12px Georgia, serif;
+}
+.storybook-speech p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.storybook-live-scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 260px;
+  padding: clamp(12px, 2vw, 26px);
+  border: 1px solid rgba(232, 210, 170, .52);
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgba(12, 21, 31, .12), transparent 25%, transparent 78%, rgba(12, 21, 31, .16));
+  box-shadow: inset 0 0 0 5px rgba(241, 228, 201, .08), 0 0 0 1px rgba(87, 67, 41, .12);
+  pointer-events: none;
+}
+.storybook-page-heading {
+  align-self: flex-start;
+  max-width: 100%;
+  margin: 0;
+  padding: 10px 15px;
+  border: 1px solid rgba(227, 207, 170, .5);
+  background: rgba(239, 229, 207, .91);
+  box-shadow: 0 4px 18px rgba(0,0,0,.12);
+}
+.storybook-page-heading h2 {
+  margin: 4px 0 0;
+  color: #342d23;
+  font: 500 clamp(20px, 2.5vw, 30px)/1.15 Georgia, serif;
+}
+.storybook-camera-hint {
+  align-self: center;
+  padding: 7px 12px;
+  border: 1px solid rgba(231, 211, 173, .48);
+  border-radius: 20px;
+  color: #f2e4c7;
+  background: rgba(8, 18, 29, .55);
+  font: italic 11px Georgia, serif;
+  text-shadow: 0 1px 5px #000;
+}
+.storybook-spread-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px 18px;
+  padding: 8px clamp(4px, 1vw, 14px) 0;
+  border-top: 1px solid rgba(133, 105, 66, .22);
+  pointer-events: auto;
+}
+.storybook-spread-footer .storybook-discovery,
+.storybook-spread-footer .storybook-page-action {
+  margin: 0;
+  padding: 7px 10px;
+}
+.storybook-spread-footer .storybook-page-footer {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+  padding-top: 8px;
+}
+.storybook-page-footer {
+  color: #8c7654;
+}
+.storybook-page-navigation .storybook-button {
+  pointer-events: auto;
+}
+.storybook-page-close {
+  pointer-events: auto;
+}
+@media (max-width: 760px) {
+  .storybook-page { padding: 5px; }
+  .storybook-book-spread { padding: 8px; outline-offset: -7px; }
+  .storybook-spread-main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 7px;
+    padding: 8px 0;
+  }
+  .storybook-live-scene {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-height: 180px;
+    padding: 8px;
+  }
+  .storybook-character-panel {
+    grid-row: 2;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .storybook-page-firefly { flex: 0 0 40px; width: 40px; height: 46px; }
+  .storybook-page-firefly .storybook-firefly { transform: scale(.85); }
+  .novi-page-firefly .storybook-firefly { transform: scale(.72); }
+  .storybook-speech { width: auto; padding: 7px; font-size: 11px; }
+  .storybook-speech-name { margin-bottom: 3px; font-size: 10px; }
+  .storybook-spread-footer { grid-template-columns: 1fr; gap: 6px; padding-top: 6px; }
+  .storybook-spread-footer .storybook-page-footer { grid-column: 1; }
+  .storybook-discovery-label { font-size: 7px; }
+  .storybook-discovery p { font-size: 11px; }
+  .storybook-action-hint { font-size: 10px; }
+  .storybook-page-number { display: none; }
+  .storybook-page-navigation .storybook-button { min-height: 31px; padding: 6px 9px; }
+}
