@@ -43,8 +43,8 @@ Explore the Milky Way and beyond.
     - [X] Add an illustrative Venus surface destination with volcanic plains, tessera-like distant uplands and a dense amber atmospheric haze; keep the cloud deck opaque so stars are not shown from the surface. (26 Dec 2026)
     - [X] Add an illustrative Mercury surface destination with heavily cratered highlands, a sharply lit airless horizon and a black sky. (26 Dec 2026)
     - [X] Add an illustrative Mars surface destination with a natural rocky landscape, a distant horizon and a thin-atmosphere sky. (26 Dec 2026)
-    - [ ] Add the Moon as the remaining planetary surface destination and include it in the destination selector; only bodies with a solid or accessible surface are included.
-    - [X] Add a destination selector for Earth, Mercury, Venus and Mars; the Moon remains to be added.
+    - [X] Add an illustrative Moon surface destination with cratered lunar highlands, a black airless sky, visible stars and a textured Earth above the horizon. (26 Dec 2026)
+    - [X] Add a destination selector for Earth, Moon, Mercury, Venus and Mars.
     - [X] Adapt the ground, horizon, lighting and atmospheric treatment to each implemented destination, using suitable surface textures rather than reusing Earth's grass.
     - [X] Adapt the visible sky to each implemented body's environment, including its atmosphere (or lack of one), local horizon and astronomical objects.
     - [X] Reuse the observer-centred sky projection, object focus and label controls where they make sense, while preserving Earth's current experience as the reference implementation.
