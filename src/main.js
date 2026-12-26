@@ -1762,7 +1762,8 @@ function activateMercurySurfaceView() {
   solarSystem.visible = false;
   cosmicBackground.visible = false;
   earthSky.group.visible = false;
-  earthSky.celestialGroup.visible = false;
+  earthSky.celestialGroup.visible = true;
+  earthSky.celestialGroup.scale.setScalar(2);
   marsSurface.group.visible = false;
   venusSurface.group.visible = false;
   mercurySurface.group.visible = true;
@@ -1775,6 +1776,9 @@ function activateMercurySurfaceView() {
   controls.minDistance = .5;
   controls.maxDistance = 1.5;
   camera.position.set(0, 2.45, 11);
+  earthSky.celestialGroup.position.copy(camera.position);
+  earthSky.setConstellationsVisible(constellationOverlayInput.checked);
+  earthSky.setNebulaNamesVisible(nebulaNamesOverlayInput.checked);
   controls.target.set(0, 2.05, -35);
   controls.update();
   scale.innerHTML = 'MERCURY SURFACE VIEW<br>ANCIENT CRATERED HIGHLANDS · NO ATMOSPHERE';
@@ -1851,7 +1855,8 @@ function activateMoonSurfaceView() {
   solarSystem.visible = false;
   cosmicBackground.visible = false;
   earthSky.group.visible = false;
-  earthSky.celestialGroup.visible = false;
+  earthSky.celestialGroup.visible = true;
+  earthSky.celestialGroup.scale.setScalar(2);
   marsSurface.group.visible = false;
   venusSurface.group.visible = false;
   mercurySurface.group.visible = false;
@@ -1864,6 +1869,9 @@ function activateMoonSurfaceView() {
   controls.minDistance = .5;
   controls.maxDistance = 1.5;
   camera.position.set(0, 2.45, 11);
+  earthSky.celestialGroup.position.copy(camera.position);
+  earthSky.setConstellationsVisible(constellationOverlayInput.checked);
+  earthSky.setNebulaNamesVisible(nebulaNamesOverlayInput.checked);
   controls.target.set(0, 2.05, -35);
   controls.update();
   scale.innerHTML = 'MOON SURFACE VIEW<br>CRATERED HIGHLANDS · NO ATMOSPHERE';
