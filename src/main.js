@@ -15,6 +15,7 @@ import { createBlackHole } from './objects/black-hole.js'
 import { createComets } from './objects/comets.js'
 import { createStarClusters } from './objects/star-clusters.js'
 import { createEarthSky } from './objects/earth-sky.js'
+import { createMarsSurface } from './objects/mars-surface.js'
 import { createSolarBackground } from './objects/solar-background.js'
 
 const i18n = createI18n()
@@ -85,6 +86,9 @@ const observerCoordinates = (() => {
 const earthSky = createEarthSky(THREE, observerCoordinates);
 earthSky.group.visible = false;
 scene.add(earthSky.group);
+const marsSurface = createMarsSurface(THREE);
+marsSurface.group.visible = false;
+scene.add(marsSurface.group);
 let viewMode='galaxy';
 let viewTransitioning=false;
 let cameraAnimationToken=0;
@@ -1564,6 +1568,75 @@ const galacticSunPosition = new THREE.Vector3(-8.122, .0208, 0);
 const galaxyViewOffset = new THREE.Vector3(0, 13.5, 23.4);
 const solarSystemViewPosition = new THREE.Vector3(0, 15, 50);
 
+/** Apply the procedural Gale Crater-inspired Mars surface scene. */
+function activateMarsSurfaceView() {
+  ++cameraAnimationToken;
+  viewTransitioning = false;
+  viewMode = 'mars';
+  galaxy.visible = false;
+  solarSystem.visible = false;
+  cosmicBackground.visible = false;
+  earthSky.group.visible = false;
+  marsSurface.group.visible = true;
+  scene.background = new THREE.Color(0x482c28);
+  controls.enablePan = false;
+  camera.near = .05;
+  camera.far = 260;
+  camera.updateProjectionMatrix();
+  controls.minDistance = .5;
+  controls.maxDistance = 1.5;
+  camera.position.set(0, 2.45, 11);
+  controls.target.set(0, 2.05, -35);
+  controls.update();
+  scale.innerHTML = 'MARS SURFACE VIEW<br>GALE CRATER · ILLUSTRATIVE LANDSCAPE';
+  status.textContent = 'MARS · GALE CRATER · MOUNT SHARP IN THE DISTANCE';
+  updateObjectFocusOptions();
+  updateViewButtons();
+}
+
+/** Move from the current view into a ground-level Mars landscape. */
+function enterMarsSurfaceView() {
+  if (viewMode === 'mars' || viewTransitioning) return;
+  viewTransitioning = true;
+  highlightViewButton('mars');
+
+  const arriveAtMars = () => {
+    const marsTarget = solarTargets.find(item => item.name === 'Mars');
+    if (!marsTarget) {
+      activateMarsSurfaceView();
+      return;
+    }
+    const direction = new THREE.Vector3(.18, .34, 1).normalize();
+    const position = marsTarget.position.clone().add(direction.multiplyScalar(1.7));
+    animateCamera(position, marsTarget.position, activateMarsSurfaceView, 60);
+  };
+
+  if (viewMode === 'solar') {
+    arriveAtMars();
+    return;
+  }
+
+  const arrival = viewMode === 'earth'
+    ? solarSystemViewPosition.clone()
+    : galacticSunPosition.clone().add(new THREE.Vector3(0, .8, 1.2));
+  animateCamera(arrival, new THREE.Vector3(), () => {
+    activateSolarSystemView();
+    viewTransitioning = true;
+    arriveAtMars();
+  }, 65);
+}
+
+/** Return from Mars to the local Solar System scene. */
+function returnToSolarFromMars(onComplete) {
+  if (viewMode !== 'mars' || viewTransitioning) return;
+  viewTransitioning = true;
+  animateCamera(solarSystemViewPosition, new THREE.Vector3(), () => {
+    activateSolarSystemView();
+    viewTransitioning = false;
+    if (onComplete) onComplete();
+  }, 60);
+}
+
 /** Activate the observer-centred sky dome at the surface of the Earth. */
 function activateEarthSkyView() {
   ++cameraAnimationToken;
@@ -1763,6 +1836,9 @@ const solarSystemViewButton = /** @type {HTMLButtonElement} */ (
 const earthSkyViewButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#earthSkyView')
 )
+const marsSurfaceViewButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#marsSurfaceView')
+)
 const earthCompass = /** @type {HTMLDivElement} */ (getRequiredElement('#earthCompass'))
 const compassNeedle = /** @type {HTMLDivElement} */ (earthCompass.querySelector('.compass-needle'))
 const solarObjectSelect = /** @type {HTMLSelectElement} */ (
@@ -1819,28 +1895,35 @@ function updateViewButtons() {
   const galaxyActive = viewMode === 'galaxy'
   const solarActive = viewMode === 'solar'
   const earthActive = viewMode === 'earth'
+  const marsActive = viewMode === 'mars'
   galaxyViewButton.classList.toggle('active', galaxyActive)
   solarSystemViewButton.classList.toggle('active', solarActive)
   earthSkyViewButton.classList.toggle('active', earthActive)
+  marsSurfaceViewButton.classList.toggle('active', marsActive)
   galaxyViewButton.setAttribute('aria-pressed', String(galaxyActive))
   solarSystemViewButton.setAttribute('aria-pressed', String(solarActive))
   earthSkyViewButton.setAttribute('aria-pressed', String(earthActive))
+  marsSurfaceViewButton.setAttribute('aria-pressed', String(marsActive))
 }
 
 /** Highlight the destination view immediately while its transition is running.
- * @param {'galaxy'|'solar'|'earth'} destination
+ * @param {'galaxy'|'solar'|'earth'|'mars'} destination
  */
 function highlightViewButton(destination) {
   galaxyViewButton.classList.toggle('active', destination === 'galaxy')
   solarSystemViewButton.classList.toggle('active', destination === 'solar')
   earthSkyViewButton.classList.toggle('active', destination === 'earth')
+  marsSurfaceViewButton.classList.toggle('active', destination === 'mars')
   galaxyViewButton.setAttribute('aria-pressed', String(destination === 'galaxy'))
   solarSystemViewButton.setAttribute('aria-pressed', String(destination === 'solar'))
   earthSkyViewButton.setAttribute('aria-pressed', String(destination === 'earth'))
+  marsSurfaceViewButton.setAttribute('aria-pressed', String(destination === 'mars'))
 }
 
 galaxyViewButton.addEventListener('click', () => {
-  if (viewMode === 'earth') {
+  if (viewMode === 'mars') {
+    returnToSolarFromMars(() => exitSolarSystem())
+  } else if (viewMode === 'earth') {
     controls.minDistance = .12
     controls.maxDistance = 220
     controls.enablePan = true
@@ -1855,7 +1938,9 @@ galaxyViewButton.addEventListener('click', () => {
 })
 
 solarSystemViewButton.addEventListener('click', () => {
-  if (viewMode === 'earth') {
+  if (viewMode === 'mars') {
+    returnToSolarFromMars()
+  } else if (viewMode === 'earth') {
     controls.minDistance = .12
     controls.maxDistance = 220
     controls.enablePan = true
@@ -1869,6 +1954,7 @@ earthSkyViewButton.addEventListener('click', () => {
   highlightViewButton('earth')
   enterEarthSkyView()
 })
+marsSurfaceViewButton.addEventListener('click', enterMarsSurfaceView)
 
 solarObjectSelect.addEventListener('change', () => {
   if (solarObjectSelect.value) focusSelectedObject(solarObjectSelect.value)
