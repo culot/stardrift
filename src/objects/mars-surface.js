@@ -50,16 +50,17 @@ export function createMarsSurface(THREE) {
 
   const terrainGeometry = new THREE.PlaneGeometry(terrainSize, terrainSize, segments, segments)
   terrainGeometry.rotateX(-Math.PI / 2)
-  const positions = terrainGeometry.attributes.position
-  for (let i = 0; i < positions.count; i++) {
-    const x = positions.getX(i)
-    const z = positions.getZ(i)
+  const terrainHeightAt = (x, z) => {
     const broad = Math.sin(x * 0.035 + z * 0.018) * 0.48
       + Math.cos(z * 0.047 - x * 0.012) * 0.32
     const ripples = Math.sin(x * 0.16 + z * 0.09) * 0.075
       + Math.cos(z * 0.21 - x * 0.13) * 0.045
     const shallowDune = Math.exp(-Math.pow((z + 8) / 34, 2)) * 0.22
-    positions.setY(i, broad + ripples + shallowDune)
+    return broad + ripples + shallowDune
+  }
+  const positions = terrainGeometry.attributes.position
+  for (let i = 0; i < positions.count; i++) {
+    positions.setY(i, terrainHeightAt(positions.getX(i), positions.getZ(i)))
   }
   terrainGeometry.computeVertexNormals()
   const terrain = new THREE.Mesh(
@@ -86,7 +87,11 @@ export function createMarsSurface(THREE) {
     const massif = 16 * Math.exp(-Math.pow(x / 28, 2))
       + 8 * Math.exp(-Math.pow((x - 34) / 19, 2))
       + 6 * Math.exp(-Math.pow((x + 42) / 23, 2))
-    ridgePositions.push(x, -1.5, -91, x, shoulder + massif, -91)
+    const edge = Math.max(0, Math.min(1, (ridgeWidth / 2 - Math.abs(x)) / 26))
+    const edgeTaper = edge * edge * (3 - 2 * edge)
+    const ground = terrainHeightAt(x, -91) - 0.04
+    const height = (shoulder + massif) * edgeTaper
+    ridgePositions.push(x, ground, -91, x, ground + height, -91)
     if (i < ridgeSegments) {
       const a = i * 2
       ridgeIndices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2)
