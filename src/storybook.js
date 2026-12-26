@@ -1,0 +1,240 @@
+/**
+ * Storybook content and reusable page controller.
+ *
+ * The story is data-driven: page copy and narrative metadata live here,
+ * while the application supplies the scene transitions and real UI actions.
+ */
+
+/**
+ * @typedef {{
+ *   id: string,
+ *   chapter: number,
+ *   chapterTitle: string,
+ *   title: string,
+ *   luma: string,
+ *   child: string,
+ *   scene: 'earth' | 'moon',
+ *   thought?: string,
+ *   action?: { id: string, label: string, hint: string }
+ * }} StoryPage
+ */
+
+/** @type {StoryPage[]} */
+export const storyPages = [
+  {
+    id: 'earth-home',
+    chapter: 1,
+    chapterTitle: 'Home among the stars',
+    title: 'A little blue world',
+    scene: 'earth',
+    luma: 'Look, little one. That is Earth — the place where you were born. From far away it looks like a tiny blue lantern, floating in an immense darkness.',
+    child: 'It looks so small from here. Is that really our home?',
+  },
+  {
+    id: 'earth-stars',
+    chapter: 1,
+    chapterTitle: 'Home among the stars',
+    title: 'The stories in the stars',
+    scene: 'earth',
+    luma: 'Look up. Those little lights are stars, just like our own Sun. People have spent thousands of years finding pictures among them. They call those patterns constellations.',
+    child: 'Can we see the pictures they found?',
+    thought: 'Some of the starlight reaching your eyes tonight began its journey long before the first cities were built.',
+    action: {
+      id: 'show-constellations',
+      label: 'Reveal the constellations',
+      hint: 'We can ask the sky to draw the patterns people imagined among the stars.',
+    },
+  },
+  {
+    id: 'moon-invitation',
+    chapter: 2,
+    chapterTitle: 'Our quiet neighbour',
+    title: 'A silver world nearby',
+    scene: 'moon',
+    luma: 'There is another world close to home. See that bright neighbour? It is the Moon. Shall we travel there and look back at the place we came from?',
+    child: 'Yes, please! I want to see what it is like to stand on the Moon.',
+  },
+  {
+    id: 'moon-surface',
+    chapter: 2,
+    chapterTitle: 'Our quiet neighbour',
+    title: 'A world without a sky',
+    scene: 'moon',
+    luma: 'Here we are. The Moon has no thick blanket of air like Earth, so its sky stays black even when the Sun shines. Its surface keeps the marks of ancient impacts.',
+    child: 'And Earth is still there! It looks like a little blue marble hanging in the darkness.',
+    thought: 'The Moon is slowly drifting away from Earth by about 3.8 centimetres every year.',
+  },
+  {
+    id: 'moon-farewell',
+    chapter: 2,
+    chapterTitle: 'Our quiet neighbour',
+    title: 'The journey is only beginning',
+    scene: 'moon',
+    luma: 'From this quiet world, our home looks both distant and precious. There are many more places waiting for us — red deserts, giant planets, wandering comets, and whole galaxies.',
+    child: 'Then let us keep going. I have so many things to discover!',
+  },
+]
+
+/**
+ * Create a reusable storybook navigator.
+ * @param {{
+ *   root: HTMLElement,
+ *   pages: StoryPage[],
+ *   onPageChange: (page: StoryPage, index: number) => void,
+ *   onAction?: (actionId: string, page: StoryPage) => void,
+ *   onClose: () => void
+ * }} options
+ */
+export function createStorybook({ root, pages, onPageChange, onAction, onClose }) {
+  root.innerHTML = `
+    <section class="storybook-cover" aria-labelledby="storybookCoverTitle">
+      <div class="storybook-cover-stars" aria-hidden="true"></div>
+      <div class="storybook-book">
+        <div class="storybook-cover-ornament" aria-hidden="true">✦ &nbsp; ✧ &nbsp; ✦</div>
+        <div class="storybook-cover-eyebrow">A LITTLE BOOK OF WONDERS</div>
+        <h2 id="storybookCoverTitle">STARDRIFT</h2>
+        <p class="storybook-cover-subtitle">A story about the universe</p>
+        <div class="storybook-cover-illustration" aria-hidden="true">
+          <div class="storybook-orbit orbit-one"></div>
+          <div class="storybook-orbit orbit-two"></div>
+          <div class="storybook-earth"></div>
+          <span class="storybook-spark spark-one">✧</span>
+          <span class="storybook-spark spark-two">✦</span>
+          <span class="storybook-spark spark-three">·</span>
+          <span class="storybook-firefly firefly-luma"><i></i><b></b><em></em></span>
+          <span class="storybook-firefly firefly-young"><i></i><b></b><em></em></span>
+        </div>
+        <div class="storybook-cover-byline">A journey with Luma and a little friend</div>
+        <div class="storybook-cover-ornament bottom" aria-hidden="true">❧ &nbsp; ✧ &nbsp; ❧</div>
+      </div>
+      <div class="storybook-cover-intro">
+        <p>Two little lights. An endless universe.<br>One extraordinary story.</p>
+        <div class="storybook-cover-actions">
+          <button class="storybook-button storybook-button-primary" id="storybookBegin" type="button">Let's discover together</button>
+          <button class="storybook-button storybook-button-quiet" id="storybookSkip" type="button">I'll explore on my own</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="storybook-page" aria-label="Story page" hidden>
+      <div class="storybook-page-paper">
+        <div class="storybook-page-topline">
+          <span class="storybook-page-chapter"></span>
+          <button class="storybook-page-close" type="button" aria-label="Leave the story">×</button>
+        </div>
+        <div class="storybook-page-heading">
+          <div class="storybook-page-kicker">A STARDRIFT STORY</div>
+          <h2 class="storybook-page-title"></h2>
+        </div>
+        <div class="storybook-dialogue">
+          <div class="storybook-dialogue-character">
+            <span class="storybook-avatar avatar-luma" aria-hidden="true"><i></i></span>
+            <span>Luma</span>
+          </div>
+          <p class="storybook-luma"></p>
+        </div>
+        <div class="storybook-dialogue young-dialogue">
+          <div class="storybook-dialogue-character">
+            <span class="storybook-avatar avatar-young" aria-hidden="true"><i></i></span>
+            <span>The little firefly</span>
+          </div>
+          <p class="storybook-child"></p>
+        </div>
+        <div class="storybook-discovery" hidden>
+          <div class="storybook-discovery-label">✧ A thought to carry with you</div>
+          <p class="storybook-thought"></p>
+        </div>
+        <div class="storybook-page-action" hidden>
+          <p class="storybook-action-hint"></p>
+          <button class="storybook-button storybook-button-action" type="button"></button>
+        </div>
+        <div class="storybook-page-footer">
+          <span class="storybook-page-number"></span>
+          <div class="storybook-page-navigation">
+            <button class="storybook-button storybook-button-quiet storybook-page-previous" type="button">Previous</button>
+            <button class="storybook-button storybook-button-primary storybook-page-next" type="button">Turn the page →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  `
+
+  const cover = /** @type {HTMLElement} */ (root.querySelector('.storybook-cover'))
+  const pagePanel = /** @type {HTMLElement} */ (root.querySelector('.storybook-page'))
+  const title = /** @type {HTMLElement} */ (root.querySelector('.storybook-page-title'))
+  const chapter = /** @type {HTMLElement} */ (root.querySelector('.storybook-page-chapter'))
+  const luma = /** @type {HTMLElement} */ (root.querySelector('.storybook-luma'))
+  const child = /** @type {HTMLElement} */ (root.querySelector('.storybook-child'))
+  const pageNumber = /** @type {HTMLElement} */ (root.querySelector('.storybook-page-number'))
+  const previous = /** @type {HTMLButtonElement} */ (root.querySelector('.storybook-page-previous'))
+  const next = /** @type {HTMLButtonElement} */ (root.querySelector('.storybook-page-next'))
+  const close = /** @type {HTMLButtonElement} */ (root.querySelector('.storybook-page-close'))
+  const discovery = /** @type {HTMLElement} */ (root.querySelector('.storybook-discovery'))
+  const thought = /** @type {HTMLElement} */ (root.querySelector('.storybook-thought'))
+  const actionPanel = /** @type {HTMLElement} */ (root.querySelector('.storybook-page-action'))
+  const actionHint = /** @type {HTMLElement} */ (root.querySelector('.storybook-action-hint'))
+  const actionButton = /** @type {HTMLButtonElement} */ (root.querySelector('.storybook-button-action'))
+  let currentIndex = 0
+
+  function renderPage() {
+    const page = pages[currentIndex]
+    if (!page) return
+    title.textContent = page.title
+    chapter.textContent = `CHAPTER ${page.chapter} · ${page.chapterTitle}`
+    luma.textContent = page.luma
+    child.textContent = page.child
+    pageNumber.textContent = `PAGE ${currentIndex + 1} OF ${pages.length}`
+    previous.disabled = currentIndex === 0
+    next.textContent = currentIndex === pages.length - 1 ? 'Return to Stardrift' : 'Turn the page →'
+    discovery.hidden = !page.thought
+    thought.textContent = page.thought || ''
+    actionPanel.hidden = !page.action
+    if (page.action) {
+      actionHint.textContent = page.action.hint
+      actionButton.textContent = page.action.label
+    }
+    onPageChange(page, currentIndex)
+  }
+
+  function begin() {
+    currentIndex = 0
+    cover.hidden = true
+    pagePanel.hidden = false
+    root.hidden = false
+    renderPage()
+  }
+
+  function open() {
+    root.hidden = false
+    cover.hidden = false
+    pagePanel.hidden = true
+  }
+
+  function closeStory() {
+    root.hidden = true
+    onClose()
+  }
+
+  root.querySelector('#storybookBegin')?.addEventListener('click', begin)
+  root.querySelector('#storybookSkip')?.addEventListener('click', closeStory)
+  previous.addEventListener('click', () => {
+    if (currentIndex === 0) return
+    currentIndex--
+    renderPage()
+  })
+  next.addEventListener('click', () => {
+    if (currentIndex >= pages.length - 1) {
+      closeStory()
+      return
+    }
+    currentIndex++
+    renderPage()
+  })
+  close.addEventListener('click', closeStory)
+  actionButton.addEventListener('click', () => {
+    const page = pages[currentIndex]
+    if (page?.action) onAction?.(page.action.id, page)
+  })
+
+  return { open, begin, close: closeStory }
+}
