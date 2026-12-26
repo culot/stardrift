@@ -1646,6 +1646,7 @@ function activateEarthSkyView() {
   solarSystem.visible = false;
   scene.background = defaultSceneBackground;
   cosmicBackground.visible = false;
+  marsSurface.group.visible = false;
   earthSky.group.visible = true;
   earthSky.setConstellationsVisible(constellationOverlayInput.checked);
   updateObjectFocusOptions()
@@ -1705,6 +1706,7 @@ function enterEarthSkyView(animate = true) {
 function activateSolarSystemView() {
   viewMode = 'solar';
   earthSky.group.visible = false;
+  marsSurface.group.visible = false;
   cosmicBackground.visible = false;
   controls.enablePan = true;
   galaxy.visible = false;
@@ -1756,6 +1758,7 @@ function enterSolarSystem(animate = true) {
 function activateGalaxyViewAtSun() {
   viewMode = 'galaxy';
   earthSky.group.visible = false;
+  marsSurface.group.visible = false;
   cosmicBackground.visible = true;
   controls.enablePan = true;
   solarSystem.visible = false;
@@ -1951,6 +1954,10 @@ solarSystemViewButton.addEventListener('click', () => {
   updateViewButtons()
 })
 earthSkyViewButton.addEventListener('click', () => {
+  if (viewMode === 'mars') {
+    returnToSolarFromMars(() => enterEarthSkyView())
+    return
+  }
   highlightViewButton('earth')
   enterEarthSkyView()
 })
