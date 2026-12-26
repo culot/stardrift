@@ -156,6 +156,70 @@ for (let i = 0; i < 260; i++) {
  * @param {Date} date
  * @param {number} longitudeDegrees
  */
+
+/**
+ * Approximate geocentric equatorial coordinates for the Moon.
+ * A compact orbital model is sufficient for a natural-looking sky placement.
+ * @param {Date} date
+ * @returns {{ra:number, dec:number}}
+ */
+function moonEquatorialCoordinates(date) {
+  const jd = date.getTime() / 86400000 + 2440587.5
+  const days = jd - 2451543.5
+  const radians = Math.PI / 180
+  const node = (125.1228 - 0.0529538083 * days) * radians
+  const inclination = 5.1454 * radians
+  const periapsis = (318.0634 + 0.1643573223 * days) * radians
+  const eccentricity = 0.0549
+  const meanAnomaly = (115.3654 + 13.0649929509 * days) * radians
+  const eccentricAnomaly = meanAnomaly
+    + eccentricity * Math.sin(meanAnomaly) * (1 + eccentricity * Math.cos(meanAnomaly))
+  const x = Math.cos(eccentricAnomaly) - eccentricity
+  const y = Math.sqrt(1 - eccentricity * eccentricity) * Math.sin(eccentricAnomaly)
+  const trueAnomaly = Math.atan2(y, x)
+  const distance = Math.sqrt(x * x + y * y)
+  const longitude = trueAnomaly + periapsis
+  const eclipticX = distance * (
+    Math.cos(node) * Math.cos(longitude)
+    - Math.sin(node) * Math.sin(longitude) * Math.cos(inclination)
+  )
+  const eclipticY = distance * (
+    Math.sin(node) * Math.cos(longitude)
+    + Math.cos(node) * Math.sin(longitude) * Math.cos(inclination)
+  )
+  const eclipticZ = distance * Math.sin(longitude) * Math.sin(inclination)
+  const obliquity = 23.4393 * radians
+  const equatorialY = eclipticY * Math.cos(obliquity) - eclipticZ * Math.sin(obliquity)
+  const equatorialZ = eclipticY * Math.sin(obliquity) + eclipticZ * Math.cos(obliquity)
+  return {
+    ra: (Math.atan2(equatorialY, eclipticX) * 12 / Math.PI + 24) % 24,
+    dec: Math.atan2(equatorialZ, Math.hypot(eclipticX, equatorialY)) / radians
+  }
+}
+
+/**
+ * Approximate the Sun's geocentric equatorial direction.
+ * @param {Date} date
+ * @returns {{ra:number, dec:number}}
+ */
+function sunEquatorialCoordinates(date) {
+  const jd = date.getTime() / 86400000 + 2440587.5
+  const days = jd - 2451545
+  const radians = Math.PI / 180
+  const meanLongitude = (280.460 + 0.9856474 * days) * radians
+  const meanAnomaly = (357.528 + 0.9856003 * days) * radians
+  const longitude = meanLongitude
+    + (1.915 * Math.sin(meanAnomaly) + 0.020 * Math.sin(2 * meanAnomaly)) * radians
+  const obliquity = 23.4393 * radians
+  const x = Math.cos(longitude)
+  const y = Math.sin(longitude) * Math.cos(obliquity)
+  const z = Math.sin(longitude) * Math.sin(obliquity)
+  return {
+    ra: (Math.atan2(y, x) * 12 / Math.PI + 24) % 24,
+    dec: Math.atan2(z, Math.hypot(x, y)) / radians
+  }
+}
+
 function localSiderealTime(date, longitudeDegrees) {
   const jd = date.getTime() / 86400000 + 2440587.5
   const centuries = (jd - 2451545) / 36525
@@ -331,6 +395,73 @@ export function createEarthSky(THREE, observer) {
   let starCount = 0
   let showNebulaNames = false
 
+  // The Moon is a real sky object, positioned from a lightweight orbital model.
+  const moonCanvas = document.createElement('canvas')
+  moonCanvas.width = 256
+  moonCanvas.height = 128
+  const moonContext = moonCanvas.getContext('2d')
+  if (moonContext) {
+    const moonGradient = moonContext.createLinearGradient(0, 0, 0, 128)
+    moonGradient.addColorStop(0, '#d7d4ca')
+    moonGradient.addColorStop(.5, '#a9a69d')
+    moonGradient.addColorStop(1, '#77766f')
+    moonContext.fillStyle = moonGradient
+    moonContext.fillRect(0, 0, 256, 128)
+    let moonSeed = 0x6d6f6f
+    const moonRandom = () => {
+      moonSeed = (1664525 * moonSeed + 1013904223) >>> 0
+      return moonSeed / 4294967296
+    }
+    for (let index = 0; index < 190; index++) {
+      const x = moonRandom() * 256
+      const y = moonRandom() * 128
+      const radius = 1 + moonRandom() * 5
+      moonContext.fillStyle = moonRandom() > .5
+        ? 'rgba(45, 45, 43, .18)'
+        : 'rgba(245, 242, 229, .18)'
+      moonContext.beginPath()
+      moonContext.arc(x, y, radius, 0, Math.PI * 2)
+      moonContext.fill()
+    }
+  }
+  const moonTexture = new THREE.CanvasTexture(moonCanvas)
+  moonTexture.colorSpace = THREE.SRGBColorSpace
+  const moonMaterial = new THREE.ShaderMaterial({
+    uniforms: {
+      uMap: { value: moonTexture },
+      uLightDirection: { value: new THREE.Vector3(1, 0, 0) }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      varying vec3 vWorldNormal;
+      void main() {
+        vUv = uv;
+        vWorldNormal = normalize(mat3(modelMatrix) * normal);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform sampler2D uMap;
+      uniform vec3 uLightDirection;
+      varying vec2 vUv;
+      varying vec3 vWorldNormal;
+      void main() {
+        vec3 surface = texture2D(uMap, vUv).rgb;
+        float diffuse = max(dot(normalize(vWorldNormal), normalize(uLightDirection)), 0.0);
+        float illumination = 0.10 + diffuse * 0.90;
+        gl_FragColor = vec4(surface * illumination, 1.0);
+      }
+    `,
+    depthWrite: false,
+    depthTest: false,
+    toneMapped: false
+  })
+  const moon = new THREE.Mesh(new THREE.SphereGeometry(.37, 32, 24), moonMaterial)
+  moon.name = 'Moon'
+  moon.visible = false
+  moon.renderOrder = 3
+  celestialGroup.add(moon)
+
   /** @param {string} name */
   function makeNebulaLabel(name) {
     const canvas = document.createElement('canvas')
@@ -385,6 +516,21 @@ export function createEarthSky(THREE, observer) {
   function updateObserver(nextObserver) {
     const date = nextObserver.date || new Date()
     const siderealHours = localSiderealTime(date, nextObserver.longitude)
+    const moonCoordinates = moonEquatorialCoordinates(date)
+    const sunCoordinates = sunEquatorialCoordinates(date)
+    const moonDirection = equatorialToLocal(
+      moonCoordinates.ra, moonCoordinates.dec, nextObserver.latitude, siderealHours
+    )
+    const sunDirection = equatorialToLocal(
+      sunCoordinates.ra, sunCoordinates.dec, nextObserver.latitude, siderealHours
+    )
+    moon.visible = moonDirection.y > 0.015
+    if (moon.visible) {
+      moon.position.copy(moonDirection.clone().multiplyScalar(radius * .992))
+      moonMaterial.uniforms.uLightDirection.value.copy(
+        sunDirection.clone().sub(moonDirection).normalize()
+      )
+    }
     const positions = []
     const colors = []
     const sizes = []
