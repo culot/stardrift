@@ -17,6 +17,7 @@ import { createStarClusters } from './objects/star-clusters.js'
 import { createEarthSky } from './objects/earth-sky.js'
 import { createMarsSurface } from './objects/mars-surface.js'
 import { createVenusSurface } from './objects/venus-surface.js'
+import { createMercurySurface } from './objects/mercury-surface.js'
 import { createSolarBackground } from './objects/solar-background.js'
 
 const i18n = createI18n()
@@ -95,6 +96,9 @@ scene.add(marsSurface.group);
 const venusSurface = createVenusSurface(THREE);
 venusSurface.group.visible = false;
 scene.add(venusSurface.group);
+const mercurySurface = createMercurySurface(THREE);
+mercurySurface.group.visible = false;
+scene.add(mercurySurface.group);
 let viewMode='galaxy';
 let viewTransitioning=false;
 let cameraAnimationToken=0;
@@ -1588,6 +1592,7 @@ function activateMarsSurfaceView() {
   earthSky.celestialGroup.scale.setScalar(2);
   marsSurface.group.visible = true;
   venusSurface.group.visible = false;
+  mercurySurface.group.visible = false;
   scene.background = new THREE.Color(0x482c28);
   controls.enablePan = false;
   camera.near = .05;
@@ -1669,6 +1674,7 @@ function activateVenusSurfaceView() {
   earthSky.celestialGroup.visible = false;
   marsSurface.group.visible = false;
   venusSurface.group.visible = true;
+  mercurySurface.group.visible = false;
   scene.background = new THREE.Color(0x9b6244);
   controls.enablePan = false;
   camera.near = .05;
@@ -1740,6 +1746,93 @@ function returnToSolarFromVenus(onComplete) {
   }, 60);
 }
 
+
+/** Activate Mercury's airless, heavily cratered highland environment. */
+function activateMercurySurfaceView() {
+  ++cameraAnimationToken;
+  viewTransitioning = false;
+  viewMode = 'mercury';
+  galaxy.visible = false;
+  solarSystem.visible = false;
+  cosmicBackground.visible = false;
+  earthSky.group.visible = false;
+  earthSky.celestialGroup.visible = false;
+  marsSurface.group.visible = false;
+  venusSurface.group.visible = false;
+  mercurySurface.group.visible = true;
+  scene.background = new THREE.Color(0x030407);
+  controls.enablePan = false;
+  camera.near = .05;
+  camera.far = 260;
+  camera.updateProjectionMatrix();
+  controls.minDistance = .5;
+  controls.maxDistance = 1.5;
+  camera.position.set(0, 2.45, 11);
+  controls.target.set(0, 2.05, -35);
+  controls.update();
+  scale.innerHTML = 'MERCURY SURFACE VIEW<br>ANCIENT CRATERED HIGHLANDS · NO ATMOSPHERE';
+  status.textContent = 'MERCURY · AIRLESS SURFACE · ANCIENT IMPACT TERRAIN';
+  updateObjectFocusOptions();
+  updateViewButtons();
+}
+
+/** Travel from the current view to Mercury's airless surface. */
+function enterMercurySurfaceView() {
+  if (viewMode === 'mercury' || viewTransitioning) return;
+  viewTransitioning = true;
+  highlightViewButton('mercury');
+  const arriveAtMercury = () => {
+    const target = solarTargets.find(item => item.name === 'Mercury');
+    if (!target) {
+      activateMercurySurfaceView();
+      return;
+    }
+    const direction = new THREE.Vector3(.18, .34, 1).normalize();
+    const position = target.position.clone().add(direction.multiplyScalar(1.7));
+    animateCamera(position, target.position, activateMercurySurfaceView, 60);
+  };
+  if (viewMode === 'solar') {
+    arriveAtMercury();
+    return;
+  }
+  if (viewMode === 'mars') {
+    viewTransitioning = false;
+    returnToSolarFromMars(arriveAtMercury);
+    return;
+  }
+  if (viewMode === 'venus') {
+    viewTransitioning = false;
+    returnToSolarFromVenus(arriveAtMercury);
+    return;
+  }
+  const leavingEarth = viewMode === 'earth';
+  if (leavingEarth) {
+    controls.minDistance = .12;
+    controls.maxDistance = 220;
+    controls.enablePan = true;
+  }
+  const arrival = leavingEarth
+    ? solarSystemViewPosition.clone()
+    : galacticSunPosition.clone().add(new THREE.Vector3(0, .8, 1.2));
+  animateCamera(arrival, new THREE.Vector3(), () => {
+    activateSolarSystemView();
+    viewTransitioning = true;
+    arriveAtMercury();
+  }, 65);
+}
+
+/** Return from Mercury to the Solar System. */
+/** @param {() => void} [onComplete] */
+function returnToSolarFromMercury(onComplete) {
+  if (viewMode !== 'mercury' || viewTransitioning) return;
+  viewTransitioning = true;
+  animateCamera(solarSystemViewPosition, new THREE.Vector3(), () => {
+    activateSolarSystemView();
+    viewTransitioning = false;
+    if (onComplete) onComplete();
+  }, 60);
+}
+
 /** Activate the observer-centred sky dome at the surface of the Earth. */
 function activateEarthSkyView() {
   ++cameraAnimationToken;
@@ -1751,6 +1844,7 @@ function activateEarthSkyView() {
   cosmicBackground.visible = false;
   marsSurface.group.visible = false;
   venusSurface.group.visible = false;
+  mercurySurface.group.visible = false;
   earthSky.group.visible = true;
   earthSky.celestialGroup.visible = true;
   earthSky.celestialGroup.scale.setScalar(1);
@@ -1816,6 +1910,7 @@ function activateSolarSystemView() {
   earthSky.celestialGroup.visible = false;
   marsSurface.group.visible = false;
   venusSurface.group.visible = false;
+  mercurySurface.group.visible = false;
   cosmicBackground.visible = false;
   controls.enablePan = true;
   galaxy.visible = false;
@@ -1870,6 +1965,7 @@ function activateGalaxyViewAtSun() {
   earthSky.celestialGroup.visible = false;
   marsSurface.group.visible = false;
   venusSurface.group.visible = false;
+  mercurySurface.group.visible = false;
   cosmicBackground.visible = true;
   controls.enablePan = true;
   solarSystem.visible = false;
@@ -1965,7 +2061,7 @@ function updateObjectFocusOptions() {
   const galaxyGroup = groups.find(group => group.dataset.i18nLabel === 'Galaxy landmarks')
   const clusterGroup = groups.find(group => group.dataset.i18nLabel === 'Star clusters')
 
-  if (viewMode === 'venus') {
+  if (viewMode === 'venus' || viewMode === 'mercury') {
     for (const group of groups) group.hidden = true
     for (const group of earthFocusGroups) group.remove()
     earthFocusGroups = []
@@ -2010,7 +2106,7 @@ function updateObjectFocusOptions() {
 function updateViewButtons() {
   const galaxyActive = viewMode === 'galaxy'
   const solarActive = viewMode === 'solar'
-  const surfaceActive = viewMode === 'earth' || viewMode === 'mars' || viewMode === 'venus'
+  const surfaceActive = viewMode === 'earth' || viewMode === 'mars' || viewMode === 'venus' || viewMode === 'mercury'
   galaxyViewButton.classList.toggle('active', galaxyActive)
   solarSystemViewButton.classList.toggle('active', solarActive)
   planetSurfaceSelect.classList.toggle('active', surfaceActive)
@@ -2020,12 +2116,12 @@ function updateViewButtons() {
 }
 
 /** Highlight the destination view immediately while its transition is running.
- * @param {'galaxy'|'solar'|'earth'|'mars'|'venus'} destination
+ * @param {'galaxy'|'solar'|'earth'|'mars'|'venus'|'mercury'} destination
  */
 function highlightViewButton(destination) {
   galaxyViewButton.classList.toggle('active', destination === 'galaxy')
   solarSystemViewButton.classList.toggle('active', destination === 'solar')
-  const surfaceActive = destination === 'earth' || destination === 'mars' || destination === 'venus'
+  const surfaceActive = destination === 'earth' || destination === 'mars' || destination === 'venus' || destination === 'mercury'
   planetSurfaceSelect.classList.toggle('active', surfaceActive)
   planetSurfaceSelect.value = surfaceActive ? destination : ''
   galaxyViewButton.setAttribute('aria-pressed', String(destination === 'galaxy'))
@@ -2037,6 +2133,8 @@ galaxyViewButton.addEventListener('click', () => {
     returnToSolarFromMars(() => exitSolarSystem())
   } else if (viewMode === 'venus') {
     returnToSolarFromVenus(() => exitSolarSystem())
+  } else if (viewMode === 'mercury') {
+    returnToSolarFromMercury(() => exitSolarSystem())
   } else if (viewMode === 'earth') {
     controls.minDistance = .12
     controls.maxDistance = 220
@@ -2056,6 +2154,8 @@ solarSystemViewButton.addEventListener('click', () => {
     returnToSolarFromMars()
   } else if (viewMode === 'venus') {
     returnToSolarFromVenus()
+  } else if (viewMode === 'mercury') {
+    returnToSolarFromMercury()
   } else if (viewMode === 'earth') {
     controls.minDistance = .12
     controls.maxDistance = 220
@@ -2068,6 +2168,11 @@ solarSystemViewButton.addEventListener('click', () => {
 })
 planetSurfaceSelect.addEventListener('change', () => {
   if (planetSurfaceSelect.value === 'earth') {
+    if (viewMode === 'mercury') {
+      highlightViewButton('earth')
+      returnToSolarFromMercury(() => enterEarthSkyView())
+      return
+    }
     if (viewMode === 'venus') {
       highlightViewButton('earth')
       returnToSolarFromVenus(() => enterEarthSkyView())
@@ -2081,6 +2186,11 @@ planetSurfaceSelect.addEventListener('change', () => {
     highlightViewButton('earth')
     enterEarthSkyView()
   } else if (planetSurfaceSelect.value === 'mars') {
+    if (viewMode === 'mercury') {
+      highlightViewButton('mars')
+      returnToSolarFromMercury(() => enterMarsSurfaceView())
+      return
+    }
     if (viewMode === 'venus') {
       highlightViewButton('mars')
       returnToSolarFromVenus(() => enterMarsSurfaceView())
@@ -2088,7 +2198,14 @@ planetSurfaceSelect.addEventListener('change', () => {
     }
     enterMarsSurfaceView()
   } else if (planetSurfaceSelect.value === 'venus') {
+    if (viewMode === 'mercury') {
+      highlightViewButton('venus')
+      returnToSolarFromMercury(() => enterVenusSurfaceView())
+      return
+    }
     enterVenusSurfaceView()
+  } else if (planetSurfaceSelect.value === 'mercury') {
+    enterMercurySurfaceView()
   }
 })
 
@@ -2820,8 +2937,8 @@ function animate() {
   }
   controls.update()
   if (viewMode === 'mars') earthSky.celestialGroup.position.copy(camera.position)
-  surfaceCompass.hidden = viewMode !== 'earth' && viewMode !== 'mars' && viewMode !== 'venus'
-  if (viewMode === 'earth' || viewMode === 'mars' || viewMode === 'venus') {
+  surfaceCompass.hidden = viewMode !== 'earth' && viewMode !== 'mars' && viewMode !== 'venus' && viewMode !== 'mercury'
+  if (viewMode === 'earth' || viewMode === 'mars' || viewMode === 'venus' || viewMode === 'mercury') {
     camera.updateMatrixWorld()
     const north = new THREE.Vector3(0, 0, -1)
     const cameraRight = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0)
