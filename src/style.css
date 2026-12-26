@@ -1728,3 +1728,205 @@ button.active {
   .storybook-page-number { display: none; }
   .storybook-page-navigation .storybook-button { min-height: 31px; padding: 6px 9px; }
 }
+
+
+/* Storybook: one illustrated page, with the live sky filling the paper. */
+.storybook-is-open #sidebarToggle {
+  display: none !important;
+}
+.storybook-is-open #sidebar {
+  visibility: hidden;
+  pointer-events: none;
+}
+.storybook-page {
+  align-items: stretch;
+  justify-content: stretch;
+  padding: clamp(7px, 1.2vw, 18px);
+  pointer-events: none;
+  background: rgba(3, 8, 17, .18);
+}
+.storybook-book-spread {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  padding: clamp(12px, 2vw, 28px);
+  overflow: hidden;
+  border: 1px solid rgba(226, 202, 158, .92);
+  outline: 5px solid rgba(178, 139, 78, .24);
+  outline-offset: -10px;
+  background: linear-gradient(145deg, rgba(239, 229, 207, .94), rgba(232, 220, 195, .91));
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .38), inset 0 0 0 5px rgba(255,255,255,.22);
+  pointer-events: none;
+}
+.storybook-spread-header {
+  position: relative;
+  z-index: 5;
+  flex: 0 0 auto;
+  pointer-events: auto;
+}
+.storybook-spread-main {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.storybook-live-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  padding: clamp(12px, 2vw, 28px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+.storybook-page-heading {
+  align-self: center;
+  max-width: min(80%, 620px);
+  margin: 0;
+  text-align: center;
+  pointer-events: none;
+}
+.storybook-character-panel {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: min(23%, 280px);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.storybook-character-panel.luma-panel { left: 1.5%; }
+.storybook-character-panel.novi-panel { right: 1.5%; }
+.storybook-page-firefly {
+  width: 92px;
+  height: 82px;
+  filter: none;
+}
+.storybook-page-firefly .storybook-firefly {
+  transform: scale(1.7);
+  filter: none;
+}
+.novi-page-firefly .storybook-firefly { transform: scale(1.45); }
+.storybook-firefly {
+  filter: none;
+}
+.storybook-firefly i {
+  background: #e8c85e;
+  border: 1.5px solid #80652e;
+  box-shadow: 0 0 0 3px rgba(235, 206, 111, .16);
+}
+.storybook-firefly b,
+.storybook-firefly em {
+  border: 1.5px solid #8c9b8e;
+  background: #dce8df;
+  box-shadow: none;
+}
+.novi-page-firefly .storybook-firefly i {
+  background: #c9d77c;
+  border-color: #68764a;
+  box-shadow: 0 0 0 3px rgba(201, 215, 124, .16);
+}
+.storybook-speech {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  padding: 14px 16px;
+  border: 2px solid #766448;
+  border-radius: 20px;
+  color: #40382b;
+  background: #fffdf5;
+  box-shadow: 2px 4px 0 rgba(87, 67, 41, .14);
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1.48;
+  pointer-events: auto;
+}
+.storybook-speech::before {
+  content: '';
+  position: absolute;
+  bottom: -13px;
+  left: 28px;
+  width: 20px;
+  height: 20px;
+  border-right: 2px solid #766448;
+  border-bottom: 2px solid #766448;
+  background: #fffdf5;
+  transform: skewY(35deg) rotate(45deg);
+}
+.novi-speech::before {
+  right: 28px;
+  left: auto;
+  transform: skewY(-35deg) rotate(45deg);
+}
+.storybook-spread-footer {
+  position: relative;
+  z-index: 5;
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px 18px;
+  padding: 10px clamp(4px, 1vw, 14px) 0;
+  border-top: 1px solid rgba(133, 105, 66, .22);
+  pointer-events: auto;
+}
+.storybook-spread-footer .storybook-discovery,
+.storybook-spread-footer .storybook-page-action {
+  margin: 0;
+  padding: 7px 10px;
+}
+.storybook-spread-footer .storybook-page-footer {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+  padding-top: 8px;
+}
+.storybook-page-navigation .storybook-button,
+.storybook-page-close,
+.storybook-button-action {
+  pointer-events: auto;
+}
+.storybook-camera-hint {
+  align-self: center;
+  margin-top: auto;
+  color: #f2e4c7;
+  text-shadow: 0 1px 5px #000;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .storybook-page { padding: 4px; }
+  .storybook-book-spread { padding: 9px; outline-offset: -7px; }
+  .storybook-spread-main { min-height: 0; }
+  .storybook-character-panel {
+    top: auto;
+    bottom: 8px;
+    width: 42%;
+    gap: 5px;
+    transform: none;
+  }
+  .storybook-character-panel.luma-panel { left: 2px; }
+  .storybook-character-panel.novi-panel { right: 2px; }
+  .storybook-page-firefly { width: 48px; height: 43px; }
+  .storybook-page-firefly .storybook-firefly { transform: scale(.95); }
+  .novi-page-firefly .storybook-firefly { transform: scale(.82); }
+  .storybook-speech { padding: 8px 9px; font-size: 10px; }
+  .storybook-speech-name { margin-bottom: 3px; font-size: 10px; }
+  .storybook-live-scene { padding: 8px; }
+  .storybook-page-heading { max-width: 92%; }
+  .storybook-page-heading h2 { font-size: 19px; }
+  .storybook-camera-hint { display: none; }
+  .storybook-spread-footer { grid-template-columns: 1fr; gap: 5px; padding-top: 6px; }
+  .storybook-spread-footer .storybook-page-footer { grid-column: 1; }
+  .storybook-page-number { display: none; }
+}
