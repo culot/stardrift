@@ -898,7 +898,7 @@ button.active {
   accent-color:var(--cyan);
 }
 
-.earth-compass {
+.planet-compass {
   position: fixed;
   top: 22px;
   right: 24px;
@@ -912,7 +912,7 @@ button.active {
   pointer-events: none;
   backdrop-filter: blur(5px);
 }
-.earth-compass[hidden] { display: none; }
+.planet-compass[hidden] { display: none; }
 .compass-needle {
   position: absolute;
   top: 50%;
@@ -941,6 +941,6 @@ button.active {
   clip-path: polygon(0 0, 50% 18%, 100% 0, 50% 100%);
 }
 @media (max-width: 600px) {
-  .earth-compass { top: 14px; right: 14px; width: 48px; height: 48px; }
+  .planet-compass { top: 14px; right: 14px; width: 48px; height: 48px; }
   .compass-needle { transform: translate(-50%, -50%) scale(.86); }
 }
