@@ -152,6 +152,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
           <p class="storybook-action-hint"></p>
           <button class="storybook-button storybook-button-action" type="button"></button>
         </div>
+        <div class="storybook-camera-hint">↔ Drag the sky to look around</div>
         <div class="storybook-page-footer">
           <span class="storybook-page-number"></span>
           <div class="storybook-page-navigation">
