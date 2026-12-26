@@ -64,9 +64,8 @@ const solarSystem=new THREE.Group();
 solarSystem.scale.setScalar(SOLAR_DISPLAY_SCALE)
 solarSystem.visible=false;
 scene.add(solarSystem);
-const solarBackground = createSolarBackground();
-solarBackground.visible = false;
-scene.add(solarBackground);
+const solarBackground = createSolarBackground(camera)
+solarBackground.visible = false
 const observerCoordinates = (() => {
   const fallback = { latitude: 49.6116, longitude: 6.1319 };
   try {
@@ -1631,7 +1630,7 @@ function enterEarthSkyView(animate = true) {
 function activateSolarSystemView() {
   viewMode = 'solar';
   earthSky.group.visible = false;
-  cosmicBackground.visible = true;
+  cosmicBackground.visible = false;
   controls.enablePan = true;
   galaxy.visible = false;
   solarSystem.visible = true;
