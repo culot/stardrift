@@ -1930,3 +1930,7 @@ button.active {
   .storybook-spread-footer .storybook-page-footer { grid-column: 1; }
   .storybook-page-number { display: none; }
 }
+
+/* Let drag gestures pass through the transparent book page to the sky canvas. */
+.storybook-overlay { pointer-events: none; }
+.storybook-cover { pointer-events: auto; }
