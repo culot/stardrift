@@ -3,8 +3,9 @@
  * rugged horizon. Terrain is procedural and is not a reconstruction of a
  * particular Apollo landing site.
  * @param {typeof import('three')} THREE
+ * @param {import('three').Texture} earthTexture
  */
-export function createMoonSurface(THREE) {
+export function createMoonSurface(THREE, earthTexture) {
   const group = new THREE.Group()
   group.name = 'Moon surface · cratered lunar highlands'
 
@@ -52,7 +53,7 @@ export function createMoonSurface(THREE) {
   // Earth is conspicuous from the Moon and remains nearly fixed in the lunar sky.
   const earth = new THREE.Mesh(
     new THREE.SphereGeometry(2.15, 40, 28),
-    new THREE.MeshBasicMaterial({ color: 0x397bb5 })
+    new THREE.MeshBasicMaterial({ map: earthTexture })
   )
   earth.position.set(-34, 24, -142)
   group.add(earth)
