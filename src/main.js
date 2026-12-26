@@ -100,7 +100,7 @@ scene.add(venusSurface.group);
 const mercurySurface = createMercurySurface(THREE);
 mercurySurface.group.visible = false;
 scene.add(mercurySurface.group);
-const moonSurface = createMoonSurface(THREE);
+const moonSurface = createMoonSurface(THREE, createPlanetTexture('Earth'));
 moonSurface.group.visible = false;
 scene.add(moonSurface.group);
 let viewMode='galaxy';
