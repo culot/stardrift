@@ -1581,6 +1581,7 @@ function activateMarsSurfaceView() {
   cosmicBackground.visible = false;
   earthSky.group.visible = false;
   earthSky.celestialGroup.visible = true;
+  earthSky.celestialGroup.scale.setScalar(2);
   marsSurface.group.visible = true;
   scene.background = new THREE.Color(0x482c28);
   controls.enablePan = false;
@@ -1663,6 +1664,7 @@ function activateEarthSkyView() {
   marsSurface.group.visible = false;
   earthSky.group.visible = true;
   earthSky.celestialGroup.visible = true;
+  earthSky.celestialGroup.scale.setScalar(1);
   earthSky.celestialGroup.position.set(0, 0, 0);
   earthSky.setConstellationsVisible(constellationOverlayInput.checked);
   updateObjectFocusOptions()
@@ -1967,6 +1969,7 @@ solarSystemViewButton.addEventListener('click', () => {
 planetSurfaceSelect.addEventListener('change', () => {
   if (planetSurfaceSelect.value === 'earth') {
     if (viewMode === 'mars') {
+      highlightViewButton('earth')
       returnToSolarFromMars(() => enterEarthSkyView())
       return
     }
@@ -2273,7 +2276,7 @@ applyObserverLocationButton.addEventListener('click', () => {
   observerCoordinates.latitude = latitude
   observerCoordinates.longitude = longitude
   earthSky.updateObserver(observerCoordinates)
-  if (viewMode === 'earth') updateObjectFocusOptions()
+  if (viewMode === 'earth' || viewMode === 'mars') updateObjectFocusOptions()
   try {
     localStorage.setItem('stardrift.observer.latitude', String(latitude))
     localStorage.setItem('stardrift.observer.longitude', String(longitude))
