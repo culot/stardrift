@@ -1707,6 +1707,7 @@ function enterVenusSurfaceView() {
     return;
   }
   if (viewMode === 'mars') {
+    viewTransitioning = false;
     returnToSolarFromMars(arriveAtVenus);
     return;
   }
