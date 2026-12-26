@@ -3310,14 +3310,8 @@ const storybook = createStorybook({
   },
   onAction: (actionId) => {
     if (actionId !== 'show-constellations') return
-    if (settingsPanel.hidden) settingsToggle.click()
-    if (!constellationOverlayInput.checked) {
-      constellationOverlayInput.checked = true
-      constellationOverlayInput.dispatchEvent(new Event('change', { bubbles: true }))
-    }
-    const constellationLabel = constellationOverlayInput.closest('.observer-overlay-toggle')
-    constellationLabel?.classList.add('storybook-highlight')
-    constellationLabel?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    constellationOverlayInput.checked = true
+    earthSky.setConstellationsVisible(true)
   },
   onClose: () => {
     clearStorybookHighlight()
@@ -3340,12 +3334,7 @@ storybookOpenButton.addEventListener('click', () => storybook.open())
 // Story pages remain transparent to pointer input outside their paper controls.
 
 
-try {
-  if (localStorage.getItem('stardrift.storybook.intro-seen') !== 'true') {
-    storybook.open()
-  }
-} catch {
-  // If storage is unavailable, show the welcome cover for this session.
-  storybook.open()
-}
+// The book is the welcoming entry point on every launch. Readers can leave it
+// to reach the full Stardrift interface, then reopen it from the sidebar.
+storybook.open()
 
