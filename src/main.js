@@ -3259,6 +3259,7 @@ const storybookOverlay = /** @type {HTMLElement} */ (
 const storybookOpenButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#storybookOpen')
 )
+/** @type {string | null} */
 let thoughtBeforeStory = null
 
 function clearStorybookHighlight() {
@@ -3334,6 +3335,10 @@ const storybook = createStorybook({
 })
 
 storybookOpenButton.addEventListener('click', () => storybook.open())
+
+// Keep the normal app controls out of the way while the opening cover is shown.
+// Story pages remain transparent to pointer input outside their paper controls.
+
 
 try {
   if (localStorage.getItem('stardrift.storybook.intro-seen') !== 'true') {
