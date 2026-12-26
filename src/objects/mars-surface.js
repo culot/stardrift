@@ -50,6 +50,11 @@ export function createMarsSurface(THREE) {
 
   const terrainGeometry = new THREE.PlaneGeometry(terrainSize, terrainSize, segments, segments)
   terrainGeometry.rotateX(-Math.PI / 2)
+  /**
+   * @param {number} x
+   * @param {number} z
+   * @returns {number}
+   */
   const terrainHeightAt = (x, z) => {
     const broad = Math.sin(x * 0.035 + z * 0.018) * 0.48
       + Math.cos(z * 0.047 - x * 0.012) * 0.32
