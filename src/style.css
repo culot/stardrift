@@ -1989,3 +1989,32 @@ button.active {
   .storybook-book-spread::before { inset: 4px; }
   .storybook-book-spread::after { inset: 7px 2px 2px 7px; }
 }
+
+/* Hand-inked storybook illustrations and ornamental manuscript frame. */
+.storybook-ink-frame {
+  position:absolute; inset:0; z-index:6; width:100%; height:100%;
+  object-fit:fill; pointer-events:none; opacity:.96;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));
+}
+.storybook-book-spread::before,.storybook-book-spread::after { display:none !important; }
+.storybook-book-spread { padding:clamp(34px,4vw,58px); }
+.storybook-character-art {
+  display:block; width:100%; height:100%; object-fit:cover; object-position:center 42%;
+  border-radius:48% 48% 42% 42%; filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));
+}
+.storybook-page-firefly { width:clamp(112px,13vw,190px); height:clamp(112px,13vw,190px); overflow:hidden; border-radius:50%; }
+.storybook-page-firefly .storybook-character-art { border:2px solid rgba(235,211,169,.7); }
+.storybook-character-panel { position:relative; z-index:2; }
+.storybook-character-panel .storybook-speech { position:relative; z-index:3; }
+.storybook-firefly-choice { width:clamp(125px,15vw,190px); min-height:160px; }
+.storybook-firefly-choice .storybook-character-art { width:100%; aspect-ratio:1; height:auto; border:2px solid rgba(230,206,164,.75); }
+.storybook-firefly-choice:hover .storybook-character-art,
+.storybook-firefly-choice:focus-visible .storybook-character-art { transform:translateY(-3px) scale(1.035); filter:drop-shadow(0 0 16px rgba(255,224,145,.9)); }
+.storybook-firefly-choice .storybook-character-art { transition:transform .2s ease,filter .2s ease; }
+.storybook-cover-illustration { height:250px; }
+@media(max-width:760px) {
+ .storybook-book-spread { padding:28px 18px; }
+ .storybook-page-firefly { width:68px; height:68px; flex-basis:68px; }
+ .storybook-firefly-choice { width:112px; min-height:130px; }
+ .storybook-cover-illustration { height:205px; }
+}
