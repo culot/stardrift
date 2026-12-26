@@ -36,7 +36,9 @@ function getRequiredElement(selector) {
   return /** @type {T} */ (element)
 }
 
-const scene=new THREE.Scene(); scene.background=new THREE.Color(0x050812);
+const defaultSceneBackground = new THREE.Color(0x050812)
+const scene = new THREE.Scene()
+scene.background = defaultSceneBackground
 /** @type {THREE.Mesh | null} */
 let sunSurface = null;
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.01,250);
@@ -64,8 +66,7 @@ const solarSystem=new THREE.Group();
 solarSystem.scale.setScalar(SOLAR_DISPLAY_SCALE)
 solarSystem.visible=false;
 scene.add(solarSystem);
-const solarBackground = createSolarBackground(camera)
-solarBackground.visible = false
+const solarBackground = createSolarBackground()
 const observerCoordinates = (() => {
   const fallback = { latitude: 49.6116, longitude: 6.1319 };
   try {
@@ -1558,7 +1559,7 @@ function activateEarthSkyView() {
   viewMode = 'earth';
   galaxy.visible = false;
   solarSystem.visible = false;
-  solarBackground.visible = false;
+  scene.background = defaultSceneBackground;
   cosmicBackground.visible = false;
   earthSky.group.visible = true;
   earthSky.setConstellationsVisible(constellationOverlayInput.checked);
@@ -1623,7 +1624,7 @@ function activateSolarSystemView() {
   controls.enablePan = true;
   galaxy.visible = false;
   solarSystem.visible = true;
-  solarBackground.visible = true;
+  scene.background = solarBackground;
   updateObjectFocusOptions()
 
   camera.near = .001;
@@ -1673,7 +1674,7 @@ function activateGalaxyViewAtSun() {
   cosmicBackground.visible = true;
   controls.enablePan = true;
   solarSystem.visible = false;
-  solarBackground.visible = false;
+  scene.background = defaultSceneBackground;
   galaxy.visible = true;
   updateObjectFocusOptions()
 
