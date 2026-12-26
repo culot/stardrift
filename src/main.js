@@ -1859,8 +1859,8 @@ const solarSystemViewButton = /** @type {HTMLButtonElement} */ (
 const planetSurfaceSelect = /** @type {HTMLSelectElement} */ (
   getRequiredElement('#planetSurfaceView')
 )
-const earthCompass = /** @type {HTMLDivElement} */ (getRequiredElement('#earthCompass'))
-const compassNeedle = /** @type {HTMLDivElement} */ (earthCompass.querySelector('.compass-needle'))
+const surfaceCompass = /** @type {HTMLDivElement} */ (getRequiredElement('#surfaceCompass'))
+const compassNeedle = /** @type {HTMLDivElement} */ (surfaceCompass.querySelector('.compass-needle'))
 const solarObjectSelect = /** @type {HTMLSelectElement} */ (
   getRequiredElement('#solarObjectSelect')
 )
@@ -2708,8 +2708,8 @@ function animate() {
   }
   controls.update()
   if (viewMode === 'mars') earthSky.celestialGroup.position.copy(camera.position)
-  earthCompass.hidden = viewMode !== 'earth'
-  if (viewMode === 'earth') {
+  surfaceCompass.hidden = viewMode !== 'earth' && viewMode !== 'mars'
+  if (viewMode === 'earth' || viewMode === 'mars') {
     camera.updateMatrixWorld()
     const north = new THREE.Vector3(0, 0, -1)
     const cameraRight = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0)
