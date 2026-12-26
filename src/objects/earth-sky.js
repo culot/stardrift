@@ -541,7 +541,7 @@ export function createEarthSky(THREE, observer) {
     })
   )
   atmosphere.renderOrder = 1
-  celestialGroup.add(atmosphere)
+  group.add(atmosphere)
 
   const stars = new THREE.Points(geometry, material)
   stars.frustumCulled = false
