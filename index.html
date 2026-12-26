@@ -45,9 +45,11 @@
       <div class="view-connector" aria-hidden="true">↓</div>
       <button id="solarSystemView" type="button" aria-pressed="false" data-i18n="SOLAR SYSTEM">SOLAR SYSTEM</button>
       <div class="view-connector" aria-hidden="true">↓</div>
-      <button id="earthSkyView" type="button" aria-pressed="false" data-i18n="EARTH">EARTH</button>
-      <div class="view-connector" aria-hidden="true">↓</div>
-      <button id="marsSurfaceView" type="button" aria-pressed="false">MARS</button>
+      <select id="planetSurfaceView" aria-label="Planets and satellites" data-i18n-aria="PLANETS AND SATELLITES">
+        <option value="" selected disabled data-i18n="PLANETS AND SATELLITES">PLANETS AND SATELLITES</option>
+        <option value="earth" data-i18n="EARTH">EARTH</option>
+        <option value="mars">MARS</option>
+      </select>
     </div>
     <div class="solar-object-control">
       <label for="solarObjectSelect" data-i18n="OBJECT TO FOCUS">OBJECT TO FOCUS</label>
