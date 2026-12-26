@@ -121,43 +121,53 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
     </section>
 
     <section class="storybook-page" aria-label="Story page" hidden>
-      <div class="storybook-page-paper">
-        <div class="storybook-page-topline">
+      <div class="storybook-book-spread">
+        <div class="storybook-spread-header">
           <span class="storybook-page-chapter"></span>
           <button class="storybook-page-close" type="button" aria-label="Leave the story">×</button>
         </div>
-        <div class="storybook-page-heading">
-          <div class="storybook-page-kicker">A STARDRIFT STORY</div>
-          <h2 class="storybook-page-title"></h2>
-        </div>
-        <div class="storybook-dialogue">
-          <div class="storybook-dialogue-character">
-            <span class="storybook-avatar avatar-luma" aria-hidden="true"><i></i></span>
-            <span>Luma</span>
+        <div class="storybook-spread-main">
+          <aside class="storybook-character-panel luma-panel">
+            <div class="storybook-page-firefly luma-page-firefly" aria-hidden="true">
+              <span class="storybook-firefly"><i></i><b></b><em></em></span>
+            </div>
+            <div class="storybook-speech luma-speech">
+              <div class="storybook-speech-name">Luma</div>
+              <p class="storybook-luma"></p>
+            </div>
+          </aside>
+          <div class="storybook-live-scene">
+            <div class="storybook-page-heading">
+              <div class="storybook-page-kicker">A STARDRIFT STORY</div>
+              <h2 class="storybook-page-title"></h2>
+            </div>
+            <div class="storybook-camera-hint">✧ Drag the sky to look around ✧</div>
           </div>
-          <p class="storybook-luma"></p>
+          <aside class="storybook-character-panel novi-panel">
+            <div class="storybook-page-firefly novi-page-firefly" aria-hidden="true">
+              <span class="storybook-firefly"><i></i><b></b><em></em></span>
+            </div>
+            <div class="storybook-speech novi-speech">
+              <div class="storybook-speech-name">Novi</div>
+              <p class="storybook-child"></p>
+            </div>
+          </aside>
         </div>
-        <div class="storybook-dialogue young-dialogue">
-          <div class="storybook-dialogue-character">
-            <span class="storybook-avatar avatar-young" aria-hidden="true"><i></i></span>
-            <span>Novi</span>
+        <div class="storybook-spread-footer">
+          <div class="storybook-discovery" hidden>
+            <div class="storybook-discovery-label">✧ A thought to carry with you</div>
+            <p class="storybook-thought"></p>
           </div>
-          <p class="storybook-child"></p>
-        </div>
-        <div class="storybook-discovery" hidden>
-          <div class="storybook-discovery-label">✧ A thought to carry with you</div>
-          <p class="storybook-thought"></p>
-        </div>
-        <div class="storybook-page-action" hidden>
-          <p class="storybook-action-hint"></p>
-          <button class="storybook-button storybook-button-action" type="button"></button>
-        </div>
-        <div class="storybook-camera-hint">↔ Drag the sky to look around</div>
-        <div class="storybook-page-footer">
-          <span class="storybook-page-number"></span>
-          <div class="storybook-page-navigation">
-            <button class="storybook-button storybook-button-quiet storybook-page-previous" type="button">Previous</button>
-            <button class="storybook-button storybook-button-primary storybook-page-next" type="button">Turn the page →</button>
+          <div class="storybook-page-action" hidden>
+            <p class="storybook-action-hint"></p>
+            <button class="storybook-button storybook-button-action" type="button"></button>
+          </div>
+          <div class="storybook-page-footer">
+            <span class="storybook-page-number"></span>
+            <div class="storybook-page-navigation">
+              <button class="storybook-button storybook-button-quiet storybook-page-previous" type="button">Previous</button>
+              <button class="storybook-button storybook-button-primary storybook-page-next" type="button">Turn the page →</button>
+            </div>
           </div>
         </div>
       </div>
