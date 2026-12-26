@@ -346,6 +346,27 @@ button.active {
   font-size: 10px;
 }
 
+.view-hierarchy select {
+  width: 100%;
+  padding: 11px 8px;
+  color: #d7efff;
+  background: rgba(13, 37, 59, .9);
+  border: 1px solid rgba(67, 145, 190, .55);
+  border-radius: 0;
+  text-align: center;
+  text-align-last: center;
+  font: 650 10px ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .08em;
+}
+.view-hierarchy select.active {
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px #36b9ed44;
+}
+.view-hierarchy select:focus-visible {
+  outline: 1px solid var(--cyan);
+  outline-offset: 2px;
+}
+
 .view-connector {
   height: 15px;
   color: rgba(126, 207, 238, .62);
