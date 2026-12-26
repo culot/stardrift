@@ -16,6 +16,7 @@ import { createComets } from './objects/comets.js'
 import { createStarClusters } from './objects/star-clusters.js'
 import { createEarthSky } from './objects/earth-sky.js'
 import { createMarsSurface } from './objects/mars-surface.js'
+import { createVenusSurface } from './objects/venus-surface.js'
 import { createSolarBackground } from './objects/solar-background.js'
 
 const i18n = createI18n()
@@ -91,6 +92,9 @@ scene.add(earthSky.celestialGroup);
 const marsSurface = createMarsSurface(THREE);
 marsSurface.group.visible = false;
 scene.add(marsSurface.group);
+const venusSurface = createVenusSurface(THREE);
+venusSurface.group.visible = false;
+scene.add(venusSurface.group);
 let viewMode='galaxy';
 let viewTransitioning=false;
 let cameraAnimationToken=0;
@@ -1583,6 +1587,7 @@ function activateMarsSurfaceView() {
   earthSky.celestialGroup.visible = true;
   earthSky.celestialGroup.scale.setScalar(2);
   marsSurface.group.visible = true;
+  venusSurface.group.visible = false;
   scene.background = new THREE.Color(0x482c28);
   controls.enablePan = false;
   camera.near = .05;
@@ -1652,6 +1657,88 @@ function returnToSolarFromMars(onComplete) {
   }, 60);
 }
 
+/** Activate an illustrative Venusian plain beneath the opaque cloud deck. */
+function activateVenusSurfaceView() {
+  ++cameraAnimationToken;
+  viewTransitioning = false;
+  viewMode = 'venus';
+  galaxy.visible = false;
+  solarSystem.visible = false;
+  cosmicBackground.visible = false;
+  earthSky.group.visible = false;
+  earthSky.celestialGroup.visible = false;
+  marsSurface.group.visible = false;
+  venusSurface.group.visible = true;
+  scene.background = new THREE.Color(0x9b6244);
+  controls.enablePan = false;
+  camera.near = .05;
+  camera.far = 260;
+  camera.updateProjectionMatrix();
+  controls.minDistance = .5;
+  controls.maxDistance = 1.5;
+  camera.position.set(0, 2.45, 11);
+  controls.target.set(0, 2.05, -35);
+  controls.update();
+  scale.innerHTML = 'VENUS SURFACE VIEW<br>VOLCANIC PLAINS · DENSE CLOUD DECK';
+  status.textContent = 'VENUS · VOLCANIC PLAINS · BELOW THE CLOUDS';
+  updateObjectFocusOptions();
+  updateViewButtons();
+}
+
+/** Travel from the current view to an illustrative Venusian surface. */
+function enterVenusSurfaceView() {
+  if (viewMode === 'venus' || viewTransitioning) return;
+  viewTransitioning = true;
+  highlightViewButton('venus');
+
+  const arriveAtVenus = () => {
+    const target = solarTargets.find(item => item.name === 'Venus');
+    if (!target) {
+      activateVenusSurfaceView();
+      return;
+    }
+    const direction = new THREE.Vector3(.18, .34, 1).normalize();
+    const position = target.position.clone().add(direction.multiplyScalar(1.7));
+    animateCamera(position, target.position, activateVenusSurfaceView, 60);
+  };
+
+  if (viewMode === 'solar') {
+    arriveAtVenus();
+    return;
+  }
+  if (viewMode === 'mars') {
+    returnToSolarFromMars(arriveAtVenus);
+    return;
+  }
+
+  const leavingEarth = viewMode === 'earth';
+  if (leavingEarth) {
+    controls.minDistance = .12;
+    controls.maxDistance = 220;
+    controls.enablePan = true;
+  }
+  const arrival = leavingEarth
+    ? solarSystemViewPosition.clone()
+    : galacticSunPosition.clone().add(new THREE.Vector3(0, .8, 1.2));
+  animateCamera(arrival, new THREE.Vector3(), () => {
+    activateSolarSystemView();
+    viewTransitioning = true;
+    arriveAtVenus();
+  }, 65);
+}
+
+/** Return from Venus to the Solar System. */
+/** @param {() => void} [onComplete] */
+function returnToSolarFromVenus(onComplete) {
+  if (viewMode !== 'venus' || viewTransitioning) return;
+  viewTransitioning = true;
+  animateCamera(solarSystemViewPosition, new THREE.Vector3(), () => {
+    activateSolarSystemView();
+    viewTransitioning = false;
+    if (onComplete) onComplete();
+  }, 60);
+}
+
 /** Activate the observer-centred sky dome at the surface of the Earth. */
 function activateEarthSkyView() {
   ++cameraAnimationToken;
@@ -1662,6 +1749,7 @@ function activateEarthSkyView() {
   scene.background = defaultSceneBackground;
   cosmicBackground.visible = false;
   marsSurface.group.visible = false;
+  venusSurface.group.visible = false;
   earthSky.group.visible = true;
   earthSky.celestialGroup.visible = true;
   earthSky.celestialGroup.scale.setScalar(1);
@@ -1726,6 +1814,7 @@ function activateSolarSystemView() {
   earthSky.group.visible = false;
   earthSky.celestialGroup.visible = false;
   marsSurface.group.visible = false;
+  venusSurface.group.visible = false;
   cosmicBackground.visible = false;
   controls.enablePan = true;
   galaxy.visible = false;
@@ -1779,6 +1868,7 @@ function activateGalaxyViewAtSun() {
   earthSky.group.visible = false;
   earthSky.celestialGroup.visible = false;
   marsSurface.group.visible = false;
+  venusSurface.group.visible = false;
   cosmicBackground.visible = true;
   controls.enablePan = true;
   solarSystem.visible = false;
@@ -1874,7 +1964,12 @@ function updateObjectFocusOptions() {
   const galaxyGroup = groups.find(group => group.dataset.i18nLabel === 'Galaxy landmarks')
   const clusterGroup = groups.find(group => group.dataset.i18nLabel === 'Star clusters')
 
-  if (viewMode === 'earth' || viewMode === 'mars') {
+  if (viewMode === 'venus') {
+    for (const group of groups) group.hidden = true
+    for (const group of earthFocusGroups) group.remove()
+    earthFocusGroups = []
+    earthFocusTargets = []
+  } else if (viewMode === 'earth' || viewMode === 'mars') {
     for (const group of groups) group.hidden = true
     for (const group of earthFocusGroups) group.remove()
     earthFocusGroups = [
@@ -1914,7 +2009,7 @@ function updateObjectFocusOptions() {
 function updateViewButtons() {
   const galaxyActive = viewMode === 'galaxy'
   const solarActive = viewMode === 'solar'
-  const surfaceActive = viewMode === 'earth' || viewMode === 'mars'
+  const surfaceActive = viewMode === 'earth' || viewMode === 'mars' || viewMode === 'venus'
   galaxyViewButton.classList.toggle('active', galaxyActive)
   solarSystemViewButton.classList.toggle('active', solarActive)
   planetSurfaceSelect.classList.toggle('active', surfaceActive)
@@ -1924,12 +2019,12 @@ function updateViewButtons() {
 }
 
 /** Highlight the destination view immediately while its transition is running.
- * @param {'galaxy'|'solar'|'earth'|'mars'} destination
+ * @param {'galaxy'|'solar'|'earth'|'mars'|'venus'} destination
  */
 function highlightViewButton(destination) {
   galaxyViewButton.classList.toggle('active', destination === 'galaxy')
   solarSystemViewButton.classList.toggle('active', destination === 'solar')
-  const surfaceActive = destination === 'earth' || destination === 'mars'
+  const surfaceActive = destination === 'earth' || destination === 'mars' || destination === 'venus'
   planetSurfaceSelect.classList.toggle('active', surfaceActive)
   planetSurfaceSelect.value = surfaceActive ? destination : ''
   galaxyViewButton.setAttribute('aria-pressed', String(destination === 'galaxy'))
@@ -1939,6 +2034,8 @@ function highlightViewButton(destination) {
 galaxyViewButton.addEventListener('click', () => {
   if (viewMode === 'mars') {
     returnToSolarFromMars(() => exitSolarSystem())
+  } else if (viewMode === 'venus') {
+    returnToSolarFromVenus(() => exitSolarSystem())
   } else if (viewMode === 'earth') {
     controls.minDistance = .12
     controls.maxDistance = 220
@@ -1956,6 +2053,8 @@ galaxyViewButton.addEventListener('click', () => {
 solarSystemViewButton.addEventListener('click', () => {
   if (viewMode === 'mars') {
     returnToSolarFromMars()
+  } else if (viewMode === 'venus') {
+    returnToSolarFromVenus()
   } else if (viewMode === 'earth') {
     controls.minDistance = .12
     controls.maxDistance = 220
@@ -1968,6 +2067,11 @@ solarSystemViewButton.addEventListener('click', () => {
 })
 planetSurfaceSelect.addEventListener('change', () => {
   if (planetSurfaceSelect.value === 'earth') {
+    if (viewMode === 'venus') {
+      highlightViewButton('earth')
+      returnToSolarFromVenus(() => enterEarthSkyView())
+      return
+    }
     if (viewMode === 'mars') {
       highlightViewButton('earth')
       returnToSolarFromMars(() => enterEarthSkyView())
@@ -1976,7 +2080,14 @@ planetSurfaceSelect.addEventListener('change', () => {
     highlightViewButton('earth')
     enterEarthSkyView()
   } else if (planetSurfaceSelect.value === 'mars') {
+    if (viewMode === 'venus') {
+      highlightViewButton('mars')
+      returnToSolarFromVenus(() => enterMarsSurfaceView())
+      return
+    }
     enterMarsSurfaceView()
+  } else if (planetSurfaceSelect.value === 'venus') {
+    enterVenusSurfaceView()
   }
 })
 
@@ -2708,8 +2819,8 @@ function animate() {
   }
   controls.update()
   if (viewMode === 'mars') earthSky.celestialGroup.position.copy(camera.position)
-  surfaceCompass.hidden = viewMode !== 'earth' && viewMode !== 'mars'
-  if (viewMode === 'earth' || viewMode === 'mars') {
+  surfaceCompass.hidden = viewMode !== 'earth' && viewMode !== 'mars' && viewMode !== 'venus'
+  if (viewMode === 'earth' || viewMode === 'mars' || viewMode === 'venus') {
     camera.updateMatrixWorld()
     const north = new THREE.Vector3(0, 0, -1)
     const cameraRight = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0)
