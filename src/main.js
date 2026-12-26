@@ -85,7 +85,9 @@ const observerCoordinates = (() => {
 })();
 const earthSky = createEarthSky(THREE, observerCoordinates);
 earthSky.group.visible = false;
+earthSky.celestialGroup.visible = false;
 scene.add(earthSky.group);
+scene.add(earthSky.celestialGroup);
 const marsSurface = createMarsSurface(THREE);
 marsSurface.group.visible = false;
 scene.add(marsSurface.group);
@@ -1510,15 +1512,16 @@ function focusSolarTarget(name) {
  * @param {string} name
  */
 function focusSelectedObject(name) {
-  if (viewMode === 'earth') {
+  if (viewMode === 'earth' || viewMode === 'mars') {
     const target = earthSky.getFocusTargets(observerCoordinates).find(item => item.name === name)
     if (!target) return
     const direction = new THREE.Vector3(
       target.direction.x, target.direction.y, target.direction.z
     )
-    animateCamera(camera.position.clone(), direction, undefined, 48)
+    const skyOrigin = viewMode === 'mars' ? camera.position : new THREE.Vector3()
+    animateCamera(camera.position.clone(), skyOrigin.clone().add(direction), undefined, 48)
     showObjectInfo(target.name, target.description)
-    status.textContent = 'EARTH · FOCUS: ' + target.name.toUpperCase()
+    status.textContent = viewMode.toUpperCase() + ' · FOCUS: ' + target.name.toUpperCase()
     return
   }
 
@@ -1577,6 +1580,7 @@ function activateMarsSurfaceView() {
   solarSystem.visible = false;
   cosmicBackground.visible = false;
   earthSky.group.visible = false;
+  earthSky.celestialGroup.visible = true;
   marsSurface.group.visible = true;
   scene.background = new THREE.Color(0x482c28);
   controls.enablePan = false;
@@ -1586,6 +1590,9 @@ function activateMarsSurfaceView() {
   controls.minDistance = .5;
   controls.maxDistance = 1.5;
   camera.position.set(0, 2.45, 11);
+  earthSky.celestialGroup.position.copy(camera.position);
+  earthSky.setConstellationsVisible(constellationOverlayInput.checked);
+  earthSky.setNebulaNamesVisible(nebulaNamesOverlayInput.checked);
   controls.target.set(0, 2.05, -35);
   controls.update();
   scale.innerHTML = 'MARS SURFACE VIEW<br>GALE CRATER · ILLUSTRATIVE LANDSCAPE';
@@ -1633,6 +1640,7 @@ function enterMarsSurfaceView() {
 }
 
 /** Return from Mars to the local Solar System scene. */
+/** @param {() => void} [onComplete] */
 function returnToSolarFromMars(onComplete) {
   if (viewMode !== 'mars' || viewTransitioning) return;
   viewTransitioning = true;
@@ -1654,6 +1662,8 @@ function activateEarthSkyView() {
   cosmicBackground.visible = false;
   marsSurface.group.visible = false;
   earthSky.group.visible = true;
+  earthSky.celestialGroup.visible = true;
+  earthSky.celestialGroup.position.set(0, 0, 0);
   earthSky.setConstellationsVisible(constellationOverlayInput.checked);
   updateObjectFocusOptions()
   camera.near = .01;
@@ -1712,6 +1722,7 @@ function enterEarthSkyView(animate = true) {
 function activateSolarSystemView() {
   viewMode = 'solar';
   earthSky.group.visible = false;
+  earthSky.celestialGroup.visible = false;
   marsSurface.group.visible = false;
   cosmicBackground.visible = false;
   controls.enablePan = true;
@@ -1764,6 +1775,7 @@ function enterSolarSystem(animate = true) {
 function activateGalaxyViewAtSun() {
   viewMode = 'galaxy';
   earthSky.group.visible = false;
+  earthSky.celestialGroup.visible = false;
   marsSurface.group.visible = false;
   cosmicBackground.visible = true;
   controls.enablePan = true;
@@ -1842,11 +1854,8 @@ const galaxyViewButton = /** @type {HTMLButtonElement} */ (
 const solarSystemViewButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#solarSystemView')
 )
-const earthSkyViewButton = /** @type {HTMLButtonElement} */ (
-  getRequiredElement('#earthSkyView')
-)
-const marsSurfaceViewButton = /** @type {HTMLButtonElement} */ (
-  getRequiredElement('#marsSurfaceView')
+const planetSurfaceSelect = /** @type {HTMLSelectElement} */ (
+  getRequiredElement('#planetSurfaceView')
 )
 const earthCompass = /** @type {HTMLDivElement} */ (getRequiredElement('#earthCompass'))
 const compassNeedle = /** @type {HTMLDivElement} */ (earthCompass.querySelector('.compass-needle'))
@@ -1863,7 +1872,7 @@ function updateObjectFocusOptions() {
   const galaxyGroup = groups.find(group => group.dataset.i18nLabel === 'Galaxy landmarks')
   const clusterGroup = groups.find(group => group.dataset.i18nLabel === 'Star clusters')
 
-  if (viewMode === 'earth') {
+  if (viewMode === 'earth' || viewMode === 'mars') {
     for (const group of groups) group.hidden = true
     for (const group of earthFocusGroups) group.remove()
     earthFocusGroups = [
@@ -1903,16 +1912,13 @@ function updateObjectFocusOptions() {
 function updateViewButtons() {
   const galaxyActive = viewMode === 'galaxy'
   const solarActive = viewMode === 'solar'
-  const earthActive = viewMode === 'earth'
-  const marsActive = viewMode === 'mars'
+  const surfaceActive = viewMode === 'earth' || viewMode === 'mars'
   galaxyViewButton.classList.toggle('active', galaxyActive)
   solarSystemViewButton.classList.toggle('active', solarActive)
-  earthSkyViewButton.classList.toggle('active', earthActive)
-  marsSurfaceViewButton.classList.toggle('active', marsActive)
+  planetSurfaceSelect.classList.toggle('active', surfaceActive)
+  planetSurfaceSelect.value = surfaceActive ? viewMode : ''
   galaxyViewButton.setAttribute('aria-pressed', String(galaxyActive))
   solarSystemViewButton.setAttribute('aria-pressed', String(solarActive))
-  earthSkyViewButton.setAttribute('aria-pressed', String(earthActive))
-  marsSurfaceViewButton.setAttribute('aria-pressed', String(marsActive))
 }
 
 /** Highlight the destination view immediately while its transition is running.
@@ -1921,12 +1927,11 @@ function updateViewButtons() {
 function highlightViewButton(destination) {
   galaxyViewButton.classList.toggle('active', destination === 'galaxy')
   solarSystemViewButton.classList.toggle('active', destination === 'solar')
-  earthSkyViewButton.classList.toggle('active', destination === 'earth')
-  marsSurfaceViewButton.classList.toggle('active', destination === 'mars')
+  const surfaceActive = destination === 'earth' || destination === 'mars'
+  planetSurfaceSelect.classList.toggle('active', surfaceActive)
+  planetSurfaceSelect.value = surfaceActive ? destination : ''
   galaxyViewButton.setAttribute('aria-pressed', String(destination === 'galaxy'))
   solarSystemViewButton.setAttribute('aria-pressed', String(destination === 'solar'))
-  earthSkyViewButton.setAttribute('aria-pressed', String(destination === 'earth'))
-  marsSurfaceViewButton.setAttribute('aria-pressed', String(destination === 'mars'))
 }
 
 galaxyViewButton.addEventListener('click', () => {
@@ -1959,15 +1964,18 @@ solarSystemViewButton.addEventListener('click', () => {
   }
   updateViewButtons()
 })
-earthSkyViewButton.addEventListener('click', () => {
-  if (viewMode === 'mars') {
-    returnToSolarFromMars(() => enterEarthSkyView())
-    return
+planetSurfaceSelect.addEventListener('change', () => {
+  if (planetSurfaceSelect.value === 'earth') {
+    if (viewMode === 'mars') {
+      returnToSolarFromMars(() => enterEarthSkyView())
+      return
+    }
+    highlightViewButton('earth')
+    enterEarthSkyView()
+  } else if (planetSurfaceSelect.value === 'mars') {
+    enterMarsSurfaceView()
   }
-  highlightViewButton('earth')
-  enterEarthSkyView()
 })
-marsSurfaceViewButton.addEventListener('click', enterMarsSurfaceView)
 
 solarObjectSelect.addEventListener('change', () => {
   if (solarObjectSelect.value) focusSelectedObject(solarObjectSelect.value)
@@ -2679,8 +2687,8 @@ let lastEarthSkyMinute = -1
 function animate() {
   requestAnimationFrame(animate)
 
-  if (earthSky.group.visible) {
-    earthSky.update(performance.now() / 1000)
+  if (earthSky.group.visible) earthSky.update(performance.now() / 1000)
+  if (earthSky.celestialGroup.visible) {
     const minute = Math.floor(Date.now() / 60000)
     if (minute !== lastEarthSkyMinute) {
       earthSky.updateObserver({ ...observerCoordinates, date: new Date() })
@@ -2696,6 +2704,7 @@ function animate() {
     driftTravel.update(driftSnapshot.elapsedSeconds)
   }
   controls.update()
+  if (viewMode === 'mars') earthSky.celestialGroup.position.copy(camera.position)
   earthCompass.hidden = viewMode !== 'earth'
   if (viewMode === 'earth') {
     camera.updateMatrixWorld()
