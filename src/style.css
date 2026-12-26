@@ -1523,3 +1523,16 @@ button.active {
   .bubble-luma { left: -27px; top: -62px; }
   .bubble-novi { right: -27px; top: -62px; }
 }
+
+.storybook-camera-hint {
+  margin: 14px 0 0;
+  color: #8c7654;
+  font: italic 11px/1.4 Georgia, serif;
+  text-align: center;
+}
+.storybook-page {
+  cursor: grab;
+}
+.storybook-page-paper {
+  cursor: default;
+}
