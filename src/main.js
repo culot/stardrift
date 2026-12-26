@@ -20,6 +20,7 @@ import { createVenusSurface } from './objects/venus-surface.js'
 import { createMercurySurface } from './objects/mercury-surface.js'
 import { createMoonSurface } from './objects/moon-surface.js'
 import { createSolarBackground } from './objects/solar-background.js'
+import { createStorybook, storyPages } from './storybook.js'
 
 const i18n = createI18n()
 const t = i18n.t
@@ -3250,3 +3251,96 @@ nextThoughtButton.addEventListener('click', () => {
 
 showThought(thoughtHistory[0]);
 scheduleThoughtRotation();
+
+/* Interactive storybook: narrative pages drive the real Stardrift scenes. */
+const storybookOverlay = /** @type {HTMLElement} */ (
+  getRequiredElement('#storybookOverlay')
+)
+const storybookOpenButton = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#storybookOpen')
+)
+let thoughtBeforeStory = null
+
+function clearStorybookHighlight() {
+  document.querySelectorAll('.storybook-highlight').forEach((element) => {
+    element.classList.remove('storybook-highlight')
+  })
+}
+
+/** @param {'earth'|'moon'} destination */
+function moveToStoryDestination(destination) {
+  if (viewTransitioning) {
+    window.setTimeout(() => moveToStoryDestination(destination), 120)
+    return
+  }
+
+  if (destination === 'earth') {
+    if (viewMode === 'earth') return
+    if (viewMode === 'moon') {
+      returnToSolarFromMoon(() => enterEarthSkyView())
+    } else if (viewMode === 'mars') {
+      returnToSolarFromMars(() => enterEarthSkyView())
+    } else if (viewMode === 'venus') {
+      returnToSolarFromVenus(() => enterEarthSkyView())
+    } else if (viewMode === 'mercury') {
+      returnToSolarFromMercury(() => enterEarthSkyView())
+    } else {
+      enterEarthSkyView()
+    }
+    return
+  }
+
+  if (destination === 'moon' && viewMode !== 'moon') {
+    enterMoonSurfaceView()
+  }
+}
+
+const storybook = createStorybook({
+  root: storybookOverlay,
+  pages: storyPages,
+  onPageChange: (page, index) => {
+    clearStorybookHighlight()
+    if (index === 0) {
+      thoughtBeforeStory = thoughtText.textContent
+      window.clearTimeout(thoughtRotationTimer)
+    }
+    moveToStoryDestination(page.scene)
+    thoughtText.textContent = page.thought || thoughtBeforeStory || ''
+  },
+  onAction: (actionId) => {
+    if (actionId !== 'show-constellations') return
+    if (settingsPanel.hidden) settingsToggle.click()
+    if (!constellationOverlayInput.checked) {
+      constellationOverlayInput.checked = true
+      constellationOverlayInput.dispatchEvent(new Event('change', { bubbles: true }))
+    }
+    const constellationLabel = constellationOverlayInput.closest('.observer-overlay-toggle')
+    constellationLabel?.classList.add('storybook-highlight')
+    constellationLabel?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  },
+  onClose: () => {
+    clearStorybookHighlight()
+    if (thoughtBeforeStory !== null) {
+      thoughtText.textContent = thoughtBeforeStory
+      thoughtBeforeStory = null
+      scheduleThoughtRotation()
+    }
+    try {
+      localStorage.setItem('stardrift.storybook.intro-seen', 'true')
+    } catch {
+      // The storybook remains available from its sidebar button if storage is unavailable.
+    }
+  }
+})
+
+storybookOpenButton.addEventListener('click', () => storybook.open())
+
+try {
+  if (localStorage.getItem('stardrift.storybook.intro-seen') !== 'true') {
+    storybook.open()
+  }
+} catch {
+  // If storage is unavailable, show the welcome cover for this session.
+  storybook.open()
+}
+
