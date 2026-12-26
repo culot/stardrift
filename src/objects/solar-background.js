@@ -46,18 +46,20 @@ export function createSolarBackground() {
     const x = longitude / (Math.PI * 2) * width
     const y = Math.acos(vertical) / Math.PI * height
     const palette = palettes[Math.floor(random() * palettes.length)] ?? palettes[0]
-    const brightness = 0.30 + random() * 0.38
-    const radius = random() < 0.02 ? 1.65 + random() * 0.75
-      : random() < 0.20 ? 1.05 + random() * 0.45
-        : 0.65 + random() * 0.35
+    const brightness = 0.24 + random() * 0.34
+    const radius = random() < 0.005 ? 0.95 + random() * 0.25
+      : random() < 0.12 ? 0.55 + random() * 0.20
+        : 0.25 + random() * 0.25
 
-    if (radius > 2.0) {
-      const glow = context.createRadialGradient(x, y, 0, x, y, radius * 3.8)
-      glow.addColorStop(0, `rgba(${palette[0]}, ${palette[1]}, ${palette[2]}, ${brightness * 0.34})`)
+    // Keep almost all stars as crisp pinpoints. Only a tiny fraction of
+    // the brightest stars receive a restrained halo.
+    if (radius > 0.95) {
+      const glow = context.createRadialGradient(x, y, 0, x, y, radius * 2.2)
+      glow.addColorStop(0, `rgba(${palette[0]}, ${palette[1]}, ${palette[2]}, ${brightness * 0.16})`)
       glow.addColorStop(1, `rgba(${palette[0]}, ${palette[1]}, ${palette[2]}, 0)`)
       context.fillStyle = glow
       context.beginPath()
-      context.arc(x, y, radius * 3.8, 0, Math.PI * 2)
+      context.arc(x, y, radius * 2.2, 0, Math.PI * 2)
       context.fill()
     }
 
