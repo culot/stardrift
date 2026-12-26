@@ -36,9 +36,46 @@ export function createMercurySurface(THREE) {
   sky.renderOrder = -10
   group.add(sky)
 
-  // A small, hard-edged Sun: no atmospheric glow or coloured twilight.
+  // A sparse, subdued star field remains visible against Mercury's airless black sky.
+  // Keep a small exclusion cone around the Sun to preserve its glare and prominence.
+  let starSeed = 84271
+  const starRandom = () => {
+    starSeed = (starSeed * 1664525 + 1013904223) >>> 0
+    return starSeed / 4294967296
+  }
+  const sunDirection = new THREE.Vector3(-58, 38, -132).normalize()
+  const starPositions = []
+  for (let i = 0; i < 420; i++) {
+    const y = 0.025 + starRandom() * 0.975
+    const azimuth = starRandom() * Math.PI * 2
+    const horizontal = Math.sqrt(1 - y * y)
+    const direction = new THREE.Vector3(
+      Math.cos(azimuth) * horizontal,
+      y,
+      Math.sin(azimuth) * horizontal
+    )
+    if (direction.dot(sunDirection) > 0.985) continue
+    starPositions.push(direction.x * 178, direction.y * 178, direction.z * 178)
+  }
+  const starGeometry = new THREE.BufferGeometry()
+  starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starPositions, 3))
+  const stars = new THREE.Points(
+    starGeometry,
+    new THREE.PointsMaterial({
+      color: 0xc8d7f0,
+      size: 1.35,
+      sizeAttenuation: false,
+      transparent: true,
+      opacity: 0.62,
+      depthWrite: false
+    })
+  )
+  stars.renderOrder = -5
+  group.add(stars)
+
+  // Mercury's Sun is about 2.6 times wider in the sky than Earth's.
   const sun = new THREE.Mesh(
-    new THREE.SphereGeometry(1.35, 24, 16),
+    new THREE.SphereGeometry(3.5, 32, 24),
     new THREE.MeshBasicMaterial({ color: 0xfff1cf, fog: false })
   )
   sun.position.set(-58, 38, -132)
