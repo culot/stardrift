@@ -1934,3 +1934,58 @@ button.active {
 /* Let drag gestures pass through the transparent book page to the sky canvas. */
 .storybook-overlay { pointer-events: none; }
 .storybook-cover { pointer-events: auto; }
+
+
+/* The storybook is an inked frame over the live sky, not an opaque sheet. */
+.storybook-page { background: transparent !important; }
+.storybook-book-spread {
+  position: relative; isolation: isolate;
+  padding: clamp(18px, 2.4vw, 34px);
+  overflow: visible; border: 0; outline: 0;
+  background: transparent !important; box-shadow: none !important;
+}
+.storybook-book-spread::before,
+.storybook-book-spread::after {
+  content: ''; position: absolute; z-index: -1;
+  inset: 5px 7px 7px 5px;
+  border: 2px solid rgba(241, 220, 179, .9);
+  border-radius: 2.8% 1.8% 2.2% 1.4% / 2.1% 2.8% 1.6% 2.5%;
+  transform: rotate(-.18deg); pointer-events: none;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,.65));
+}
+.storybook-book-spread::after {
+  inset: 9px 3px 3px 9px; border-width: 1px;
+  border-color: rgba(232, 204, 157, .62);
+  border-radius: 1.5% 2.6% 1.7% 2.9% / 2.6% 1.7% 2.8% 1.5%;
+  transform: rotate(.16deg); filter: none;
+}
+.storybook-spread-header, .storybook-spread-footer {
+  text-shadow: 0 1px 4px rgba(0,0,0,.9), 0 0 8px rgba(0,0,0,.75);
+}
+.storybook-spread-header { padding: 2px 8px 8px; }
+.storybook-page-chapter, .storybook-page-number { color: #f3dfb9; }
+.storybook-page-close {
+  color: #f5e6ca; border-color: rgba(243, 224, 190, .65);
+  background: rgba(8, 15, 24, .38); border-radius: 50%; text-shadow: none;
+}
+.storybook-spread-footer {
+  border-top: 1px solid rgba(241, 220, 179, .66); background: transparent;
+}
+.storybook-spread-footer .storybook-button { text-shadow: none; }
+.storybook-live-scene { background: transparent !important; }
+.storybook-page-heading {
+  padding: 8px 18px; border: 1px solid rgba(241, 220, 179, .48);
+  border-radius: 45% 52% 48% 51% / 14% 17% 15% 16%;
+  background: rgba(5, 12, 21, .28); text-shadow: 0 1px 5px #000;
+}
+.storybook-page-heading h2, .storybook-page-kicker { color: #f6e8cd; }
+.storybook-speech { box-shadow: 2px 4px 0 rgba(0, 0, 0, .35); }
+.storybook-discovery, .storybook-page-action {
+  color: #f5e8cf; text-shadow: 0 1px 4px rgba(0,0,0,.95);
+}
+.storybook-discovery p, .storybook-action-hint { color: #f5e8cf; }
+@media (max-width: 760px) {
+  .storybook-book-spread { padding: 14px; }
+  .storybook-book-spread::before { inset: 4px; }
+  .storybook-book-spread::after { inset: 7px 2px 2px 7px; }
+}
