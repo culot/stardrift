@@ -94,25 +94,29 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
         <div class="storybook-cover-eyebrow">A LITTLE BOOK OF WONDERS</div>
         <h2 id="storybookCoverTitle">STARDRIFT</h2>
         <p class="storybook-cover-subtitle">A story about the universe</p>
-        <div class="storybook-cover-illustration" aria-hidden="true">
+        <div class="storybook-cover-illustration">
           <div class="storybook-orbit orbit-one"></div>
           <div class="storybook-orbit orbit-two"></div>
           <div class="storybook-earth"></div>
-          <span class="storybook-spark spark-one">✧</span>
-          <span class="storybook-spark spark-two">✦</span>
-          <span class="storybook-spark spark-three">·</span>
-          <span class="storybook-firefly firefly-luma"><i></i><b></b><em></em></span>
-          <span class="storybook-firefly firefly-young"><i></i><b></b><em></em></span>
+          <span class="storybook-spark spark-one" aria-hidden="true">✧</span>
+          <span class="storybook-spark spark-two" aria-hidden="true">✦</span>
+          <span class="storybook-spark spark-three" aria-hidden="true">·</span>
+          <button class="storybook-firefly-choice firefly-luma" type="button" data-story-choice="begin" aria-label="Choose Luma and discover the story">
+            <span class="storybook-firefly"><i></i><b></b><em></em></span>
+            <span class="storybook-cover-bubble bubble-luma">Come with me.<br>Let's discover!</span>
+            <span class="storybook-choice-name">Luma</span>
+          </button>
+          <button class="storybook-firefly-choice firefly-young" type="button" data-story-choice="skip" aria-label="Choose Novi and explore on your own">
+            <span class="storybook-firefly"><i></i><b></b><em></em></span>
+            <span class="storybook-cover-bubble bubble-novi">Or explore freely.<br>I'll be right here!</span>
+            <span class="storybook-choice-name">Novi</span>
+          </button>
         </div>
-        <div class="storybook-cover-byline">A journey with Luma and a little friend</div>
+        <div class="storybook-cover-byline">A journey with Luma and Novi</div>
         <div class="storybook-cover-ornament bottom" aria-hidden="true">❧ &nbsp; ✧ &nbsp; ❧</div>
       </div>
       <div class="storybook-cover-intro">
-        <p>Two little lights. An endless universe.<br>One extraordinary story.</p>
-        <div class="storybook-cover-actions">
-          <button class="storybook-button storybook-button-primary" id="storybookBegin" type="button">Let's discover together</button>
-          <button class="storybook-button storybook-button-quiet" id="storybookSkip" type="button">I'll explore on my own</button>
-        </div>
+        <p>Two little lights. An endless universe.<br>Choose the path that calls to you.</p>
       </div>
     </section>
 
@@ -136,7 +140,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
         <div class="storybook-dialogue young-dialogue">
           <div class="storybook-dialogue-character">
             <span class="storybook-avatar avatar-young" aria-hidden="true"><i></i></span>
-            <span>The little firefly</span>
+            <span>Novi</span>
           </div>
           <p class="storybook-child"></p>
         </div>
@@ -201,22 +205,25 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
     cover.hidden = true
     pagePanel.hidden = false
     root.hidden = false
+    document.body.classList.add('storybook-is-open')
     renderPage()
   }
 
   function open() {
     root.hidden = false
+    document.body.classList.add('storybook-is-open')
     cover.hidden = false
     pagePanel.hidden = true
   }
 
   function closeStory() {
     root.hidden = true
+    document.body.classList.remove('storybook-is-open')
     onClose()
   }
 
-  root.querySelector('#storybookBegin')?.addEventListener('click', begin)
-  root.querySelector('#storybookSkip')?.addEventListener('click', closeStory)
+  root.querySelector('[data-story-choice="begin"]')?.addEventListener('click', begin)
+  root.querySelector('[data-story-choice="skip"]')?.addEventListener('click', closeStory)
   previous.addEventListener('click', () => {
     if (currentIndex === 0) return
     currentIndex--
