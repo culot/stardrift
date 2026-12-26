@@ -2624,8 +2624,8 @@ const applyObserverLocationButton = /** @type {HTMLButtonElement} */ (getRequire
 languageSelect.value = i18n.getLanguage()
 observerLatitudeInput.value = String(observerCoordinates.latitude)
 observerLongitudeInput.value = String(observerCoordinates.longitude)
-constellationOverlayInput.checked = true
-earthSky.setConstellationsVisible(true)
+constellationOverlayInput.checked = false
+earthSky.setConstellationsVisible(false)
 nebulaNamesOverlayInput.checked = false
 earthSky.setNebulaNamesVisible(false)
 constellationOverlayInput.addEventListener('change', () => {
