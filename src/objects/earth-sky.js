@@ -292,16 +292,18 @@ const nebulae = [
  */
 export function createEarthSky(THREE, observer) {
   const group = new THREE.Group()
-  group.name = 'Earth sky'
+  group.name = 'Earth horizon'
+  const celestialGroup = new THREE.Group()
+  celestialGroup.name = 'Shared celestial sky'
   const radius = 85
   const geometry = new THREE.BufferGeometry()
   const constellationGroup = new THREE.Group()
   constellationGroup.name = 'Constellation overlay'
   constellationGroup.visible = false
-  group.add(constellationGroup)
+  celestialGroup.add(constellationGroup)
   const nebulaGroup = new THREE.Group()
   nebulaGroup.name = 'Nebulae and interstellar clouds'
-  group.add(nebulaGroup)
+  celestialGroup.add(nebulaGroup)
   const nebulaSprites = nebulae.map(nebula => {
     const texture = makeNebulaTexture(nebula.tint, nebula.seed)
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
@@ -539,12 +541,12 @@ export function createEarthSky(THREE, observer) {
     })
   )
   atmosphere.renderOrder = 1
-  group.add(atmosphere)
+  celestialGroup.add(atmosphere)
 
   const stars = new THREE.Points(geometry, material)
   stars.frustumCulled = false
   stars.renderOrder = 2
-  group.add(stars)
+  celestialGroup.add(stars)
 
   const horizon = new THREE.Mesh(
     new THREE.SphereGeometry(radius * .999, 48, 24, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
@@ -696,6 +698,7 @@ export function createEarthSky(THREE, observer) {
 
   return {
     group,
+    celestialGroup,
     updateObserver,
     update,
     setConstellationsVisible,
