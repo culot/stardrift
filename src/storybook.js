@@ -102,12 +102,12 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
           <span class="storybook-spark spark-two" aria-hidden="true">✦</span>
           <span class="storybook-spark spark-three" aria-hidden="true">·</span>
           <button class="storybook-firefly-choice firefly-luma" type="button" data-story-choice="begin" aria-label="Choose Luma and discover the story">
-            <span class="storybook-firefly"><i></i><b></b><em></em></span>
+            <img class="storybook-character-art cover-luma-art" src="./assets/storybook/luma.webp" alt="" />
             <span class="storybook-cover-bubble bubble-luma">Come with me.<br>Let's discover!</span>
             <span class="storybook-choice-name">Luma</span>
           </button>
           <button class="storybook-firefly-choice firefly-young" type="button" data-story-choice="skip" aria-label="Choose Novi and explore on your own">
-            <span class="storybook-firefly"><i></i><b></b><em></em></span>
+            <img class="storybook-character-art cover-novi-art" src="./assets/storybook/novi.webp" alt="" />
             <span class="storybook-cover-bubble bubble-novi">Or explore freely.<br>I'll be right here!</span>
             <span class="storybook-choice-name">Novi</span>
           </button>
@@ -122,6 +122,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
 
     <section class="storybook-page" aria-label="Story page" hidden>
       <div class="storybook-book-spread">
+        <img class="storybook-ink-frame" src="./assets/storybook/ink-frame.svg" alt="" aria-hidden="true" />
         <div class="storybook-spread-header">
           <span class="storybook-page-chapter"></span>
           <button class="storybook-page-close" type="button" aria-label="Leave the story">×</button>
@@ -129,7 +130,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
         <div class="storybook-spread-main">
           <aside class="storybook-character-panel luma-panel">
             <div class="storybook-page-firefly luma-page-firefly" aria-hidden="true">
-              <span class="storybook-firefly"><i></i><b></b><em></em></span>
+              <img class="storybook-character-art page-luma-art" src="./assets/storybook/luma.webp" alt="" />
             </div>
             <div class="storybook-speech luma-speech">
               <div class="storybook-speech-name">Luma</div>
@@ -145,7 +146,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
           </div>
           <aside class="storybook-character-panel novi-panel">
             <div class="storybook-page-firefly novi-page-firefly" aria-hidden="true">
-              <span class="storybook-firefly"><i></i><b></b><em></em></span>
+              <img class="storybook-character-art page-novi-art" src="./assets/storybook/novi.webp" alt="" />
             </div>
             <div class="storybook-speech novi-speech">
               <div class="storybook-speech-name">Novi</div>
