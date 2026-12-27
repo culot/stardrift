@@ -3259,9 +3259,6 @@ const storybookOverlay = /** @type {HTMLElement} */ (
 const storybookOpenButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#storybookOpen')
 )
-/** @type {string | null} */
-let thoughtBeforeStory = null
-
 function clearStorybookHighlight() {
   document.querySelectorAll('.storybook-highlight').forEach((element) => {
     element.classList.remove('storybook-highlight')
@@ -3302,11 +3299,9 @@ const storybook = createStorybook({
   onPageChange: (page, index) => {
     clearStorybookHighlight()
     if (index === 0) {
-      thoughtBeforeStory = thoughtText.textContent
       window.clearTimeout(thoughtRotationTimer)
     }
     moveToStoryDestination(page.scene)
-    thoughtText.textContent = page.thought || thoughtBeforeStory || ''
   },
   onAction: (actionId) => {
     if (actionId !== 'show-constellations') return
@@ -3315,11 +3310,7 @@ const storybook = createStorybook({
   },
   onClose: () => {
     clearStorybookHighlight()
-    if (thoughtBeforeStory !== null) {
-      thoughtText.textContent = thoughtBeforeStory
-      thoughtBeforeStory = null
-      scheduleThoughtRotation()
-    }
+    scheduleThoughtRotation()
     try {
       localStorage.setItem('stardrift.storybook.intro-seen', 'true')
     } catch {
@@ -3337,4 +3328,3 @@ storybookOpenButton.addEventListener('click', () => storybook.open())
 // The book is the welcoming entry point on every launch. Readers can leave it
 // to reach the full Stardrift interface, then reopen it from the sidebar.
 storybook.open()
-
