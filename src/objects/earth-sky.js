@@ -533,6 +533,13 @@ export function createEarthSky(THREE, observer) {
       direction.normalize()
       moon.visible = true
       moon.position.copy(direction.clone().multiplyScalar(radius * .992))
+      const sunCoordinates = sunEquatorialCoordinates(date)
+      const sunDirection = equatorialToLocal(
+        sunCoordinates.ra, sunCoordinates.dec, nextObserver.latitude, siderealHours
+      )
+      moonMaterial.uniforms.uLightDirection.value.copy(
+        sunDirection.multiplyScalar(389).sub(direction).normalize()
+      )
     }
 
     return {
