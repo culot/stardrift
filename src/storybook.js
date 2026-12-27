@@ -28,8 +28,8 @@ export const storyPages = [
     chapterTitle: 'Home among the stars',
     title: 'Home beneath the stars',
     scene: 'earth',
-    luma: 'Look, little one. We are standing on Earth — the place where you were born. It is night here now. Above us stretches a sky full of stars, each one a distant sun.',
-    child: 'So all those tiny lights are suns? The sky is full of them!',
+    luma: 'Look, little one. We are standing on Earth — the place where you were born. It is night here now, and above us stretches a sky full of stars. Would you like to look around?',
+    child: 'Yes!',
   },
   {
     id: 'earth-stars',
@@ -38,7 +38,7 @@ export const storyPages = [
     title: 'The stories in the stars',
     scene: 'earth',
     luma: 'Look up. Those little lights are stars, just like our own Sun. People have spent thousands of years finding pictures among them. They call those patterns constellations. Would you like me to show you?',
-    child: 'Yes, please!',
+    child: 'Yes!',
     thought: 'Some of the starlight reaching your eyes tonight began its journey long before the first cities were built.',
     action: {
       id: 'show-constellations',
@@ -53,7 +53,7 @@ export const storyPages = [
     title: 'A silver world nearby',
     scene: 'moon',
     luma: 'There is another world close to home. See that bright neighbour? It is the Moon. Shall we travel there and look back at the place we came from?',
-    child: 'Yes, please! I want to see what it is like to stand on the Moon.',
+    child: 'Yes!',
   },
   {
     id: 'moon-surface',
@@ -61,8 +61,8 @@ export const storyPages = [
     chapterTitle: 'Our quiet neighbour',
     title: 'A world without a sky',
     scene: 'moon',
-    luma: 'Here we are. The Moon has no thick blanket of air like Earth, so its sky stays black even when the Sun shines. Its surface keeps the marks of ancient impacts.',
-    child: 'And Earth is still there! It looks like a little blue marble hanging in the darkness.',
+    luma: 'Here we are. The Moon has no thick blanket of air like Earth, so its sky stays black even when the Sun shines. Its surface keeps the marks of ancient impacts. Can you spot our blue home?',
+    child: 'Yes!',
     thought: 'The Moon is slowly drifting away from Earth by about 3.8 centimetres every year.',
   },
   {
@@ -71,8 +71,8 @@ export const storyPages = [
     chapterTitle: 'Our quiet neighbour',
     title: 'The journey is only beginning',
     scene: 'moon',
-    luma: 'From this quiet world, our home looks both distant and precious. There are many more places waiting for us — red deserts, giant planets, wandering comets, and whole galaxies.',
-    child: 'Then let us keep going. I have so many things to discover!',
+    luma: 'From this quiet world, our home looks both distant and precious. There are many more places waiting for us — red deserts, giant planets, wandering comets, and whole galaxies. Shall we keep exploring?',
+    child: 'Yes!',
   },
 ]
 
@@ -143,6 +143,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
           <button class="storybook-speech novi-speech" type="button" aria-label="Continue the story">
             <span class="storybook-speech-name">Novi</span>
             <span class="storybook-child"></span>
+            <span class="storybook-click-hint">TAP TO ANSWER</span>
           </button>
         </aside>
       </div>
@@ -166,7 +167,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
     if (!page) return
     showingWonder = false
     luma.textContent = page.luma
-    child.textContent = page.child
+    child.textContent = 'Yes!'
     thought.textContent = page.thought || ''
     thought.hidden = true
     wonderQuestion.hidden = true
@@ -174,6 +175,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
     onPageChange(page, currentIndex)
   }
 
+  /** @param {StoryPage} page */
   function showWonder(page) {
     showingWonder = true
     luma.textContent = 'Oh, and by the way, Novi, did you know that...'
