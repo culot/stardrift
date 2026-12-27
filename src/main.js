@@ -1926,9 +1926,9 @@ function enterMoonSurfaceView() {
       activateSolarSystemView()
       viewTransitioning = true
       const direction = new THREE.Vector3(.18, .34, 1).normalize()
-      const closeEarthPosition = earth.position.clone().add(direction.clone().multiplyScalar(.16))
+      const closeEarthPosition = earth.position.clone().add(direction.clone().multiplyScalar(.24))
       const wideEarthPosition = earth.position.clone().add(direction.clone().multiplyScalar(.72))
-      const moonPosition = moon.position.clone().add(direction.clone().multiplyScalar(.16))
+      const moonPosition = moon.position.clone().add(direction.clone().multiplyScalar(.24))
       camera.position.copy(closeEarthPosition)
       controls.target.copy(earth.position)
       controls.update()
