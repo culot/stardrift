@@ -19,8 +19,8 @@
  * }} StoryPage
  */
 
-const lumaImageUrl = new URL('../assets/storybook/novi.webp', import.meta.url).href
-const noviImageUrl = new URL('../assets/storybook/luma.webp', import.meta.url).href
+const lumaImageUrl = new URL('../assets/storybook/luma.webp', import.meta.url).href
+const noviImageUrl = new URL('../assets/storybook/novi.webp', import.meta.url).href
 
 /** @type {StoryPage[]} */
 export const storyPages = [
@@ -125,7 +125,6 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
 
     <section class="storybook-page" aria-label="Story page" hidden>
       <div class="storybook-book-spread">
-        <img class="storybook-ink-frame" src="./assets/storybook/ink-frame.svg" alt="" aria-hidden="true" />
         <div class="storybook-spread-header">
           <span class="storybook-page-chapter"></span>
           <button class="storybook-page-close" type="button" aria-label="Leave the story">×</button>
