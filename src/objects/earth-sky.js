@@ -513,6 +513,26 @@ export function createEarthSky(THREE, observer) {
     return sprite
   }
 
+  /**
+   * Return the Moon's current local-sky direction and whether it is above the horizon.
+   * @param {{latitude:number, longitude:number, date?:Date}} nextObserver
+   * @returns {{x:number,y:number,z:number,visible:boolean}}
+   */
+  function getMoonDirection(nextObserver) {
+    const date = nextObserver.date || new Date()
+    const siderealHours = localSiderealTime(date, nextObserver.longitude)
+    const coordinates = moonEquatorialCoordinates(date)
+    const direction = equatorialToLocal(
+      coordinates.ra, coordinates.dec, nextObserver.latitude, siderealHours
+    )
+    return {
+      x: direction.x,
+      y: direction.y,
+      z: direction.z,
+      visible: direction.y > 0.015
+    }
+  }
+
   /** @param {{latitude:number, longitude:number, date?:Date}} nextObserver */
   function updateObserver(nextObserver) {
     const date = nextObserver.date || new Date()
@@ -851,6 +871,7 @@ export function createEarthSky(THREE, observer) {
     setConstellationsVisible,
     setNebulaNamesVisible,
     getFocusTargets,
+    getMoonDirection,
     get starCount() { return starCount }
   }
 }
