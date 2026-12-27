@@ -3303,12 +3303,29 @@ const storybook = createStorybook({
     }
 
     // Keep the fireflies hidden while the camera travels to the page's world.
-    storybookOverlay.querySelector('.storybook-page')?.classList.remove('storybook-arrived')
-    moveToStoryDestination(page.scene)
+    const storyPage = storybookOverlay.querySelector('.storybook-page')
+    storyPage?.classList.remove('storybook-arrived')
 
+    if (page.id === 'moon-invitation' && viewMode === 'earth') {
+      const moonDirection = earthSky.getMoonDirection({
+        ...observerCoordinates,
+        date: new Date()
+      })
+      if (moonDirection.visible) {
+        const moonTarget = new THREE.Vector3(
+          moonDirection.x, moonDirection.y, moonDirection.z
+        ).multiplyScalar(85)
+        animateCamera(camera.position.clone(), moonTarget, () => {
+          storyPage?.classList.add('storybook-arrived')
+        }, 48)
+        return
+      }
+    }
+
+    moveToStoryDestination(page.scene)
     const waitForArrival = () => {
       if (viewMode === page.scene && !viewTransitioning) {
-        storybookOverlay.querySelector('.storybook-page')?.classList.add('storybook-arrived')
+        storyPage?.classList.add('storybook-arrived')
         return
       }
       window.setTimeout(waitForArrival, 100)
@@ -3316,9 +3333,14 @@ const storybook = createStorybook({
     waitForArrival()
   },
   onAction: (actionId) => {
-    if (actionId !== 'show-constellations') return
-    constellationOverlayInput.checked = true
-    earthSky.setConstellationsVisible(true)
+    if (actionId === 'show-constellations') {
+      constellationOverlayInput.checked = true
+      earthSky.setConstellationsVisible(true)
+      return
+    }
+    if (actionId === 'travel-to-moon') {
+      enterMoonSurfaceView()
+    }
   },
   onClose: () => {
     clearStorybookHighlight()
