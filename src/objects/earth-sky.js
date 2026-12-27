@@ -528,9 +528,14 @@ export function createEarthSky(THREE, observer) {
 
     // A story scene must not depend on the real Moon being above the horizon.
     // When needed, gently lift its presentation position while preserving azimuth.
-    if (forStory && direction.y <= 0.015) {
-      direction.y = 0.28
-      direction.normalize()
+    if (forStory) {
+      if (direction.y <= 0.015) {
+        direction.y = 0.28
+        direction.normalize()
+      }
+      // Give the Moon a little extra visual presence during the story.
+      // Its normal astronomical rendering remains at the true apparent size.
+      moon.scale.setScalar(3)
       moon.visible = true
       moon.position.copy(direction.clone().multiplyScalar(radius * .992))
       const sunCoordinates = sunEquatorialCoordinates(date)
@@ -562,6 +567,7 @@ export function createEarthSky(THREE, observer) {
     const sunDirection = equatorialToLocal(
       sunCoordinates.ra, sunCoordinates.dec, nextObserver.latitude, siderealHours
     )
+    moon.scale.setScalar(1)
     moon.visible = moonDirection.y > 0.015
     if (moon.visible) {
       moon.position.copy(moonDirection.clone().multiplyScalar(radius * .992))
