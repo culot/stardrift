@@ -2096,3 +2096,99 @@ button.active {
 .storybook-book-spread::after {
   inset: 5px;
 }
+
+
+/* Cover: keep the characters high enough to leave the title and byline clear. */
+.storybook-cover-illustration {
+  height: 205px;
+  margin-top: 4px;
+}
+.storybook-firefly-choice {
+  width: clamp(112px, 13vw, 164px);
+  min-height: 142px;
+}
+.firefly-luma {
+  left: 10%;
+  top: 1%;
+}
+.firefly-young {
+  right: 10%;
+  top: 1%;
+}
+
+/* An antique illuminated-page frame, with a warm gilt edge and decorated corners.
+   The frame stays behind the story content instead of obscuring speech bubbles. */
+.storybook-book-spread {
+  isolation: isolate;
+  box-sizing: border-box;
+  padding: clamp(42px, 4.5vw, 66px);
+}
+.storybook-book-spread::before {
+  content: "";
+  display: block !important;
+  position: absolute;
+  z-index: 0;
+  inset: 8px;
+  border: 30px solid transparent;
+  border-radius: 17px 7px 15px 6px / 8px 15px 7px 14px;
+  background:
+    linear-gradient(135deg, rgba(16, 11, 7, .12), rgba(16, 11, 7, .02) 22%, rgba(16, 11, 7, .08) 78%, rgba(16, 11, 7, .16)) padding-box,
+    repeating-linear-gradient(42deg, #6d4b2d 0 2px, #b18a55 2px 4px, #e0c18a 4px 6px, #8b643b 6px 8px, #c9a36b 8px 10px) border-box;
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, .48),
+    inset 0 0 0 2px rgba(255, 232, 184, .55),
+    inset 0 0 0 7px rgba(82, 51, 27, .38);
+  pointer-events: none;
+}
+.storybook-book-spread::after {
+  content: "";
+  display: block !important;
+  position: absolute;
+  z-index: 1;
+  inset: 13px;
+  border: 1px solid rgba(238, 210, 157, .68);
+  border-radius: 12px 4px 10px 4px;
+  background:
+    radial-gradient(ellipse at 0 0, transparent 0 21px, rgba(244, 218, 172, .9) 22px 23px, transparent 24px) top left / 58px 58px no-repeat,
+    radial-gradient(ellipse at 100% 0, transparent 0 21px, rgba(244, 218, 172, .9) 22px 23px, transparent 24px) top right / 58px 58px no-repeat,
+    radial-gradient(ellipse at 0 100%, transparent 0 21px, rgba(244, 218, 172, .9) 22px 23px, transparent 24px) bottom left / 58px 58px no-repeat,
+    radial-gradient(ellipse at 100% 100%, transparent 0 21px, rgba(244, 218, 172, .9) 22px 23px, transparent 24px) bottom right / 58px 58px no-repeat;
+  pointer-events: none;
+}
+.storybook-book-spread > * {
+  position: relative;
+  z-index: 2;
+}
+.storybook-spread-header,
+.storybook-spread-main,
+.storybook-spread-footer {
+  position: relative;
+  z-index: 2;
+}
+.storybook-character-panel,
+.storybook-character-panel .storybook-speech {
+  position: relative;
+  z-index: 3;
+}
+.storybook-ink-frame {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  .storybook-book-spread {
+    padding: 38px 28px;
+  }
+  .storybook-book-spread::before {
+    inset: 4px;
+    border-width: 18px;
+  }
+  .storybook-book-spread::after {
+    inset: 8px;
+  }
+  .storybook-cover-illustration {
+    height: 190px;
+  }
+  .storybook-firefly-choice {
+    width: 108px;
+    min-height: 126px;
+  }
+}
