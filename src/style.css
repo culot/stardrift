@@ -2072,3 +2072,27 @@ button.active {
     flex-basis: 76px;
   }
 }
+
+
+/* Keep the two characters clearly apart and bring the story frame closer to the viewport. */
+.firefly-luma {
+  left: 3%;
+  top: 34%;
+}
+.firefly-young {
+  right: 3%;
+  top: 48%;
+}
+.storybook-book-spread {
+  padding: clamp(10px, 1.4vw, 20px);
+}
+.storybook-book-spread::before,
+.storybook-book-spread::after {
+  display: block !important;
+}
+.storybook-book-spread::before {
+  inset: 0;
+}
+.storybook-book-spread::after {
+  inset: 5px;
+}
