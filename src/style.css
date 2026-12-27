@@ -1950,3 +1950,14 @@ button.active {
     line-height: 1.4;
   }
 }
+
+
+/* Respect the hidden state despite the tutorial layout's display rules. */
+.storybook-overlay[hidden],
+.storybook-cover[hidden],
+.storybook-page[hidden] {
+  display: none !important;
+}
+.novi-speech {
+  clip-path: none;
+}
