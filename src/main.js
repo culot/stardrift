@@ -2650,6 +2650,7 @@ const observerLongitudeInput = /** @type {HTMLInputElement} */ (getRequiredEleme
 const constellationOverlayInput = /** @type {HTMLInputElement} */ (getRequiredElement('#constellationOverlay'))
 const nebulaNamesOverlayInput = /** @type {HTMLInputElement} */ (getRequiredElement('#nebulaNamesOverlay'))
 const applyObserverLocationButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#applyObserverLocation'))
+let storySettingsStepPending = false
 languageSelect.value = i18n.getLanguage()
 observerLatitudeInput.value = String(observerCoordinates.latitude)
 observerLongitudeInput.value = String(observerCoordinates.longitude)
@@ -2659,6 +2660,7 @@ nebulaNamesOverlayInput.checked = false
 earthSky.setNebulaNamesVisible(false)
 constellationOverlayInput.addEventListener('change', () => {
   earthSky.setConstellationsVisible(constellationOverlayInput.checked)
+  clearStorybookHighlight()
 })
 nebulaNamesOverlayInput.addEventListener('change', () => {
   earthSky.setNebulaNamesVisible(nebulaNamesOverlayInput.checked)
@@ -2687,6 +2689,13 @@ settingsToggle.addEventListener('click', () => {
   const expanded = settingsToggle.getAttribute('aria-expanded') === 'true'
   settingsToggle.setAttribute('aria-expanded', String(!expanded))
   settingsPanel.hidden = expanded
+  if (storySettingsStepPending && !expanded) {
+    storySettingsStepPending = false
+    settingsToggle.classList.remove('storybook-highlight')
+    const constellationLabel = constellationOverlayInput.closest('label')
+    constellationLabel?.classList.add('storybook-highlight')
+    constellationLabel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  }
 })
 languageSelect.addEventListener('change', () => {
   i18n.setLanguage(languageSelect.value)
@@ -3360,14 +3369,11 @@ const storybook = createStorybook({
   },
   onAction: (actionId) => {
     if (actionId === 'show-constellations') {
-      // Open and highlight the real setting only after Novi's Yes is clicked.
-      settingsToggle.setAttribute('aria-expanded', 'true')
-      settingsPanel.hidden = false
-      const constellationLabel = constellationOverlayInput.closest('label')
-      constellationLabel?.classList.add('storybook-highlight')
-      constellationLabel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-      constellationOverlayInput.checked = true
-      earthSky.setConstellationsVisible(true)
+      // Guide the user through the two real controls in their natural order.
+      clearStorybookHighlight()
+      storySettingsStepPending = true
+      settingsToggle.classList.add('storybook-highlight')
+      settingsToggle.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
       return
     }
     if (actionId === 'travel-to-moon') {
