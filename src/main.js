@@ -3306,15 +3306,26 @@ const storybook = createStorybook({
     const storyPage = storybookOverlay.querySelector('.storybook-page')
     storyPage?.classList.remove('storybook-arrived')
 
+    if (page.id === 'earth-stars') {
+      // Teach the reader where this sky option lives before revealing it.
+      settingsToggle.setAttribute('aria-expanded', 'true')
+      settingsPanel.hidden = false
+      const constellationLabel = constellationOverlayInput.closest('label')
+      constellationLabel?.classList.add('storybook-highlight')
+      constellationLabel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    }
+
     if (page.id === 'moon-invitation' && viewMode === 'earth') {
       const moonDirection = earthSky.getMoonDirection({
         ...observerCoordinates,
         date: new Date()
       })
       if (moonDirection.visible) {
+        // Aim along the Moon's direction without moving the orbit target out
+        // to the celestial sphere's radius; that would alter the zoom level.
         const moonTarget = new THREE.Vector3(
           moonDirection.x, moonDirection.y, moonDirection.z
-        ).multiplyScalar(85)
+        )
         animateCamera(camera.position.clone(), moonTarget, () => {
           storyPage?.classList.add('storybook-arrived')
         }, 48)
