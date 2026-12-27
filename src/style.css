@@ -1975,42 +1975,75 @@ button.active {
   transform: scaleX(-1) translateY(-3px) scale(1.035);
 }
 
-/* Pin both character-and-dialogue groups to the right edge of the live scene. */
-.storybook-page .storybook-character-panel,
-.storybook-page .storybook-character-panel.luma-panel,
-.storybook-page .storybook-character-panel.novi-panel {
+/* Dialogue is revealed only after the camera has arrived at the page's world. */
+.storybook-page .storybook-character-panel {
   position: fixed !important;
-  right: clamp(12px, 2.5vw, 34px) !important;
   left: auto !important;
-  width: min(390px, 38vw) !important;
+  width: min(470px, 44vw) !important;
   transform: none !important;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .55s ease, visibility .55s ease;
 }
+.storybook-page.storybook-arrived .storybook-character-panel {
+  opacity: 1;
+  visibility: visible;
+}
+/* Luma: portrait on the right, speech bubble to her left. */
 .storybook-page .storybook-character-panel.luma-panel {
-  top: 18% !important;
+  top: 22% !important;
+  right: clamp(12px, 2.5vw, 34px) !important;
   bottom: auto !important;
+  flex-direction: row-reverse !important;
 }
+/* Novi sits below and a little left; his bubble is on his right. */
 .storybook-page .storybook-character-panel.novi-panel {
-  top: auto !important;
-  bottom: 14% !important;
+  top: 49% !important;
+  right: clamp(42px, 8vw, 118px) !important;
+  bottom: auto !important;
+  flex-direction: row !important;
 }
 .storybook-wonder-question {
   margin-top: 8px !important;
   color: #f5dfb8 !important;
 }
+.novi-speech {
+  border: 1px solid rgba(192, 230, 151, .72) !important;
+  background: rgba(24, 49, 39, .92) !important;
+  box-shadow: 0 0 15px rgba(183, 226, 145, .14);
+}
+.storybook-child {
+  color: #d9f3b5 !important;
+  font-weight: 700;
+  font-size: 16px;
+}
+.storybook-click-hint {
+  display: block;
+  margin-top: 5px;
+  color: rgba(218, 241, 190, .72);
+  font: 700 8px/1.2 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .12em;
+}
+.novi-speech:hover .storybook-click-hint,
+.novi-speech:focus-visible .storybook-click-hint {
+  color: #f0ffd9;
+}
 @media (max-width: 760px) {
-  .storybook-page .storybook-character-panel,
-  .storybook-page .storybook-character-panel.luma-panel,
-  .storybook-page .storybook-character-panel.novi-panel {
-    right: 10px !important;
-    left: auto !important;
-    width: min(78vw, 360px) !important;
+  .storybook-page .storybook-character-panel {
+    width: min(88vw, 430px) !important;
+    right: 8px !important;
   }
   .storybook-page .storybook-character-panel.luma-panel {
-    top: 14% !important;
-    bottom: auto !important;
+    top: 18% !important;
+    right: 8px !important;
   }
   .storybook-page .storybook-character-panel.novi-panel {
-    top: auto !important;
-    bottom: 10% !important;
+    top: 52% !important;
+    right: 24px !important;
+  }
+  .storybook-page .storybook-page-firefly {
+    flex-basis: 58px;
+    width: 58px;
+    height: 66px;
   }
 }
