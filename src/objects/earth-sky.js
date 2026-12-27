@@ -518,13 +518,23 @@ export function createEarthSky(THREE, observer) {
    * @param {{latitude:number, longitude:number, date?:Date}} nextObserver
    * @returns {{x:number,y:number,z:number,visible:boolean}}
    */
-  function getMoonDirection(nextObserver) {
+  function getMoonDirection(nextObserver, forStory = false) {
     const date = nextObserver.date || new Date()
     const siderealHours = localSiderealTime(date, nextObserver.longitude)
     const coordinates = moonEquatorialCoordinates(date)
     const direction = equatorialToLocal(
       coordinates.ra, coordinates.dec, nextObserver.latitude, siderealHours
     )
+
+    // A story scene must not depend on the real Moon being above the horizon.
+    // When needed, gently lift its presentation position while preserving azimuth.
+    if (forStory && direction.y <= 0.015) {
+      direction.y = 0.28
+      direction.normalize()
+      moon.visible = true
+      moon.position.copy(direction.clone().multiplyScalar(radius * .992))
+    }
+
     return {
       x: direction.x,
       y: direction.y,
