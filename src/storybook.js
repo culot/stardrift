@@ -19,10 +19,10 @@
  * }} StoryPage
  */
 
-/** @type {StoryPage[]} */
-const lumaImageUrl = new URL('../assets/storybook/luma.webp', import.meta.url).href
-const noviImageUrl = new URL('../assets/storybook/novi.webp', import.meta.url).href
+const lumaImageUrl = new URL('../assets/storybook/novi.webp', import.meta.url).href
+const noviImageUrl = new URL('../assets/storybook/luma.webp', import.meta.url).href
 
+/** @type {StoryPage[]} */
 export const storyPages = [
   {
     id: 'earth-home',
