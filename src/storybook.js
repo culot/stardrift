@@ -133,6 +133,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
             <div class="storybook-speech-name">Luma</div>
             <p class="storybook-luma"></p>
             <p class="storybook-thought" hidden></p>
+            <p class="storybook-wonder-question" hidden>Shall we continue our journey?</p>
           </div>
         </aside>
         <aside class="storybook-character-panel novi-panel">
@@ -153,19 +154,34 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
   const luma = /** @type {HTMLElement} */ (root.querySelector('.storybook-luma'))
   const child = /** @type {HTMLElement} */ (root.querySelector('.storybook-child'))
   const thought = /** @type {HTMLElement} */ (root.querySelector('.storybook-thought'))
+  const wonderQuestion = /** @type {HTMLElement} */ (root.querySelector('.storybook-wonder-question'))
   const next = /** @type {HTMLButtonElement} */ (root.querySelector('.novi-speech'))
   const close = /** @type {HTMLButtonElement} */ (root.querySelector('.storybook-page-close'))
   let currentIndex = 0
+  /** A page's teaching moment is a distinct dialogue beat after its discovery. */
+  let showingWonder = false
 
   function renderPage() {
     const page = pages[currentIndex]
     if (!page) return
+    showingWonder = false
     luma.textContent = page.luma
     child.textContent = page.child
     thought.textContent = page.thought || ''
-    thought.hidden = !page.thought
+    thought.hidden = true
+    wonderQuestion.hidden = true
     next.setAttribute('aria-label', page.action ? page.action.label : 'Continue the story')
     onPageChange(page, currentIndex)
+  }
+
+  function showWonder(page) {
+    showingWonder = true
+    luma.textContent = 'Oh, and by the way, Novi, did you know that...'
+    thought.textContent = page.thought || ''
+    thought.hidden = !page.thought
+    wonderQuestion.hidden = false
+    child.textContent = 'Yes!'
+    next.setAttribute('aria-label', 'Yes! Continue to the next part of the story')
   }
 
   function begin() {
@@ -192,7 +208,19 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
 
   function advance() {
     const page = pages[currentIndex]
-    if (page?.action) onAction?.(page.action.id, page)
+    if (!page) return
+
+    if (!showingWonder && page.action) {
+      onAction?.(page.action.id, page)
+      if (page.thought) {
+        showWonder(page)
+        return
+      }
+    } else if (!showingWonder && page.thought) {
+      showWonder(page)
+      return
+    }
+
     if (currentIndex >= pages.length - 1) {
       closeStory()
       return
