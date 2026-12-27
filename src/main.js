@@ -3301,7 +3301,19 @@ const storybook = createStorybook({
     if (index === 0) {
       window.clearTimeout(thoughtRotationTimer)
     }
+
+    // Keep the fireflies hidden while the camera travels to the page's world.
+    storybookOverlay.querySelector('.storybook-page')?.classList.remove('storybook-arrived')
     moveToStoryDestination(page.scene)
+
+    const waitForArrival = () => {
+      if (viewMode === page.scene && !viewTransitioning) {
+        storybookOverlay.querySelector('.storybook-page')?.classList.add('storybook-arrived')
+        return
+      }
+      window.setTimeout(waitForArrival, 100)
+    }
+    waitForArrival()
   },
   onAction: (actionId) => {
     if (actionId !== 'show-constellations') return
