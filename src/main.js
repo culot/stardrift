@@ -1462,7 +1462,7 @@ function populateSolarTargets() {
     const displayPosition = new THREE.Vector3(Math.cos(p.angle) * p.displayA, 0, Math.sin(p.angle) * p.displayA)
     registerSolarTarget(p.name, displayPosition, p.size, t('Planet · mean orbital distance {distance} AU. Inner-system spacing is visually expanded.').replace('{distance}', p.a.toFixed(3)))
   }
-  const earthPosition = new THREE.Vector3(Math.cos(4) * 1.35, 0, Math.sin(4) * 1.35)
+  const earthPosition = new THREE.Vector3(Math.cos(4) * 3.1, 0, Math.sin(4) * 3.1)
   const moonPosition = earthPosition.clone().add(new THREE.Vector3(Math.cos(.85) * .22, 0, Math.sin(.85) * .22))
   registerSolarTarget('Moon', moonPosition, .025, 'Earth’s natural satellite · mean distance from Earth about 384,400 km (0.00257 AU). Its size and orbital separation are exaggerated for visibility.')
   const planetPositions = new Map(planets.map((p) => [
@@ -1918,13 +1918,42 @@ function enterMoonSurfaceView() {
     return;
   }
   if (viewMode === 'earth') {
-    controls.minDistance = .12;
-    controls.maxDistance = 220;
-    controls.enablePan = true;
+    const earth = solarTargets.find(item => item.name === 'Earth')
+    const moon = solarTargets.find(item => item.name === 'Moon')
+    if (earth && moon) {
+      // Switch to the Solar System around Earth, then make a short, direct
+      // zoom-out-and-travel sequence. This avoids routing through the Sun.
+      activateSolarSystemView()
+      viewTransitioning = true
+      const direction = new THREE.Vector3(.18, .34, 1).normalize()
+      const closeEarthPosition = earth.position.clone().add(direction.clone().multiplyScalar(.16))
+      const wideEarthPosition = earth.position.clone().add(direction.clone().multiplyScalar(.72))
+      const moonPosition = moon.position.clone().add(direction.clone().multiplyScalar(.16))
+      camera.position.copy(closeEarthPosition)
+      controls.target.copy(earth.position)
+      controls.update()
+      animateCamera(wideEarthPosition, earth.position, () => {
+        animateCamera(moonPosition, moon.position, activateMoonSurfaceView, 70)
+      }, 32)
+      return
+    }
   }
-  const arrival = viewMode === 'earth'
-    ? solarSystemViewPosition.clone()
-    : galacticSunPosition.clone().add(new THREE.Vector3(0, .8, 1.2));
+  if (viewMode === 'mars') {
+    viewTransitioning = false;
+    returnToSolarFromMars(arriveAtMoon);
+    return;
+  }
+  if (viewMode === 'venus') {
+    viewTransitioning = false;
+    returnToSolarFromVenus(arriveAtMoon);
+    return;
+  }
+  if (viewMode === 'mercury') {
+    viewTransitioning = false;
+    returnToSolarFromMercury(arriveAtMoon);
+    return;
+  }
+  const arrival = galacticSunPosition.clone().add(new THREE.Vector3(0, .8, 1.2));
   animateCamera(arrival, new THREE.Vector3(), () => {
     activateSolarSystemView();
     viewTransitioning = true;
@@ -3306,31 +3335,17 @@ const storybook = createStorybook({
     const storyPage = storybookOverlay.querySelector('.storybook-page')
     storyPage?.classList.remove('storybook-arrived')
 
-    if (page.id === 'earth-stars') {
-      // Teach the reader where this sky option lives before revealing it.
-      settingsToggle.setAttribute('aria-expanded', 'true')
-      settingsPanel.hidden = false
-      const constellationLabel = constellationOverlayInput.closest('label')
-      constellationLabel?.classList.add('storybook-highlight')
-      constellationLabel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-    }
-
     if (page.id === 'moon-invitation' && viewMode === 'earth') {
-      const moonDirection = earthSky.getMoonDirection({
-        ...observerCoordinates,
-        date: new Date()
-      })
-      if (moonDirection.visible) {
-        // Aim along the Moon's direction without moving the orbit target out
-        // to the celestial sphere's radius; that would alter the zoom level.
-        const moonTarget = new THREE.Vector3(
-          moonDirection.x, moonDirection.y, moonDirection.z
-        )
-        animateCamera(camera.position.clone(), moonTarget, () => {
-          storyPage?.classList.add('storybook-arrived')
-        }, 48)
-        return
-      }
+      const observerNow = { ...observerCoordinates, date: new Date() }
+      earthSky.updateObserver(observerNow)
+      const moonDirection = earthSky.getMoonDirection(observerNow, true)
+      const moonTarget = new THREE.Vector3(
+        moonDirection.x, moonDirection.y, moonDirection.z
+      )
+      animateCamera(camera.position.clone(), moonTarget, () => {
+        storyPage?.classList.add('storybook-arrived')
+      }, 48)
+      return
     }
 
     moveToStoryDestination(page.scene)
@@ -3345,6 +3360,12 @@ const storybook = createStorybook({
   },
   onAction: (actionId) => {
     if (actionId === 'show-constellations') {
+      // Open and highlight the real setting only after Novi's Yes is clicked.
+      settingsToggle.setAttribute('aria-expanded', 'true')
+      settingsPanel.hidden = false
+      const constellationLabel = constellationOverlayInput.closest('label')
+      constellationLabel?.classList.add('storybook-highlight')
+      constellationLabel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
       constellationOverlayInput.checked = true
       earthSky.setConstellationsVisible(true)
       return
