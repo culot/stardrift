@@ -51,9 +51,14 @@ export const storyPages = [
     chapter: 2,
     chapterTitle: 'Our quiet neighbour',
     title: 'A silver world nearby',
-    scene: 'moon',
-    luma: 'There is another world close to home. See that bright neighbour? It is the Moon. Shall we travel there and look back at the place we came from?',
+    scene: 'earth',
+    luma: 'Look over there, Novi. Do you see that bright world beside the stars? It is our Moon. Would you like us to travel there and look back at Earth?',
     child: 'Yes!',
+    action: {
+      id: 'travel-to-moon',
+      label: 'Travel to the Moon',
+      hint: 'Let us leave Earth and visit our quiet neighbour.',
+    },
   },
   {
     id: 'moon-surface',
