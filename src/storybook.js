@@ -1,8 +1,6 @@
 /**
- * Storybook content and reusable page controller.
- *
- * The story is data-driven: page copy and narrative metadata live here,
- * while the application supplies the scene transitions and real UI actions.
+ * Story content and reusable dialogue navigator.
+ * Narrative text and optional teaching moments live with each page.
  */
 
 /**
@@ -39,8 +37,8 @@ export const storyPages = [
     chapterTitle: 'Home among the stars',
     title: 'The stories in the stars',
     scene: 'earth',
-    luma: 'Look up. Those little lights are stars, just like our own Sun. People have spent thousands of years finding pictures among them. They call those patterns constellations.',
-    child: 'Can we see the pictures they found?',
+    luma: 'Look up. Those little lights are stars, just like our own Sun. People have spent thousands of years finding pictures among them. They call those patterns constellations. Would you like me to show you?',
+    child: 'Yes, please!',
     thought: 'Some of the starlight reaching your eyes tonight began its journey long before the first cities were built.',
     action: {
       id: 'show-constellations',
@@ -79,7 +77,8 @@ export const storyPages = [
 ]
 
 /**
- * Create a reusable storybook navigator.
+ * Create a reusable dialogue navigator. Novi's speech bubble is the only
+ * page-advance control; on discovery pages it performs the scene action too.
  * @param {{
  *   root: HTMLElement,
  *   pages: StoryPage[],
@@ -123,94 +122,49 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
       </div>
     </section>
 
-    <section class="storybook-page" aria-label="Story page" hidden>
+    <section class="storybook-page" aria-label="Story dialogue" hidden>
       <div class="storybook-book-spread">
-        <div class="storybook-spread-header">
-          <span class="storybook-page-chapter"></span>
-          <button class="storybook-page-close" type="button" aria-label="Leave the story">×</button>
-        </div>
-        <div class="storybook-spread-main">
-          <aside class="storybook-character-panel luma-panel">
-            <div class="storybook-page-firefly luma-page-firefly" aria-hidden="true">
-              <img class="storybook-character-art page-luma-art" src="${lumaImageUrl}" alt="" />
-            </div>
-            <div class="storybook-speech luma-speech">
-              <div class="storybook-speech-name">Luma</div>
-              <p class="storybook-luma"></p>
-            </div>
-          </aside>
-          <div class="storybook-live-scene">
-            <div class="storybook-page-heading">
-              <div class="storybook-page-kicker">A STARDRIFT STORY</div>
-              <h2 class="storybook-page-title"></h2>
-            </div>
-            <div class="storybook-camera-hint">✧ Drag the sky to look around ✧</div>
+        <button class="storybook-page-close" type="button" aria-label="Leave the story">×</button>
+        <aside class="storybook-character-panel luma-panel">
+          <div class="storybook-page-firefly luma-page-firefly" aria-hidden="true">
+            <img class="storybook-character-art page-luma-art" src="${lumaImageUrl}" alt="" />
           </div>
-          <aside class="storybook-character-panel novi-panel">
-            <div class="storybook-page-firefly novi-page-firefly" aria-hidden="true">
-              <img class="storybook-character-art page-novi-art" src="${noviImageUrl}" alt="" />
-            </div>
-            <div class="storybook-speech novi-speech">
-              <div class="storybook-speech-name">Novi</div>
-              <p class="storybook-child"></p>
-            </div>
-          </aside>
-        </div>
-        <div class="storybook-spread-footer">
-          <div class="storybook-discovery" hidden>
-            <div class="storybook-discovery-label">✧ A thought to carry with you</div>
-            <p class="storybook-thought"></p>
+          <div class="storybook-speech luma-speech">
+            <div class="storybook-speech-name">Luma</div>
+            <p class="storybook-luma"></p>
+            <p class="storybook-thought" hidden></p>
           </div>
-          <div class="storybook-page-action" hidden>
-            <p class="storybook-action-hint"></p>
-            <button class="storybook-button storybook-button-action" type="button"></button>
+        </aside>
+        <aside class="storybook-character-panel novi-panel">
+          <div class="storybook-page-firefly novi-page-firefly" aria-hidden="true">
+            <img class="storybook-character-art page-novi-art" src="${noviImageUrl}" alt="" />
           </div>
-          <div class="storybook-page-footer">
-            <span class="storybook-page-number"></span>
-            <div class="storybook-page-navigation">
-              <button class="storybook-button storybook-button-quiet storybook-page-previous" type="button">Previous</button>
-              <button class="storybook-button storybook-button-primary storybook-page-next" type="button">Turn the page →</button>
-            </div>
-          </div>
-        </div>
+          <button class="storybook-speech novi-speech" type="button" aria-label="Continue the story">
+            <span class="storybook-speech-name">Novi</span>
+            <span class="storybook-child"></span>
+          </button>
+        </aside>
       </div>
     </section>
   `
 
   const cover = /** @type {HTMLElement} */ (root.querySelector('.storybook-cover'))
   const pagePanel = /** @type {HTMLElement} */ (root.querySelector('.storybook-page'))
-  const title = /** @type {HTMLElement} */ (root.querySelector('.storybook-page-title'))
-  const chapter = /** @type {HTMLElement} */ (root.querySelector('.storybook-page-chapter'))
   const luma = /** @type {HTMLElement} */ (root.querySelector('.storybook-luma'))
   const child = /** @type {HTMLElement} */ (root.querySelector('.storybook-child'))
-  const pageNumber = /** @type {HTMLElement} */ (root.querySelector('.storybook-page-number'))
-  const previous = /** @type {HTMLButtonElement} */ (root.querySelector('.storybook-page-previous'))
-  const next = /** @type {HTMLButtonElement} */ (root.querySelector('.storybook-page-next'))
-  const close = /** @type {HTMLButtonElement} */ (root.querySelector('.storybook-page-close'))
-  const discovery = /** @type {HTMLElement} */ (root.querySelector('.storybook-discovery'))
   const thought = /** @type {HTMLElement} */ (root.querySelector('.storybook-thought'))
-  const actionPanel = /** @type {HTMLElement} */ (root.querySelector('.storybook-page-action'))
-  const actionHint = /** @type {HTMLElement} */ (root.querySelector('.storybook-action-hint'))
-  const actionButton = /** @type {HTMLButtonElement} */ (root.querySelector('.storybook-button-action'))
+  const next = /** @type {HTMLButtonElement} */ (root.querySelector('.novi-speech'))
+  const close = /** @type {HTMLButtonElement} */ (root.querySelector('.storybook-page-close'))
   let currentIndex = 0
 
   function renderPage() {
     const page = pages[currentIndex]
     if (!page) return
-    title.textContent = page.title
-    chapter.textContent = `CHAPTER ${page.chapter} · ${page.chapterTitle}`
     luma.textContent = page.luma
     child.textContent = page.child
-    pageNumber.textContent = `PAGE ${currentIndex + 1} OF ${pages.length}`
-    previous.disabled = currentIndex === 0
-    next.textContent = currentIndex === pages.length - 1 ? 'Return to Stardrift' : 'Turn the page →'
-    discovery.hidden = !page.thought
     thought.textContent = page.thought || ''
-    actionPanel.hidden = !page.action
-    if (page.action) {
-      actionHint.textContent = page.action.hint
-      actionButton.textContent = page.action.label
-    }
+    thought.hidden = !page.thought
+    next.setAttribute('aria-label', page.action ? page.action.label : 'Continue the story')
     onPageChange(page, currentIndex)
   }
 
@@ -236,26 +190,21 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
     onClose()
   }
 
-  root.querySelector('[data-story-choice="begin"]')?.addEventListener('click', begin)
-  root.querySelector('[data-story-choice="skip"]')?.addEventListener('click', closeStory)
-  previous.addEventListener('click', () => {
-    if (currentIndex === 0) return
-    currentIndex--
-    renderPage()
-  })
-  next.addEventListener('click', () => {
+  function advance() {
+    const page = pages[currentIndex]
+    if (page?.action) onAction?.(page.action.id, page)
     if (currentIndex >= pages.length - 1) {
       closeStory()
       return
     }
     currentIndex++
     renderPage()
-  })
+  }
+
+  root.querySelector('[data-story-choice="begin"]')?.addEventListener('click', begin)
+  root.querySelector('[data-story-choice="skip"]')?.addEventListener('click', closeStory)
+  next.addEventListener('click', advance)
   close.addEventListener('click', closeStory)
-  actionButton.addEventListener('click', () => {
-    const page = pages[currentIndex]
-    if (page?.action) onAction?.(page.action.id, page)
-  })
 
   return { open, begin, close: closeStory }
 }
