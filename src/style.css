@@ -1961,3 +1961,56 @@ button.active {
 .novi-speech {
   clip-path: none;
 }
+
+
+/* Cover portraits face one another; the story-page portraits keep their artwork orientation. */
+.cover-luma-art,
+.cover-novi-art {
+  transform: scaleX(-1);
+}
+.storybook-firefly-choice:hover .cover-luma-art,
+.storybook-firefly-choice:focus-visible .cover-luma-art,
+.storybook-firefly-choice:hover .cover-novi-art,
+.storybook-firefly-choice:focus-visible .cover-novi-art {
+  transform: scaleX(-1) translateY(-3px) scale(1.035);
+}
+
+/* Pin both character-and-dialogue groups to the right edge of the live scene. */
+.storybook-page .storybook-character-panel,
+.storybook-page .storybook-character-panel.luma-panel,
+.storybook-page .storybook-character-panel.novi-panel {
+  position: fixed !important;
+  right: clamp(12px, 2.5vw, 34px) !important;
+  left: auto !important;
+  width: min(390px, 38vw) !important;
+  transform: none !important;
+}
+.storybook-page .storybook-character-panel.luma-panel {
+  top: 18% !important;
+  bottom: auto !important;
+}
+.storybook-page .storybook-character-panel.novi-panel {
+  top: auto !important;
+  bottom: 14% !important;
+}
+.storybook-wonder-question {
+  margin-top: 8px !important;
+  color: #f5dfb8 !important;
+}
+@media (max-width: 760px) {
+  .storybook-page .storybook-character-panel,
+  .storybook-page .storybook-character-panel.luma-panel,
+  .storybook-page .storybook-character-panel.novi-panel {
+    right: 10px !important;
+    left: auto !important;
+    width: min(78vw, 360px) !important;
+  }
+  .storybook-page .storybook-character-panel.luma-panel {
+    top: 14% !important;
+    bottom: auto !important;
+  }
+  .storybook-page .storybook-character-panel.novi-panel {
+    top: auto !important;
+    bottom: 10% !important;
+  }
+}
