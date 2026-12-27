@@ -1421,6 +1421,13 @@ button.active {
 
 /* Cover */
 .storybook-cover {
+  pointer-events: auto;
+}
+.storybook-firefly-choice {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.storybook-cover {
   display: flex;
   flex-direction: column;
   align-items: center;
