@@ -463,6 +463,33 @@ export function createEarthSky(THREE, observer) {
   moon.renderOrder = 3
   celestialGroup.add(moon)
 
+  const moonLabelCanvas = document.createElement('canvas')
+  moonLabelCanvas.width = 256
+  moonLabelCanvas.height = 64
+  const moonLabelContext = moonLabelCanvas.getContext('2d')
+  if (moonLabelContext) {
+    moonLabelContext.font = 'bold 38px sans-serif'
+    moonLabelContext.textAlign = 'center'
+    moonLabelContext.textBaseline = 'middle'
+    moonLabelContext.fillStyle = '#ffd45f'
+    moonLabelContext.shadowColor = 'rgba(255, 190, 55, .8)'
+    moonLabelContext.shadowBlur = 12
+    moonLabelContext.fillText('MOON', 128, 32)
+  }
+  const moonLabelTexture = new THREE.CanvasTexture(moonLabelCanvas)
+  const moonLabel = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: moonLabelTexture,
+    transparent: true,
+    depthWrite: false,
+    depthTest: false,
+    toneMapped: false
+  }))
+  moonLabel.name = 'Story-only Moon label'
+  moonLabel.scale.set(4.8, 1.2, 1)
+  moonLabel.visible = false
+  moonLabel.renderOrder = 4
+  celestialGroup.add(moonLabel)
+
   /** @param {string} name */
   function makeNebulaLabel(name) {
     const canvas = document.createElement('canvas')
@@ -533,11 +560,12 @@ export function createEarthSky(THREE, observer) {
         direction.y = 0.28
         direction.normalize()
       }
-      // Give the Moon a little extra visual presence during the story.
-      // Its normal astronomical rendering remains at the true apparent size.
-      moon.scale.setScalar(3)
+      // Keep the Moon's true apparent size and identify it for the story only.
+      moon.scale.setScalar(1)
       moon.visible = true
       moon.position.copy(direction.clone().multiplyScalar(radius * .992))
+      moonLabel.position.copy(moon.position).add(new THREE.Vector3(0, 1.15, 0))
+      moonLabel.visible = true
       const sunCoordinates = sunEquatorialCoordinates(date)
       const sunDirection = equatorialToLocal(
         sunCoordinates.ra, sunCoordinates.dec, nextObserver.latitude, siderealHours
@@ -568,6 +596,7 @@ export function createEarthSky(THREE, observer) {
       sunCoordinates.ra, sunCoordinates.dec, nextObserver.latitude, siderealHours
     )
     moon.scale.setScalar(1)
+    moonLabel.visible = false
     moon.visible = moonDirection.y > 0.015
     if (moon.visible) {
       moon.position.copy(moonDirection.clone().multiplyScalar(radius * .992))
