@@ -3363,10 +3363,13 @@ function moveToStoryDestination(destination) {
     if (['moon', 'mars', 'venus', 'mercury'].includes(viewMode)) {
       returnToSolar(() => exitSolarSystem())
     } else if (viewMode === 'earth') {
-      enterSolarSystem(() => {})
-      window.setTimeout(() => {
-        if (viewMode === 'solar') exitSolarSystem()
-      }, 100)
+      controls.minDistance = .12
+      controls.maxDistance = 220
+      controls.enablePan = true
+      animateCamera(solarSystemViewPosition, new THREE.Vector3(), () => {
+        activateSolarSystemView()
+        exitSolarSystem()
+      }, 55)
     } else {
       exitSolarSystem()
     }
