@@ -395,6 +395,7 @@ export function createEarthSky(THREE, observer) {
   })
   let starCount = 0
   let showNebulaNames = false
+  let showMoon = true
 
   // The Moon is a real sky object, positioned from a lightweight orbital model.
   const moonCanvas = document.createElement('canvas')
@@ -561,6 +562,7 @@ export function createEarthSky(THREE, observer) {
         direction.normalize()
       }
       // Keep the Moon's true apparent size and identify it for the story only.
+      showMoon = true
       moon.scale.setScalar(1)
       moon.visible = true
       moon.position.copy(direction.clone().multiplyScalar(radius * .992))
@@ -597,7 +599,7 @@ export function createEarthSky(THREE, observer) {
     )
     moon.scale.setScalar(1)
     moonLabel.visible = false
-    moon.visible = moonDirection.y > 0.015
+    moon.visible = showMoon && moonDirection.y > 0.015
     if (moon.visible) {
       moon.position.copy(moonDirection.clone().multiplyScalar(radius * .992))
       moonMaterial.uniforms.uLightDirection.value.copy(
@@ -868,8 +870,9 @@ export function createEarthSky(THREE, observer) {
 
   /** @param {boolean} visible */
   function setMoonVisible(visible) {
-    moon.visible = Boolean(visible)
-    if (!visible) moonLabel.visible = false
+    showMoon = Boolean(visible)
+    moon.visible = showMoon && moon.visible
+    if (!showMoon) moonLabel.visible = false
   }
 
   /**
