@@ -1368,6 +1368,12 @@ button.active {
 .storybook-page-navigation .storybook-button { min-height: 34px; padding: 7px 11px; }
 .storybook-page-navigation .storybook-button-primary { border-color: #9c8053; }
 
+/* Keep the Mars destination visibly marked inside the native planet picker. */
+#planetSurfaceView.storybook-highlight option[value="mars"] {
+  color: #17130b;
+  background: #f0c66f;
+}
+
 .storybook-highlight {
   position: relative;
   z-index: 5;
