@@ -2204,3 +2204,8 @@ body[data-active-destination="more"] .sidebar-settings-footer {
 @media (min-width: 761px) {
   #sidebar { overflow-y: auto; }
 }
+
+.sidebar-head [data-navigation-destination] { display: none; }
+body[data-active-destination="discover"] .sidebar-head [data-navigation-destination="discover"] {
+  display: inline-flex;
+}
