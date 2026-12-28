@@ -472,6 +472,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   /** A page's teaching moment is a distinct dialogue beat after its discovery. */
   let showingWonder = false
   let showingTutorial = false
+  let actionPending = false
 
   function renderPage() {
     const page = pages[currentIndex]
@@ -536,7 +537,13 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     }
 
     if (!showingWonder && page.action) {
-      await onAction?.(page.action.id, page)
+      if (actionPending) return
+      actionPending = true
+      try {
+        await onAction?.(page.action.id, page)
+      } finally {
+        actionPending = false
+      }
       if (page.thought) {
         showWonder(page)
         return
