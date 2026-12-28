@@ -13,6 +13,7 @@
  *   child: string,
  *   scene: 'earth' | 'moon' | 'mars' | 'solar' | 'galaxy',
  *   thought?: string,
+ *   tutorial?: { id: string, text: string, prompt: string },
  *   action?: { id: string, label: string, hint: string }
  * }} StoryPage
  */
@@ -38,7 +39,12 @@ export const storyPages = [
     title: 'The stories in the stars',
     scene: 'earth',
     luma: 'Look up. Those little lights are stars, just like our own Sun. People have spent thousands of years finding pictures among them. They call those patterns constellations. Would you like me to show you?',
-    child: 'Yes!',
+    child: 'Oh, yes! I would love to see those patterns!',
+    tutorial: {
+      id: 'constellations',
+      text: 'Look, Novi! We can identify constellations more easily with a little help. See those tools glowing in yellow? They are waiting to guide us, just like our little lights.',
+      prompt: 'Oh, great! Let me try those glowing tools!',
+    },
     thought: 'Some of the starlight reaching your eyes tonight began its journey long before the first cities were built.',
     action: {
       id: 'show-constellations',
@@ -53,7 +59,7 @@ export const storyPages = [
     title: 'A silver world nearby',
     scene: 'earth',
     luma: 'Look over there, Novi. Do you see that bright world beside the stars? It is our Moon. Would you like us to travel there and look back at Earth?',
-    child: 'Yes!',
+    child: 'Oh yes! Let’s visit the Moon and look back at our home!',
     action: {
       id: 'travel-to-moon',
       label: 'Travel to the Moon',
@@ -77,7 +83,12 @@ export const storyPages = [
     title: 'The journey is only beginning',
     scene: 'moon',
     luma: 'From this quiet world, our home looks both distant and precious. There are many more places waiting for us — red deserts, giant planets, wandering comets, and whole galaxies. Shall we keep exploring?',
-    child: 'Yes!',
+    child: 'Oh yes! Let’s go and meet the red planet!',
+    tutorial: {
+      id: 'choose-mars',
+      text: 'Look, Novi! We can travel to another world using the shortcut glowing in yellow in the View & Layers panel. Open the planet list and choose Mars. I’ll wait right here!',
+      prompt: 'I see it! Let me choose Mars!',
+    },
   },
 
   // Chapter 3 — Mars
@@ -129,12 +140,21 @@ export const storyPages = [
     title: 'King of the planets',
     scene: 'solar',
     luma: 'Now we meet Jupiter, the largest planet in our Solar System. It is a world of clouds, immense storms, and powerful gravity. Let us take a closer look.',
-    child: 'It is enormous!',
+    child: 'Wow! Jupiter really is enormous!'
     action: {
       id: 'focus:Jupiter',
       label: 'Visit Jupiter',
       hint: 'The camera will travel to the giant planet.',
     },
+  },
+  {
+    id: 'jupiter-reaction',
+    chapter: 4,
+    chapterTitle: 'The giant worlds',
+    title: 'A giant among planets',
+    scene: 'solar',
+    luma: 'Here we are, Novi. Jupiter is so large that more than a thousand Earths could fit inside it. Its colourful cloud bands are swept along by powerful winds.',
+    child: 'Wow! Jupiter really is enormous!',
   },
   {
     id: 'jupiter-moons',
@@ -158,13 +178,22 @@ export const storyPages = [
     title: 'A planet wearing rings',
     scene: 'solar',
     luma: 'And here is Saturn. Its magnificent rings are made mostly of countless pieces of water ice, from tiny grains to great blocks. They are broad, but astonishingly thin.',
-    child: 'It looks like a jewel!',
+    child: 'Oh, look at those beautiful rings!'
     thought: 'Saturn’s rings span hundreds of thousands of kilometres, yet their main visible layers are remarkably thin.',
     action: {
       id: 'focus:Saturn',
       label: 'Visit Saturn',
       hint: 'Let us admire the ringed planet.',
     },
+  },
+  {
+    id: 'saturn-reaction',
+    chapter: 4,
+    chapterTitle: 'The giant worlds',
+    title: 'A world of rings',
+    scene: 'solar',
+    luma: 'There it is! Saturn’s rings are made of countless pieces of ice and rock, all orbiting together around the planet.',
+    child: 'Oh, look at those beautiful rings!',
   },
   {
     id: 'saturn-moons',
@@ -190,7 +219,7 @@ export const storyPages = [
     title: 'Visitors from the deep',
     scene: 'solar',
     luma: 'Not every traveller follows a nearly circular path. Comets come from the colder outer Solar System. When sunlight warms them, ice escapes as gas and dust, creating a glowing coma and long tails.',
-    child: 'They look like little stars with glowing hair!',
+    child: 'Oh, they look like little stars with glowing hair!'
     thought: 'A comet’s tails are pushed away from the Sun by sunlight and the solar wind, so they do not simply trail behind the comet.',
     action: {
       id: 'focus:1P/Halley',
@@ -199,13 +228,22 @@ export const storyPages = [
     },
   },
   {
+    id: 'comet-reaction',
+    chapter: 5,
+    chapterTitle: 'Wanderers and travellers',
+    title: 'A comet in the sunlight',
+    scene: 'solar',
+    luma: 'There it is, Novi. As sunlight warms the comet, gas and dust stream away and form its glowing coma and tails.',
+    child: 'Oh, it looks like a little star with glowing hair!',
+  },
+  {
     id: 'rosetta',
     chapter: 5,
     chapterTitle: 'Wanderers and travellers',
     title: 'A visitor to a comet',
     scene: 'solar',
     luma: 'People have sent spacecraft to meet these wanderers. The European Rosetta mission travelled alongside comet 67P, and its small lander Philae reached the comet’s surface.',
-    child: 'We sent a traveller to a comet!',
+    child: 'We really sent a little traveller to a comet!'
     thought: 'Rosetta spent more than two years studying comet 67P at close range.',
     action: {
       id: 'focus:67P/Churyumov–Gerasimenko',
@@ -214,13 +252,22 @@ export const storyPages = [
     },
   },
   {
+    id: 'rosetta-reaction',
+    chapter: 5,
+    chapterTitle: 'Wanderers and travellers',
+    title: 'A spacecraft beside a comet',
+    scene: 'solar',
+    luma: 'Rosetta travelled alongside comet 67P and watched it change as it approached the Sun. Its lander Philae even touched down on the comet.',
+    child: 'We really sent a little traveller to a comet!',
+  },
+  {
     id: 'voyagers',
     chapter: 5,
     chapterTitle: 'Wanderers and travellers',
     title: 'Messages into interstellar space',
     scene: 'solar',
     luma: 'And these are Voyager 1 and Voyager 2. Launched in 1977, they travelled past the giant planets and continued outward. Both have crossed the heliopause and are exploring interstellar space.',
-    child: 'They are still travelling?',
+    child: 'They are still travelling out there? How amazing!'
     thought: 'Voyager 1 carries the Golden Record: sounds and images chosen to represent life and culture on Earth.',
     action: {
       id: 'focus:Voyager 1',
@@ -229,13 +276,22 @@ export const storyPages = [
     },
   },
   {
+    id: 'voyager-reaction',
+    chapter: 5,
+    chapterTitle: 'Wanderers and travellers',
+    title: 'Still travelling',
+    scene: 'solar',
+    luma: 'Voyager 1 and Voyager 2 have travelled farther from the Sun than any other spacecraft. Their signals still reach the antennas on Earth.',
+    child: 'They are still travelling out there? How amazing!',
+  },
+  {
     id: 'new-horizons',
     chapter: 5,
     chapterTitle: 'Wanderers and travellers',
     title: 'Beyond the familiar planets',
     scene: 'solar',
     luma: 'New Horizons carried our curiosity to Pluto and beyond. It revealed a surprisingly varied icy world, then continued into the Kuiper Belt, where many small frozen bodies orbit the Sun.',
-    child: 'There is so much beyond Neptune!',
+    child: 'There is so much waiting beyond Neptune!'
     thought: 'The New Horizons flyby transformed Pluto from a distant point of light into a world with mountains, plains, and complex geology.',
     action: {
       id: 'focus:New Horizons',
@@ -306,11 +362,12 @@ export const storyPages = [
  *   root: HTMLElement,
  *   pages: StoryPage[],
  *   onPageChange: (page: StoryPage, index: number) => void,
- *   onAction?: (actionId: string, page: StoryPage) => void,
+ *   onAction?: (actionId: string, page: StoryPage) => void | Promise<void>,
+ *   onTutorial?: (tutorialId: string, page: StoryPage) => void,
  *   onClose: () => void
  * }} options
  */
-export function createStorybook({ root, pages, onPageChange, onAction, onClose }) {
+export function createStorybook({ root, pages, onPageChange, onAction, onTutorial, onClose }) {
   root.innerHTML = `
     <section class="storybook-cover" aria-labelledby="storybookCoverTitle">
       <div class="storybook-cover-stars" aria-hidden="true"></div>
@@ -384,11 +441,13 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
   let currentIndex = 0
   /** A page's teaching moment is a distinct dialogue beat after its discovery. */
   let showingWonder = false
+  let showingTutorial = false
 
   function renderPage() {
     const page = pages[currentIndex]
     if (!page) return
     showingWonder = false
+    showingTutorial = false
     luma.textContent = page.luma
     child.textContent = page.child || 'Yes!'
     thought.textContent = page.thought || ''
@@ -431,12 +490,23 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
     onClose()
   }
 
-  function advance() {
+  async function advance() {
     const page = pages[currentIndex]
     if (!page) return
 
+    if (!showingTutorial && page.tutorial) {
+      showingTutorial = true
+      luma.textContent = page.tutorial.text
+      child.textContent = page.tutorial.prompt
+      thought.hidden = true
+      wonderQuestion.hidden = true
+      onTutorial?.(page.tutorial.id, page)
+      next.setAttribute('aria-label', 'Continue after trying the highlighted control')
+      return
+    }
+
     if (!showingWonder && page.action) {
-      onAction?.(page.action.id, page)
+      await onAction?.(page.action.id, page)
       if (page.thought) {
         showWonder(page)
         return
