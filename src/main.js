@@ -3434,7 +3434,7 @@ const storybook = createStorybook({
     }
     if (tutorialId === 'choose-mars') {
       const controlsSection = document.querySelector('#controls')
-      const controlsHeading = controlsSection?.querySelector('button.section-toggle')
+      const controlsHeading = /** @type {HTMLButtonElement | null} */ (controlsSection?.querySelector('button.section-toggle') ?? null)
       if (controlsSection?.querySelector('.section-content')?.hasAttribute('hidden')) {
         controlsHeading?.click()
       }
