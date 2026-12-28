@@ -396,6 +396,7 @@ export function createEarthSky(THREE, observer) {
   let starCount = 0
   let showNebulaNames = false
   let showMoon = true
+  let currentObserver = observer
 
   // The Moon is a real sky object, positioned from a lightweight orbital model.
   const moonCanvas = document.createElement('canvas')
@@ -587,6 +588,7 @@ export function createEarthSky(THREE, observer) {
 
   /** @param {{latitude:number, longitude:number, date?:Date}} nextObserver */
   function updateObserver(nextObserver) {
+    currentObserver = nextObserver
     const date = nextObserver.date || new Date()
     const siderealHours = localSiderealTime(date, nextObserver.longitude)
     const moonCoordinates = moonEquatorialCoordinates(date)
@@ -871,8 +873,12 @@ export function createEarthSky(THREE, observer) {
   /** @param {boolean} visible */
   function setMoonVisible(visible) {
     showMoon = Boolean(visible)
-    moon.visible = showMoon && moon.visible
-    if (!showMoon) moonLabel.visible = false
+    if (showMoon) {
+      updateObserver(currentObserver)
+    } else {
+      moon.visible = false
+      moonLabel.visible = false
+    }
   }
 
   /**
