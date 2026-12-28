@@ -1495,7 +1495,7 @@ populateSolarTargets()
  * Move the camera to a named Solar System target.
  * @param {string} name
  */
-function focusSolarTarget(name) {
+function focusSolarTarget(name, onComplete) {
   const target = solarTargets.find(item => item.name === name)
   if (!target) return
   if (viewMode !== 'solar') enterSolarSystem(false)
@@ -1513,7 +1513,7 @@ function focusSolarTarget(name) {
     : Math.max(2.2, target.size * 8)) * SOLAR_DISPLAY_SCALE
 
   const cameraPosition = target.position.clone().add(direction.multiplyScalar(viewDistance))
-  animateCamera(cameraPosition, target.position)
+  animateCamera(cameraPosition, target.position, onComplete)
   showObjectInfo(target.name, target.description)
   status.textContent = 'SOLAR SYSTEM · FOCUS: ' + target.name.toUpperCase()
 }
@@ -1524,7 +1524,7 @@ function focusSolarTarget(name) {
  * origin in Solar System view.
  * @param {string} name
  */
-function focusSelectedObject(name) {
+function focusSelectedObject(name, onComplete) {
   if (viewMode === 'earth' || viewMode === 'mars') {
     const target = earthSky.getFocusTargets(observerCoordinates).find(item => item.name === name)
     if (!target) return
@@ -1577,7 +1577,7 @@ function focusSelectedObject(name) {
     return
   }
 
-  focusSolarTarget(name)
+  focusSolarTarget(name, onComplete)
 }
 
 const galacticSunPosition = new THREE.Vector3(-8.122, .0208, 0);
@@ -1594,6 +1594,7 @@ function activateMarsSurfaceView() {
   cosmicBackground.visible = false;
   earthSky.group.visible = false;
   earthSky.celestialGroup.visible = true;
+  earthSky.setMoonVisible(false);
   earthSky.celestialGroup.scale.setScalar(2);
   marsSurface.group.visible = true;
   venusSurface.group.visible = false;
@@ -1988,6 +1989,7 @@ function activateEarthSkyView() {
   moonSurface.group.visible = false;
   earthSky.group.visible = true;
   earthSky.celestialGroup.visible = true;
+  earthSky.setMoonVisible(true);
   earthSky.celestialGroup.scale.setScalar(1);
   earthSky.celestialGroup.position.set(0, 0, 0);
   earthSky.setConstellationsVisible(constellationOverlayInput.checked);
@@ -2314,6 +2316,8 @@ solarSystemViewButton.addEventListener('click', () => {
   updateViewButtons()
 })
 planetSurfaceSelect.addEventListener('change', () => {
+  planetSurfaceSelect.classList.remove('storybook-highlight')
+  document.querySelector('#controls .section-toggle')?.classList.remove('storybook-highlight')
   if (planetSurfaceSelect.value === 'earth') {
     if (viewMode === 'mercury') {
       highlightViewButton('earth')
@@ -2659,6 +2663,8 @@ earthSky.setConstellationsVisible(false)
 nebulaNamesOverlayInput.checked = false
 earthSky.setNebulaNamesVisible(false)
 constellationOverlayInput.addEventListener('change', () => {
+  settingsToggle.classList.remove('storybook-highlight')
+  constellationOverlayInput.closest('label')?.classList.remove('storybook-highlight')
   earthSky.setConstellationsVisible(constellationOverlayInput.checked)
   clearStorybookHighlight()
 })
@@ -3412,6 +3418,28 @@ const storybook = createStorybook({
       window.setTimeout(waitForArrival, 100)
     }
     waitForArrival()
+  },
+  onTutorial: (tutorialId) => {
+    clearStorybookHighlight()
+    if (tutorialId === 'constellations') {
+      storySettingsStepPending = true
+      settingsToggle.classList.add('storybook-highlight')
+      settingsToggle.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      return
+    }
+    if (tutorialId === 'choose-mars') {
+      const controlsSection = document.querySelector('#controls')
+      const controlsHeading = controlsSection?.querySelector('.section-toggle')
+      if (controlsSection?.querySelector('.section-content')?.hasAttribute('hidden')) {
+        controlsHeading?.click()
+      }
+      controlsHeading?.classList.add('storybook-highlight')
+      planetSurfaceSelect.classList.add('storybook-highlight')
+      controlsSection?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      planetSurfaceSelect.focus()
+      const picker = /** @type {HTMLSelectElement & { showPicker?: () => void }} */ (planetSurfaceSelect)
+      try { picker.showPicker?.() } catch { /* The highlighted selector remains available if native picker opening is blocked. */ }
+    }
   },
   onAction: (actionId) => {
     if (actionId === 'show-constellations') {
