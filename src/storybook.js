@@ -459,8 +459,8 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     thought.textContent = page.thought || ''
     thought.hidden = !page.thought
     wonderQuestion.hidden = false
-    child.textContent = 'Yes!'
-    next.setAttribute('aria-label', 'Yes! Continue to the next part of the story')
+    child.textContent = page.child || 'Yes!'
+    next.setAttribute('aria-label', 'Continue to the next part of the story')
   }
 
   function begin() {
