@@ -3449,6 +3449,10 @@ const storybook = createStorybook({
       // The reader has already been guided through the settings and checkbox.
       clearStorybookHighlight()
       storySettingsStepPending = false
+      if (!constellationOverlayInput.checked) {
+        constellationOverlayInput.checked = true
+        earthSky.setConstellationsVisible(true)
+      }
       return
     }
     if (actionId === 'travel-to-moon') {
