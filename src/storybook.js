@@ -113,7 +113,7 @@ export const storyPages = [
     title: 'A landscape of giants',
     scene: 'mars',
     luma: 'Welcome to Mars. Its rusty plains reach toward enormous mountains and deep valleys. The air is thin, cold, and mostly carbon dioxide. Can you imagine standing here beneath this strange sky?',
-    child: 'It is so quiet here. Those mountains look enormous!'
+    child: 'It is so quiet here. Those mountains look enormous!',
     thought: 'Olympus Mons rises about 22 kilometres above the surrounding plains — nearly three times the height of Mount Everest.',
   },
   {
@@ -123,7 +123,7 @@ export const storyPages = [
     title: 'Two tiny moons',
     scene: 'solar',
     luma: 'Mars has two small companions: Phobos and Deimos. They are much smaller than our Moon. Phobos is slowly spiralling inward, while Deimos follows a wider path.',
-    child: 'Two moons! I wonder what it would be like to see them in the sky!'
+    child: 'Two moons! I wonder what it would be like to see them in the sky!',
     thought: 'Phobos may eventually break apart or collide with Mars, while Deimos is slowly drifting farther away.',
     action: {
       id: 'focus:Phobos',
@@ -301,7 +301,7 @@ export const storyPages = [
     title: 'Beyond the familiar planets',
     scene: 'solar',
     luma: 'New Horizons carried our curiosity to Pluto and beyond. It revealed a surprisingly varied icy world, then continued into the Kuiper Belt, where many small frozen bodies orbit the Sun.',
-    child: 'There is so much waiting beyond Neptune!'
+    child: 'There is so much waiting beyond Neptune!',
     thought: 'The New Horizons flyby transformed Pluto from a distant point of light into a world with mountains, plains, and complex geology.',
     action: {
       id: 'focus:New Horizons',
