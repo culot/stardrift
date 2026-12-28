@@ -3310,7 +3310,8 @@ function moveToStoryDestination(destination) {
     return
   }
 
-  const returnToSolar = (callback) => {
+  /** @param {() => void} [callback] */
+  const returnToSolar = (callback = () => {}) => {
     if (viewMode === 'moon') returnToSolarFromMoon(callback)
     else if (viewMode === 'mars') returnToSolarFromMars(callback)
     else if (viewMode === 'venus') returnToSolarFromVenus(callback)
