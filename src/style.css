@@ -2052,3 +2052,155 @@ button.active {
     height: 66px;
   }
 }
+
+
+/* ==========================================
+   Adaptive Material-inspired navigation
+   ========================================== */
+:root {
+  --md-surface: rgba(13, 22, 38, .92);
+  --md-surface-container: rgba(24, 35, 54, .94);
+  --md-outline: rgba(164, 190, 220, .2);
+  --md-primary: #b7c9ff;
+  --md-on-primary: #17294b;
+  --md-on-surface: #e3e8f4;
+  --md-muted: #aab5c8;
+}
+.primary-navigation {
+  position: fixed;
+  z-index: 30;
+  inset: 50% auto auto 16px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--md-outline);
+  border-radius: 28px;
+  background: var(--md-surface);
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  box-shadow: 0 12px 40px #0005;
+}
+.navigation-destination {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 68px;
+  min-height: 64px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 20px;
+  clip-path: none;
+  background: transparent;
+  color: var(--md-muted);
+  font: 500 10px/1.2 Inter, ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .01em;
+  box-shadow: none;
+}
+.navigation-destination:hover {
+  background: rgba(183, 201, 255, .09);
+  color: var(--md-on-surface);
+  box-shadow: none;
+}
+.navigation-destination.active {
+  background: rgba(183, 201, 255, .18);
+  color: var(--md-primary);
+  border: 0;
+  box-shadow: none;
+}
+.navigation-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 28px;
+  font-size: 22px;
+  line-height: 1;
+}
+#sidebar {
+  z-index: 20;
+  left: 108px;
+  top: 18px;
+  bottom: 18px;
+  width: min(330px, calc(100vw - 130px));
+  max-height: calc(100dvh - 36px);
+  padding: 0 18px;
+  border: 1px solid var(--md-outline);
+  border-radius: 24px;
+  clip-path: none;
+  background: var(--md-surface);
+  box-shadow: 0 12px 42px #0006;
+}
+#sidebar::before { display: none; }
+.sidebar-head { padding-top: 20px; }
+.sidebar-head h1 { font-size: 19px; letter-spacing: .18em; }
+.sidebar-section {
+  border-top-color: var(--md-outline);
+  box-shadow: none;
+}
+.sidebar-section[data-navigation-destination],
+#showerThoughts[data-navigation-destination],
+.sidebar-settings-footer[data-navigation-destination] {
+  display: none;
+}
+body[data-active-destination="explore"] [data-navigation-destination="explore"],
+body[data-active-destination="drift"] [data-navigation-destination="drift"],
+body[data-active-destination="discover"] [data-navigation-destination="discover"],
+body[data-active-destination="more"] [data-navigation-destination="more"] {
+  display: block;
+}
+body[data-active-destination="more"] .sidebar-settings-footer {
+  display: block;
+}
+#sidebarToggle { display: none; }
+#settingsPanel {
+  padding: 14px 3px;
+  border-top: 1px solid var(--md-outline);
+}
+#settingsPanel[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .primary-navigation {
+    inset: auto 12px max(10px, env(safe-area-inset-bottom)) 12px;
+    transform: none;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 2px;
+    padding: 7px 8px;
+    border-radius: 24px;
+  }
+  .navigation-destination {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    min-height: 54px;
+    gap: 3px;
+    border-radius: 18px;
+    font-size: 10px;
+  }
+  .navigation-icon { height: 25px; font-size: 21px; }
+  #sidebar {
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: min(58dvh, 520px);
+    padding: 0 16px 12px;
+    border-radius: 24px;
+    background: rgba(12, 21, 37, .94);
+  }
+  .sidebar-head { padding: 14px 2px 10px; }
+  .sidebar-head h1 { font-size: 16px; }
+  .sidebar-head .sub { font-size: 9px; }
+  #showerThoughts { margin-bottom: 4px; }
+  .sidebar-section { padding: 13px 2px; }
+  .view-hierarchy { gap: 6px; }
+  .view-hierarchy button,
+  .view-hierarchy select { min-height: 42px; }
+  .storybook-open-button { min-height: 40px; }
+}
+@media (min-width: 761px) {
+  #sidebar { overflow-y: auto; }
+}
