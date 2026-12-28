@@ -2255,6 +2255,7 @@ function updateViewButtons() {
   const galaxyActive = viewMode === 'galaxy'
   const solarActive = viewMode === 'solar'
   const surfaceActive = viewMode === 'earth' || viewMode === 'mars' || viewMode === 'venus' || viewMode === 'mercury' || viewMode === 'moon'
+  galaxyViewButton.classList.remove('storybook-highlight')
   galaxyViewButton.classList.toggle('active', galaxyActive)
   solarSystemViewButton.classList.toggle('active', solarActive)
   planetSurfaceSelect.classList.toggle('active', surfaceActive)
@@ -2386,6 +2387,7 @@ planetSurfaceSelect.addEventListener('change', () => {
 })
 
 solarObjectSelect.addEventListener('change', () => {
+  solarObjectSelect.classList.remove('storybook-highlight')
   if (solarObjectSelect.value) focusSelectedObject(solarObjectSelect.value)
 })
 updateObjectFocusOptions()
@@ -3443,6 +3445,33 @@ const storybook = createStorybook({
       const picker = /** @type {HTMLSelectElement & { showPicker?: () => void }} */ (planetSurfaceSelect)
       try { picker.showPicker?.() } catch { /* The highlighted selector remains available if native picker opening is blocked. */ }
     }
+    if (tutorialId === 'object-focus') {
+      solarObjectSelect.classList.add('storybook-highlight')
+      solarObjectSelect.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      solarObjectSelect.focus()
+      const picker = /** @type {HTMLSelectElement & { showPicker?: () => void }} */ (solarObjectSelect)
+      try { picker.showPicker?.() } catch { /* Keep the selector highlighted if native picker opening is blocked. */ }
+      return
+    }
+    if (tutorialId === 'search-object') {
+      const searchInput = /** @type {HTMLInputElement} */ (getRequiredElement('#searchInput'))
+      searchInput.classList.add('storybook-highlight')
+      searchInput.focus()
+      searchInput.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      return
+    }
+    if (tutorialId === 'surface-compass') {
+      surfaceCompass.classList.add('storybook-highlight')
+      return
+    }
+    if (tutorialId === 'galaxy-shortcut') {
+      galaxyViewButton.classList.add('storybook-highlight')
+      return
+    }
+    if (tutorialId === 'shower-thoughts') {
+      getRequiredElement('#showerThoughts').classList.add('storybook-highlight')
+      return
+    }
   },
   onAction: (actionId) => {
     if (actionId === 'show-constellations') {
@@ -3482,6 +3511,7 @@ const storybook = createStorybook({
   },
   onClose: () => {
     clearStorybookHighlight()
+    document.querySelectorAll('.storybook-highlight').forEach((element) => element.classList.remove('storybook-highlight'))
     scheduleThoughtRotation()
     try {
       localStorage.setItem('stardrift.storybook.intro-seen', 'true')
