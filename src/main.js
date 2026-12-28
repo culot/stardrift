@@ -1494,6 +1494,7 @@ populateSolarTargets()
 /**
  * Move the camera to a named Solar System target.
  * @param {string} name
+ * @param {() => void} [onComplete]
  */
 function focusSolarTarget(name, onComplete) {
   const target = solarTargets.find(item => item.name === name)
@@ -1523,6 +1524,7 @@ function focusSolarTarget(name, onComplete) {
  * The Sun resolves to its galactic position in Galaxy view and to the local
  * origin in Solar System view.
  * @param {string} name
+ * @param {() => void} [onComplete]
  */
 function focusSelectedObject(name, onComplete) {
   if (viewMode === 'earth' || viewMode === 'mars') {
