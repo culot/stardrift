@@ -8,15 +8,22 @@
 <body>
 <div id="scene"></div>
 
+<nav id="primaryNavigation" class="primary-navigation" aria-label="Main navigation">
+  <button type="button" class="navigation-destination active" data-destination="explore" aria-current="page"><span class="navigation-icon" aria-hidden="true">✧</span><span>Explore</span></button>
+  <button type="button" class="navigation-destination" data-destination="drift"><span class="navigation-icon" aria-hidden="true">〰</span><span>Drift</span></button>
+  <button type="button" class="navigation-destination" data-destination="discover"><span class="navigation-icon" aria-hidden="true">▤</span><span>Discover</span></button>
+  <button type="button" class="navigation-destination" data-destination="more"><span class="navigation-icon" aria-hidden="true">⚙</span><span>More</span></button>
+</nav>
+
 <aside id="sidebar" class="panel">
   <header class="sidebar-head">
     <div class="sidebar-brand">
       <div><h1>STARDRIFT</h1><div class="sub" data-i18n="MILKY WAY EXPLORER">MILKY WAY EXPLORER</div></div>
     </div>
-    <button id="storybookOpen" class="storybook-open-button" type="button" aria-label="Open the Stardrift storybook">✧ <span>STORYBOOK</span></button>
+    <button id="storybookOpen" data-navigation-destination="discover" class="storybook-open-button" type="button" aria-label="Open the Stardrift storybook">✧ <span>STORYBOOK</span></button>
   </header>
 
-  <section id="showerThoughts" aria-label="Shower thoughts" data-i18n-aria="SHOWER THOUGHTS">
+  <section id="showerThoughts" data-navigation-destination="discover" aria-label="Shower thoughts" data-i18n-aria="SHOWER THOUGHTS">
     <div class="thought-heading"><span aria-hidden="true">✧</span> <span data-i18n="A MOMENT TO WONDER">A MOMENT TO WONDER</span></div>
     <p id="thoughtText" aria-live="polite">The Sun takes roughly 230 million years to complete one orbit around the Milky Way.</p>
     <nav class="thought-navigation" aria-label="Thought navigation" data-i18n-aria="THOUGHT NAVIGATION">
@@ -25,7 +32,7 @@
     </nav>
   </section>
 
-  <section id="search" class="sidebar-section collapsible-section">
+  <section id="search" data-navigation-destination="explore" class="sidebar-section collapsible-section">
     <button class="section-toggle" type="button" aria-expanded="true" aria-controls="searchContent" data-i18n="SEARCH">SEARCH</button>
     <div class="section-content" id="searchContent">
     <div class="search-row">
@@ -38,7 +45,7 @@
     </div>
   </section>
 
-  <section id="controls" class="sidebar-section collapsible-section">
+  <section id="controls" data-navigation-destination="explore" class="sidebar-section collapsible-section">
     <button class="section-toggle" type="button" aria-expanded="true" aria-controls="controlsContent" data-i18n="VIEW & LAYERS">VIEW &amp; LAYERS</button>
     <div class="section-content" id="controlsContent">
     <div class="view-hierarchy" aria-label="Choose a view" data-i18n-aria="CHOOSE A VIEW">
@@ -124,7 +131,7 @@
     </div>
   </section>
 
-  <section id="driftMode" class="sidebar-section collapsible-section">
+  <section id="driftMode" data-navigation-destination="drift" class="sidebar-section collapsible-section">
     <button class="section-toggle" type="button" aria-expanded="true" aria-controls="driftModeContent" data-i18n="DRIFT MODE">DRIFT MODE</button>
     <div class="section-content" id="driftModeContent">
     <p class="drift-description" data-i18n="A quiet journey through space, at your own pace.">A quiet journey through space, at your own pace.</p>
@@ -169,13 +176,13 @@
     </div>
   </section>
 
-  <section id="inspect" class="sidebar-section">
+  <section id="inspect" data-navigation-destination="explore" class="sidebar-section">
     <strong data-i18n="OBJECT INFORMATION">OBJECT INFORMATION</strong>
     <div id="inspectName" data-i18n="No object selected">No object selected</div>
     <p id="inspectText" data-i18n="Select a star or another object to inspect it.">Select a star or another object to inspect it.</p>
   </section>
 
-  <section id="legend" class="sidebar-section">
+  <section id="legend" data-navigation-destination="explore" class="sidebar-section">
     <strong data-i18n="MAP LEGEND">MAP LEGEND</strong>
 
     <div class="legendrow">
@@ -216,7 +223,7 @@
     <div id="status">INITIALIZING 3D ENGINE…</div>
   </section>
 
-  <div class="sidebar-settings-footer">
+  <div class="sidebar-settings-footer" data-navigation-destination="more">
     <section id="settingsPanel" class="settings-panel" hidden>
       <div class="settings-title" data-i18n="SETTINGS">SETTINGS</div>
       <label for="languageSelect" data-i18n="LANGUAGE">LANGUAGE</label>
