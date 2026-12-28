@@ -3408,12 +3408,17 @@ const storybook = createStorybook({
       const moonTarget = new THREE.Vector3(
         moonDirection.x, moonDirection.y, moonDirection.z
       )
+      // OrbitControls can retain a small damping delta from the reader's last
+      // manual movement. Flush it before the scripted look, or it can pull the
+      // final framing away from the Moon.
+      const restoreDamping = controls.enableDamping
+      controls.enableDamping = false
+      controls.update()
       animateCamera(camera.position.clone(), moonTarget, () => {
-        // Re-assert the exact ephemeris direction after the transition so the
-        // Moon is centred rather than inheriting a small residual orbit offset.
         controls.target.copy(moonTarget)
         camera.lookAt(moonTarget)
         controls.update()
+        controls.enableDamping = restoreDamping
         storyPage?.classList.add('storybook-arrived')
       }, 48)
       return
