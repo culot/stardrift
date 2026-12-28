@@ -1,3 +1,4 @@
+import './ui-navigation.js'
 import './style.css'
 import { createI18n } from './i18n.js'
 import * as THREE from 'three';
