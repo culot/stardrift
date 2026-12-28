@@ -1858,6 +1858,7 @@ function activateMoonSurfaceView() {
   cosmicBackground.visible = false;
   earthSky.group.visible = false;
   earthSky.celestialGroup.visible = true;
+  earthSky.setMoonVisible(false);
   earthSky.celestialGroup.scale.setScalar(2);
   marsSurface.group.visible = false;
   venusSurface.group.visible = false;
@@ -3443,16 +3444,21 @@ const storybook = createStorybook({
   },
   onAction: (actionId) => {
     if (actionId === 'show-constellations') {
-      // Guide the user through the two real controls in their natural order.
+      // The reader has already been guided through the settings and checkbox.
       clearStorybookHighlight()
-      storySettingsStepPending = true
-      settingsToggle.classList.add('storybook-highlight')
-      settingsToggle.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      storySettingsStepPending = false
       return
     }
     if (actionId === 'travel-to-moon') {
-      enterMoonSurfaceView()
-      return
+      return new Promise((resolve) => {
+        enterMoonSurfaceView()
+        const waitForMoon = () => {
+          if (viewMode === 'moon' && !viewTransitioning) resolve()
+          else window.setTimeout(waitForMoon, 100)
+        }
+        waitForMoon()
+        window.setTimeout(resolve, 9000)
+      })
     }
     if (actionId.startsWith('focus:')) {
       const targetName = actionId.slice('focus:'.length)
