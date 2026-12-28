@@ -30,7 +30,7 @@ export const storyPages = [
     title: 'Home beneath the stars',
     scene: 'earth',
     luma: 'Look, little one. We are standing on Earth — the place where you were born. It is night here now, and above us stretches a sky full of stars. Would you like to look around?',
-    child: 'Yes!',
+    child: 'Yes! I want to see the stars above our home!',
   },
   {
     id: 'earth-stars',
@@ -73,7 +73,12 @@ export const storyPages = [
     title: 'A world without a sky',
     scene: 'moon',
     luma: 'Here we are. The Moon has no thick blanket of air like Earth, so its sky stays black even when the Sun shines. Its surface keeps the marks of ancient impacts. Can you spot our blue home?',
-    child: 'Yes!',
+    child: 'I can see our blue home! It looks so beautiful from here.',
+    tutorial: {
+      id: 'surface-compass',
+      text: 'And look at that little compass on the screen. It helps us keep our bearings while we explore a world’s surface. The red end points north.',
+      prompt: 'Oh, now I know which way is north!',
+    },
     thought: 'The Moon is slowly drifting away from Earth by about 3.8 centimetres every year.',
   },
   {
@@ -108,7 +113,7 @@ export const storyPages = [
     title: 'A landscape of giants',
     scene: 'mars',
     luma: 'Welcome to Mars. Its rusty plains reach toward enormous mountains and deep valleys. The air is thin, cold, and mostly carbon dioxide. Can you imagine standing here beneath this strange sky?',
-    child: 'It looks so quiet!',
+    child: 'It is so quiet here. Those mountains look enormous!'
     thought: 'Olympus Mons rises about 22 kilometres above the surrounding plains — nearly three times the height of Mount Everest.',
   },
   {
@@ -118,7 +123,7 @@ export const storyPages = [
     title: 'Two tiny moons',
     scene: 'solar',
     luma: 'Mars has two small companions: Phobos and Deimos. They are much smaller than our Moon. Phobos is slowly spiralling inward, while Deimos follows a wider path.',
-    child: 'A planet with two moons!',
+    child: 'Two moons! I wonder what it would be like to see them in the sky!'
     thought: 'Phobos may eventually break apart or collide with Mars, while Deimos is slowly drifting farther away.',
     action: {
       id: 'focus:Phobos',
@@ -136,6 +141,11 @@ export const storyPages = [
     scene: 'solar',
     luma: 'Now we meet Jupiter, the largest planet in our Solar System. It is a world of clouds, immense storms, and powerful gravity. Let us take a closer look.',
     child: 'Oh yes! Let’s go and see the giant planet!',
+    tutorial: {
+      id: 'object-focus',
+      text: 'There is a handy list called Object to Focus. We can use it to find a planet, a moon, or another object without searching the whole sky. Let’s use it to visit Jupiter.',
+      prompt: 'I see the list! Let’s find Jupiter!',
+    },
     action: {
       id: 'focus:Jupiter',
       label: 'Visit Jupiter',
@@ -215,6 +225,11 @@ export const storyPages = [
     scene: 'solar',
     luma: 'Not every traveller follows a nearly circular path. Comets come from the colder outer Solar System. When sunlight warms them, ice escapes as gas and dust, creating a glowing coma and long tails.',
     child: 'Let’s follow one! I want to see its glowing tail!',
+    tutorial: {
+      id: 'search-object',
+      text: 'We can also look for a particular object with the Search box. It is useful when we already know the name of a comet or spacecraft. Let’s search for a famous comet together.',
+      prompt: 'I can type its name here. Let’s find Halley!',
+    },
     thought: 'A comet’s tails are pushed away from the Sun by sunlight and the solar wind, so they do not simply trail behind the comet.',
     action: {
       id: 'focus:1P/Halley',
@@ -295,6 +310,16 @@ export const storyPages = [
     },
   },
 
+  {
+    id: 'new-horizons-reaction',
+    chapter: 5,
+    chapterTitle: 'Wanderers and travellers',
+    title: 'A new world revealed',
+    scene: 'solar',
+    luma: 'Here is New Horizons, the spacecraft that brought Pluto into focus. It showed us that even a small, distant world can be full of surprises.',
+    child: 'There is so much waiting beyond Neptune!',
+  },
+
   // Chapter 6 — The Milky Way
   {
     id: 'milky-way-home',
@@ -304,6 +329,11 @@ export const storyPages = [
     scene: 'galaxy',
     luma: 'Let us leave the planets behind and look at our much larger home. The Sun is only one star among hundreds of billions in the Milky Way, a vast galaxy shaped by gravity.',
     child: 'Our Sun is just one of so many?',
+    tutorial: {
+      id: 'galaxy-shortcut',
+      text: 'When we want to see our whole galaxy again, we can use the Galaxy shortcut in View & Layers. It takes us back to the wide view of our stellar home.',
+      prompt: 'I found the Galaxy shortcut. What a wonderful view!',
+    },
     thought: 'The Sun takes roughly 225 to 250 million years to complete one orbit around the centre of the Milky Way.',
     action: {
       id: 'focus:Sun',
@@ -336,6 +366,11 @@ export const storyPages = [
     scene: 'galaxy',
     luma: 'Our Milky Way is not alone. Beyond its stars lie other galaxies: great islands of stars, gas, and dust, each with its own story. The universe holds more galaxies than we could ever count one by one.',
     child: 'So our galaxy is only one among many?',
+    tutorial: {
+      id: 'shower-thoughts',
+      text: 'And here is a quiet place to pause: the Shower Thoughts panel. Its little arrows reveal more short facts and reflections while we explore.',
+      prompt: 'I like these little moments to wonder!',
+    },
     thought: 'The Andromeda Galaxy is our large spiral neighbour, about 2.5 million light-years away. Its light began travelling toward us long before humans existed.',
   },
   {
