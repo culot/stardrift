@@ -97,14 +97,9 @@ export const storyPages = [
     chapter: 3,
     chapterTitle: 'The red world',
     title: 'A rusty little neighbour',
-    scene: 'solar',
-    luma: 'Beyond the Moon, another world waits for us. Mars looks red because its dusty surface contains iron-rich minerals. Shall we follow the little red planet?',
-    child: 'Yes!',
-    action: {
-      id: 'focus:Mars',
-      label: 'Find Mars',
-      hint: 'We will travel out through the Solar System and find the red planet.',
-    },
+    scene: 'mars',
+    luma: 'Here we are, Novi — the red planet! Its rusty colour comes from iron-rich dust. Let’s look around and discover what makes this world so special.',
+    child: 'We made it! Mars looks so different from home!',
   },
   {
     id: 'mars-surface',
@@ -140,7 +135,7 @@ export const storyPages = [
     title: 'King of the planets',
     scene: 'solar',
     luma: 'Now we meet Jupiter, the largest planet in our Solar System. It is a world of clouds, immense storms, and powerful gravity. Let us take a closer look.',
-    child: 'Wow! Jupiter really is enormous!'
+    child: 'Oh yes! Let’s go and see the giant planet!',
     action: {
       id: 'focus:Jupiter',
       label: 'Visit Jupiter',
@@ -178,7 +173,7 @@ export const storyPages = [
     title: 'A planet wearing rings',
     scene: 'solar',
     luma: 'And here is Saturn. Its magnificent rings are made mostly of countless pieces of water ice, from tiny grains to great blocks. They are broad, but astonishingly thin.',
-    child: 'Oh, look at those beautiful rings!'
+    child: 'Yes! I want to see Saturn’s rings!',
     thought: 'Saturn’s rings span hundreds of thousands of kilometres, yet their main visible layers are remarkably thin.',
     action: {
       id: 'focus:Saturn',
@@ -219,7 +214,7 @@ export const storyPages = [
     title: 'Visitors from the deep',
     scene: 'solar',
     luma: 'Not every traveller follows a nearly circular path. Comets come from the colder outer Solar System. When sunlight warms them, ice escapes as gas and dust, creating a glowing coma and long tails.',
-    child: 'Oh, they look like little stars with glowing hair!'
+    child: 'Let’s follow one! I want to see its glowing tail!',
     thought: 'A comet’s tails are pushed away from the Sun by sunlight and the solar wind, so they do not simply trail behind the comet.',
     action: {
       id: 'focus:1P/Halley',
@@ -243,7 +238,7 @@ export const storyPages = [
     title: 'A visitor to a comet',
     scene: 'solar',
     luma: 'People have sent spacecraft to meet these wanderers. The European Rosetta mission travelled alongside comet 67P, and its small lander Philae reached the comet’s surface.',
-    child: 'We really sent a little traveller to a comet!'
+    child: 'A spacecraft that visits a comet? Let’s find it!',
     thought: 'Rosetta spent more than two years studying comet 67P at close range.',
     action: {
       id: 'focus:67P/Churyumov–Gerasimenko',
@@ -267,7 +262,7 @@ export const storyPages = [
     title: 'Messages into interstellar space',
     scene: 'solar',
     luma: 'And these are Voyager 1 and Voyager 2. Launched in 1977, they travelled past the giant planets and continued outward. Both have crossed the heliopause and are exploring interstellar space.',
-    child: 'They are still travelling out there? How amazing!'
+    child: 'Let’s follow Voyager on its amazing journey!',
     thought: 'Voyager 1 carries the Golden Record: sounds and images chosen to represent life and culture on Earth.',
     action: {
       id: 'focus:Voyager 1',
