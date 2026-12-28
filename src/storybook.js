@@ -14,6 +14,7 @@
  *   scene: 'earth' | 'moon' | 'mars' | 'solar' | 'galaxy',
  *   thought?: string,
  *   tutorial?: { id: string, text: string, prompt: string },
+ *   tutorials?: { id: string, text: string, prompt: string }[],
  *   action?: { id: string, label: string, hint: string }
  * }} StoryPage
  */
@@ -329,11 +330,18 @@ export const storyPages = [
     scene: 'galaxy',
     luma: 'Let us leave the planets behind and look at our much larger home. The Sun is only one star among hundreds of billions in the Milky Way, a vast galaxy shaped by gravity.',
     child: 'Our Sun is just one of so many?',
-    tutorial: {
-      id: 'galaxy-shortcut',
-      text: 'When we want to see our whole galaxy again, we can use the Galaxy shortcut in View & Layers. It takes us back to the wide view of our stellar home.',
-      prompt: 'I found the Galaxy shortcut. What a wonderful view!',
-    },
+    tutorials: [
+      {
+        id: 'galaxy-legend',
+        text: 'Look at the map legend. The warm-coloured stars are real stars measured by the Gaia space telescope. The blue stars are carefully generated to show the many distant stars we cannot yet map one by one. Both help us picture our galaxy.',
+        prompt: 'So some stars are measured, and others help us complete the picture!',
+      },
+      {
+        id: 'galaxy-shortcut',
+        text: 'And whenever we want to return to this wide view of our galaxy, we can use the Galaxy shortcut in the View & Layers panel. Look for it glowing in yellow.',
+        prompt: 'I found the Galaxy shortcut. What a wonderful view!',
+      },
+    ],
     thought: 'The Sun takes roughly 225 to 250 million years to complete one orbit around the centre of the Milky Way.',
     action: {
       id: 'focus:Sun',
@@ -364,7 +372,7 @@ export const storyPages = [
     chapterTitle: 'Beyond the Milky Way',
     title: 'A universe of galaxies',
     scene: 'galaxy',
-    luma: 'Our Milky Way is not alone. Beyond its stars lie other galaxies: great islands of stars, gas, and dust, each with its own story. The universe holds more galaxies than we could ever count one by one.',
+    luma: 'Our Milky Way is not alone. Beyond its stars lie other galaxies: great islands of stars, gas, and dust, each with its own story. Across the observable universe, there are so many galaxies that astronomers study them in vast surveys rather than counting them one by one.',
     child: 'So our galaxy is only one among many?',
     tutorial: {
       id: 'shower-thoughts',
@@ -381,6 +389,13 @@ export const storyPages = [
     scene: 'galaxy',
     luma: 'We have travelled from our own little world to the edge of a much larger story. There will always be another star, another world, another question waiting beyond the page. And now, Novi, the universe is yours to explore.',
     child: 'I want to discover it all!',
+    tutorials: [
+      {
+        id: 'drift-mode',
+        text: 'There is one more lovely way to explore: Drift Mode. It can carry us slowly through the Galaxy or Solar System automatically. You can enjoy the journey in silence, or switch on the gentle ambient sound. You can also keep the breathing guide on or turn it off.',
+        prompt: 'A quiet journey through space, with or without music? I love that idea!',
+      },
+    ],
     thought: 'Every time we look farther into space, we also look farther back in time.',
   },
 ]
@@ -471,14 +486,14 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   let currentIndex = 0
   /** A page's teaching moment is a distinct dialogue beat after its discovery. */
   let showingWonder = false
-  let showingTutorial = false
+  let tutorialIndex = 0
   let actionPending = false
 
   function renderPage() {
     const page = pages[currentIndex]
     if (!page) return
     showingWonder = false
-    showingTutorial = false
+    tutorialIndex = 0
     luma.textContent = page.luma
     child.textContent = page.child || 'Yes!'
     thought.textContent = page.thought || ''
@@ -495,7 +510,14 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     thought.textContent = page.thought || ''
     thought.hidden = !page.thought
     wonderQuestion.hidden = false
-    child.textContent = page.child || 'Yes!'
+    const wonderReactions = [
+      'Ahah, that is interesting!',
+      'Amazing! I never knew that!',
+      'What a wonderful discovery!',
+      'I love learning these little secrets!',
+      'That makes me even more curious!',
+    ]
+    child.textContent = wonderReactions[currentIndex % wonderReactions.length]
     next.setAttribute('aria-label', 'Continue to the next part of the story')
   }
 
@@ -525,13 +547,14 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     const page = pages[currentIndex]
     if (!page) return
 
-    if (!showingTutorial && page.tutorial) {
-      showingTutorial = true
-      luma.textContent = page.tutorial.text
-      child.textContent = page.tutorial.prompt
+    const tutorials = page.tutorials || (page.tutorial ? [page.tutorial] : [])
+    if (tutorialIndex < tutorials.length) {
+      const tutorial = tutorials[tutorialIndex++]
+      luma.textContent = tutorial.text
+      child.textContent = tutorial.prompt
       thought.hidden = true
       wonderQuestion.hidden = true
-      onTutorial?.(page.tutorial.id, page)
+      onTutorial?.(tutorial.id, page)
       next.setAttribute('aria-label', 'Continue after trying the highlighted control')
       return
     }
