@@ -46,7 +46,7 @@ export function createMarsSurface(THREE) {
   // respectively: Phobos is a small disc, while Deimos is almost point-like.
   // Their sky positions are illustrative snapshots, not a live ephemeris.
   const phobos = new THREE.Mesh(
-    new THREE.SphereGeometry(0.205, 24, 16),
+    new THREE.SphereGeometry(0.226, 24, 16),
     new THREE.MeshStandardMaterial({ color: 0x82796f, roughness: 1, metalness: 0 })
   )
   phobos.name = 'Phobos'
