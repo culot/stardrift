@@ -3409,6 +3409,11 @@ const storybook = createStorybook({
         moonDirection.x, moonDirection.y, moonDirection.z
       )
       animateCamera(camera.position.clone(), moonTarget, () => {
+        // Re-assert the exact ephemeris direction after the transition so the
+        // Moon is centred rather than inheriting a small residual orbit offset.
+        controls.target.copy(moonTarget)
+        camera.lookAt(moonTarget)
+        controls.update()
         storyPage?.classList.add('storybook-arrived')
       }, 48)
       return
@@ -3464,12 +3469,27 @@ const storybook = createStorybook({
       surfaceCompass.classList.add('storybook-highlight')
       return
     }
+    if (tutorialId === 'galaxy-legend') {
+      const legend = getRequiredElement('#legend')
+      legend.classList.add('storybook-highlight')
+      legend.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      return
+    }
     if (tutorialId === 'galaxy-shortcut') {
       galaxyViewButton.classList.add('storybook-highlight')
       return
     }
     if (tutorialId === 'shower-thoughts') {
       getRequiredElement('#showerThoughts').classList.add('storybook-highlight')
+      return
+    }
+    if (tutorialId === 'drift-mode') {
+      const driftSection = getRequiredElement('#driftMode')
+      const driftToggle = /** @type {HTMLButtonElement | null} */ (driftSection.querySelector('button.section-toggle'))
+      if (driftSection.classList.contains('is-collapsed')) driftToggle?.click()
+      driftToggle?.classList.add('storybook-highlight')
+      getRequiredElement('#driftAmbientSoundEnabled').closest('label')?.classList.add('storybook-highlight')
+      driftSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
       return
     }
   },
