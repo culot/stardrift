@@ -3303,31 +3303,73 @@ function clearStorybookHighlight() {
   })
 }
 
-/** @param {'earth'|'moon'} destination */
+/** @param {'earth'|'moon'|'mars'|'solar'|'galaxy'} destination */
 function moveToStoryDestination(destination) {
   if (viewTransitioning) {
     window.setTimeout(() => moveToStoryDestination(destination), 120)
     return
   }
 
+  const returnToSolar = (callback) => {
+    if (viewMode === 'moon') returnToSolarFromMoon(callback)
+    else if (viewMode === 'mars') returnToSolarFromMars(callback)
+    else if (viewMode === 'venus') returnToSolarFromVenus(callback)
+    else if (viewMode === 'mercury') returnToSolarFromMercury(callback)
+    else callback()
+  }
+
   if (destination === 'earth') {
     if (viewMode === 'earth') return
-    if (viewMode === 'moon') {
-      returnToSolarFromMoon(() => enterEarthSkyView())
-    } else if (viewMode === 'mars') {
-      returnToSolarFromMars(() => enterEarthSkyView())
-    } else if (viewMode === 'venus') {
-      returnToSolarFromVenus(() => enterEarthSkyView())
-    } else if (viewMode === 'mercury') {
-      returnToSolarFromMercury(() => enterEarthSkyView())
+    if (['moon', 'mars', 'venus', 'mercury'].includes(viewMode)) {
+      returnToSolar(() => enterEarthSkyView())
     } else {
       enterEarthSkyView()
     }
     return
   }
 
-  if (destination === 'moon' && viewMode !== 'moon') {
-    enterMoonSurfaceView()
+  if (destination === 'moon') {
+    if (viewMode !== 'moon') enterMoonSurfaceView()
+    return
+  }
+
+  if (destination === 'mars') {
+    if (viewMode === 'mars') return
+    if (['moon', 'venus', 'mercury'].includes(viewMode)) {
+      returnToSolar(() => enterMarsSurfaceView())
+    } else {
+      enterMarsSurfaceView()
+    }
+    return
+  }
+
+  if (destination === 'solar') {
+    if (viewMode === 'solar') return
+    if (['moon', 'mars', 'venus', 'mercury'].includes(viewMode)) {
+      returnToSolar()
+    } else if (viewMode === 'earth') {
+      controls.minDistance = .12
+      controls.maxDistance = 220
+      controls.enablePan = true
+      animateCamera(solarSystemViewPosition, new THREE.Vector3(), activateSolarSystemView, 55)
+    } else {
+      enterSolarSystem()
+    }
+    return
+  }
+
+  if (destination === 'galaxy') {
+    if (viewMode === 'galaxy') return
+    if (['moon', 'mars', 'venus', 'mercury'].includes(viewMode)) {
+      returnToSolar(() => exitSolarSystem())
+    } else if (viewMode === 'earth') {
+      enterSolarSystem(() => {})
+      window.setTimeout(() => {
+        if (viewMode === 'solar') exitSolarSystem()
+      }, 100)
+    } else {
+      exitSolarSystem()
+    }
   }
 }
 
@@ -3378,6 +3420,15 @@ const storybook = createStorybook({
     }
     if (actionId === 'travel-to-moon') {
       enterMoonSurfaceView()
+      return
+    }
+    if (actionId.startsWith('focus:')) {
+      const targetName = actionId.slice('focus:'.length)
+      if (viewMode === 'solar') {
+        focusSolarTarget(targetName)
+      } else {
+        focusSelectedObject(targetName)
+      }
     }
   },
   onClose: () => {
