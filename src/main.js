@@ -1532,7 +1532,7 @@ function focusSelectedObject(name, onComplete) {
       target.direction.x, target.direction.y, target.direction.z
     )
     const skyOrigin = viewMode === 'mars' ? camera.position : new THREE.Vector3()
-    animateCamera(camera.position.clone(), skyOrigin.clone().add(direction), undefined, 48)
+    animateCamera(camera.position.clone(), skyOrigin.clone().add(direction), onComplete, 48)
     showObjectInfo(target.name, target.description)
     status.textContent = viewMode.toUpperCase() + ' · FOCUS: ' + target.name.toUpperCase()
     return
@@ -1548,7 +1548,7 @@ function focusSelectedObject(name, onComplete) {
     if (direction.lengthSq() < .001) direction.set(0, .45, 1)
     direction.normalize()
     const cameraDistance = cluster.type === 'globular' ? 1.15 : 0.32
-    animateCamera(point.clone().add(direction.multiplyScalar(cameraDistance)), point, undefined, 65)
+    animateCamera(point.clone().add(direction.multiplyScalar(cameraDistance)), point, onComplete, 65)
     showObjectInfo(cluster.name, cluster.description)
     status.textContent = 'GALAXY · STAR CLUSTER: ' + cluster.name.toUpperCase()
     return
@@ -1560,7 +1560,7 @@ function focusSelectedObject(name, onComplete) {
     const direction = camera.position.clone().sub(controls.target)
     if (direction.lengthSq() < .001) direction.set(0, 1, 1)
     direction.normalize()
-    animateCamera(point.clone().add(direction.multiplyScalar(2.8)), point)
+    animateCamera(point.clone().add(direction.multiplyScalar(2.8)), point, onComplete)
     showObjectInfo('Sagittarius A*', 'The supermassive black hole at the centre of the Milky Way.')
     status.textContent = 'GALAXY · FOCUS: SAGITTARIUS A*'
     return
@@ -1571,7 +1571,7 @@ function focusSelectedObject(name, onComplete) {
     const direction = camera.position.clone().sub(controls.target)
     if (direction.lengthSq() < .001) direction.set(0, 1, 1)
     direction.normalize()
-    animateCamera(point.clone().add(direction.multiplyScalar(1.8)), point)
+    animateCamera(point.clone().add(direction.multiplyScalar(1.8)), point, onComplete)
     showObjectInfo('Sun', 'Our star, located about 8.1 kpc from the Galactic Centre.')
     status.textContent = 'GALAXY · FOCUS: SUN'
     return
@@ -3456,11 +3456,16 @@ const storybook = createStorybook({
     }
     if (actionId.startsWith('focus:')) {
       const targetName = actionId.slice('focus:'.length)
-      if (viewMode === 'solar') {
-        focusSolarTarget(targetName)
-      } else {
-        focusSelectedObject(targetName)
-      }
+      return new Promise((resolve) => {
+        const finish = () => resolve()
+        if (viewMode === 'solar') {
+          focusSolarTarget(targetName, finish)
+        } else {
+          focusSelectedObject(targetName, finish)
+        }
+        // Unknown targets should never leave the story waiting indefinitely.
+        window.setTimeout(finish, 1800)
+      })
     }
   },
   onClose: () => {
