@@ -866,6 +866,12 @@ export function createEarthSky(THREE, observer) {
     }
   }
 
+  /** @param {boolean} visible */
+  function setMoonVisible(visible) {
+    moon.visible = Boolean(visible)
+    if (!visible) moonLabel.visible = false
+  }
+
   /**
    * Return currently visible constellations and nebulae as local sky directions.
    * @param {{latitude:number, longitude:number, date?:Date}} nextObserver
@@ -922,6 +928,7 @@ export function createEarthSky(THREE, observer) {
     update,
     setConstellationsVisible,
     setNebulaNamesVisible,
+    setMoonVisible,
     getFocusTargets,
     getMoonDirection,
     get starCount() { return starCount }
