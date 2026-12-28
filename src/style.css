@@ -1375,7 +1375,6 @@ button.active {
 }
 
 .storybook-highlight {
-  position: relative;
   z-index: 5;
   outline: 2px solid #f0c66f !important;
   outline-offset: 5px;
