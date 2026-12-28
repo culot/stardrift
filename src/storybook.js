@@ -11,7 +11,7 @@
  *   title: string,
  *   luma: string,
  *   child: string,
- *   scene: 'earth' | 'moon',
+ *   scene: 'earth' | 'moon' | 'mars' | 'solar' | 'galaxy',
  *   thought?: string,
  *   action?: { id: string, label: string, hint: string }
  * }} StoryPage
@@ -78,6 +78,224 @@ export const storyPages = [
     scene: 'moon',
     luma: 'From this quiet world, our home looks both distant and precious. There are many more places waiting for us — red deserts, giant planets, wandering comets, and whole galaxies. Shall we keep exploring?',
     child: 'Yes!',
+  },
+
+  // Chapter 3 — Mars
+  {
+    id: 'mars-invitation',
+    chapter: 3,
+    chapterTitle: 'The red world',
+    title: 'A rusty little neighbour',
+    scene: 'solar',
+    luma: 'Beyond the Moon, another world waits for us. Mars looks red because its dusty surface contains iron-rich minerals. Shall we follow the little red planet?',
+    child: 'Yes!',
+    action: {
+      id: 'focus:Mars',
+      label: 'Find Mars',
+      hint: 'We will travel out through the Solar System and find the red planet.',
+    },
+  },
+  {
+    id: 'mars-surface',
+    chapter: 3,
+    chapterTitle: 'The red world',
+    title: 'A landscape of giants',
+    scene: 'mars',
+    luma: 'Welcome to Mars. Its rusty plains reach toward enormous mountains and deep valleys. The air is thin, cold, and mostly carbon dioxide. Can you imagine standing here beneath this strange sky?',
+    child: 'It looks so quiet!',
+    thought: 'Olympus Mons rises about 22 kilometres above the surrounding plains — nearly three times the height of Mount Everest.',
+  },
+  {
+    id: 'mars-moons',
+    chapter: 3,
+    chapterTitle: 'The red world',
+    title: 'Two tiny moons',
+    scene: 'solar',
+    luma: 'Mars has two small companions: Phobos and Deimos. They are much smaller than our Moon. Phobos is slowly spiralling inward, while Deimos follows a wider path.',
+    child: 'A planet with two moons!',
+    thought: 'Phobos may eventually break apart or collide with Mars, while Deimos is slowly drifting farther away.',
+    action: {
+      id: 'focus:Phobos',
+      label: 'Meet Phobos',
+      hint: 'Let us find one of Mars’s tiny moons in the Solar System.',
+    },
+  },
+
+  // Chapter 4 — Jupiter and Saturn
+  {
+    id: 'jupiter-arrival',
+    chapter: 4,
+    chapterTitle: 'The giant worlds',
+    title: 'King of the planets',
+    scene: 'solar',
+    luma: 'Now we meet Jupiter, the largest planet in our Solar System. It is a world of clouds, immense storms, and powerful gravity. Let us take a closer look.',
+    child: 'It is enormous!',
+    action: {
+      id: 'focus:Jupiter',
+      label: 'Visit Jupiter',
+      hint: 'The camera will travel to the giant planet.',
+    },
+  },
+  {
+    id: 'jupiter-moons',
+    chapter: 4,
+    chapterTitle: 'The giant worlds',
+    title: 'Worlds around a world',
+    scene: 'solar',
+    luma: 'Jupiter has a whole family of moons. Io is volcanic, Europa hides a possible ocean beneath its ice, Ganymede is larger than Mercury, and Callisto is covered in ancient craters.',
+    child: 'Four little worlds to explore!',
+    thought: 'Europa may contain more liquid water beneath its icy crust than all the oceans on Earth.',
+    action: {
+      id: 'focus:Europa',
+      label: 'Find Europa',
+      hint: 'Let us visit one of Jupiter’s most intriguing moons.',
+    },
+  },
+  {
+    id: 'saturn-arrival',
+    chapter: 4,
+    chapterTitle: 'The giant worlds',
+    title: 'A planet wearing rings',
+    scene: 'solar',
+    luma: 'And here is Saturn. Its magnificent rings are made mostly of countless pieces of water ice, from tiny grains to great blocks. They are broad, but astonishingly thin.',
+    child: 'It looks like a jewel!',
+    thought: 'Saturn’s rings span hundreds of thousands of kilometres, yet their main visible layers are remarkably thin.',
+    action: {
+      id: 'focus:Saturn',
+      label: 'Visit Saturn',
+      hint: 'Let us admire the ringed planet.',
+    },
+  },
+  {
+    id: 'saturn-moons',
+    chapter: 4,
+    chapterTitle: 'The giant worlds',
+    title: 'A moon with lakes',
+    scene: 'solar',
+    luma: 'Saturn has many moons. Titan has rivers, lakes, and seas — but they are filled with liquid methane and ethane. Enceladus, another moon, sends icy plumes out into space.',
+    child: 'A sea that is not made of water?',
+    thought: 'Titan is the only world besides Earth known to have stable lakes and seas on its surface, though its liquids are hydrocarbons.',
+    action: {
+      id: 'focus:Titan',
+      label: 'Discover Titan',
+      hint: 'Let us find Saturn’s largest moon.',
+    },
+  },
+
+  // Chapter 5 — Comets and spacecraft
+  {
+    id: 'comets',
+    chapter: 5,
+    chapterTitle: 'Wanderers and travellers',
+    title: 'Visitors from the deep',
+    scene: 'solar',
+    luma: 'Not every traveller follows a nearly circular path. Comets come from the colder outer Solar System. When sunlight warms them, ice escapes as gas and dust, creating a glowing coma and long tails.',
+    child: 'They look like little stars with glowing hair!',
+    thought: 'A comet’s tails are pushed away from the Sun by sunlight and the solar wind, so they do not simply trail behind the comet.',
+    action: {
+      id: 'focus:1P/Halley',
+      label: 'Find Halley’s Comet',
+      hint: 'Let us follow one of the best-known returning comets.',
+    },
+  },
+  {
+    id: 'rosetta',
+    chapter: 5,
+    chapterTitle: 'Wanderers and travellers',
+    title: 'A visitor to a comet',
+    scene: 'solar',
+    luma: 'People have sent spacecraft to meet these wanderers. The European Rosetta mission travelled alongside comet 67P, and its small lander Philae reached the comet’s surface.',
+    child: 'We sent a traveller to a comet!',
+    thought: 'Rosetta spent more than two years studying comet 67P at close range.',
+    action: {
+      id: 'focus:67P/Churyumov–Gerasimenko',
+      label: 'Find comet 67P',
+      hint: 'Let us visit the comet explored by Rosetta.',
+    },
+  },
+  {
+    id: 'voyagers',
+    chapter: 5,
+    chapterTitle: 'Wanderers and travellers',
+    title: 'Messages into interstellar space',
+    scene: 'solar',
+    luma: 'And these are Voyager 1 and Voyager 2. Launched in 1977, they travelled past the giant planets and continued outward. Both have crossed the heliopause and are exploring interstellar space.',
+    child: 'They are still travelling?',
+    thought: 'Voyager 1 carries the Golden Record: sounds and images chosen to represent life and culture on Earth.',
+    action: {
+      id: 'focus:Voyager 1',
+      label: 'Follow Voyager 1',
+      hint: 'Let us find the distant spacecraft on its outward journey.',
+    },
+  },
+  {
+    id: 'new-horizons',
+    chapter: 5,
+    chapterTitle: 'Wanderers and travellers',
+    title: 'Beyond the familiar planets',
+    scene: 'solar',
+    luma: 'New Horizons carried our curiosity to Pluto and beyond. It revealed a surprisingly varied icy world, then continued into the Kuiper Belt, where many small frozen bodies orbit the Sun.',
+    child: 'There is so much beyond Neptune!',
+    thought: 'The New Horizons flyby transformed Pluto from a distant point of light into a world with mountains, plains, and complex geology.',
+    action: {
+      id: 'focus:New Horizons',
+      label: 'Follow New Horizons',
+      hint: 'Let us find the spacecraft that visited Pluto.',
+    },
+  },
+
+  // Chapter 6 — The Milky Way
+  {
+    id: 'milky-way-home',
+    chapter: 6,
+    chapterTitle: 'Our island of stars',
+    title: 'Our place in the Milky Way',
+    scene: 'galaxy',
+    luma: 'Let us leave the planets behind and look at our much larger home. The Sun is only one star among hundreds of billions in the Milky Way, a vast galaxy shaped by gravity.',
+    child: 'Our Sun is just one of so many?',
+    thought: 'The Sun takes roughly 225 to 250 million years to complete one orbit around the centre of the Milky Way.',
+    action: {
+      id: 'focus:Sun',
+      label: 'Find our Sun',
+      hint: 'Let us locate our small star within the great spiral.',
+    },
+  },
+  {
+    id: 'galactic-centre',
+    chapter: 6,
+    chapterTitle: 'Our island of stars',
+    title: 'The heart of the galaxy',
+    scene: 'galaxy',
+    luma: 'Far across the stars lies the Galactic Centre. There, hidden behind clouds of gas and dust, is Sagittarius A* — a supermassive black hole around which stars race.',
+    child: 'A black hole at the heart of our home!',
+    thought: 'Sagittarius A* has a mass about four million times that of our Sun.',
+    action: {
+      id: 'focus:Sagittarius A*',
+      label: 'Look toward the Galactic Centre',
+      hint: 'Let us approach the heart of the Milky Way.',
+    },
+  },
+
+  // Chapter 7 — Beyond the Milky Way
+  {
+    id: 'beyond-the-milky-way',
+    chapter: 7,
+    chapterTitle: 'Beyond the Milky Way',
+    title: 'A universe of galaxies',
+    scene: 'galaxy',
+    luma: 'Our Milky Way is not alone. Beyond its stars lie other galaxies: great islands of stars, gas, and dust, each with its own story. The universe holds more galaxies than we could ever count one by one.',
+    child: 'So our galaxy is only one among many?',
+    thought: 'The Andromeda Galaxy is our large spiral neighbour, about 2.5 million light-years away. Its light began travelling toward us long before humans existed.',
+  },
+  {
+    id: 'story-continues',
+    chapter: 7,
+    chapterTitle: 'Beyond the Milky Way',
+    title: 'The journey never ends',
+    scene: 'galaxy',
+    luma: 'We have travelled from our own little world to the edge of a much larger story. There will always be another star, another world, another question waiting beyond the page. And now, Novi, the universe is yours to explore.',
+    child: 'I want to discover it all!',
+    thought: 'Every time we look farther into space, we also look farther back in time.',
   },
 ]
 
@@ -172,7 +390,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onClose }
     if (!page) return
     showingWonder = false
     luma.textContent = page.luma
-    child.textContent = 'Yes!'
+    child.textContent = page.child || 'Yes!'
     thought.textContent = page.thought || ''
     thought.hidden = true
     wonderQuestion.hidden = true
