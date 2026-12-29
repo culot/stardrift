@@ -3354,6 +3354,8 @@ function moveToStoryDestination(destination) {
   }
 }
 
+let activeStoryTutorialId = ''
+
 const storybook = createStorybook({
   root: storybookOverlay,
   pages: storyPages,
@@ -3402,6 +3404,7 @@ const storybook = createStorybook({
   },
   onTutorial: (tutorialId) => {
     clearStorybookHighlight()
+    activeStoryTutorialId = tutorialId
 
     /** @type {Record<string, string>} */
     const destinationByTutorial = {
@@ -3478,7 +3481,27 @@ document.addEventListener('stardrift:open-tutorial', () => {
   if (document.body.classList.contains('storybook-is-open')) storybook.close()
   else storybook.begin()
 })
-document.addEventListener('stardrift:close-tutorial', () => storybook.close())
+document.addEventListener('stardrift:close-tutorial', () => {
+  activeStoryTutorialId = ''
+  storybook.close()
+})
+document.addEventListener('stardrift:destination-opened', (event) => {
+  if (!document.body.classList.contains('storybook-is-open')) return
+
+  const destination = /** @type {CustomEvent<{ destination: string }> } */ (event).detail?.destination
+  if (activeStoryTutorialId === 'constellations' && destination === 'settings') {
+    const toggle = /** @type {HTMLElement | null} */ (constellationOverlayInput.closest('label'))
+    toggle?.classList.add('storybook-highlight')
+    toggle?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    return
+  }
+
+  if (activeStoryTutorialId === 'choose-mars' && destination === 'explore') {
+    planetSurfaceSelect.classList.add('storybook-highlight')
+    planetSurfaceSelect.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    planetSurfaceSelect.focus()
+  }
+})
 
 // Stardrift now opens directly into the interactive universe. The guided
 // introduction remains available at any time from the Luma button.
