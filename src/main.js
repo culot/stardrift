@@ -1614,8 +1614,13 @@ function activateMarsSurfaceView() {
   earthSky.celestialGroup.position.copy(camera.position);
   earthSky.setConstellationsVisible(constellationOverlayInput.checked);
   earthSky.setNebulaNamesVisible(nebulaNamesOverlayInput.checked);
-  // Frame both tiny moons together rather than the distant horizon.
-  controls.target.set(1, 75, -161);
+  // Frame both tiny moons together rather than the distant horizon. Keep
+  // OrbitControls' target close to the camera so the surface-view zoom limits
+  // remain useful while the viewing direction points toward the moons.
+  const marsMoonDirection = new THREE.Vector3(1, 75, -161)
+    .sub(camera.position)
+    .normalize();
+  controls.target.copy(camera.position).addScaledVector(marsMoonDirection, 1.2);
   controls.update();
   scale.innerHTML = 'MARS SURFACE VIEW<br>GALE CRATER · ILLUSTRATIVE LANDSCAPE';
   status.textContent = 'MARS · GALE CRATER · MOUNT SHARP IN THE DISTANCE';
