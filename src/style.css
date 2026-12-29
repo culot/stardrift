@@ -1249,17 +1249,6 @@ button.active {
   letter-spacing: .15em;
   text-transform: uppercase;
 }
-.storybook-page-close {
-  width: 27px;
-  height: 27px;
-  padding: 0;
-  border: 1px solid rgba(110, 91, 64, .25);
-  color: #75634a;
-  background: transparent;
-  font: 22px/1 Georgia, serif;
-  cursor: pointer;
-  clip-path: none;
-}
 .storybook-page-heading {
   margin: 7px 0 15px;
   padding-bottom: 12px;
