@@ -113,7 +113,7 @@ export const storyPages = [
     chapterTitle: 'The red world',
     title: 'A landscape of giants',
     scene: 'mars',
-    luma: 'Welcome to Mars. Its rusty plains reach toward enormous mountains and deep valleys. The air is thin, cold, and mostly carbon dioxide. And look up: two tiny moons, Phobos and Deimos, cross the dusty sky. Phobos is closer and appears larger; Deimos is a much smaller speck.',
+    luma: 'Mars’ rusty plains reach toward enormous mountains and deep valleys. The air is thin, cold, and mostly carbon dioxide. And look up: two tiny moons, Phobos and Deimos, cross the dusty sky. Phobos is closer and appears larger; Deimos is a much smaller speck.',
     child: 'I can see them! They are so tiny compared with our Moon!',
     thought: 'Olympus Mons rises about 22 kilometres above the surrounding plains — nearly three times the height of Mount Everest.',
   },
