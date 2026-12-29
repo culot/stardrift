@@ -2327,6 +2327,7 @@ solarSystemViewButton.addEventListener('click', () => {
   updateViewButtons()
 })
 planetSurfaceSelect.addEventListener('change', () => {
+  storybookOverlay.querySelector('.storybook-page')?.classList.remove('storybook-arrived')
   planetSurfaceSelect.classList.remove('storybook-highlight')
   document.querySelector('#controls .section-toggle')?.classList.remove('storybook-highlight')
   if (planetSurfaceSelect.value === 'earth') {
