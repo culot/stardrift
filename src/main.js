@@ -3288,9 +3288,6 @@ scheduleThoughtRotation();
 const storybookOverlay = /** @type {HTMLElement} */ (
   getRequiredElement('#storybookOverlay')
 )
-const storybookOpenButton = /** @type {HTMLButtonElement} */ (
-  getRequiredElement('#storybookOpen')
-)
 function clearStorybookHighlight() {
   document.querySelectorAll('.storybook-highlight').forEach((element) => {
     element.classList.remove('storybook-highlight')
@@ -3529,12 +3526,7 @@ const storybook = createStorybook({
   }
 })
 
-storybookOpenButton.addEventListener('click', () => storybook.begin())
+document.addEventListener('stardrift:open-tutorial', () => storybook.begin())
 
-// Keep the normal app controls out of the way while the opening cover is shown.
-// Story pages remain transparent to pointer input outside their paper controls.
-
-
-// The book is the welcoming entry point on every launch. Readers can leave it
-// to reach the full Stardrift interface, then reopen it from the sidebar.
-storybook.open()
+// Stardrift now opens directly into the interactive universe. The guided
+// introduction remains available at any time from the Luma button.
