@@ -2379,3 +2379,14 @@ body[data-active-destination="more"] .sidebar-settings-footer {
     height: 52px;
   }
 }
+
+
+/* Discover owns shower thoughts; the ID selector must not keep this card hidden. */
+body[data-active-destination="discover"] #showerThoughts {
+  display: block;
+}
+
+/* The bottom navigation is the sole panel open/close control. */
+.sidebar-head {
+  padding-right: 3px;
+}
