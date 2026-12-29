@@ -2209,3 +2209,93 @@ body[data-active-destination="more"] .sidebar-settings-footer {
 body[data-active-destination="discover"] .sidebar-head [data-navigation-destination="discover"] {
   display: inline-flex;
 }
+
+
+/* Navigation is bottom-aligned on every form factor. Panels are opt-in. */
+.primary-navigation {
+  inset: auto 50% max(14px, env(safe-area-inset-bottom)) auto;
+  transform: translateX(50%);
+  flex-direction: row;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 26px;
+}
+.navigation-destination {
+  width: 76px;
+  min-height: 58px;
+  border-radius: 19px;
+}
+#sidebar {
+  display: none;
+  left: 50%;
+  right: auto;
+  top: auto;
+  bottom: calc(94px + env(safe-area-inset-bottom));
+  width: min(390px, calc(100vw - 32px));
+  max-height: min(72dvh, 760px);
+  transform: translateX(-50%) translateY(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+#sidebar.is-open {
+  display: block;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.sidebar-head {
+  position: relative;
+  padding-right: 42px;
+}
+.panel-close {
+  position: absolute;
+  top: 14px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  clip-path: none;
+  background: rgba(183, 201, 255, .1);
+  color: var(--md-on-surface);
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  box-shadow: none;
+}
+.panel-close:hover {
+  background: rgba(183, 201, 255, .2);
+  box-shadow: none;
+}
+@media (max-width: 760px) {
+  .primary-navigation {
+    inset: auto 10px max(8px, env(safe-area-inset-bottom)) 10px;
+    transform: none;
+    gap: 2px;
+    padding: 6px;
+    border-radius: 24px;
+  }
+  .navigation-destination {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    min-height: 56px;
+  }
+  #sidebar {
+    left: 10px;
+    right: 10px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: min(68dvh, 600px);
+    transform: translateY(10px);
+  }
+  #sidebar.is-open {
+    transform: translateY(0);
+  }
+}
