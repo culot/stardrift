@@ -1614,7 +1614,8 @@ function activateMarsSurfaceView() {
   earthSky.celestialGroup.position.copy(camera.position);
   earthSky.setConstellationsVisible(constellationOverlayInput.checked);
   earthSky.setNebulaNamesVisible(nebulaNamesOverlayInput.checked);
-  controls.target.set(0, 2.05, -35);
+  // Frame both tiny moons together rather than the distant horizon.
+  controls.target.set(1, 75, -161);
   controls.update();
   scale.innerHTML = 'MARS SURFACE VIEW<br>GALE CRATER · ILLUSTRATIVE LANDSCAPE';
   status.textContent = 'MARS · GALE CRATER · MOUNT SHARP IN THE DISTANCE';
@@ -3415,6 +3416,7 @@ const storybook = createStorybook({
       'galaxy-legend': 'explore',
       'galaxy-shortcut': 'explore',
       'shower-thoughts': 'discover',
+      'learn-intro': 'discover',
       'drift-mode': 'drift',
     }
     const destination = destinationByTutorial[tutorialId]
