@@ -512,6 +512,12 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
       return
     }
 
+    // Do not reveal dialogue until the camera has reached this story page.
+    if (!pagePanel.classList.contains('storybook-arrived')) {
+      typingTimer = window.setTimeout(typeNextCharacter, 50)
+      return
+    }
+
     const characters = Array.from(entry.text)
     if (typingCharacterIndex < characters.length) {
       entry.element.textContent += characters[typingCharacterIndex++]
@@ -566,11 +572,18 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
       'I love learning these little secrets!',
       'That makes me even more curious!',
     ]
+    const isMoonLearningMoment = page.id === 'moon-surface'
     typeDialogue([
-      { element: luma, text: 'Oh, and by the way, Novi, did you know that...' },
+      {
+        element: luma,
+        text: isMoonLearningMoment
+          ? 'If you like these little secrets, you can tap on Learn to find plenty more! You’ll see, it’s very interesting.'
+          : 'Oh, and by the way, Novi, did you know that...',
+      },
       ...(page.thought ? [{ element: thought, text: page.thought }] : []),
       { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
     ])
+    if (isMoonLearningMoment) onTutorial?.('learn-intro', page)
     next.setAttribute('aria-label', 'Continue to the next part of the story')
   }
 
@@ -619,6 +632,9 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     if (!showingWonder && page.action) {
       if (actionPending) return
       actionPending = true
+      if (page.action.id === 'travel-to-moon') {
+        pagePanel.classList.remove('storybook-arrived')
+      }
       try {
         await onAction?.(page.action.id, page)
       } finally {
