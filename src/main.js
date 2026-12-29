@@ -3400,8 +3400,23 @@ const storybook = createStorybook({
     }
 
     moveToStoryDestination(page.scene)
+    let stableArrivalChecks = 0
+    const arrivalStartedAt = performance.now()
     const waitForArrival = () => {
       if (viewMode === page.scene && !viewTransitioning) {
+        stableArrivalChecks++
+      } else {
+        stableArrivalChecks = 0
+      }
+
+      // Require a sustained settled scene before revealing the fireflies.
+      if (stableArrivalChecks >= 8) {
+        storyPage?.classList.add('storybook-arrived')
+        return
+      }
+
+      // Keep the story usable if a scene transition reports an unexpected state.
+      if (performance.now() - arrivalStartedAt > 15000 && viewMode === page.scene) {
         storyPage?.classList.add('storybook-arrived')
         return
       }
@@ -3416,7 +3431,7 @@ const storybook = createStorybook({
     /** @type {Record<string, string>} */
     const destinationByTutorial = {
       constellations: 'settings',
-      'choose-mars': 'explore',
+      'choose-moon': 'explore',
       'object-focus': 'explore',
       'search-object': 'explore',
       'galaxy-legend': 'explore',
@@ -3431,6 +3446,12 @@ const storybook = createStorybook({
         `.navigation-destination[data-destination="${destination}"]`
       )
       button?.classList.add('storybook-highlight')
+      return
+    }
+
+    if (tutorialId === 'learn-intro') {
+      previousThoughtButton.classList.add('storybook-highlight')
+      nextThoughtButton.classList.add('storybook-highlight')
       return
     }
 
@@ -3505,7 +3526,7 @@ document.addEventListener('stardrift:destination-opened', (event) => {
     return
   }
 
-  if (activeStoryTutorialId === 'choose-mars' && destination === 'explore') {
+  if (activeStoryTutorialId === 'choose-moon' && destination === 'explore') {
     planetSurfaceSelect.classList.add('storybook-highlight')
     planetSurfaceSelect.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
     planetSurfaceSelect.focus()
