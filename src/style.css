@@ -261,6 +261,20 @@ button.active {
   box-shadow: 0 0 9px rgba(43, 155, 201, .2);
 }
 
+/* Make the Learn tutorial's previous/next thought controls unmistakable. */
+.thought-navigation button.storybook-highlight {
+  position: relative;
+  z-index: 6;
+  color: #fff3c7 !important;
+  background: rgba(117, 78, 20, .72) !important;
+  border: 2px solid #f0c66f !important;
+  border-radius: 6px;
+  outline: 2px solid rgba(240, 198, 111, .72) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 12px rgba(240, 198, 111, .48),
+    0 0 0 5px rgba(240, 198, 111, .14) !important;
+}
+
 
 /* ==========================================
    Search
