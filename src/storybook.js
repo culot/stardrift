@@ -699,9 +699,21 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     renderPage()
   }
 
+  /**
+   * Complete a story action that the reader performed directly in the scene UI.
+   * @param {string} actionId
+   */
+  function completeExternalAction(actionId) {
+    const page = pages[currentIndex]
+    if (!page || page.action?.id !== actionId) return
+    actionExecuted = true
+    if (isTyping) finishTyping()
+    void advance()
+  }
+
   root.querySelector('[data-story-choice="begin"]')?.addEventListener('click', begin)
   root.querySelector('[data-story-choice="skip"]')?.addEventListener('click', closeStory)
   next.addEventListener('click', advance)
 
-  return { open, begin, close: closeStory }
+  return { open, begin, close: closeStory, completeExternalAction }
 }
