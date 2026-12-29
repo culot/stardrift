@@ -1872,11 +1872,11 @@ button.active {
   color: #f8eedc;
 }
 .storybook-thought {
-  margin-top: 8px !important;
-  padding-top: 8px;
-  border-top: 1px solid rgba(238, 219, 180, .25);
-  color: #f5dfb8 !important;
-  font-style: italic;
+  margin-top: 4px !important;
+  padding-top: 0;
+  border-top: 0;
+  color: #f8eedc !important;
+  font-style: normal;
 }
 .novi-speech {
   display: block;
@@ -2446,4 +2446,13 @@ body[data-active-destination="settings"] .sidebar-settings-footer {
 /* Keep Luma anchored while her typewriter speech bubble grows line by line. */
 .storybook-page .storybook-character-panel.luma-panel {
   align-items: flex-start !important;
+}
+
+
+/* Keep the Learn explanation in a clear, sequential line below the Moon fact. */
+.storybook-learn-intro {
+  margin-top: 10px !important;
+  padding-top: 9px;
+  border-top: 1px solid rgba(238, 219, 180, .25);
+  color: #f8eedc !important;
 }
