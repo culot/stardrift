@@ -3569,6 +3569,9 @@ document.addEventListener('stardrift:destination-opened', (event) => {
   }
 
   if (activeStoryTutorialId === 'search-object' && destination === 'explore') {
+    const searchSection = searchInput.closest('.collapsible-section')
+    searchSection?.classList.remove('is-collapsed')
+    searchSection?.querySelector('.section-toggle')?.setAttribute('aria-expanded', 'true')
     searchInput.classList.add('storybook-highlight')
     searchInput.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
     searchInput.focus()
