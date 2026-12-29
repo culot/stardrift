@@ -569,20 +569,24 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
       'Ahah, that is interesting!',
       'Amazing! I never knew that!',
       'What a wonderful discovery!',
-      'I love learning these little secrets!',
+      'I love learning those little secrets!',
       'That makes me even more curious!',
     ]
     const isMoonLearningMoment = page.id === 'moon-surface'
-    typeDialogue([
-      {
-        element: luma,
-        text: isMoonLearningMoment
-          ? 'If you like these little secrets, you can tap on Learn to find plenty more! You’ll see, it’s very interesting.'
-          : 'Oh, and by the way, Novi, did you know that...',
-      },
-      ...(page.thought ? [{ element: thought, text: page.thought }] : []),
-      { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
-    ])
+    typeDialogue(isMoonLearningMoment
+      ? [
+          { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
+          ...(page.thought ? [{ element: thought, text: page.thought }] : []),
+          {
+            element: luma,
+            text: 'If you like these little secrets, you can tap on Learn to find plenty more! You’ll see, it’s very interesting.',
+          },
+        ]
+      : [
+          { element: luma, text: 'Oh, and by the way, Novi, did you know that...' },
+          ...(page.thought ? [{ element: thought, text: page.thought }] : []),
+          { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
+        ])
     if (isMoonLearningMoment) onTutorial?.('learn-intro', page)
     next.setAttribute('aria-label', 'Continue to the next part of the story')
   }
