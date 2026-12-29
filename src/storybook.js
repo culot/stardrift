@@ -61,6 +61,11 @@ export const storyPages = [
     scene: 'earth',
     luma: 'Look over there, Novi. Do you see that bright world beside the stars? It is our Moon. Would you like us to travel there and look back at Earth?',
     child: 'Oh yes! Let’s visit the Moon and look back at our home!',
+    tutorial: {
+      id: 'choose-moon',
+      text: 'Before we travel, let me show you Explore. Open it from the bottom bar. There you can choose the world you would like to visit — let’s select the Moon together!',
+      prompt: 'I found the world selector! Let’s go to the Moon!',
+    },
     action: {
       id: 'travel-to-moon',
       label: 'Travel to the Moon',
@@ -90,11 +95,6 @@ export const storyPages = [
     scene: 'moon',
     luma: 'From this quiet world, our home looks both distant and precious. There are many more places waiting for us — red deserts, giant planets, wandering comets, and whole galaxies. Shall we keep exploring?',
     child: 'Oh yes! Let’s go and meet the red planet!',
-    tutorial: {
-      id: 'choose-mars',
-      text: 'Whenever you want to visit another world, open Explore from the bottom bar. Its Views & Layers section lets you choose a planet, such as Mars. I’ll wait right here!',
-      prompt: 'I see it! Let me choose Mars!',
-    },
   },
 
   // Chapter 3 — Mars
