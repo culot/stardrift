@@ -2652,7 +2652,6 @@ driftStopButton.addEventListener('click', () => {
 
 
 /* Settings: language changes apply immediately and are remembered locally. */
-const settingsToggle = /** @type {HTMLButtonElement} */ (getRequiredElement('#settingsToggle'))
 const settingsPanel = /** @type {HTMLElement} */ (getRequiredElement('#settingsPanel'))
 const languageSelect = /** @type {HTMLSelectElement} */ (getRequiredElement('#languageSelect'))
 const observerLatitudeInput = /** @type {HTMLInputElement} */ (getRequiredElement('#observerLatitude'))
@@ -2660,7 +2659,6 @@ const observerLongitudeInput = /** @type {HTMLInputElement} */ (getRequiredEleme
 const constellationOverlayInput = /** @type {HTMLInputElement} */ (getRequiredElement('#constellationOverlay'))
 const nebulaNamesOverlayInput = /** @type {HTMLInputElement} */ (getRequiredElement('#nebulaNamesOverlay'))
 const applyObserverLocationButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#applyObserverLocation'))
-let storySettingsStepPending = false
 languageSelect.value = i18n.getLanguage()
 observerLatitudeInput.value = String(observerCoordinates.latitude)
 observerLongitudeInput.value = String(observerCoordinates.longitude)
@@ -2669,7 +2667,7 @@ earthSky.setConstellationsVisible(false)
 nebulaNamesOverlayInput.checked = false
 earthSky.setNebulaNamesVisible(false)
 constellationOverlayInput.addEventListener('change', () => {
-  settingsToggle.classList.remove('storybook-highlight')
+  settingsPanel.classList.remove('storybook-highlight')
   constellationOverlayInput.closest('label')?.classList.remove('storybook-highlight')
   earthSky.setConstellationsVisible(constellationOverlayInput.checked)
   clearStorybookHighlight()
@@ -2696,18 +2694,6 @@ applyObserverLocationButton.addEventListener('click', () => {
     // The current session still uses the updated coordinates if storage is unavailable.
   }
   status.textContent = 'OBSERVER LOCATION UPDATED · ' + latitude.toFixed(4) + ', ' + longitude.toFixed(4)
-})
-settingsToggle.addEventListener('click', () => {
-  const expanded = settingsToggle.getAttribute('aria-expanded') === 'true'
-  settingsToggle.setAttribute('aria-expanded', String(!expanded))
-  settingsPanel.hidden = expanded
-  if (storySettingsStepPending && !expanded) {
-    storySettingsStepPending = false
-    settingsToggle.classList.remove('storybook-highlight')
-    const constellationLabel = constellationOverlayInput.closest('label')
-    constellationLabel?.classList.add('storybook-highlight')
-    constellationLabel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-  }
 })
 languageSelect.addEventListener('change', () => {
   i18n.setLanguage(languageSelect.value)
@@ -3417,9 +3403,8 @@ const storybook = createStorybook({
   onTutorial: (tutorialId) => {
     clearStorybookHighlight()
     if (tutorialId === 'constellations') {
-      storySettingsStepPending = true
-      settingsToggle.classList.add('storybook-highlight')
-      settingsToggle.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      settingsPanel.classList.add('storybook-highlight')
+      settingsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
       return
     }
     if (tutorialId === 'choose-mars') {
@@ -3526,7 +3511,11 @@ const storybook = createStorybook({
   }
 })
 
-document.addEventListener('stardrift:open-tutorial', () => storybook.begin())
+document.addEventListener('stardrift:open-tutorial', () => {
+  if (document.body.classList.contains('storybook-is-open')) storybook.close()
+  else storybook.begin()
+})
+document.addEventListener('stardrift:close-tutorial', () => storybook.close())
 
 // Stardrift now opens directly into the interactive universe. The guided
 // introduction remains available at any time from the Luma button.
