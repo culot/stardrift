@@ -1,5 +1,6 @@
-/** @type {HTMLButtonElement[]} */
-const destinations = Array.from(document.querySelectorAll('.navigation-destination'))
+const destinations = /** @type {HTMLButtonElement[]} */ (
+  Array.from(document.querySelectorAll('.navigation-destination'))
+)
 const sidebar = document.querySelector('#sidebar')
 const closeButton = document.querySelector('#panelClose')
 
