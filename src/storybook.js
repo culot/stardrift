@@ -523,6 +523,9 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
       return
     }
 
+    // Reveal the Learn follow-up only when its turn in the dialogue arrives.
+    if (entry.element === learnIntro) learnIntro.hidden = false
+
     // Do not reveal dialogue until the camera has reached this story page.
     if (!pagePanel.classList.contains('storybook-arrived')) {
       typingTimer = window.setTimeout(typeNextCharacter, 50)
@@ -597,7 +600,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
           text: 'If you like those little secrets, tap Learn to find plenty more! If you are patient, a new secret will appear automatically from time to time. You can also discover them yourself by clicking the little arrows to see the next or previous thought.',
         },
       ], () => onTutorial?.('learn-intro', page))
-      learnIntro.hidden = false
+      learnIntro.hidden = true
     } else {
       typeDialogue([
         { element: luma, text: 'Oh, and by the way, Novi, did you know that...' },
