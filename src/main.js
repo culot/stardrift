@@ -3487,6 +3487,7 @@ document.addEventListener('stardrift:close-tutorial', () => {
 })
 document.addEventListener('stardrift:destination-opened', (event) => {
   if (!document.body.classList.contains('storybook-is-open')) return
+  clearStorybookHighlight()
 
   const destination = /** @type {CustomEvent<{ destination: string }> } */ (event).detail?.destination
   if (activeStoryTutorialId === 'constellations' && destination === 'settings') {
