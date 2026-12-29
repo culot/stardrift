@@ -3265,11 +3265,15 @@ const nextThoughtButton = /** @type {HTMLButtonElement} */ (
 );
 
 previousThoughtButton.addEventListener('click', () => {
+  previousThoughtButton.classList.remove('storybook-highlight')
+  nextThoughtButton.classList.remove('storybook-highlight')
   showPreviousThought();
   scheduleThoughtRotation();
 });
 
 nextThoughtButton.addEventListener('click', () => {
+  previousThoughtButton.classList.remove('storybook-highlight')
+  nextThoughtButton.classList.remove('storybook-highlight')
   showNextThought();
   scheduleThoughtRotation();
 });
@@ -3446,12 +3450,10 @@ const storybook = createStorybook({
         `.navigation-destination[data-destination="${destination}"]`
       )
       button?.classList.add('storybook-highlight')
-      return
-    }
-
-    if (tutorialId === 'learn-intro') {
-      previousThoughtButton.classList.add('storybook-highlight')
-      nextThoughtButton.classList.add('storybook-highlight')
+      if (tutorialId === 'learn-intro') {
+        previousThoughtButton.classList.add('storybook-highlight')
+        nextThoughtButton.classList.add('storybook-highlight')
+      }
       return
     }
 
