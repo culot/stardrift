@@ -497,7 +497,10 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   /** @type {(() => void) | undefined} */
   let typingCompletion
 
-  /** @param {{ element: HTMLElement, text: string }[]} entries */
+  /**
+   * @param {{ element: HTMLElement, text: string }[]} entries
+   * @param {(() => void) | undefined} [onComplete]
+   */
   function typeDialogue(entries, onComplete) {
     if (typingTimer) window.clearTimeout(typingTimer)
     typingEntries = entries
@@ -514,6 +517,9 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     if (!entry) {
       isTyping = false
       typingTimer = 0
+      const complete = typingCompletion
+      typingCompletion = undefined
+      complete?.()
       return
     }
 
@@ -571,7 +577,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   function showWonder(page) {
     showingWonder = true
     thought.textContent = page.thought || ''
-    thought.hidden = !page.thought
+    thought.hidden = !page.thought || page.id === 'moon-surface'
     learnIntro.hidden = true
     wonderQuestion.hidden = true
     const wonderReactions = [
