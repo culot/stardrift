@@ -8,6 +8,12 @@ function activateDestination(destination) {
   const alreadyOpen = document.body.dataset.activeDestination === destination
     && sidebar?.classList.contains('is-open')
 
+  if (destination === 'tutorial') {
+    closePanel()
+    document.dispatchEvent(new CustomEvent('stardrift:open-tutorial'))
+    return
+  }
+
   if (alreadyOpen) {
     closePanel()
     return
