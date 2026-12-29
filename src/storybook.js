@@ -16,6 +16,7 @@
  *   tutorial?: { id: string, text: string, prompt: string },
  *   tutorials?: { id: string, text: string, prompt: string }[],
  *   action?: { id: string, label: string, hint: string }
+ *   actionTiming?: 'on-entry'
  * }} StoryPage
  */
 
@@ -39,14 +40,14 @@ export const storyPages = [
     chapterTitle: 'Home among the stars',
     title: 'The stories in the stars',
     scene: 'earth',
-    luma: 'Look up. Those little lights are stars, just like our own Sun. People have spent thousands of years finding pictures among them. They call those patterns constellations. Would you like me to show you?',
+    luma: 'Look up. Those little lights are stars, just like our own Sun. For thousands of years, people have joined them into pictures called constellations. The patterns helped travellers find their way, helped communities follow the seasons, and gave people stories to share beneath the night sky. Would you like me to show you?',
     child: 'Oh, yes! I would love to see those patterns!',
     tutorial: {
       id: 'constellations',
-      text: 'Look, Novi! We can identify constellations more easily with a little help. See those tools glowing in yellow? They are waiting to guide us, just like our little lights.',
+      text: 'Look, Novi! See the little gear on the bottom bar? That is Settings. It holds the switches that change what appears in our sky. Let’s use it to reveal the constellations together.',
       prompt: 'Oh, great! Let me try those glowing tools!',
     },
-    thought: 'Some of the starlight reaching your eyes tonight began its journey long before the first cities were built.',
+    thought: 'The stars in a constellation can be hundreds of light-years apart. They only look like neighbours because we see them in nearly the same direction from Earth.',
     action: {
       id: 'show-constellations',
       label: 'Reveal the constellations',
@@ -61,6 +62,11 @@ export const storyPages = [
     scene: 'earth',
     luma: 'Look over there, Novi. Do you see that bright world beside the stars? It is our Moon. Would you like us to travel there and look back at Earth?',
     child: 'Oh yes! Let’s visit the Moon and look back at our home!',
+    tutorial: {
+      id: 'choose-moon',
+      text: 'Before we travel, let me show you how to explore. Open it from the bottom bar. There you can choose the world you would like to visit — let’s select the Moon together!',
+      prompt: 'I found the world selector! Let’s go to the Moon!',
+    },
     action: {
       id: 'travel-to-moon',
       label: 'Travel to the Moon',
@@ -90,11 +96,6 @@ export const storyPages = [
     scene: 'moon',
     luma: 'From this quiet world, our home looks both distant and precious. There are many more places waiting for us — red deserts, giant planets, wandering comets, and whole galaxies. Shall we keep exploring?',
     child: 'Oh yes! Let’s go and meet the red planet!',
-    tutorial: {
-      id: 'choose-mars',
-      text: 'Look, Novi! We can travel to another world using the shortcut glowing in yellow in the View & Layers panel. Open the planet list and choose Mars. I’ll wait right here!',
-      prompt: 'I see it! Let me choose Mars!',
-    },
   },
 
   // Chapter 3 — Mars
@@ -113,7 +114,7 @@ export const storyPages = [
     chapterTitle: 'The red world',
     title: 'A landscape of giants',
     scene: 'mars',
-    luma: 'Welcome to Mars. Its rusty plains reach toward enormous mountains and deep valleys. The air is thin, cold, and mostly carbon dioxide. And look up: two tiny moons, Phobos and Deimos, cross the dusty sky. Phobos is closer and appears larger; Deimos is a much smaller speck.',
+    luma: 'Mars’ rusty plains reach toward enormous mountains and deep valleys. The air is thin, cold, and mostly carbon dioxide. And look up: two tiny moons, Phobos and Deimos, cross the dusty sky. Phobos is closer and appears larger; Deimos is a much smaller speck.',
     child: 'I can see them! They are so tiny compared with our Moon!',
     thought: 'Olympus Mons rises about 22 kilometres above the surrounding plains — nearly three times the height of Mount Everest.',
   },
@@ -124,10 +125,11 @@ export const storyPages = [
     title: 'Two tiny moons',
     scene: 'solar',
     luma: 'Mars has two small companions: Phobos and Deimos. They are much smaller than our Moon. Phobos is slowly spiralling inward, while Deimos follows a wider path.',
-    child: 'Two moons! I wonder what it would be like to see them in the sky!',
+    child: 'They look so different from the ground! I wonder how they travel around Mars!',
     thought: 'Phobos may eventually break apart or collide with Mars, while Deimos is slowly drifting farther away.',
+    actionTiming: 'on-entry',
     action: {
-      id: 'focus:Phobos',
+      id: 'focus:Mars',
       label: 'Meet Phobos',
       hint: 'Let us find one of Mars’s tiny moons in the Solar System.',
     },
@@ -142,11 +144,6 @@ export const storyPages = [
     scene: 'solar',
     luma: 'Now we meet Jupiter, the largest planet in our Solar System. It is a world of clouds, immense storms, and powerful gravity. Let us take a closer look.',
     child: 'Oh yes! Let’s go and see the giant planet!',
-    tutorial: {
-      id: 'object-focus',
-      text: 'There is a handy list called Object to Focus. We can use it to find a planet, a moon, or another object without searching the whole sky. Let’s use it to visit Jupiter.',
-      prompt: 'I see the list! Let’s find Jupiter!',
-    },
     action: {
       id: 'focus:Jupiter',
       label: 'Visit Jupiter',
@@ -186,6 +183,7 @@ export const storyPages = [
     luma: 'And here is Saturn. Its magnificent rings are made mostly of countless pieces of water ice, from tiny grains to great blocks. They are broad, but astonishingly thin.',
     child: 'Yes! I want to see Saturn’s rings!',
     thought: 'Saturn’s rings span hundreds of thousands of kilometres, yet their main visible layers are remarkably thin.',
+    actionTiming: 'on-entry',
     action: {
       id: 'focus:Saturn',
       label: 'Visit Saturn',
@@ -208,7 +206,7 @@ export const storyPages = [
     title: 'A moon with lakes',
     scene: 'solar',
     luma: 'Saturn has many moons. Titan has rivers, lakes, and seas — but they are filled with liquid methane and ethane. Enceladus, another moon, sends icy plumes out into space.',
-    child: 'A sea that is not made of water?',
+    child: 'Oh, I don’t think I could live there!',
     thought: 'Titan is the only world besides Earth known to have stable lakes and seas on its surface, though its liquids are hydrocarbons.',
     action: {
       id: 'focus:Titan',
@@ -228,7 +226,7 @@ export const storyPages = [
     child: 'Let’s follow one! I want to see its glowing tail!',
     tutorial: {
       id: 'search-object',
-      text: 'We can also look for a particular object with the Search box. It is useful when we already know the name of a comet or spacecraft. Let’s search for a famous comet together.',
+      text: 'Explore also has a Search section. It is useful when we already know the name of a comet or spacecraft. Let’s search for a famous comet together.',
       prompt: 'I can type its name here. Let’s find Halley!',
     },
     thought: 'A comet’s tails are pushed away from the Sun by sunlight and the solar wind, so they do not simply trail behind the comet.',
@@ -280,6 +278,7 @@ export const storyPages = [
     luma: 'And these are Voyager 1 and Voyager 2. Launched in 1977, they travelled past the giant planets and continued outward. Both have crossed the heliopause and are exploring interstellar space.',
     child: 'Let’s follow Voyager on its amazing journey!',
     thought: 'Voyager 1 carries the Golden Record: sounds and images chosen to represent life and culture on Earth.',
+    actionTiming: 'on-entry',
     action: {
       id: 'focus:Voyager 1',
       label: 'Follow Voyager 1',
@@ -333,12 +332,12 @@ export const storyPages = [
     tutorials: [
       {
         id: 'galaxy-legend',
-        text: 'Look at the map legend. The warm-coloured stars are real stars measured by the Gaia space telescope. The blue stars are carefully generated to show the many distant stars we cannot yet map one by one. Both help us picture our galaxy.',
+        text: 'In Explore, the map legend helps us read this view. The warm-coloured stars are real stars measured by the Gaia space telescope. The blue stars are carefully generated to show the many distant stars we cannot yet map one by one. Both help us picture our galaxy.',
         prompt: 'So some stars are measured, and others help us complete the picture!',
       },
       {
         id: 'galaxy-shortcut',
-        text: 'And whenever we want to return to this wide view of our galaxy, we can use the Galaxy shortcut in the View & Layers panel. Look for it glowing in yellow.',
+        text: 'Whenever we want to return to this wide view, we can open Explore and choose Galaxy in its Views & Layers section.',
         prompt: 'I found the Galaxy shortcut. What a wonderful view!',
       },
     ],
@@ -374,11 +373,6 @@ export const storyPages = [
     scene: 'galaxy',
     luma: 'Our Milky Way is not alone. Beyond its stars lie other galaxies: great islands of stars, gas, and dust, each with its own story. Across the observable universe, there are so many galaxies that astronomers study them in vast surveys rather than counting them one by one.',
     child: 'So our galaxy is only one among many?',
-    tutorial: {
-      id: 'shower-thoughts',
-      text: 'And here is a quiet place to pause: the Shower Thoughts panel. Its little arrows reveal more short facts and reflections while we explore.',
-      prompt: 'I like these little moments to wonder!',
-    },
     thought: 'The Andromeda Galaxy is our large spiral neighbour, about 2.5 million light-years away. Its light began travelling toward us long before humans existed.',
   },
   {
@@ -392,7 +386,7 @@ export const storyPages = [
     tutorials: [
       {
         id: 'drift-mode',
-        text: 'There is one more lovely way to explore: Drift Mode. It can carry us slowly through the Galaxy or Solar System automatically. You can enjoy the journey in silence, or switch on the gentle ambient sound. You can also keep the breathing guide on or turn it off.',
+        text: 'There is one more lovely way to explore: Drift. Open it from the bottom bar and Stardrift can carry us slowly through the Galaxy or Solar System. You can enjoy the journey in silence, switch on the gentle ambient sound, and keep the breathing guide on or turn it off.',
         prompt: 'A quiet journey through space, with or without music? I love that idea!',
       },
     ],
@@ -406,7 +400,7 @@ export const storyPages = [
  * @param {{
  *   root: HTMLElement,
  *   pages: StoryPage[],
- *   onPageChange: (page: StoryPage, index: number) => void,
+ *   onPageChange: (page: StoryPage, index: number) => void | Promise<void>,
  *   onAction?: (actionId: string, page: StoryPage) => void | Promise<void>,
  *   onTutorial?: (tutorialId: string, page: StoryPage) => void,
  *   onClose: () => void
@@ -449,7 +443,6 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
 
     <section class="storybook-page" aria-label="Story dialogue" hidden>
       <div class="storybook-book-spread">
-        <button class="storybook-page-close" type="button" aria-label="Leave the story">×</button>
         <aside class="storybook-character-panel luma-panel">
           <div class="storybook-page-firefly luma-page-firefly" aria-hidden="true">
             <img class="storybook-character-art page-luma-art" src="${lumaImageUrl}" alt="" />
@@ -458,6 +451,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
             <div class="storybook-speech-name">Luma</div>
             <p class="storybook-luma"></p>
             <p class="storybook-thought" hidden></p>
+            <p class="storybook-learn-intro" hidden></p>
             <p class="storybook-wonder-question" hidden>Shall we continue our journey?</p>
           </div>
         </aside>
@@ -468,7 +462,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
           <button class="storybook-speech novi-speech" type="button" aria-label="Continue the story">
             <span class="storybook-speech-name">Novi</span>
             <span class="storybook-child"></span>
-            <span class="storybook-click-hint">TAP TO ANSWER</span>
+            <span class="storybook-click-hint">TAP TO CONTINUE</span>
           </button>
         </aside>
       </div>
@@ -480,47 +474,155 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   const luma = /** @type {HTMLElement} */ (root.querySelector('.storybook-luma'))
   const child = /** @type {HTMLElement} */ (root.querySelector('.storybook-child'))
   const thought = /** @type {HTMLElement} */ (root.querySelector('.storybook-thought'))
+  const learnIntro = /** @type {HTMLElement} */ (root.querySelector('.storybook-learn-intro'))
   const wonderQuestion = /** @type {HTMLElement} */ (root.querySelector('.storybook-wonder-question'))
   const next = /** @type {HTMLButtonElement} */ (root.querySelector('.novi-speech'))
-  const close = /** @type {HTMLButtonElement} */ (root.querySelector('.storybook-page-close'))
   let currentIndex = 0
   /** A page's teaching moment is a distinct dialogue beat after its discovery. */
   let showingWonder = false
   let tutorialIndex = 0
+  let actionExecuted = false
   let actionPending = false
+  let typingTimer = 0
+  /** @type {{ element: HTMLElement, text: string }[]} */
+  let typingEntries = []
+  let typingEntryIndex = 0
+  let typingCharacterIndex = 0
+  let isTyping = false
+  /** @type {(() => void) | undefined} */
+  let typingCompletion
+
+  /**
+   * @param {{ element: HTMLElement, text: string }[]} entries
+   * @param {(() => void) | undefined} [onComplete]
+   */
+  function typeDialogue(entries, onComplete) {
+    if (typingTimer) window.clearTimeout(typingTimer)
+    typingEntries = entries
+    typingEntryIndex = 0
+    typingCharacterIndex = 0
+    isTyping = entries.length > 0
+    typingCompletion = onComplete
+    for (const entry of entries) entry.element.textContent = ''
+    typeNextCharacter()
+  }
+
+  function typeNextCharacter() {
+    const entry = typingEntries[typingEntryIndex]
+    if (!entry) {
+      isTyping = false
+      typingTimer = 0
+      const complete = typingCompletion
+      typingCompletion = undefined
+      complete?.()
+      return
+    }
+
+    // Reveal the Learn follow-up only when its turn in the dialogue arrives.
+    if (entry.element === learnIntro) learnIntro.hidden = false
+
+    // Do not reveal dialogue until the camera has reached this story page.
+    if (!pagePanel.classList.contains('storybook-arrived')) {
+      typingTimer = window.setTimeout(typeNextCharacter, 50)
+      return
+    }
+
+    const characters = Array.from(entry.text)
+    if (typingCharacterIndex < characters.length) {
+      entry.element.textContent += characters[typingCharacterIndex++]
+      typingTimer = window.setTimeout(typeNextCharacter, 18)
+      return
+    }
+
+    typingEntryIndex++
+    typingCharacterIndex = 0
+    typeNextCharacter()
+  }
+
+  /** Complete the current exchange when the reader taps while text is appearing. */
+  function finishTyping() {
+    if (!isTyping) return false
+    if (typingTimer) window.clearTimeout(typingTimer)
+    for (const entry of typingEntries) entry.element.textContent = entry.text
+    typingEntries = []
+    typingEntryIndex = 0
+    typingCharacterIndex = 0
+    typingTimer = 0
+    isTyping = false
+    typingCompletion = undefined
+    return true
+  }
 
   function renderPage() {
     const page = pages[currentIndex]
     if (!page) return
     showingWonder = false
     tutorialIndex = 0
-    luma.textContent = page.luma
-    child.textContent = page.child || 'Yes!'
+    actionExecuted = false
+    pagePanel.classList.remove('storybook-arrived')
     thought.textContent = page.thought || ''
+    typeDialogue([
+      { element: luma, text: page.luma },
+      { element: child, text: page.child || 'Yes!' },
+    ])
     thought.hidden = true
+    learnIntro.hidden = true
     wonderQuestion.hidden = true
     next.setAttribute('aria-label', page.action ? page.action.label : 'Continue the story')
-    onPageChange(page, currentIndex)
+    const arrival = onPageChange(page, currentIndex)
+    if (page.actionTiming === 'on-entry' && page.action) {
+      const action = page.action
+      actionPending = true
+      Promise.resolve(arrival)
+        .then(() => {
+          // Start the dialogue and the camera move together: the scene is
+          // settled, and the characters can speak while the focus transition runs.
+          pagePanel.classList.add('storybook-arrived')
+          return onAction?.(action.id, page)
+        })
+        .then(() => {
+          actionExecuted = true
+        })
+        .finally(() => {
+          actionPending = false
+        })
+    }
   }
 
   /** @param {StoryPage} page */
   function showWonder(page) {
     showingWonder = true
-    luma.textContent = 'Oh, and by the way, Novi, did you know that...'
     thought.textContent = page.thought || ''
-    thought.hidden = !page.thought
-    wonderQuestion.hidden = false
+    thought.hidden = !page.thought || page.id === 'moon-surface'
+    learnIntro.hidden = true
+    wonderQuestion.hidden = true
     const wonderReactions = [
       'Ahah, that is interesting!',
       'Amazing! I never knew that!',
       'What a wonderful discovery!',
-      'I love learning these little secrets!',
+      'I love learning those little secrets!',
       'That makes me even more curious!',
     ]
-    child.textContent = wonderReactions[currentIndex % wonderReactions.length]
+    const isMoonLearningMoment = page.id === 'moon-surface'
+    if (isMoonLearningMoment) {
+      typeDialogue([
+        { element: luma, text: `Did you know that ${page.thought || ''}` },
+        { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
+        {
+          element: learnIntro,
+          text: 'If you like those little secrets, tap Learn to find plenty more! If you are patient, a new secret will appear automatically from time to time. You can also discover them yourself by clicking the little arrows to see the next or previous thought.',
+        },
+      ], () => onTutorial?.('learn-intro', page))
+      learnIntro.hidden = true
+    } else {
+      typeDialogue([
+        { element: luma, text: 'Oh, and by the way, Novi, did you know that...' },
+        ...(page.thought ? [{ element: thought, text: page.thought }] : []),
+        { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
+      ])
+    }
     next.setAttribute('aria-label', 'Continue to the next part of the story')
   }
-
   function begin() {
     currentIndex = 0
     cover.hidden = true
@@ -538,6 +640,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   }
 
   function closeStory() {
+    finishTyping()
     root.hidden = true
     document.body.classList.remove('storybook-is-open')
     onClose()
@@ -546,12 +649,16 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   async function advance() {
     const page = pages[currentIndex]
     if (!page) return
+    if (finishTyping()) return
+    if (actionPending) return
 
     const tutorials = page.tutorials || (page.tutorial ? [page.tutorial] : [])
     if (tutorialIndex < tutorials.length) {
       const tutorial = tutorials[tutorialIndex++]
-      luma.textContent = tutorial.text
-      child.textContent = tutorial.prompt
+      typeDialogue([
+        { element: luma, text: tutorial.text },
+        { element: child, text: tutorial.prompt },
+      ])
       thought.hidden = true
       wonderQuestion.hidden = true
       onTutorial?.(tutorial.id, page)
@@ -559,11 +666,19 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
       return
     }
 
-    if (!showingWonder && page.action) {
+    if (!showingWonder && page.action && page.actionTiming !== 'on-entry' && !actionExecuted) {
       if (actionPending) return
       actionPending = true
+      if (page.action.id === 'travel-to-moon' || page.action.id.startsWith('focus:')) {
+        pagePanel.classList.remove('storybook-arrived')
+      }
       try {
         await onAction?.(page.action.id, page)
+        // The characters are hidden while the camera travels to a focused
+        // object. Reveal them again once the focus action has completed.
+        if (page.action.id.startsWith('focus:')) {
+          pagePanel.classList.add('storybook-arrived')
+        }
       } finally {
         actionPending = false
       }
@@ -584,10 +699,21 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     renderPage()
   }
 
+  /**
+   * Complete a story action that the reader performed directly in the scene UI.
+   * @param {string} actionId
+   */
+  function completeExternalAction(actionId) {
+    const page = pages[currentIndex]
+    if (!page || page.action?.id !== actionId) return
+    actionExecuted = true
+    if (isTyping) finishTyping()
+    void advance()
+  }
+
   root.querySelector('[data-story-choice="begin"]')?.addEventListener('click', begin)
   root.querySelector('[data-story-choice="skip"]')?.addEventListener('click', closeStory)
   next.addEventListener('click', advance)
-  close.addEventListener('click', closeStory)
 
-  return { open, begin, close: closeStory }
+  return { open, begin, close: closeStory, completeExternalAction }
 }

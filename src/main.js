@@ -1,3 +1,4 @@
+import './ui-navigation.js'
 import './style.css'
 import { createI18n } from './i18n.js'
 import * as THREE from 'three';
@@ -1613,7 +1614,13 @@ function activateMarsSurfaceView() {
   earthSky.celestialGroup.position.copy(camera.position);
   earthSky.setConstellationsVisible(constellationOverlayInput.checked);
   earthSky.setNebulaNamesVisible(nebulaNamesOverlayInput.checked);
-  controls.target.set(0, 2.05, -35);
+  // Frame both tiny moons together rather than the distant horizon. Keep
+  // OrbitControls' target close to the camera so the surface-view zoom limits
+  // remain useful while the viewing direction points toward the moons.
+  const marsMoonDirection = new THREE.Vector3(1, 75, -161)
+    .sub(camera.position)
+    .normalize();
+  controls.target.copy(camera.position).addScaledVector(marsMoonDirection, 1.2);
   controls.update();
   scale.innerHTML = 'MARS SURFACE VIEW<br>GALE CRATER · ILLUSTRATIVE LANDSCAPE';
   status.textContent = 'MARS · GALE CRATER · MOUNT SHARP IN THE DISTANCE';
@@ -2320,6 +2327,7 @@ solarSystemViewButton.addEventListener('click', () => {
   updateViewButtons()
 })
 planetSurfaceSelect.addEventListener('change', () => {
+  storybookOverlay.querySelector('.storybook-page')?.classList.remove('storybook-arrived')
   planetSurfaceSelect.classList.remove('storybook-highlight')
   document.querySelector('#controls .section-toggle')?.classList.remove('storybook-highlight')
   if (planetSurfaceSelect.value === 'earth') {
@@ -2383,6 +2391,31 @@ planetSurfaceSelect.addEventListener('change', () => {
     enterMercurySurfaceView()
   } else if (planetSurfaceSelect.value === 'moon') {
     enterMoonSurfaceView()
+    // Selecting the Moon from the guided Explore panel is itself the arrival
+    // action. Restore the characters once the surface transition has settled.
+    let stableMoonChecks = 0
+    const revealMoonStory = () => {
+      if (viewMode === 'moon' && !viewTransitioning) stableMoonChecks++
+      else stableMoonChecks = 0
+      if (stableMoonChecks >= 8) {
+        if (
+          activeStoryTutorialId === 'choose-moon' &&
+          document.body.classList.contains('storybook-is-open')
+        ) {
+          // Choosing the Moon in Explore completes the guided travel action.
+          // Advance directly to the Moon's arrival dialogue instead of leaving
+          // the Earth-to-Moon instructions on screen.
+          clearStorybookHighlight()
+          activeStoryTutorialId = ''
+          storybook.completeExternalAction('travel-to-moon')
+        } else {
+          storybookOverlay.querySelector('.storybook-page')?.classList.add('storybook-arrived')
+        }
+        return
+      }
+      window.setTimeout(revealMoonStory, 100)
+    }
+    revealMoonStory()
   }
 })
 
@@ -2651,7 +2684,6 @@ driftStopButton.addEventListener('click', () => {
 
 
 /* Settings: language changes apply immediately and are remembered locally. */
-const settingsToggle = /** @type {HTMLButtonElement} */ (getRequiredElement('#settingsToggle'))
 const settingsPanel = /** @type {HTMLElement} */ (getRequiredElement('#settingsPanel'))
 const languageSelect = /** @type {HTMLSelectElement} */ (getRequiredElement('#languageSelect'))
 const observerLatitudeInput = /** @type {HTMLInputElement} */ (getRequiredElement('#observerLatitude'))
@@ -2659,7 +2691,6 @@ const observerLongitudeInput = /** @type {HTMLInputElement} */ (getRequiredEleme
 const constellationOverlayInput = /** @type {HTMLInputElement} */ (getRequiredElement('#constellationOverlay'))
 const nebulaNamesOverlayInput = /** @type {HTMLInputElement} */ (getRequiredElement('#nebulaNamesOverlay'))
 const applyObserverLocationButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#applyObserverLocation'))
-let storySettingsStepPending = false
 languageSelect.value = i18n.getLanguage()
 observerLatitudeInput.value = String(observerCoordinates.latitude)
 observerLongitudeInput.value = String(observerCoordinates.longitude)
@@ -2668,7 +2699,7 @@ earthSky.setConstellationsVisible(false)
 nebulaNamesOverlayInput.checked = false
 earthSky.setNebulaNamesVisible(false)
 constellationOverlayInput.addEventListener('change', () => {
-  settingsToggle.classList.remove('storybook-highlight')
+  settingsPanel.classList.remove('storybook-highlight')
   constellationOverlayInput.closest('label')?.classList.remove('storybook-highlight')
   earthSky.setConstellationsVisible(constellationOverlayInput.checked)
   clearStorybookHighlight()
@@ -2695,18 +2726,6 @@ applyObserverLocationButton.addEventListener('click', () => {
     // The current session still uses the updated coordinates if storage is unavailable.
   }
   status.textContent = 'OBSERVER LOCATION UPDATED · ' + latitude.toFixed(4) + ', ' + longitude.toFixed(4)
-})
-settingsToggle.addEventListener('click', () => {
-  const expanded = settingsToggle.getAttribute('aria-expanded') === 'true'
-  settingsToggle.setAttribute('aria-expanded', String(!expanded))
-  settingsPanel.hidden = expanded
-  if (storySettingsStepPending && !expanded) {
-    storySettingsStepPending = false
-    settingsToggle.classList.remove('storybook-highlight')
-    const constellationLabel = constellationOverlayInput.closest('label')
-    constellationLabel?.classList.add('storybook-highlight')
-    constellationLabel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-  }
 })
 languageSelect.addEventListener('change', () => {
   i18n.setLanguage(languageSelect.value)
@@ -3143,24 +3162,6 @@ function animate() {
 }
 animate();
 
-const sidebar = /** @type {HTMLElement} */ (
-  getRequiredElement('#sidebar')
-)
-const sidebarToggle = /** @type {HTMLButtonElement} */ (
-  getRequiredElement('#sidebarToggle')
-)
-
-sidebarToggle.addEventListener('click', () => {
-  const collapsed = sidebar.classList.toggle('sidebar-collapsed');
-
-  sidebarToggle.textContent = collapsed ? '☰' : '‹';
-  sidebarToggle.setAttribute(
-    'aria-label',
-    collapsed ? 'Expand sidebar' : 'Collapse sidebar'
-  );
-  sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
-});
-
 const showerThoughts = [
   'If we counted the Sun’s age in galactic years, it would be about 20. Dinosaurs appeared roughly one galactic year ago.',
   'Sunlight takes about 8 minutes and 20 seconds to reach Earth. When you see the Sun, you see it as it was a little while ago.',
@@ -3289,11 +3290,15 @@ const nextThoughtButton = /** @type {HTMLButtonElement} */ (
 );
 
 previousThoughtButton.addEventListener('click', () => {
+  previousThoughtButton.classList.remove('storybook-highlight', 'storybook-thought-hint')
+  nextThoughtButton.classList.remove('storybook-highlight', 'storybook-thought-hint')
   showPreviousThought();
   scheduleThoughtRotation();
 });
 
 nextThoughtButton.addEventListener('click', () => {
+  previousThoughtButton.classList.remove('storybook-highlight', 'storybook-thought-hint')
+  nextThoughtButton.classList.remove('storybook-highlight', 'storybook-thought-hint')
   showNextThought();
   scheduleThoughtRotation();
 });
@@ -3305,12 +3310,9 @@ scheduleThoughtRotation();
 const storybookOverlay = /** @type {HTMLElement} */ (
   getRequiredElement('#storybookOverlay')
 )
-const storybookOpenButton = /** @type {HTMLButtonElement} */ (
-  getRequiredElement('#storybookOpen')
-)
 function clearStorybookHighlight() {
-  document.querySelectorAll('.storybook-highlight').forEach((element) => {
-    element.classList.remove('storybook-highlight')
+  document.querySelectorAll('.storybook-highlight, .storybook-thought-hint').forEach((element) => {
+    element.classList.remove('storybook-highlight', 'storybook-thought-hint')
   })
 }
 
@@ -3388,6 +3390,8 @@ function moveToStoryDestination(destination) {
   }
 }
 
+let activeStoryTutorialId = ''
+
 const storybook = createStorybook({
   root: storybookOverlay,
   pages: storyPages,
@@ -3405,12 +3409,13 @@ const storybook = createStorybook({
       const observerNow = { ...observerCoordinates, date: new Date() }
       earthSky.updateObserver(observerNow)
       const moonDirection = earthSky.getMoonDirection(observerNow, true)
+      // Aim along the Moon's local-sky direction while respecting the
+      // close-distance limits of the observer-centred Earth view.
       const moonTarget = new THREE.Vector3(
         moonDirection.x, moonDirection.y, moonDirection.z
       )
-      // OrbitControls can retain a small damping delta from the reader's last
-      // manual movement. Flush it before the scripted look, or it can pull the
-      // final framing away from the Moon.
+      // Disable OrbitControls damping throughout the scripted reframe so no
+      // residual pointer movement can pull the Moon away from the centre.
       const restoreDamping = controls.enableDamping
       controls.enableDamping = false
       controls.update()
@@ -3418,91 +3423,87 @@ const storybook = createStorybook({
         controls.target.copy(moonTarget)
         camera.lookAt(moonTarget)
         controls.update()
-        controls.enableDamping = restoreDamping
-        storyPage?.classList.add('storybook-arrived')
+        requestAnimationFrame(() => {
+          controls.target.copy(moonTarget)
+          camera.lookAt(moonTarget)
+          controls.enableDamping = restoreDamping
+          storyPage?.classList.add('storybook-arrived')
+        })
       }, 48)
       return
     }
 
     moveToStoryDestination(page.scene)
-    const waitForArrival = () => {
-      if (viewMode === page.scene && !viewTransitioning) {
-        storyPage?.classList.add('storybook-arrived')
-        return
+    let stableArrivalChecks = 0
+    const arrivalStartedAt = performance.now()
+    return new Promise((resolve) => {
+      const waitForArrival = () => {
+        if (viewMode === page.scene && !viewTransitioning) {
+          stableArrivalChecks++
+        } else {
+          stableArrivalChecks = 0
+        }
+
+        // Entry-timed actions reveal the characters only after their camera
+        // focus completes; other pages reveal them after the scene settles.
+        if (stableArrivalChecks >= 8) {
+          if (page.actionTiming !== 'on-entry') {
+            storyPage?.classList.add('storybook-arrived')
+          }
+          resolve()
+          return
+        }
+
+        // Keep the story usable if a scene transition reports an unexpected state.
+        if (performance.now() - arrivalStartedAt > 15000 && viewMode === page.scene) {
+          if (page.actionTiming !== 'on-entry') {
+            storyPage?.classList.add('storybook-arrived')
+          }
+          resolve()
+          return
+        }
+        window.setTimeout(waitForArrival, 100)
       }
-      window.setTimeout(waitForArrival, 100)
-    }
-    waitForArrival()
+      waitForArrival()
+    })
   },
   onTutorial: (tutorialId) => {
     clearStorybookHighlight()
-    if (tutorialId === 'constellations') {
-      storySettingsStepPending = true
-      settingsToggle.classList.add('storybook-highlight')
-      settingsToggle.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-      return
+    activeStoryTutorialId = tutorialId
+
+    /** @type {Record<string, string>} */
+    const destinationByTutorial = {
+      constellations: 'settings',
+      'choose-moon': 'explore',
+      'object-focus': 'explore',
+      'search-object': 'explore',
+      'galaxy-legend': 'explore',
+      'galaxy-shortcut': 'explore',
+      'shower-thoughts': 'discover',
+      'learn-intro': 'discover',
+      'drift-mode': 'drift',
     }
-    if (tutorialId === 'choose-mars') {
-      const controlsSection = document.querySelector('#controls')
-      const controlsHeading = /** @type {HTMLButtonElement | null} */ (controlsSection?.querySelector('button.section-toggle') ?? null)
-      if (controlsSection?.querySelector('.section-content')?.hasAttribute('hidden')) {
-        controlsHeading?.click()
+    const destination = destinationByTutorial[tutorialId]
+    if (destination) {
+      const button = document.querySelector(
+        `.navigation-destination[data-destination="${destination}"]`
+      )
+      button?.classList.add('storybook-highlight')
+      if (tutorialId === 'learn-intro') {
+        previousThoughtButton.classList.add('storybook-thought-hint')
+        nextThoughtButton.classList.add('storybook-thought-hint')
       }
-      controlsHeading?.classList.add('storybook-highlight')
-      planetSurfaceSelect.classList.add('storybook-highlight')
-      controlsSection?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-      planetSurfaceSelect.focus()
-      const picker = /** @type {HTMLSelectElement & { showPicker?: () => void }} */ (planetSurfaceSelect)
-      try { picker.showPicker?.() } catch { /* The highlighted selector remains available if native picker opening is blocked. */ }
-    }
-    if (tutorialId === 'object-focus') {
-      solarObjectSelect.classList.add('storybook-highlight')
-      solarObjectSelect.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-      solarObjectSelect.focus()
-      const picker = /** @type {HTMLSelectElement & { showPicker?: () => void }} */ (solarObjectSelect)
-      try { picker.showPicker?.() } catch { /* Keep the selector highlighted if native picker opening is blocked. */ }
       return
     }
-    if (tutorialId === 'search-object') {
-      const searchInput = /** @type {HTMLInputElement} */ (getRequiredElement('#searchInput'))
-      searchInput.classList.add('storybook-highlight')
-      searchInput.focus()
-      searchInput.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-      return
-    }
+
     if (tutorialId === 'surface-compass') {
       surfaceCompass.classList.add('storybook-highlight')
-      return
-    }
-    if (tutorialId === 'galaxy-legend') {
-      const legend = getRequiredElement('#legend')
-      legend.classList.add('storybook-highlight')
-      legend.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-      return
-    }
-    if (tutorialId === 'galaxy-shortcut') {
-      galaxyViewButton.classList.add('storybook-highlight')
-      return
-    }
-    if (tutorialId === 'shower-thoughts') {
-      getRequiredElement('#showerThoughts').classList.add('storybook-highlight')
-      return
-    }
-    if (tutorialId === 'drift-mode') {
-      const driftSection = getRequiredElement('#driftMode')
-      const driftToggle = /** @type {HTMLButtonElement | null} */ (driftSection.querySelector('button.section-toggle'))
-      if (driftSection.classList.contains('is-collapsed')) driftToggle?.click()
-      driftToggle?.classList.add('storybook-highlight')
-      getRequiredElement('#driftAmbientSoundEnabled').closest('label')?.classList.add('storybook-highlight')
-      driftSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-      return
     }
   },
   onAction: (actionId) => {
     if (actionId === 'show-constellations') {
       // The reader has already been guided through the settings and checkbox.
       clearStorybookHighlight()
-      storySettingsStepPending = false
       if (!constellationOverlayInput.checked) {
         constellationOverlayInput.checked = true
         earthSky.setConstellationsVisible(true)
@@ -3546,12 +3547,48 @@ const storybook = createStorybook({
   }
 })
 
-storybookOpenButton.addEventListener('click', () => storybook.open())
+document.addEventListener('stardrift:open-tutorial', () => {
+  if (document.body.classList.contains('storybook-is-open')) storybook.close()
+  else storybook.begin()
+})
+document.addEventListener('stardrift:close-tutorial', () => {
+  activeStoryTutorialId = ''
+  storybook.close()
+})
+document.addEventListener('stardrift:destination-opened', (event) => {
+  if (!document.body.classList.contains('storybook-is-open')) return
+  clearStorybookHighlight()
 
-// Keep the normal app controls out of the way while the opening cover is shown.
-// Story pages remain transparent to pointer input outside their paper controls.
+  const destination = /** @type {CustomEvent<{ destination: string }> } */ (event).detail?.destination
+  if (activeStoryTutorialId === 'learn-intro' && destination === 'discover') {
+    previousThoughtButton.classList.add('storybook-thought-hint')
+    nextThoughtButton.classList.add('storybook-thought-hint')
+    return
+  }
 
+  if (activeStoryTutorialId === 'constellations' && destination === 'settings') {
+    const toggle = /** @type {HTMLElement | null} */ (constellationOverlayInput.closest('label'))
+    toggle?.classList.add('storybook-highlight')
+    toggle?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    return
+  }
 
-// The book is the welcoming entry point on every launch. Readers can leave it
-// to reach the full Stardrift interface, then reopen it from the sidebar.
-storybook.open()
+  if (activeStoryTutorialId === 'choose-moon' && destination === 'explore') {
+    planetSurfaceSelect.classList.add('storybook-highlight')
+    planetSurfaceSelect.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    planetSurfaceSelect.focus()
+    return
+  }
+
+  if (activeStoryTutorialId === 'search-object' && destination === 'explore') {
+    const searchSection = searchInput.closest('.collapsible-section')
+    searchSection?.classList.remove('is-collapsed')
+    searchSection?.querySelector('.section-toggle')?.setAttribute('aria-expanded', 'true')
+    searchInput.classList.add('storybook-highlight')
+    searchInput.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    searchInput.focus()
+  }
+})
+
+// Stardrift now opens directly into the interactive universe. The guided
+// introduction remains available at any time from the Luma button.

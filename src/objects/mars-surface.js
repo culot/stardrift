@@ -41,12 +41,12 @@ export function createMarsSurface(THREE) {
   sky.renderOrder = -10
   group.add(sky)
 
-  // Phobos and Deimos are shown at their real apparent angular diameters.
-  // At their mean orbital distances they subtend about 0.14° and 0.03°,
-  // respectively: Phobos is a small disc, while Deimos is almost point-like.
+  // The moons are naturally tiny from the surface: about 0.14° for Phobos
+  // and 0.03° for Deimos. Their discs are enlarged modestly so they remain
+  // visible on ordinary screens; their relative size difference is preserved.
   // Their sky positions are illustrative snapshots, not a live ephemeris.
   const phobos = new THREE.Mesh(
-    new THREE.SphereGeometry(0.226, 24, 16),
+    new THREE.SphereGeometry(0.68, 24, 16),
     new THREE.MeshStandardMaterial({ color: 0x82796f, roughness: 1, metalness: 0 })
   )
   phobos.name = 'Phobos'
@@ -54,12 +54,50 @@ export function createMarsSurface(THREE) {
   group.add(phobos)
 
   const deimos = new THREE.Mesh(
-    new THREE.SphereGeometry(0.046, 20, 14),
+    new THREE.SphereGeometry(0.16, 20, 14),
     new THREE.MeshStandardMaterial({ color: 0x9b9082, roughness: 1, metalness: 0 })
   )
   deimos.name = 'Deimos'
   deimos.position.set(44, 85, -157)
   group.add(deimos)
+
+  /** @param {string} text */
+  const makeMoonLabel = (text) => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 512
+    canvas.height = 128
+    const context = canvas.getContext('2d')
+    if (!context) return null
+    context.font = 'bold 54px system-ui, sans-serif'
+    context.textAlign = 'center'
+    context.textBaseline = 'middle'
+    context.fillStyle = '#fff0d6'
+    context.shadowColor = '#1b0e09'
+    context.shadowBlur = 12
+    context.fillText(text, 256, 64)
+    const texture = new THREE.CanvasTexture(canvas)
+    texture.colorSpace = THREE.SRGBColorSpace
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: texture,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false
+    }))
+    sprite.scale.set(13, 3.25, 1)
+    sprite.renderOrder = 20
+    return sprite
+  }
+
+  const phobosLabel = makeMoonLabel('PHOBOS')
+  if (phobosLabel) {
+    phobosLabel.position.copy(phobos.position).add(new THREE.Vector3(-10, 4, 0))
+    group.add(phobosLabel)
+  }
+  const deimosLabel = makeMoonLabel('DEIMOS')
+  if (deimosLabel) {
+    deimosLabel.position.copy(deimos.position).add(new THREE.Vector3(10, 4, 0))
+    group.add(deimosLabel)
+  }
 
   const sun = new THREE.Mesh(
     new THREE.SphereGeometry(1.05, 24, 16),
@@ -140,13 +178,15 @@ export function createMarsSurface(THREE) {
   }
   const rockGeometry = new THREE.DodecahedronGeometry(1, 0)
   const rockMaterial = new THREE.MeshStandardMaterial({ color: 0x684638, roughness: 1 })
-  const rocks = new THREE.InstancedMesh(rockGeometry, rockMaterial, 125)
+  const rocks = new THREE.InstancedMesh(rockGeometry, rockMaterial, 260)
   const dummy = new THREE.Object3D()
-  for (let i = 0; i < 125; i++) {
-    const x = (random() - 0.5) * 92
-    const z = 5 - random() * 76
-    const scale = 0.12 + random() * 0.42
-    dummy.position.set(x, -0.05 + scale * 0.35, z)
+  for (let i = 0; i < 260; i++) {
+    // Spread stones over the whole walkable area, not just the northern view.
+    const x = (random() - 0.5) * 216
+    const z = (random() - 0.5) * 216
+    const scale = 0.14 + random() * 0.48
+    const groundHeight = terrainHeightAt(x, z) - 0.12
+    dummy.position.set(x, groundHeight + scale * 0.35, z)
     dummy.rotation.set(random() * 0.5, random() * Math.PI, random() * 0.35)
     dummy.scale.set(scale * (0.8 + random() * 0.8), scale * 0.55, scale)
     dummy.updateMatrix()

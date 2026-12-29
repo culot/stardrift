@@ -261,6 +261,35 @@ button.active {
   box-shadow: 0 0 9px rgba(43, 155, 201, .2);
 }
 
+/* Make the Learn tutorial's previous/next thought controls unmistakable. */
+.thought-navigation button.storybook-highlight {
+  position: relative;
+  z-index: 6;
+  color: #fff3c7 !important;
+  background: rgba(117, 78, 20, .72) !important;
+  border: 2px solid #f0c66f !important;
+  border-radius: 6px;
+  outline: 2px solid rgba(240, 198, 111, .72) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 12px rgba(240, 198, 111, .48),
+    0 0 0 5px rgba(240, 198, 111, .14) !important;
+}
+
+/* The Learn arrows stay highlighted until the reader tries one. */
+.thought-navigation button.storybook-thought-hint {
+  position: relative;
+  z-index: 6;
+  color: #fff3c7 !important;
+  background: rgba(117, 78, 20, .72) !important;
+  border: 2px solid #f0c66f !important;
+  border-radius: 6px;
+  outline: 2px solid rgba(240, 198, 111, .72) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 12px rgba(240, 198, 111, .48),
+    0 0 0 5px rgba(240, 198, 111, .14) !important;
+  animation: storybook-highlight-pulse 1.8s ease-in-out infinite;
+}
+
 
 /* ==========================================
    Search
@@ -1249,17 +1278,6 @@ button.active {
   letter-spacing: .15em;
   text-transform: uppercase;
 }
-.storybook-page-close {
-  width: 27px;
-  height: 27px;
-  padding: 0;
-  border: 1px solid rgba(110, 91, 64, .25);
-  color: #75634a;
-  background: transparent;
-  font: 22px/1 Georgia, serif;
-  cursor: pointer;
-  clip-path: none;
-}
 .storybook-page-heading {
   margin: 7px 0 15px;
   padding-bottom: 12px;
@@ -1598,14 +1616,6 @@ button.active {
 .storybook-page-number {
   color: #f3dfb9;
 }
-.storybook-page-close {
-  flex: 0 0 28px;
-  color: #f5e6ca;
-  border-color: rgba(243, 224, 190, .45);
-  border-radius: 50%;
-  background: rgba(8, 15, 24, .45);
-  text-shadow: none;
-}
 .storybook-spread-main {
   position: absolute;
   inset: 0;
@@ -1834,21 +1844,6 @@ button.active {
 .storybook-page-navigation {
   display: none !important;
 }
-.storybook-page-close {
-  position: absolute;
-  z-index: 8;
-  top: 16px;
-  right: 18px;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 1px solid rgba(243, 224, 190, .45);
-  border-radius: 50%;
-  color: #f5e6ca;
-  background: rgba(8, 15, 24, .58);
-  font: 22px/1 Georgia, serif;
-  pointer-events: auto;
-}
 .storybook-character-panel {
   position: absolute;
   z-index: 4;
@@ -1906,11 +1901,11 @@ button.active {
   color: #f8eedc;
 }
 .storybook-thought {
-  margin-top: 8px !important;
-  padding-top: 8px;
-  border-top: 1px solid rgba(238, 219, 180, .25);
-  color: #f5dfb8 !important;
-  font-style: italic;
+  margin-top: 4px !important;
+  padding-top: 0;
+  border-top: 0;
+  color: #f8eedc !important;
+  font-style: normal;
 }
 .novi-speech {
   display: block;
@@ -2051,4 +2046,442 @@ button.active {
     width: 58px;
     height: 66px;
   }
+}
+
+
+/* ==========================================
+   Adaptive Material-inspired navigation
+   ========================================== */
+:root {
+  --md-surface: rgba(13, 22, 38, .92);
+  --md-surface-container: rgba(24, 35, 54, .94);
+  --md-outline: rgba(164, 190, 220, .2);
+  --md-primary: #b7c9ff;
+  --md-on-primary: #17294b;
+  --md-on-surface: #e3e8f4;
+  --md-muted: #aab5c8;
+}
+.primary-navigation {
+  position: fixed;
+  z-index: 30;
+  inset: 50% auto auto 16px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--md-outline);
+  border-radius: 28px;
+  background: rgba(15, 24, 42, .76);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  box-shadow: 0 12px 40px #0005;
+}
+.navigation-destination {
+  text-transform: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 68px;
+  min-height: 64px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 20px;
+  clip-path: none;
+  background: transparent;
+  color: var(--md-muted);
+  font: 500 10px/1.2 Inter, ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .01em;
+  box-shadow: none;
+}
+.navigation-destination:hover {
+  background: rgba(183, 201, 255, .09);
+  color: var(--md-on-surface);
+  box-shadow: none;
+}
+.navigation-destination.active {
+  background: rgba(183, 201, 255, .18);
+  color: var(--md-primary);
+  border: 0;
+  box-shadow: none;
+}
+.navigation-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 28px;
+  font-size: 22px;
+  line-height: 1;
+}
+#sidebar {
+  z-index: 20;
+  left: 108px;
+  top: 18px;
+  bottom: 18px;
+  width: min(330px, calc(100vw - 130px));
+  max-height: calc(100dvh - 36px);
+  padding: 0 18px;
+  border: 1px solid var(--md-outline);
+  border-radius: 24px;
+  clip-path: none;
+  background: var(--md-surface);
+  box-shadow: 0 12px 42px #0006;
+}
+#sidebar::before { display: none; }
+.sidebar-head { padding-top: 20px; }
+.sidebar-head h1 { font-size: 19px; letter-spacing: .18em; }
+.sidebar-section {
+  border-top-color: var(--md-outline);
+  box-shadow: none;
+}
+.sidebar-section[data-navigation-destination],
+#showerThoughts[data-navigation-destination],
+.sidebar-settings-footer[data-navigation-destination] {
+  display: none;
+}
+body[data-active-destination="explore"] [data-navigation-destination="explore"],
+body[data-active-destination="drift"] [data-navigation-destination="drift"],
+body[data-active-destination="discover"] [data-navigation-destination="discover"],
+body[data-active-destination="more"] [data-navigation-destination="more"] {
+  display: block;
+}
+body[data-active-destination="more"] .sidebar-settings-footer {
+  display: block;
+}
+#sidebarToggle { display: none; }
+#settingsPanel {
+  padding: 14px 3px;
+  border-top: 1px solid var(--md-outline);
+}
+#settingsPanel[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .primary-navigation {
+    inset: auto 12px max(10px, env(safe-area-inset-bottom)) 12px;
+    transform: none;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 2px;
+    padding: 7px 8px;
+    border-radius: 24px;
+  }
+  .navigation-destination {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    min-height: 54px;
+    gap: 3px;
+    border-radius: 18px;
+    font-size: 10px;
+  }
+  .navigation-icon { height: 25px; font-size: 21px; }
+  #sidebar {
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: min(58dvh, 520px);
+    padding: 0 16px 12px;
+    border-radius: 24px;
+    background: rgba(12, 21, 37, .94);
+  }
+  .sidebar-head { padding: 14px 2px 10px; }
+  .sidebar-head h1 { font-size: 16px; }
+  .sidebar-head .sub { font-size: 9px; }
+  #showerThoughts { margin-bottom: 4px; }
+  .sidebar-section { padding: 13px 2px; }
+  .view-hierarchy { gap: 6px; }
+  .view-hierarchy button,
+  .view-hierarchy select { min-height: 42px; }
+  .storybook-open-button { min-height: 40px; }
+}
+@media (min-width: 761px) {
+  #sidebar { overflow-y: auto; }
+}
+
+.sidebar-head [data-navigation-destination] { display: none; }
+body[data-active-destination="discover"] .sidebar-head [data-navigation-destination="discover"] {
+  display: inline-flex;
+}
+
+
+/* Navigation is bottom-aligned on every form factor. Panels are opt-in. */
+.primary-navigation {
+  inset: auto 50% max(14px, env(safe-area-inset-bottom)) auto;
+  transform: translateX(50%);
+  flex-direction: row;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 26px;
+}
+.navigation-destination {
+  width: 76px;
+  min-height: 58px;
+  border-radius: 19px;
+}
+#sidebar {
+  display: none;
+  left: 50%;
+  right: auto;
+  top: auto;
+  bottom: calc(94px + env(safe-area-inset-bottom));
+  width: min(390px, calc(100vw - 32px));
+  max-height: min(72dvh, 760px);
+  transform: translateX(-50%) translateY(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+#sidebar.is-open {
+  display: block;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.sidebar-head {
+  position: relative;
+  padding-right: 42px;
+}
+.panel-close {
+  position: absolute;
+  top: 14px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  clip-path: none;
+  background: rgba(183, 201, 255, .1);
+  color: var(--md-on-surface);
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  box-shadow: none;
+}
+.panel-close:hover {
+  background: rgba(183, 201, 255, .2);
+  box-shadow: none;
+}
+@media (max-width: 760px) {
+  .primary-navigation {
+    inset: auto 10px max(8px, env(safe-area-inset-bottom)) 10px;
+    transform: none;
+    gap: 2px;
+    padding: 6px;
+    border-radius: 24px;
+  }
+  .navigation-destination {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    min-height: 56px;
+  }
+  #sidebar {
+    left: 10px;
+    right: 10px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: min(68dvh, 600px);
+    transform: translateY(10px);
+  }
+  #sidebar.is-open {
+    transform: translateY(0);
+  }
+}
+
+
+/* More: settings and a single, clear route back into the story tutorial. */
+.sidebar-settings-footer {
+  display: none;
+  position: static;
+  margin: 0 -18px;
+  padding: 14px 18px 18px;
+  border-top: 0;
+  background: transparent;
+}
+body[data-active-destination="more"] .sidebar-settings-footer {
+  display: block;
+}
+.tutorial-entry {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 76px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid rgba(220, 202, 166, .28);
+  border-radius: 18px;
+  clip-path: none;
+  color: #f3e7d2;
+  background: linear-gradient(110deg, rgba(91, 73, 52, .28), rgba(31, 39, 53, .72));
+  text-align: left;
+  letter-spacing: .04em;
+  box-shadow: none;
+}
+.tutorial-entry:hover,
+.tutorial-entry:focus-visible {
+  border-color: rgba(235, 211, 164, .72);
+  background: linear-gradient(110deg, rgba(117, 91, 59, .38), rgba(38, 48, 62, .88));
+  box-shadow: 0 0 18px rgba(226, 190, 130, .12);
+}
+.tutorial-entry img {
+  flex: 0 0 54px;
+  width: 54px;
+  height: 58px;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.tutorial-entry span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tutorial-entry strong {
+  color: #f1d49a;
+  font-size: 10px;
+  letter-spacing: .15em;
+}
+.tutorial-entry small {
+  color: rgba(243, 231, 210, .72);
+  font: 11px/1.35 Georgia, serif;
+  letter-spacing: 0;
+}
+#settingsPanel {
+  display: block;
+}
+#settingsPanel[hidden] {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  .sidebar-settings-footer {
+    margin: 0 -16px;
+    padding: 10px 16px 14px;
+  }
+  .tutorial-entry {
+    min-height: 68px;
+  }
+  .tutorial-entry img {
+    flex-basis: 48px;
+    width: 48px;
+    height: 52px;
+  }
+}
+
+
+/* Discover owns shower thoughts; the ID selector must not keep this card hidden. */
+body[data-active-destination="discover"] #showerThoughts {
+  display: block;
+}
+
+/* The bottom navigation is the sole panel open/close control. */
+.sidebar-head {
+  padding-right: 3px;
+}
+
+
+/* Enforce strict destination ownership, overriding legacy ID-based display rules. */
+#sidebar [data-navigation-destination] {
+  display: none !important;
+}
+body[data-active-destination="explore"] #sidebar [data-navigation-destination="explore"],
+body[data-active-destination="drift"] #sidebar [data-navigation-destination="drift"],
+body[data-active-destination="discover"] #sidebar [data-navigation-destination="discover"],
+body[data-active-destination="more"] #sidebar [data-navigation-destination="more"] {
+  display: block !important;
+}
+
+
+/* Five destinations: Settings owns configuration; Luma launches the tutorial. */
+body[data-active-destination="settings"] #sidebar [data-navigation-destination="settings"] {
+  display: block !important;
+}
+body[data-active-destination="settings"] .sidebar-settings-footer {
+  display: block !important;
+}
+.navigation-tutorial .navigation-icon {
+  width: 36px;
+  height: 30px;
+}
+.navigation-tutorial .navigation-icon img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 7px rgba(238, 197, 126, .42));
+}
+.navigation-tutorial {
+  color: #e8c98d;
+}
+.navigation-tutorial:hover {
+  color: #fff0c8;
+}
+.navigation-tutorial.active {
+  color: #f3d9a7;
+  background: rgba(224, 185, 119, .16);
+}
+@media (max-width: 760px) {
+  .primary-navigation {
+    gap: 1px;
+    padding: 5px;
+  }
+  .navigation-destination {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    padding-right: 1px;
+    padding-left: 1px;
+    font-size: clamp(8px, 2.25vw, 10px);
+  }
+  .navigation-icon {
+    width: 30px;
+  }
+  .navigation-tutorial .navigation-icon img {
+    width: 27px;
+    height: 27px;
+  }
+}
+
+/* Shared icon treatment for the four app destinations; Luma remains distinctive. */
+.navigation-destination:not(.navigation-tutorial) .navigation-icon {
+  color: #b7d1f2;
+  filter:
+    drop-shadow(0 0 7px rgba(164, 132, 255, .62))
+    drop-shadow(0 0 13px rgba(132, 105, 235, .34));
+}
+.navigation-destination:not(.navigation-tutorial):hover .navigation-icon,
+.navigation-destination:not(.navigation-tutorial).active .navigation-icon {
+  color: #d0e1ff;
+  filter:
+    drop-shadow(0 0 8px rgba(174, 143, 255, .7))
+    drop-shadow(0 0 15px rgba(143, 116, 245, .4));
+}
+.navigation-destination:not(.navigation-tutorial) .navigation-icon svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+  stroke-width: 2.1;
+}
+
+
+/* Keep Luma anchored while her typewriter speech bubble grows line by line. */
+.storybook-page .storybook-character-panel.luma-panel {
+  align-items: flex-start !important;
+}
+
+
+/* Keep the Learn explanation in a clear, sequential line below the Moon fact. */
+.storybook-learn-intro {
+  margin-top: 10px !important;
+  padding-top: 9px;
+  border-top: 1px solid rgba(238, 219, 180, .25);
+  color: #f8eedc !important;
 }
