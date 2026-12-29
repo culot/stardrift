@@ -3467,7 +3467,6 @@ const storybook = createStorybook({
     if (actionId === 'show-constellations') {
       // The reader has already been guided through the settings and checkbox.
       clearStorybookHighlight()
-      storySettingsStepPending = false
       if (!constellationOverlayInput.checked) {
         constellationOverlayInput.checked = true
         earthSky.setConstellationsVisible(true)
