@@ -39,14 +39,14 @@ export const storyPages = [
     chapterTitle: 'Home among the stars',
     title: 'The stories in the stars',
     scene: 'earth',
-    luma: 'Look up. Those little lights are stars, just like our own Sun. People have spent thousands of years finding pictures among them. They call those patterns constellations. Would you like me to show you?',
+    luma: 'Look up. Those little lights are stars, just like our own Sun. For thousands of years, people have joined them into pictures called constellations. The patterns helped travellers find their way, helped communities follow the seasons, and gave people stories to share beneath the night sky. Would you like me to show you?',
     child: 'Oh, yes! I would love to see those patterns!',
     tutorial: {
       id: 'constellations',
-      text: 'Look, Novi! We can identify constellations more easily with a little help. See those tools glowing in yellow? They are waiting to guide us, just like our little lights.',
+      text: 'Look, Novi! See the little gear on the bottom bar? That is Settings. It holds the switches that change what appears in our sky. Let’s use it to reveal the constellations together.',
       prompt: 'Oh, great! Let me try those glowing tools!',
     },
-    thought: 'Some of the starlight reaching your eyes tonight began its journey long before the first cities were built.',
+    thought: 'The stars in a constellation can be hundreds of light-years apart. They only look like neighbours because we see them in nearly the same direction from Earth.',
     action: {
       id: 'show-constellations',
       label: 'Reveal the constellations',
@@ -92,7 +92,7 @@ export const storyPages = [
     child: 'Oh yes! Let’s go and meet the red planet!',
     tutorial: {
       id: 'choose-mars',
-      text: 'Look, Novi! We can travel to another world using the shortcut glowing in yellow in the View & Layers panel. Open the planet list and choose Mars. I’ll wait right here!',
+      text: 'Whenever you want to visit another world, open Explore from the bottom bar. Its Views & Layers section lets you choose a planet, such as Mars. I’ll wait right here!',
       prompt: 'I see it! Let me choose Mars!',
     },
   },
@@ -144,7 +144,7 @@ export const storyPages = [
     child: 'Oh yes! Let’s go and see the giant planet!',
     tutorial: {
       id: 'object-focus',
-      text: 'There is a handy list called Object to Focus. We can use it to find a planet, a moon, or another object without searching the whole sky. Let’s use it to visit Jupiter.',
+      text: 'Inside Explore, the Object to Focus list helps us find a planet, a moon, or a spacecraft without searching the whole sky. Let’s use it to visit Jupiter.',
       prompt: 'I see the list! Let’s find Jupiter!',
     },
     action: {
@@ -228,7 +228,7 @@ export const storyPages = [
     child: 'Let’s follow one! I want to see its glowing tail!',
     tutorial: {
       id: 'search-object',
-      text: 'We can also look for a particular object with the Search box. It is useful when we already know the name of a comet or spacecraft. Let’s search for a famous comet together.',
+      text: 'Explore also has a Search section. It is useful when we already know the name of a comet or spacecraft. Let’s search for a famous comet together.',
       prompt: 'I can type its name here. Let’s find Halley!',
     },
     thought: 'A comet’s tails are pushed away from the Sun by sunlight and the solar wind, so they do not simply trail behind the comet.',
@@ -333,12 +333,12 @@ export const storyPages = [
     tutorials: [
       {
         id: 'galaxy-legend',
-        text: 'Look at the map legend. The warm-coloured stars are real stars measured by the Gaia space telescope. The blue stars are carefully generated to show the many distant stars we cannot yet map one by one. Both help us picture our galaxy.',
+        text: 'In Explore, the map legend helps us read this view. The warm-coloured stars are real stars measured by the Gaia space telescope. The blue stars are carefully generated to show the many distant stars we cannot yet map one by one. Both help us picture our galaxy.',
         prompt: 'So some stars are measured, and others help us complete the picture!',
       },
       {
         id: 'galaxy-shortcut',
-        text: 'And whenever we want to return to this wide view of our galaxy, we can use the Galaxy shortcut in the View & Layers panel. Look for it glowing in yellow.',
+        text: 'Whenever we want to return to this wide view, we can open Explore and choose Galaxy in its Views & Layers section.',
         prompt: 'I found the Galaxy shortcut. What a wonderful view!',
       },
     ],
@@ -376,7 +376,7 @@ export const storyPages = [
     child: 'So our galaxy is only one among many?',
     tutorial: {
       id: 'shower-thoughts',
-      text: 'And here is a quiet place to pause: the Shower Thoughts panel. Its little arrows reveal more short facts and reflections while we explore.',
+      text: 'The Learn button on the bottom bar opens a little place to pause: Shower Thoughts. Its arrows reveal more short facts and reflections while we explore.',
       prompt: 'I like these little moments to wonder!',
     },
     thought: 'The Andromeda Galaxy is our large spiral neighbour, about 2.5 million light-years away. Its light began travelling toward us long before humans existed.',
@@ -392,7 +392,7 @@ export const storyPages = [
     tutorials: [
       {
         id: 'drift-mode',
-        text: 'There is one more lovely way to explore: Drift Mode. It can carry us slowly through the Galaxy or Solar System automatically. You can enjoy the journey in silence, or switch on the gentle ambient sound. You can also keep the breathing guide on or turn it off.',
+        text: 'There is one more lovely way to explore: Drift. Open it from the bottom bar and Stardrift can carry us slowly through the Galaxy or Solar System. You can enjoy the journey in silence, switch on the gentle ambient sound, and keep the breathing guide on or turn it off.',
         prompt: 'A quiet journey through space, with or without music? I love that idea!',
       },
     ],
@@ -449,7 +449,6 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
 
     <section class="storybook-page" aria-label="Story dialogue" hidden>
       <div class="storybook-book-spread">
-        <button class="storybook-page-close" type="button" aria-label="Leave the story">×</button>
         <aside class="storybook-character-panel luma-panel">
           <div class="storybook-page-firefly luma-page-firefly" aria-hidden="true">
             <img class="storybook-character-art page-luma-art" src="${lumaImageUrl}" alt="" />
@@ -482,21 +481,72 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   const thought = /** @type {HTMLElement} */ (root.querySelector('.storybook-thought'))
   const wonderQuestion = /** @type {HTMLElement} */ (root.querySelector('.storybook-wonder-question'))
   const next = /** @type {HTMLButtonElement} */ (root.querySelector('.novi-speech'))
-  const close = /** @type {HTMLButtonElement} */ (root.querySelector('.storybook-page-close'))
   let currentIndex = 0
   /** A page's teaching moment is a distinct dialogue beat after its discovery. */
   let showingWonder = false
   let tutorialIndex = 0
   let actionPending = false
+  let typingTimer = 0
+  /** @type {{ element: HTMLElement, text: string }[]} */
+  let typingEntries = []
+  let typingEntryIndex = 0
+  let typingCharacterIndex = 0
+  let isTyping = false
+
+  /** Reveal dialogue one character at a time, in the order supplied. */
+  function typeDialogue(entries) {
+    if (typingTimer) window.clearTimeout(typingTimer)
+    typingEntries = entries
+    typingEntryIndex = 0
+    typingCharacterIndex = 0
+    isTyping = entries.length > 0
+    for (const entry of entries) entry.element.textContent = ''
+    typeNextCharacter()
+  }
+
+  function typeNextCharacter() {
+    const entry = typingEntries[typingEntryIndex]
+    if (!entry) {
+      isTyping = false
+      typingTimer = 0
+      return
+    }
+
+    const characters = Array.from(entry.text)
+    if (typingCharacterIndex < characters.length) {
+      entry.element.textContent += characters[typingCharacterIndex++]
+      typingTimer = window.setTimeout(typeNextCharacter, 18)
+      return
+    }
+
+    typingEntryIndex++
+    typingCharacterIndex = 0
+    typeNextCharacter()
+  }
+
+  /** Complete the current exchange when the reader taps while text is appearing. */
+  function finishTyping() {
+    if (!isTyping) return false
+    if (typingTimer) window.clearTimeout(typingTimer)
+    for (const entry of typingEntries) entry.element.textContent = entry.text
+    typingEntries = []
+    typingEntryIndex = 0
+    typingCharacterIndex = 0
+    typingTimer = 0
+    isTyping = false
+    return true
+  }
 
   function renderPage() {
     const page = pages[currentIndex]
     if (!page) return
     showingWonder = false
     tutorialIndex = 0
-    luma.textContent = page.luma
-    child.textContent = page.child || 'Yes!'
     thought.textContent = page.thought || ''
+    typeDialogue([
+      { element: luma, text: page.luma },
+      { element: child, text: page.child || 'Yes!' },
+    ])
     thought.hidden = true
     wonderQuestion.hidden = true
     next.setAttribute('aria-label', page.action ? page.action.label : 'Continue the story')
@@ -506,7 +556,6 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   /** @param {StoryPage} page */
   function showWonder(page) {
     showingWonder = true
-    luma.textContent = 'Oh, and by the way, Novi, did you know that...'
     thought.textContent = page.thought || ''
     thought.hidden = !page.thought
     wonderQuestion.hidden = false
@@ -517,7 +566,11 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
       'I love learning these little secrets!',
       'That makes me even more curious!',
     ]
-    child.textContent = wonderReactions[currentIndex % wonderReactions.length]
+    typeDialogue([
+      { element: luma, text: 'Oh, and by the way, Novi, did you know that...' },
+      ...(page.thought ? [{ element: thought, text: page.thought }] : []),
+      { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
+    ])
     next.setAttribute('aria-label', 'Continue to the next part of the story')
   }
 
@@ -538,6 +591,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   }
 
   function closeStory() {
+    finishTyping()
     root.hidden = true
     document.body.classList.remove('storybook-is-open')
     onClose()
@@ -546,12 +600,15 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   async function advance() {
     const page = pages[currentIndex]
     if (!page) return
+    if (finishTyping()) return
 
     const tutorials = page.tutorials || (page.tutorial ? [page.tutorial] : [])
     if (tutorialIndex < tutorials.length) {
       const tutorial = tutorials[tutorialIndex++]
-      luma.textContent = tutorial.text
-      child.textContent = tutorial.prompt
+      typeDialogue([
+        { element: luma, text: tutorial.text },
+        { element: child, text: tutorial.prompt },
+      ])
       thought.hidden = true
       wonderQuestion.hidden = true
       onTutorial?.(tutorial.id, page)
@@ -587,7 +644,6 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   root.querySelector('[data-story-choice="begin"]')?.addEventListener('click', begin)
   root.querySelector('[data-story-choice="skip"]')?.addEventListener('click', closeStory)
   next.addEventListener('click', advance)
-  close.addEventListener('click', closeStory)
 
   return { open, begin, close: closeStory }
 }
