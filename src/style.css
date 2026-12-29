@@ -2455,18 +2455,23 @@ body[data-active-destination="settings"] .sidebar-settings-footer {
   }
 }
 
-/* Keep navigation symbols cohesive, with a restrained violet atmospheric glow. */
+/* Shared icon treatment for the four app destinations; Luma remains distinctive. */
 .navigation-destination:not(.navigation-tutorial) .navigation-icon {
-  color: #a9c5e8;
-  filter: drop-shadow(0 0 5px rgba(157, 125, 255, .34));
+  color: #b7d1f2;
+  filter:
+    drop-shadow(0 0 7px rgba(164, 132, 255, .62))
+    drop-shadow(0 0 13px rgba(132, 105, 235, .34));
 }
 .navigation-destination:not(.navigation-tutorial):hover .navigation-icon,
 .navigation-destination:not(.navigation-tutorial).active .navigation-icon {
-  color: #c5d8ff;
-  filter: drop-shadow(0 0 7px rgba(169, 135, 255, .48));
+  color: #d0e1ff;
+  filter:
+    drop-shadow(0 0 8px rgba(174, 143, 255, .7))
+    drop-shadow(0 0 15px rgba(143, 116, 245, .4));
 }
-.navigation-icon svg {
+.navigation-destination:not(.navigation-tutorial) .navigation-icon svg {
   display: block;
-  width: 22px;
-  height: 22px;
+  width: 23px;
+  height: 23px;
+  stroke-width: 2.1;
 }
