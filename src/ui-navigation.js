@@ -2,7 +2,6 @@ const destinations = /** @type {HTMLButtonElement[]} */ (
   Array.from(document.querySelectorAll('.navigation-destination'))
 )
 const sidebar = document.querySelector('#sidebar')
-const closeButton = document.querySelector('#panelClose')
 
 /** @param {string} destination */
 function activateDestination(destination) {
@@ -32,6 +31,7 @@ function activateDestination(destination) {
 function closePanel() {
   sidebar?.classList.remove('is-open')
   sidebar?.setAttribute('aria-hidden', 'true')
+  delete document.body.dataset.activeDestination
 
   for (const button of destinations) {
     button.classList.remove('active')
@@ -46,10 +46,5 @@ for (const button of destinations) {
   })
 }
 
-closeButton?.addEventListener('click', closePanel)
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closePanel()
-})
 
 closePanel()
