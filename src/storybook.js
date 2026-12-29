@@ -16,6 +16,7 @@
  *   tutorial?: { id: string, text: string, prompt: string },
  *   tutorials?: { id: string, text: string, prompt: string }[],
  *   action?: { id: string, label: string, hint: string }
+ *   actionTiming?: 'on-entry'
  * }} StoryPage
  */
 
@@ -126,8 +127,9 @@ export const storyPages = [
     luma: 'Mars has two small companions: Phobos and Deimos. They are much smaller than our Moon. Phobos is slowly spiralling inward, while Deimos follows a wider path.',
     child: 'They look so different from the ground! I wonder how they travel around Mars!',
     thought: 'Phobos may eventually break apart or collide with Mars, while Deimos is slowly drifting farther away.',
+    actionTiming: 'on-entry',
     action: {
-      id: 'focus:Phobos',
+      id: 'focus:Mars',
       label: 'Meet Phobos',
       hint: 'Let us find one of Mars’s tiny moons in the Solar System.',
     },
@@ -142,11 +144,6 @@ export const storyPages = [
     scene: 'solar',
     luma: 'Now we meet Jupiter, the largest planet in our Solar System. It is a world of clouds, immense storms, and powerful gravity. Let us take a closer look.',
     child: 'Oh yes! Let’s go and see the giant planet!',
-    tutorial: {
-      id: 'object-focus',
-      text: 'Inside Explore, the Object to Focus list helps us find a planet, a moon, or a spacecraft without searching the whole sky. Let’s use it to visit Jupiter.',
-      prompt: 'I see the list! Let’s find Jupiter!',
-    },
     action: {
       id: 'focus:Jupiter',
       label: 'Visit Jupiter',
@@ -186,6 +183,7 @@ export const storyPages = [
     luma: 'And here is Saturn. Its magnificent rings are made mostly of countless pieces of water ice, from tiny grains to great blocks. They are broad, but astonishingly thin.',
     child: 'Yes! I want to see Saturn’s rings!',
     thought: 'Saturn’s rings span hundreds of thousands of kilometres, yet their main visible layers are remarkably thin.',
+    actionTiming: 'on-entry',
     action: {
       id: 'focus:Saturn',
       label: 'Visit Saturn',
@@ -208,7 +206,7 @@ export const storyPages = [
     title: 'A moon with lakes',
     scene: 'solar',
     luma: 'Saturn has many moons. Titan has rivers, lakes, and seas — but they are filled with liquid methane and ethane. Enceladus, another moon, sends icy plumes out into space.',
-    child: 'A sea that is not made of water?',
+    child: 'Oh, I don’t think I could live there!',
     thought: 'Titan is the only world besides Earth known to have stable lakes and seas on its surface, though its liquids are hydrocarbons.',
     action: {
       id: 'focus:Titan',
@@ -280,6 +278,7 @@ export const storyPages = [
     luma: 'And these are Voyager 1 and Voyager 2. Launched in 1977, they travelled past the giant planets and continued outward. Both have crossed the heliopause and are exploring interstellar space.',
     child: 'Let’s follow Voyager on its amazing journey!',
     thought: 'Voyager 1 carries the Golden Record: sounds and images chosen to represent life and culture on Earth.',
+    actionTiming: 'on-entry',
     action: {
       id: 'focus:Voyager 1',
       label: 'Follow Voyager 1',
@@ -374,11 +373,6 @@ export const storyPages = [
     scene: 'galaxy',
     luma: 'Our Milky Way is not alone. Beyond its stars lie other galaxies: great islands of stars, gas, and dust, each with its own story. Across the observable universe, there are so many galaxies that astronomers study them in vast surveys rather than counting them one by one.',
     child: 'So our galaxy is only one among many?',
-    tutorial: {
-      id: 'shower-thoughts',
-      text: 'The Learn button on the bottom bar opens a little place to pause: Shower Thoughts. Its arrows reveal more short facts and reflections while we explore.',
-      prompt: 'I like these little moments to wonder!',
-    },
     thought: 'The Andromeda Galaxy is our large spiral neighbour, about 2.5 million light-years away. Its light began travelling toward us long before humans existed.',
   },
   {
@@ -406,7 +400,7 @@ export const storyPages = [
  * @param {{
  *   root: HTMLElement,
  *   pages: StoryPage[],
- *   onPageChange: (page: StoryPage, index: number) => void,
+ *   onPageChange: (page: StoryPage, index: number) => void | Promise<void>,
  *   onAction?: (actionId: string, page: StoryPage) => void | Promise<void>,
  *   onTutorial?: (tutorialId: string, page: StoryPage) => void,
  *   onClose: () => void
@@ -487,6 +481,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   /** A page's teaching moment is a distinct dialogue beat after its discovery. */
   let showingWonder = false
   let tutorialIndex = 0
+  let actionExecuted = false
   let actionPending = false
   let typingTimer = 0
   /** @type {{ element: HTMLElement, text: string }[]} */
@@ -563,6 +558,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     if (!page) return
     showingWonder = false
     tutorialIndex = 0
+    actionExecuted = false
     pagePanel.classList.remove('storybook-arrived')
     thought.textContent = page.thought || ''
     typeDialogue([
@@ -573,7 +569,19 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     learnIntro.hidden = true
     wonderQuestion.hidden = true
     next.setAttribute('aria-label', page.action ? page.action.label : 'Continue the story')
-    onPageChange(page, currentIndex)
+    const arrival = onPageChange(page, currentIndex)
+    if (page.actionTiming === 'on-entry' && page.action) {
+      actionPending = true
+      Promise.resolve(arrival)
+        .then(() => onAction?.(page.action.id, page))
+        .then(() => {
+          actionExecuted = true
+          pagePanel.classList.add('storybook-arrived')
+        })
+        .finally(() => {
+          actionPending = false
+        })
+    }
   }
 
   /** @param {StoryPage} page */
@@ -637,6 +645,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     const page = pages[currentIndex]
     if (!page) return
     if (finishTyping()) return
+    if (actionPending) return
 
     const tutorials = page.tutorials || (page.tutorial ? [page.tutorial] : [])
     if (tutorialIndex < tutorials.length) {
@@ -652,7 +661,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
       return
     }
 
-    if (!showingWonder && page.action) {
+    if (!showingWonder && page.action && page.actionTiming !== 'on-entry' && !actionExecuted) {
       if (actionPending) return
       actionPending = true
       if (page.action.id === 'travel-to-moon' || page.action.id.startsWith('focus:')) {
