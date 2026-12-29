@@ -3402,65 +3402,28 @@ const storybook = createStorybook({
   },
   onTutorial: (tutorialId) => {
     clearStorybookHighlight()
-    if (tutorialId === 'constellations') {
-      settingsPanel.classList.add('storybook-highlight')
-      settingsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+
+    const destinationByTutorial = {
+      constellations: 'settings',
+      'choose-mars': 'explore',
+      'object-focus': 'explore',
+      'search-object': 'explore',
+      'galaxy-legend': 'explore',
+      'galaxy-shortcut': 'explore',
+      'shower-thoughts': 'discover',
+      'drift-mode': 'drift',
+    }
+    const destination = destinationByTutorial[tutorialId]
+    if (destination) {
+      const button = document.querySelector(
+        `.navigation-destination[data-destination="${destination}"]`
+      )
+      button?.classList.add('storybook-highlight')
       return
     }
-    if (tutorialId === 'choose-mars') {
-      const controlsSection = document.querySelector('#controls')
-      const controlsHeading = /** @type {HTMLButtonElement | null} */ (controlsSection?.querySelector('button.section-toggle') ?? null)
-      if (controlsSection?.querySelector('.section-content')?.hasAttribute('hidden')) {
-        controlsHeading?.click()
-      }
-      controlsHeading?.classList.add('storybook-highlight')
-      planetSurfaceSelect.classList.add('storybook-highlight')
-      controlsSection?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-      planetSurfaceSelect.focus()
-      const picker = /** @type {HTMLSelectElement & { showPicker?: () => void }} */ (planetSurfaceSelect)
-      try { picker.showPicker?.() } catch { /* The highlighted selector remains available if native picker opening is blocked. */ }
-    }
-    if (tutorialId === 'object-focus') {
-      solarObjectSelect.classList.add('storybook-highlight')
-      solarObjectSelect.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-      solarObjectSelect.focus()
-      const picker = /** @type {HTMLSelectElement & { showPicker?: () => void }} */ (solarObjectSelect)
-      try { picker.showPicker?.() } catch { /* Keep the selector highlighted if native picker opening is blocked. */ }
-      return
-    }
-    if (tutorialId === 'search-object') {
-      const searchInput = /** @type {HTMLInputElement} */ (getRequiredElement('#searchInput'))
-      searchInput.classList.add('storybook-highlight')
-      searchInput.focus()
-      searchInput.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-      return
-    }
+
     if (tutorialId === 'surface-compass') {
       surfaceCompass.classList.add('storybook-highlight')
-      return
-    }
-    if (tutorialId === 'galaxy-legend') {
-      const legend = getRequiredElement('#legend')
-      legend.classList.add('storybook-highlight')
-      legend.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-      return
-    }
-    if (tutorialId === 'galaxy-shortcut') {
-      galaxyViewButton.classList.add('storybook-highlight')
-      return
-    }
-    if (tutorialId === 'shower-thoughts') {
-      getRequiredElement('#showerThoughts').classList.add('storybook-highlight')
-      return
-    }
-    if (tutorialId === 'drift-mode') {
-      const driftSection = getRequiredElement('#driftMode')
-      const driftToggle = /** @type {HTMLButtonElement | null} */ (driftSection.querySelector('button.section-toggle'))
-      if (driftSection.classList.contains('is-collapsed')) driftToggle?.click()
-      driftToggle?.classList.add('storybook-highlight')
-      getRequiredElement('#driftAmbientSoundEnabled').closest('label')?.classList.add('storybook-highlight')
-      driftSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-      return
     }
   },
   onAction: (actionId) => {
