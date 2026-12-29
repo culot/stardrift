@@ -548,6 +548,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     if (!page) return
     showingWonder = false
     tutorialIndex = 0
+    pagePanel.classList.remove('storybook-arrived')
     thought.textContent = page.thought || ''
     typeDialogue([
       { element: luma, text: page.luma },
@@ -636,7 +637,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     if (!showingWonder && page.action) {
       if (actionPending) return
       actionPending = true
-      if (page.action.id === 'travel-to-moon') {
+      if (page.action.id === 'travel-to-moon' || page.action.id.startsWith('focus:')) {
         pagePanel.classList.remove('storybook-arrived')
       }
       try {
