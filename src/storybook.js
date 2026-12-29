@@ -573,10 +573,14 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     if (page.actionTiming === 'on-entry' && page.action) {
       actionPending = true
       Promise.resolve(arrival)
-        .then(() => onAction?.(page.action.id, page))
+        .then(() => {
+          // Start the dialogue and the camera move together: the scene is
+          // settled, and the characters can speak while the focus transition runs.
+          pagePanel.classList.add('storybook-arrived')
+          return onAction?.(page.action.id, page)
+        })
         .then(() => {
           actionExecuted = true
-          pagePanel.classList.add('storybook-arrived')
         })
         .finally(() => {
           actionPending = false
