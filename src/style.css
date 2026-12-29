@@ -1587,14 +1587,6 @@ button.active {
 .storybook-page-number {
   color: #f3dfb9;
 }
-.storybook-page-close {
-  flex: 0 0 28px;
-  color: #f5e6ca;
-  border-color: rgba(243, 224, 190, .45);
-  border-radius: 50%;
-  background: rgba(8, 15, 24, .45);
-  text-shadow: none;
-}
 .storybook-spread-main {
   position: absolute;
   inset: 0;
@@ -1822,21 +1814,6 @@ button.active {
 .storybook-page-footer,
 .storybook-page-navigation {
   display: none !important;
-}
-.storybook-page-close {
-  position: absolute;
-  z-index: 8;
-  top: 16px;
-  right: 18px;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 1px solid rgba(243, 224, 190, .45);
-  border-radius: 50%;
-  color: #f5e6ca;
-  background: rgba(8, 15, 24, .58);
-  font: 22px/1 Georgia, serif;
-  pointer-events: auto;
 }
 .storybook-character-panel {
   position: absolute;
