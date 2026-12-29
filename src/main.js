@@ -2398,7 +2398,19 @@ planetSurfaceSelect.addEventListener('change', () => {
       if (viewMode === 'moon' && !viewTransitioning) stableMoonChecks++
       else stableMoonChecks = 0
       if (stableMoonChecks >= 8) {
-        storybookOverlay.querySelector('.storybook-page')?.classList.add('storybook-arrived')
+        if (
+          activeStoryTutorialId === 'choose-moon' &&
+          document.body.classList.contains('storybook-is-open')
+        ) {
+          // Choosing the Moon in Explore completes the guided travel action.
+          // Advance directly to the Moon's arrival dialogue instead of leaving
+          // the Earth-to-Moon instructions on screen.
+          clearStorybookHighlight()
+          activeStoryTutorialId = ''
+          storybook.completeExternalAction('travel-to-moon')
+        } else {
+          storybookOverlay.querySelector('.storybook-page')?.classList.add('storybook-arrived')
+        }
         return
       }
       window.setTimeout(revealMoonStory, 100)
