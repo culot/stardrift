@@ -16,11 +16,11 @@
 </nav>
 
 <aside id="sidebar" class="panel">
-  <header class="sidebar-head">\n    <button id="panelClose" class="panel-close" type="button" aria-label="Close panel" title="Close">×</button>
+  <header class="sidebar-head">
+    <button id="panelClose" class="panel-close" type="button" aria-label="Close panel" title="Close">×</button>
     <div class="sidebar-brand">
       <div><h1>STARDRIFT</h1><div class="sub" data-i18n="MILKY WAY EXPLORER">MILKY WAY EXPLORER</div></div>
     </div>
-    <button id="storybookOpen" data-navigation-destination="discover" class="storybook-open-button" type="button" aria-label="Open the Stardrift storybook">✧ <span>STORYBOOK</span></button>
   </header>
 
   <section id="showerThoughts" data-navigation-destination="discover" aria-label="Shower thoughts" data-i18n-aria="SHOWER THOUGHTS">
@@ -224,6 +224,10 @@
   </section>
 
   <div class="sidebar-settings-footer" data-navigation-destination="more">
+    <button id="storybookOpen" class="tutorial-entry" type="button" aria-label="Restart the Stardrift tutorial from the beginning">
+      <img src="./assets/storybook/luma.webp" alt="" aria-hidden="true">
+      <span><strong>TUTORIAL</strong><small>Start the story again with Luma</small></span>
+    </button>
     <section id="settingsPanel" class="settings-panel" hidden>
       <div class="settings-title" data-i18n="SETTINGS">SETTINGS</div>
       <label for="languageSelect" data-i18n="LANGUAGE">LANGUAGE</label>
