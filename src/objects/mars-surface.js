@@ -41,12 +41,12 @@ export function createMarsSurface(THREE) {
   sky.renderOrder = -10
   group.add(sky)
 
-  // Phobos and Deimos are shown at their real apparent angular diameters.
-  // At their mean orbital distances they subtend about 0.14° and 0.03°,
-  // respectively: Phobos is a small disc, while Deimos is almost point-like.
+  // The moons are naturally tiny from the surface: about 0.14° for Phobos
+  // and 0.03° for Deimos. Their discs are enlarged modestly so they remain
+  // visible on ordinary screens; their relative size difference is preserved.
   // Their sky positions are illustrative snapshots, not a live ephemeris.
   const phobos = new THREE.Mesh(
-    new THREE.SphereGeometry(0.226, 24, 16),
+    new THREE.SphereGeometry(0.68, 24, 16),
     new THREE.MeshStandardMaterial({ color: 0x82796f, roughness: 1, metalness: 0 })
   )
   phobos.name = 'Phobos'
@@ -54,7 +54,7 @@ export function createMarsSurface(THREE) {
   group.add(phobos)
 
   const deimos = new THREE.Mesh(
-    new THREE.SphereGeometry(0.046, 20, 14),
+    new THREE.SphereGeometry(0.16, 20, 14),
     new THREE.MeshStandardMaterial({ color: 0x9b9082, roughness: 1, metalness: 0 })
   )
   deimos.name = 'Deimos'
