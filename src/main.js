@@ -3278,15 +3278,15 @@ const nextThoughtButton = /** @type {HTMLButtonElement} */ (
 );
 
 previousThoughtButton.addEventListener('click', () => {
-  previousThoughtButton.classList.remove('storybook-highlight')
-  nextThoughtButton.classList.remove('storybook-highlight')
+  previousThoughtButton.classList.remove('storybook-highlight', 'storybook-thought-hint')
+  nextThoughtButton.classList.remove('storybook-highlight', 'storybook-thought-hint')
   showPreviousThought();
   scheduleThoughtRotation();
 });
 
 nextThoughtButton.addEventListener('click', () => {
-  previousThoughtButton.classList.remove('storybook-highlight')
-  nextThoughtButton.classList.remove('storybook-highlight')
+  previousThoughtButton.classList.remove('storybook-highlight', 'storybook-thought-hint')
+  nextThoughtButton.classList.remove('storybook-highlight', 'storybook-thought-hint')
   showNextThought();
   scheduleThoughtRotation();
 });
@@ -3299,8 +3299,8 @@ const storybookOverlay = /** @type {HTMLElement} */ (
   getRequiredElement('#storybookOverlay')
 )
 function clearStorybookHighlight() {
-  document.querySelectorAll('.storybook-highlight').forEach((element) => {
-    element.classList.remove('storybook-highlight')
+  document.querySelectorAll('.storybook-highlight, .storybook-thought-hint').forEach((element) => {
+    element.classList.remove('storybook-highlight', 'storybook-thought-hint')
   })
 }
 
@@ -3469,8 +3469,8 @@ const storybook = createStorybook({
       )
       button?.classList.add('storybook-highlight')
       if (tutorialId === 'learn-intro') {
-        previousThoughtButton.classList.add('storybook-highlight')
-        nextThoughtButton.classList.add('storybook-highlight')
+        previousThoughtButton.classList.add('storybook-thought-hint')
+        nextThoughtButton.classList.add('storybook-thought-hint')
       }
       return
     }
@@ -3539,6 +3539,12 @@ document.addEventListener('stardrift:destination-opened', (event) => {
   clearStorybookHighlight()
 
   const destination = /** @type {CustomEvent<{ destination: string }> } */ (event).detail?.destination
+  if (activeStoryTutorialId === 'learn-intro' && destination === 'discover') {
+    previousThoughtButton.classList.add('storybook-thought-hint')
+    nextThoughtButton.classList.add('storybook-thought-hint')
+    return
+  }
+
   if (activeStoryTutorialId === 'constellations' && destination === 'settings') {
     const toggle = /** @type {HTMLElement | null} */ (constellationOverlayInput.closest('label'))
     toggle?.classList.add('storybook-highlight')
