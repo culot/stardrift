@@ -3403,6 +3403,7 @@ const storybook = createStorybook({
   onTutorial: (tutorialId) => {
     clearStorybookHighlight()
 
+    /** @type {Record<string, string>} */
     const destinationByTutorial = {
       constellations: 'settings',
       'choose-mars': 'explore',
