@@ -3424,27 +3424,36 @@ const storybook = createStorybook({
     moveToStoryDestination(page.scene)
     let stableArrivalChecks = 0
     const arrivalStartedAt = performance.now()
-    const waitForArrival = () => {
-      if (viewMode === page.scene && !viewTransitioning) {
-        stableArrivalChecks++
-      } else {
-        stableArrivalChecks = 0
-      }
+    return new Promise((resolve) => {
+      const waitForArrival = () => {
+        if (viewMode === page.scene && !viewTransitioning) {
+          stableArrivalChecks++
+        } else {
+          stableArrivalChecks = 0
+        }
 
-      // Require a sustained settled scene before revealing the fireflies.
-      if (stableArrivalChecks >= 8) {
-        storyPage?.classList.add('storybook-arrived')
-        return
-      }
+        // Entry-timed actions reveal the characters only after their camera
+        // focus completes; other pages reveal them after the scene settles.
+        if (stableArrivalChecks >= 8) {
+          if (page.actionTiming !== 'on-entry') {
+            storyPage?.classList.add('storybook-arrived')
+          }
+          resolve()
+          return
+        }
 
-      // Keep the story usable if a scene transition reports an unexpected state.
-      if (performance.now() - arrivalStartedAt > 15000 && viewMode === page.scene) {
-        storyPage?.classList.add('storybook-arrived')
-        return
+        // Keep the story usable if a scene transition reports an unexpected state.
+        if (performance.now() - arrivalStartedAt > 15000 && viewMode === page.scene) {
+          if (page.actionTiming !== 'on-entry') {
+            storyPage?.classList.add('storybook-arrived')
+          }
+          resolve()
+          return
+        }
+        window.setTimeout(waitForArrival, 100)
       }
-      window.setTimeout(waitForArrival, 100)
-    }
-    waitForArrival()
+      waitForArrival()
+    })
   },
   onTutorial: (tutorialId) => {
     clearStorybookHighlight()
@@ -3556,6 +3565,13 @@ document.addEventListener('stardrift:destination-opened', (event) => {
     planetSurfaceSelect.classList.add('storybook-highlight')
     planetSurfaceSelect.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
     planetSurfaceSelect.focus()
+    return
+  }
+
+  if (activeStoryTutorialId === 'search-object' && destination === 'explore') {
+    searchInput.classList.add('storybook-highlight')
+    searchInput.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    searchInput.focus()
   }
 })
 
