@@ -1,11 +1,11 @@
 /** @type {Record<string, Record<string, string>>} */
 const translations = {
   en: {
-    "EXPLORE":"Explore","DRIFT":"Drift","DISCOVER":"Discover","SETTINGS_NAV":"Settings","TUTORIAL":"Tutorial"
+    "EXPLORE":"Explore","DRIFT":"Drift","LEARN":"Learn","SETTINGS_NAV":"Settings","TUTORIAL":"Tutorial"
   },
   fr: {
     "MILKY WAY EXPLORER":"EXPLORATEUR DE LA VOIE LACTÉE","SETTINGS":"PARAMÈTRES","LANGUAGE":"LANGUE",
-    "EXPLORE":"Explorer","DRIFT":"Errer","DISCOVER":"Découvrir","SETTINGS_NAV":"Paramètres","TUTORIAL":"Tutoriel",
+    "EXPLORE":"Explorer","DRIFT":"Errer","LEARN":"Apprendre","SETTINGS_NAV":"Paramètres","TUTORIAL":"Tutoriel",
     "MOON":"LUNE","MERCURY":"MERCURE","VENUS":"VÉNUS","MARS":"MARS",
     "A MOMENT TO WONDER":"UN INSTANT POUR S'ÉMERVEILLER","SEARCH":"RECHERCHE","GO":"OK",
     "VIEW & LAYERS":"VUE ET CALQUES","EARTH":"TERRE","PLANETS AND SATELLITES":"PLANÈTES ET SATELLITES","GALAXY":"GALAXIE","SOLAR SYSTEM":"SYSTÈME SOLAIRE",
@@ -41,7 +41,7 @@ const translations = {
   },
   de: {
     "MILKY WAY EXPLORER":"MILCHSTRASSEN-EXPLORER","SETTINGS":"EINSTELLUNGEN","LANGUAGE":"SPRACHE",
-    "EXPLORE":"Erkunden","DRIFT":"Driften","DISCOVER":"Entdecken","SETTINGS_NAV":"Einstellungen","TUTORIAL":"Tutorial",
+    "EXPLORE":"Erkunden","DRIFT":"Driften","LEARN":"Lernen","SETTINGS_NAV":"Einstellungen","TUTORIAL":"Tutorial",
     "MOON":"MOND","MERCURY":"MERKUR","VENUS":"VENUS","MARS":"MARS",
     "A MOMENT TO WONDER":"EIN MOMENT ZUM STAUNEN","SEARCH":"SUCHE","GO":"LOS",
     "VIEW & LAYERS":"ANSICHT & EBENEN","EARTH":"ERDE","PLANETS AND SATELLITES":"PLANETEN UND MONDE","GALAXY":"GALAXIE","SOLAR SYSTEM":"SONNENSYSTEM",
