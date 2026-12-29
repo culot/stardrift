@@ -1,6 +1,8 @@
 /** @type {Record<string, Record<string, string>>} */
 const translations = {
-  en: {},
+  en: {
+    "EXPLORE":"Explore","DRIFT":"Drift","DISCOVER":"Discover","MORE":"More"
+  },
   fr: {
     "MILKY WAY EXPLORER":"EXPLORATEUR DE LA VOIE LACTÉE","SETTINGS":"PARAMÈTRES","LANGUAGE":"LANGUE",
     "EXPLORE":"Explorer","DRIFT":"Errer","DISCOVER":"Découvrir","MORE":"Régler",
