@@ -493,7 +493,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   let typingCharacterIndex = 0
   let isTyping = false
 
-  /** Reveal dialogue one character at a time, in the order supplied. */
+  /** @param {{ element: HTMLElement, text: string }[]} entries */
   function typeDialogue(entries) {
     if (typingTimer) window.clearTimeout(typingTimer)
     typingEntries = entries
