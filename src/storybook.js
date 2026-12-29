@@ -63,7 +63,7 @@ export const storyPages = [
     child: 'Oh yes! Let’s visit the Moon and look back at our home!',
     tutorial: {
       id: 'choose-moon',
-      text: 'Before we travel, let me show you Explore. Open it from the bottom bar. There you can choose the world you would like to visit — let’s select the Moon together!',
+      text: 'Before we travel, let me show you how to explore. Open it from the bottom bar. There you can choose the world you would like to visit — let’s select the Moon together!',
       prompt: 'I found the world selector! Let’s go to the Moon!',
     },
     action: {
