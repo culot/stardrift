@@ -178,13 +178,15 @@ export function createMarsSurface(THREE) {
   }
   const rockGeometry = new THREE.DodecahedronGeometry(1, 0)
   const rockMaterial = new THREE.MeshStandardMaterial({ color: 0x684638, roughness: 1 })
-  const rocks = new THREE.InstancedMesh(rockGeometry, rockMaterial, 125)
+  const rocks = new THREE.InstancedMesh(rockGeometry, rockMaterial, 260)
   const dummy = new THREE.Object3D()
-  for (let i = 0; i < 125; i++) {
-    const x = (random() - 0.5) * 92
-    const z = 5 - random() * 76
-    const scale = 0.12 + random() * 0.42
-    dummy.position.set(x, -0.05 + scale * 0.35, z)
+  for (let i = 0; i < 260; i++) {
+    // Spread stones over the whole walkable area, not just the northern view.
+    const x = (random() - 0.5) * 216
+    const z = (random() - 0.5) * 216
+    const scale = 0.14 + random() * 0.48
+    const groundHeight = terrainHeightAt(x, z) - 0.12
+    dummy.position.set(x, groundHeight + scale * 0.35, z)
     dummy.rotation.set(random() * 0.5, random() * Math.PI, random() * 0.35)
     dummy.scale.set(scale * (0.8 + random() * 0.8), scale * 0.55, scale)
     dummy.updateMatrix()
