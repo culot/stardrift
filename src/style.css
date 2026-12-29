@@ -2403,3 +2403,54 @@ body[data-active-destination="discover"] #sidebar [data-navigation-destination="
 body[data-active-destination="more"] #sidebar [data-navigation-destination="more"] {
   display: block !important;
 }
+
+
+/* Five destinations: Settings owns configuration; Luma launches the tutorial. */
+body[data-active-destination="settings"] #sidebar [data-navigation-destination="settings"] {
+  display: block !important;
+}
+body[data-active-destination="settings"] .sidebar-settings-footer {
+  display: block !important;
+}
+.navigation-tutorial .navigation-icon {
+  width: 36px;
+  height: 30px;
+}
+.navigation-tutorial .navigation-icon img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 7px rgba(238, 197, 126, .42));
+}
+.navigation-tutorial {
+  color: #e8c98d;
+}
+.navigation-tutorial:hover {
+  color: #fff0c8;
+}
+.navigation-tutorial.active {
+  color: #f3d9a7;
+  background: rgba(224, 185, 119, .16);
+}
+@media (max-width: 760px) {
+  .primary-navigation {
+    gap: 1px;
+    padding: 5px;
+  }
+  .navigation-destination {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    padding-right: 1px;
+    padding-left: 1px;
+    font-size: clamp(8px, 2.25vw, 10px);
+  }
+  .navigation-icon {
+    width: 30px;
+  }
+  .navigation-tutorial .navigation-icon img {
+    width: 27px;
+    height: 27px;
+  }
+}
