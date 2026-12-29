@@ -14,10 +14,6 @@ function activateDestination(destination) {
     return
   }
 
-  if (destination !== 'tutorial') {
-    document.dispatchEvent(new CustomEvent('stardrift:close-tutorial'))
-  }
-
   if (alreadyOpen) {
     closePanel()
     return
@@ -35,6 +31,9 @@ function activateDestination(destination) {
   }
 
   sidebar?.scrollTo({ top: 0, behavior: 'smooth' })
+  document.dispatchEvent(new CustomEvent('stardrift:destination-opened', {
+    detail: { destination },
+  }))
 }
 
 /** Close the contextual panel and clear the selected destination. */
