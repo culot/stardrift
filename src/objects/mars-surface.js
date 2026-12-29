@@ -61,6 +61,44 @@ export function createMarsSurface(THREE) {
   deimos.position.set(44, 85, -157)
   group.add(deimos)
 
+  /** @param {string} text */
+  const makeMoonLabel = (text) => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 512
+    canvas.height = 128
+    const context = canvas.getContext('2d')
+    if (!context) return null
+    context.font = 'bold 54px system-ui, sans-serif'
+    context.textAlign = 'center'
+    context.textBaseline = 'middle'
+    context.fillStyle = '#fff0d6'
+    context.shadowColor = '#1b0e09'
+    context.shadowBlur = 12
+    context.fillText(text, 256, 64)
+    const texture = new THREE.CanvasTexture(canvas)
+    texture.colorSpace = THREE.SRGBColorSpace
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: texture,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false
+    }))
+    sprite.scale.set(13, 3.25, 1)
+    sprite.renderOrder = 20
+    return sprite
+  }
+
+  const phobosLabel = makeMoonLabel('PHOBOS')
+  if (phobosLabel) {
+    phobosLabel.position.copy(phobos.position).add(new THREE.Vector3(-10, 4, 0))
+    group.add(phobosLabel)
+  }
+  const deimosLabel = makeMoonLabel('DEIMOS')
+  if (deimosLabel) {
+    deimosLabel.position.copy(deimos.position).add(new THREE.Vector3(10, 4, 0))
+    group.add(deimosLabel)
+  }
+
   const sun = new THREE.Mesh(
     new THREE.SphereGeometry(1.05, 24, 16),
     new THREE.MeshBasicMaterial({ color: 0xffd5a0, fog: false })
