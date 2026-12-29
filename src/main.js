@@ -3397,11 +3397,11 @@ const storybook = createStorybook({
       const observerNow = { ...observerCoordinates, date: new Date() }
       earthSky.updateObserver(observerNow)
       const moonDirection = earthSky.getMoonDirection(observerNow, true)
-      // Aim at the Moon's actual point on the celestial dome, not merely a
-      // unit direction. This keeps the target aligned with the rendered Moon.
+      // Aim along the Moon's local-sky direction while respecting the
+      // close-distance limits of the observer-centred Earth view.
       const moonTarget = new THREE.Vector3(
         moonDirection.x, moonDirection.y, moonDirection.z
-      ).multiplyScalar(85)
+      )
       // Disable OrbitControls damping throughout the scripted reframe so no
       // residual pointer movement can pull the Moon away from the centre.
       const restoreDamping = controls.enableDamping
