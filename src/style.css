@@ -2299,3 +2299,83 @@ body[data-active-destination="discover"] .sidebar-head [data-navigation-destinat
     transform: translateY(0);
   }
 }
+
+
+/* More: settings and a single, clear route back into the story tutorial. */
+.sidebar-settings-footer {
+  display: none;
+  position: static;
+  margin: 0 -18px;
+  padding: 14px 18px 18px;
+  border-top: 0;
+  background: transparent;
+}
+body[data-active-destination="more"] .sidebar-settings-footer {
+  display: block;
+}
+.tutorial-entry {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 76px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid rgba(220, 202, 166, .28);
+  border-radius: 18px;
+  clip-path: none;
+  color: #f3e7d2;
+  background: linear-gradient(110deg, rgba(91, 73, 52, .28), rgba(31, 39, 53, .72));
+  text-align: left;
+  letter-spacing: .04em;
+  box-shadow: none;
+}
+.tutorial-entry:hover,
+.tutorial-entry:focus-visible {
+  border-color: rgba(235, 211, 164, .72);
+  background: linear-gradient(110deg, rgba(117, 91, 59, .38), rgba(38, 48, 62, .88));
+  box-shadow: 0 0 18px rgba(226, 190, 130, .12);
+}
+.tutorial-entry img {
+  flex: 0 0 54px;
+  width: 54px;
+  height: 58px;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.tutorial-entry span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tutorial-entry strong {
+  color: #f1d49a;
+  font-size: 10px;
+  letter-spacing: .15em;
+}
+.tutorial-entry small {
+  color: rgba(243, 231, 210, .72);
+  font: 11px/1.35 Georgia, serif;
+  letter-spacing: 0;
+}
+#settingsPanel {
+  display: block;
+}
+#settingsPanel[hidden] {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  .sidebar-settings-footer {
+    margin: 0 -16px;
+    padding: 10px 16px 14px;
+  }
+  .tutorial-entry {
+    min-height: 68px;
+  }
+  .tutorial-entry img {
+    flex-basis: 48px;
+    width: 48px;
+    height: 52px;
+  }
+}
