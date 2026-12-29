@@ -3144,24 +3144,6 @@ function animate() {
 }
 animate();
 
-const sidebar = /** @type {HTMLElement} */ (
-  getRequiredElement('#sidebar')
-)
-const sidebarToggle = /** @type {HTMLButtonElement} */ (
-  getRequiredElement('#sidebarToggle')
-)
-
-sidebarToggle.addEventListener('click', () => {
-  const collapsed = sidebar.classList.toggle('sidebar-collapsed');
-
-  sidebarToggle.textContent = collapsed ? '☰' : '‹';
-  sidebarToggle.setAttribute(
-    'aria-label',
-    collapsed ? 'Expand sidebar' : 'Collapse sidebar'
-  );
-  sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
-});
-
 const showerThoughts = [
   'If we counted the Sun’s age in galactic years, it would be about 20. Dinosaurs appeared roughly one galactic year ago.',
   'Sunlight takes about 8 minutes and 20 seconds to reach Earth. When you see the Sun, you see it as it was a little while ago.',
@@ -3547,7 +3529,7 @@ const storybook = createStorybook({
   }
 })
 
-storybookOpenButton.addEventListener('click', () => storybook.open())
+storybookOpenButton.addEventListener('click', () => storybook.begin())
 
 // Keep the normal app controls out of the way while the opening cover is shown.
 // Story pages remain transparent to pointer input outside their paper controls.
