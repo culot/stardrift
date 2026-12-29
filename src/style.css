@@ -2441,3 +2441,9 @@ body[data-active-destination="settings"] .sidebar-settings-footer {
   height: 23px;
   stroke-width: 2.1;
 }
+
+
+/* Keep Luma anchored while her typewriter speech bubble grows line by line. */
+.storybook-page .storybook-character-panel.luma-panel {
+  align-items: flex-start !important;
+}
