@@ -2454,3 +2454,19 @@ body[data-active-destination="settings"] .sidebar-settings-footer {
     height: 27px;
   }
 }
+
+/* Keep navigation symbols cohesive, with a restrained violet atmospheric glow. */
+.navigation-destination:not(.navigation-tutorial) .navigation-icon {
+  color: #a9c5e8;
+  filter: drop-shadow(0 0 5px rgba(157, 125, 255, .34));
+}
+.navigation-destination:not(.navigation-tutorial):hover .navigation-icon,
+.navigation-destination:not(.navigation-tutorial).active .navigation-icon {
+  color: #c5d8ff;
+  filter: drop-shadow(0 0 7px rgba(169, 135, 255, .48));
+}
+.navigation-icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
