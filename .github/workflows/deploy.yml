@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - ui-redesign
   workflow_dispatch:
 
 permissions:
