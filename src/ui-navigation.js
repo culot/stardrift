@@ -14,6 +14,10 @@ function activateDestination(destination) {
     return
   }
 
+  if (destination === 'drift') {
+    document.dispatchEvent(new CustomEvent('stardrift:close-tutorial'))
+  }
+
   if (alreadyOpen) {
     closePanel()
     return
