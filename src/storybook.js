@@ -571,13 +571,14 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     next.setAttribute('aria-label', page.action ? page.action.label : 'Continue the story')
     const arrival = onPageChange(page, currentIndex)
     if (page.actionTiming === 'on-entry' && page.action) {
+      const action = page.action
       actionPending = true
       Promise.resolve(arrival)
         .then(() => {
           // Start the dialogue and the camera move together: the scene is
           // settled, and the characters can speak while the focus transition runs.
           pagePanel.classList.add('storybook-arrived')
-          return onAction?.(page.action.id, page)
+          return onAction?.(action.id, page)
         })
         .then(() => {
           actionExecuted = true
