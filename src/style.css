@@ -2390,3 +2390,15 @@ body[data-active-destination="discover"] #showerThoughts {
 .sidebar-head {
   padding-right: 3px;
 }
+
+
+/* Enforce strict destination ownership, overriding legacy ID-based display rules. */
+#sidebar [data-navigation-destination] {
+  display: none !important;
+}
+body[data-active-destination="explore"] #sidebar [data-navigation-destination="explore"],
+body[data-active-destination="drift"] #sidebar [data-navigation-destination="drift"],
+body[data-active-destination="discover"] #sidebar [data-navigation-destination="discover"],
+body[data-active-destination="more"] #sidebar [data-navigation-destination="more"] {
+  display: block !important;
+}
