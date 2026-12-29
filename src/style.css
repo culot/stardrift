@@ -2083,6 +2083,7 @@ button.active {
   box-shadow: 0 12px 40px #0005;
 }
 .navigation-destination {
+  text-transform: none;
   display: flex;
   flex-direction: column;
   align-items: center;
