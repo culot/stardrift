@@ -457,6 +457,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
             <div class="storybook-speech-name">Luma</div>
             <p class="storybook-luma"></p>
             <p class="storybook-thought" hidden></p>
+            <p class="storybook-learn-intro" hidden></p>
             <p class="storybook-wonder-question" hidden>Shall we continue our journey?</p>
           </div>
         </aside>
@@ -467,7 +468,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
           <button class="storybook-speech novi-speech" type="button" aria-label="Continue the story">
             <span class="storybook-speech-name">Novi</span>
             <span class="storybook-child"></span>
-            <span class="storybook-click-hint">TAP TO ANSWER</span>
+            <span class="storybook-click-hint">TAP TO CONTINUE</span>
           </button>
         </aside>
       </div>
@@ -479,6 +480,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   const luma = /** @type {HTMLElement} */ (root.querySelector('.storybook-luma'))
   const child = /** @type {HTMLElement} */ (root.querySelector('.storybook-child'))
   const thought = /** @type {HTMLElement} */ (root.querySelector('.storybook-thought'))
+  const learnIntro = /** @type {HTMLElement} */ (root.querySelector('.storybook-learn-intro'))
   const wonderQuestion = /** @type {HTMLElement} */ (root.querySelector('.storybook-wonder-question'))
   const next = /** @type {HTMLButtonElement} */ (root.querySelector('.novi-speech'))
   let currentIndex = 0
@@ -492,14 +494,17 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   let typingEntryIndex = 0
   let typingCharacterIndex = 0
   let isTyping = false
+  /** @type {(() => void) | undefined} */
+  let typingCompletion
 
   /** @param {{ element: HTMLElement, text: string }[]} entries */
-  function typeDialogue(entries) {
+  function typeDialogue(entries, onComplete) {
     if (typingTimer) window.clearTimeout(typingTimer)
     typingEntries = entries
     typingEntryIndex = 0
     typingCharacterIndex = 0
     isTyping = entries.length > 0
+    typingCompletion = onComplete
     for (const entry of entries) entry.element.textContent = ''
     typeNextCharacter()
   }
@@ -540,6 +545,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     typingCharacterIndex = 0
     typingTimer = 0
     isTyping = false
+    typingCompletion = undefined
     return true
   }
 
@@ -555,6 +561,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
       { element: child, text: page.child || 'Yes!' },
     ])
     thought.hidden = true
+    learnIntro.hidden = true
     wonderQuestion.hidden = true
     next.setAttribute('aria-label', page.action ? page.action.label : 'Continue the story')
     onPageChange(page, currentIndex)
@@ -565,7 +572,8 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     showingWonder = true
     thought.textContent = page.thought || ''
     thought.hidden = !page.thought
-    wonderQuestion.hidden = false
+    learnIntro.hidden = true
+    wonderQuestion.hidden = true
     const wonderReactions = [
       'Ahah, that is interesting!',
       'Amazing! I never knew that!',
@@ -574,24 +582,25 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
       'That makes me even more curious!',
     ]
     const isMoonLearningMoment = page.id === 'moon-surface'
-    typeDialogue(isMoonLearningMoment
-      ? [
-          { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
-          ...(page.thought ? [{ element: thought, text: page.thought }] : []),
-          {
-            element: luma,
-            text: 'If you like these little secrets, you can tap on Learn to find plenty more! You’ll see, it’s very interesting.',
-          },
-        ]
-      : [
-          { element: luma, text: 'Oh, and by the way, Novi, did you know that...' },
-          ...(page.thought ? [{ element: thought, text: page.thought }] : []),
-          { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
-        ])
-    if (isMoonLearningMoment) onTutorial?.('learn-intro', page)
+    if (isMoonLearningMoment) {
+      typeDialogue([
+        { element: luma, text: `Did you know that ${page.thought || ''}` },
+        { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
+        {
+          element: learnIntro,
+          text: 'If you like those little secrets, tap Learn to find plenty more! If you are patient, a new secret will appear automatically from time to time. You can also discover them yourself by clicking the little arrows to see the next or previous thought.',
+        },
+      ], () => onTutorial?.('learn-intro', page))
+      learnIntro.hidden = false
+    } else {
+      typeDialogue([
+        { element: luma, text: 'Oh, and by the way, Novi, did you know that...' },
+        ...(page.thought ? [{ element: thought, text: page.thought }] : []),
+        { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
+      ])
+    }
     next.setAttribute('aria-label', 'Continue to the next part of the story')
   }
-
   function begin() {
     currentIndex = 0
     cover.hidden = true
