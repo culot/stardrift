@@ -124,7 +124,7 @@ export const storyPages = [
     title: 'Two tiny moons',
     scene: 'solar',
     luma: 'Mars has two small companions: Phobos and Deimos. They are much smaller than our Moon. Phobos is slowly spiralling inward, while Deimos follows a wider path.',
-    child: 'Two moons! I wonder what it would be like to see them in the sky!',
+    child: 'They look so different from the ground! I wonder how they travel around Mars!',
     thought: 'Phobos may eventually break apart or collide with Mars, while Deimos is slowly drifting farther away.',
     action: {
       id: 'focus:Phobos',
@@ -660,6 +660,11 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
       }
       try {
         await onAction?.(page.action.id, page)
+        // The characters are hidden while the camera travels to a focused
+        // object. Reveal them again once the focus action has completed.
+        if (page.action.id.startsWith('focus:')) {
+          pagePanel.classList.add('storybook-arrived')
+        }
       } finally {
         actionPending = false
       }
