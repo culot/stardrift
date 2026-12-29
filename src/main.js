@@ -2391,6 +2391,19 @@ planetSurfaceSelect.addEventListener('change', () => {
     enterMercurySurfaceView()
   } else if (planetSurfaceSelect.value === 'moon') {
     enterMoonSurfaceView()
+    // Selecting the Moon from the guided Explore panel is itself the arrival
+    // action. Restore the characters once the surface transition has settled.
+    let stableMoonChecks = 0
+    const revealMoonStory = () => {
+      if (viewMode === 'moon' && !viewTransitioning) stableMoonChecks++
+      else stableMoonChecks = 0
+      if (stableMoonChecks >= 8) {
+        storybookOverlay.querySelector('.storybook-page')?.classList.add('storybook-arrived')
+        return
+      }
+      window.setTimeout(revealMoonStory, 100)
+    }
+    revealMoonStory()
   }
 })
 
@@ -3384,12 +3397,13 @@ const storybook = createStorybook({
       const observerNow = { ...observerCoordinates, date: new Date() }
       earthSky.updateObserver(observerNow)
       const moonDirection = earthSky.getMoonDirection(observerNow, true)
+      // Aim at the Moon's actual point on the celestial dome, not merely a
+      // unit direction. This keeps the target aligned with the rendered Moon.
       const moonTarget = new THREE.Vector3(
         moonDirection.x, moonDirection.y, moonDirection.z
-      )
-      // OrbitControls can retain a small damping delta from the reader's last
-      // manual movement. Flush it before the scripted look, or it can pull the
-      // final framing away from the Moon.
+      ).multiplyScalar(85)
+      // Disable OrbitControls damping throughout the scripted reframe so no
+      // residual pointer movement can pull the Moon away from the centre.
       const restoreDamping = controls.enableDamping
       controls.enableDamping = false
       controls.update()
@@ -3397,8 +3411,12 @@ const storybook = createStorybook({
         controls.target.copy(moonTarget)
         camera.lookAt(moonTarget)
         controls.update()
-        controls.enableDamping = restoreDamping
-        storyPage?.classList.add('storybook-arrived')
+        requestAnimationFrame(() => {
+          controls.target.copy(moonTarget)
+          camera.lookAt(moonTarget)
+          controls.enableDamping = restoreDamping
+          storyPage?.classList.add('storybook-arrived')
+        })
       }, 48)
       return
     }
