@@ -725,6 +725,33 @@ const storyTranslations = {
     cover: ['UM PEQUENO LIVRO DE MARAVILHAS', 'Uma história sobre o Universo', 'Vem comigo.', 'Vamos descobrir juntos!', 'Ou explora livremente.', 'Estarei mesmo aqui!', 'Uma viagem com Luma e Novi', 'Duas pequenas luzes. Um Universo sem fim.', 'Escolhe o caminho que te chama.'],
     ui: { continue: 'Continuar a história', tap: 'TOCA PARA CONTINUAR', wonder: 'Queres continuar a nossa viagem?', continuePart: 'Continuar para a próxima parte da história', continueHighlight: 'Continuar depois de experimentar o controlo destacado', learn: 'Se gostas destes pequenos segredos, toca em Aprender para descobrires muitos mais! Se tiveres um pouco de paciência, surgirá automaticamente um novo segredo de vez em quando. Também os podes descobrir usando as pequenas setas para ver o pensamento seguinte ou o anterior.' },
   },
+
+  es: {
+    chapters: {
+      1: 'Nuestro hogar entre las estrellas', 2: 'Nuestra tranquila vecina', 3: 'El planeta rojo',
+      4: 'Los mundos gigantes', 5: 'Viajeros y exploradores', 6: 'Nuestra isla de estrellas', 7: 'Más allá de la Vía Láctea',
+    },
+    pages: {},
+    thoughts: {},
+    tutorials: {},
+    actions: {},
+    reactions: ['¡Qué interesante!', '¡Increíble! ¡No lo sabía!', '¡Qué descubrimiento tan maravilloso!', '¡Me encanta aprender estos pequeños secretos!', '¡Ahora tengo aún más curiosidad!'],
+    cover: ['UN PEQUEÑO LIBRO DE MARAVILLAS', 'Una historia sobre el universo', 'Ven conmigo.', '¡Descubramos juntos!', 'O explora libremente.', '¡Estaré aquí mismo!', 'Un viaje con Luma y Novi', 'Dos pequeñas luces. Un universo infinito.', 'Elige el camino que te llame.'],
+    ui: { continue: 'Continuar la historia', tap: 'TOCA PARA CONTINUAR', wonder: '¿Seguimos nuestro viaje?', continuePart: 'Continuar con la siguiente parte de la historia', continueHighlight: 'Continuar después de probar el control destacado', learn: 'Si te gustan estos pequeños secretos, toca Aprender para descubrir muchos más. Si tienes un poco de paciencia, aparecerá automáticamente un nuevo secreto de vez en cuando. También puedes descubrirlos usando las pequeñas flechas para ver el pensamiento siguiente o el anterior.' },
+  },
+  it: {
+    chapters: {
+      1: 'La nostra casa tra le stelle', 2: 'La nostra tranquilla vicina', 3: 'Il pianeta rosso',
+      4: 'I mondi giganti', 5: 'Viaggiatori ed esploratori', 6: 'La nostra isola di stelle', 7: 'Oltre la Via Lattea',
+    },
+    pages: {},
+    thoughts: {},
+    tutorials: {},
+    actions: {},
+    reactions: ['Che interessante!', 'Incredibile! Non lo sapevo!', 'Che scoperta meravigliosa!', 'Adoro imparare questi piccoli segreti!', 'Ora sono ancora più curioso!'],
+    cover: ['UN PICCOLO LIBRO DI MERAVIGLIE', 'Una storia sull’universo', 'Vieni con me.', 'Scopriamo insieme!', 'Oppure esplora liberamente.', 'Sarò proprio qui!', 'Un viaggio con Luma e Novi', 'Due piccole luci. Un universo senza fine.', 'Scegli il percorso che ti chiama.'],
+    ui: { continue: 'Continua la storia', tap: 'TOCCA PER CONTINUARE', wonder: 'Continuiamo il nostro viaggio?', continuePart: 'Continua con la parte successiva della storia', continueHighlight: 'Continua dopo aver provato il controllo evidenziato', learn: 'Se ti piacciono questi piccoli segreti, tocca Impara per scoprirne molti altri. Se avrai un po’ di pazienza, ogni tanto ne apparirà automaticamente uno nuovo. Puoi anche scoprirli usando le piccole frecce per vedere il pensiero successivo o quello precedente.' },
+  },
 }
 
 /**
@@ -939,7 +966,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     const isMoonLearningMoment = page.id === 'moon-surface'
     if (isMoonLearningMoment) {
       typeDialogue([
-        { element: luma, text: storyLanguage === 'fr' ? `Savais-tu : ${page.thought || ''}` : storyLanguage === 'de' ? `Wusstest du: ${page.thought || ''}` : storyLanguage === 'nl' ? `Wist je: ${page.thought || ''}` : storyLanguage === 'pt' ? `Sabias: ${page.thought || ''}` : `Did you know: ${page.thought || ''}` },
+        { element: luma, text: storyLanguage === 'fr' ? `Savais-tu : ${page.thought || ''}` : storyLanguage === 'de' ? `Wusstest du: ${page.thought || ''}` : storyLanguage === 'nl' ? `Wist je: ${page.thought || ''}` : storyLanguage === 'pt' ? `Sabias: ${page.thought || ''}` : storyLanguage === 'es' ? `¿Sabías que…? ${page.thought || ''}` : storyLanguage === 'it' ? `Lo sapevi? ${page.thought || ''}` : `Did you know: ${page.thought || ''}` },
         { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
         {
           element: learnIntro,
@@ -951,14 +978,14 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
       typeDialogue([
         { element: luma, text: page.id === 'comets'
           ? (storyLanguage === 'fr' ? 'Bravo, tu as trouvé Halley ! Savais-tu que...' : storyLanguage === 'de' ? 'Toll, du hast Halley gefunden! Wusstest du, dass...' : storyLanguage === 'nl' ? 'Goed gedaan, je hebt Halley gevonden! Wist je dat...' : storyLanguage === 'pt' ? 'Muito bem, encontraste Halley! Sabias que...' : 'Great, you found Halley! And did you know that...')
-          : (storyLanguage === 'fr' ? 'Au fait, Novi, savais-tu :' : storyLanguage === 'de' ? 'Übrigens, Novi, wusstest du:' : storyLanguage === 'nl' ? 'Trouwens, Novi, wist je:' : storyLanguage === 'pt' ? 'A propósito, Novi, sabias:' : 'Oh, and by the way, Novi, did you know:') },
+          : (storyLanguage === 'fr' ? 'Au fait, Novi, savais-tu :' : storyLanguage === 'de' ? 'Übrigens, Novi, wusstest du:' : storyLanguage === 'nl' ? 'Trouwens, Novi, wist je:' : storyLanguage === 'pt' ? 'A propósito, Novi, sabias:' : storyLanguage === 'es' ? 'A propósito, Novi, ¿sabías que…?' : storyLanguage === 'it' ? 'A proposito, Novi, lo sapevi?' : 'Oh, and by the way, Novi, did you know:') },
         ...(page.thought ? [{ element: thought, text: page.thought }] : []),
         { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
       ])
     }
     next.setAttribute('aria-label', storyTranslations[storyLanguage]?.ui.continuePart || 'Continue to the next part of the story')
   }
-  /** @param {'en'|'fr'|'de'|'nl'|'pt'} [language='en'] */
+  /** @param {'en'|'fr'|'de'|'nl'|'pt'|'es'|'it'} [language='en'] */
   function begin(language = 'en') {
     storyLanguage = storyTranslations[language] ? language : 'en'
     const locale = storyTranslations[storyLanguage]
