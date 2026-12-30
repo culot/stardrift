@@ -439,44 +439,44 @@ Object.assign(translations.pt, {
 
 
 Object.assign(translations.fr, {
-  "WHERE ARE WE?":"OÙ SOMMES-NOUS ?","Approximate conditions; local values can vary.":"Conditions approximatives ; les valeurs locales peuvent varier.",
+  "WHERE ARE WE?":"OÙ SOMMES-NOUS ?","Approximate conditions; gravity is relative to Earth (1 g); local values can vary.":"Conditions approximatives ; la gravité est exprimée par rapport à celle de la Terre (1 g) ; les valeurs locales peuvent varier.",
   "Temperature":"Température","Atmosphere":"Atmosphère","Surface pressure":"Pression au sol","Gravity":"Gravité",
   "Rocky planet":"Planète rocheuse","Rocky planet · our home":"Planète rocheuse · notre maison","Natural satellite":"Satellite naturel",
   "Gas giant · cloud tops":"Géante gazeuse · sommet des nuages","Ice giant · cloud tops":"Géante glacée · sommet des nuages","Dwarf planet":"Planète naine",
   "Moon of Jupiter":"Lune de Jupiter","Moon of Saturn":"Lune de Saturne","Star · photosphere":"Étoile · photosphère",
   "Hydrogen and helium":"Hydrogène et hélium","Extremely thin exosphere":"Exosphère extrêmement ténue","Trace oxygen exosphere":"Exosphère avec traces d’oxygène",
   "Very thin · mostly SO₂":"Très ténue · principalement SO₂","Very thin · water vapour":"Très ténue · vapeur d’eau","Extremely thin CO₂/O₂":"CO₂/O₂ extrêmement ténus",
-  "Near vacuum":"Quasi-vide","Interstellar space":"Espace interstellaire","Space between the planets":"Espace interplanétaire","Diffuse gas and dust":"Gaz et poussières diffuses","Solar wind and sparse particles":"Vent solaire et particules dispersées","Varies by location":"Varie selon l’emplacement","Not applicable":"Sans objet","1-bar reference level":"Niveau de référence à 1 bar","A few microbars":"Quelques microbars"
+  "Near vacuum":"Quasi-vide","Interstellar space":"Espace interstellaire","Space between the planets":"Espace interplanétaire","Diffuse gas and dust":"Gaz et poussières diffuses","Solar wind and sparse particles":"Vent solaire et particules dispersées","Varies by location":"Varie selon l’emplacement","Cosmic microwave background: ~−270.4 °C":"Rayonnement de fond cosmologique : ~−270,4 °C","No single ambient temperature":"Pas de température ambiante unique","Not applicable":"Sans objet","1-bar reference level":"Niveau de référence à 1 bar","A few microbars":"Quelques microbars"
 });
 Object.assign(translations.de, {
-  "WHERE ARE WE?":"WO SIND WIR?","Approximate conditions; local values can vary.":"Ungefähre Bedingungen; lokale Werte können abweichen.",
+  "WHERE ARE WE?":"WO SIND WIR?","Approximate conditions; gravity is relative to Earth (1 g); local values can vary.":"Ungefähre Bedingungen; die Schwerkraft wird relativ zur Erde angegeben (1 g); lokale Werte können abweichen.",
   "Temperature":"Temperatur","Atmosphere":"Atmosphäre","Surface pressure":"Oberflächendruck","Gravity":"Schwerkraft",
   "Rocky planet":"Gesteinsplanet","Rocky planet · our home":"Gesteinsplanet · unsere Heimat","Natural satellite":"Natürlicher Satellit",
   "Gas giant · cloud tops":"Gasriese · Wolkenobergrenze","Ice giant · cloud tops":"Eisriese · Wolkenobergrenze","Dwarf planet":"Zwergplanet",
   "Moon of Jupiter":"Jupitermond","Moon of Saturn":"Saturnmond","Star · photosphere":"Stern · Photosphäre",
   "Hydrogen and helium":"Wasserstoff und Helium","Extremely thin exosphere":"Äußerst dünne Exosphäre","Trace oxygen exosphere":"Exosphäre mit Spuren von Sauerstoff",
   "Very thin · mostly SO₂":"Sehr dünn · überwiegend SO₂","Very thin · water vapour":"Sehr dünn · Wasserdampf","Extremely thin CO₂/O₂":"Äußerst dünnes CO₂/O₂",
-  "Near vacuum":"Nahezu Vakuum","Interstellar space":"Interstellarer Raum","Space between the planets":"Raum zwischen den Planeten","Diffuse gas and dust":"Verdünntes Gas und Staub","Solar wind and sparse particles":"Sonnenwind und vereinzelte Teilchen","Varies by location":"Ortsabhängig","Not applicable":"Nicht zutreffend","1-bar reference level":"1-bar-Referenzniveau","A few microbars":"Einige Mikrobar"
+  "Near vacuum":"Nahezu Vakuum","Interstellar space":"Interstellarer Raum","Space between the planets":"Raum zwischen den Planeten","Diffuse gas and dust":"Verdünntes Gas und Staub","Solar wind and sparse particles":"Sonnenwind und vereinzelte Teilchen","Varies by location":"Ortsabhängig","Cosmic microwave background: ~−270.4 °C":"Kosmische Hintergrundstrahlung: ~−270,4 °C","No single ambient temperature":"Keine einheitliche Umgebungstemperatur","Not applicable":"Nicht zutreffend","1-bar reference level":"1-bar-Referenzniveau","A few microbars":"Einige Mikrobar"
 });
 Object.assign(translations.nl, {
-  "WHERE ARE WE?":"WAAR ZIJN WE?","Approximate conditions; local values can vary.":"Benaderende omstandigheden; lokale waarden kunnen variëren.",
+  "WHERE ARE WE?":"WAAR ZIJN WE?","Approximate conditions; gravity is relative to Earth (1 g); local values can vary.":"Benaderende omstandigheden; zwaartekracht wordt uitgedrukt ten opzichte van de aarde (1 g); lokale waarden kunnen variëren.",
   "Temperature":"Temperatuur","Atmosphere":"Atmosfeer","Surface pressure":"Oppervlaktedruk","Gravity":"Zwaartekracht",
   "Rocky planet":"Rotsplaneet","Rocky planet · our home":"Rotsplaneet · ons thuis","Natural satellite":"Natuurlijke satelliet",
   "Gas giant · cloud tops":"Gasreus · wolkentoppen","Ice giant · cloud tops":"IJsreus · wolkentoppen","Dwarf planet":"Dwergplaneet",
   "Moon of Jupiter":"Maan van Jupiter","Moon of Saturn":"Maan van Saturnus","Star · photosphere":"Ster · fotosfeer",
   "Hydrogen and helium":"Waterstof en helium","Extremely thin exosphere":"Uiterst ijle exosfeer","Trace oxygen exosphere":"Exosfeer met sporen zuurstof",
   "Very thin · mostly SO₂":"Zeer ijl · voornamelijk SO₂","Very thin · water vapour":"Zeer ijl · waterdamp","Extremely thin CO₂/O₂":"Uiterst ijl CO₂/O₂",
-  "Near vacuum":"Bijna vacuüm","Interstellar space":"Interstellaire ruimte","Space between the planets":"Ruimte tussen de planeten","Diffuse gas and dust":"Verspreid gas en stof","Solar wind and sparse particles":"Zonnewind en ijle deeltjes","Varies by location":"Afhankelijk van de locatie","Not applicable":"Niet van toepassing","1-bar reference level":"Referentieniveau van 1 bar","A few microbars":"Enkele microbar"
+  "Near vacuum":"Bijna vacuüm","Interstellar space":"Interstellaire ruimte","Space between the planets":"Ruimte tussen de planeten","Diffuse gas and dust":"Verspreid gas en stof","Solar wind and sparse particles":"Zonnewind en ijle deeltjes","Varies by location":"Afhankelijk van de locatie","Cosmic microwave background: ~−270.4 °C":"Kosmische achtergrondstraling: ~−270,4 °C","No single ambient temperature":"Geen eenduidige omgevingstemperatuur","Not applicable":"Niet van toepassing","1-bar reference level":"Referentieniveau van 1 bar","A few microbars":"Enkele microbar"
 });
 Object.assign(translations.pt, {
-  "WHERE ARE WE?":"ONDE ESTAMOS?","Approximate conditions; local values can vary.":"Condições aproximadas; os valores locais podem variar.",
+  "WHERE ARE WE?":"ONDE ESTAMOS?","Approximate conditions; gravity is relative to Earth (1 g); local values can vary.":"Condições aproximadas; a gravidade é expressa em relação à da Terra (1 g); os valores locais podem variar.",
   "Temperature":"Temperatura","Atmosphere":"Atmosfera","Surface pressure":"Pressão à superfície","Gravity":"Gravidade",
   "Rocky planet":"Planeta rochoso","Rocky planet · our home":"Planeta rochoso · a nossa casa","Natural satellite":"Satélite natural",
   "Gas giant · cloud tops":"Gigante gasoso · topo das nuvens","Ice giant · cloud tops":"Gigante gelado · topo das nuvens","Dwarf planet":"Planeta anão",
   "Moon of Jupiter":"Lua de Júpiter","Moon of Saturn":"Lua de Saturno","Star · photosphere":"Estrela · fotosfera",
   "Hydrogen and helium":"Hidrogénio e hélio","Extremely thin exosphere":"Exosfera extremamente ténue","Trace oxygen exosphere":"Exosfera com vestígios de oxigénio",
   "Very thin · mostly SO₂":"Muito ténue · sobretudo SO₂","Very thin · water vapour":"Muito ténue · vapor de água","Extremely thin CO₂/O₂":"CO₂/O₂ extremamente ténues",
-  "Near vacuum":"Quase vácuo","Interstellar space":"Espaço interestelar","Space between the planets":"Espaço entre os planetas","Diffuse gas and dust":"Gás e poeira difusos","Solar wind and sparse particles":"Vento solar e partículas dispersas","Varies by location":"Varia consoante a localização","Not applicable":"Não aplicável","1-bar reference level":"Nível de referência de 1 bar","A few microbars":"Alguns microbares"
+  "Near vacuum":"Quase vácuo","Interstellar space":"Espaço interestelar","Space between the planets":"Espaço entre os planetas","Diffuse gas and dust":"Gás e poeira difusos","Solar wind and sparse particles":"Vento solar e partículas dispersas","Varies by location":"Varia consoante a localização","Cosmic microwave background: ~−270.4 °C":"Radiação cósmica de fundo: ~−270,4 °C","No single ambient temperature":"Não existe uma temperatura ambiente única","Not applicable":"Não aplicável","1-bar reference level":"Nível de referência de 1 bar","A few microbars":"Alguns microbares"
 });
 
 /** Create a small, offline-first translation controller for the interface. */
