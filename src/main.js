@@ -3170,7 +3170,7 @@ function renderEnvironment(name) {
   currentEnvironmentName = resolvedName
   const data = environmentData[resolvedName] || environmentData['Deep space']
   environmentPanel.hidden = false
-  environmentName.textContent = resolvedName
+  environmentName.textContent = t(resolvedName)
   environmentType.textContent = t(data.type)
   drawEnvironmentPortrait(resolvedName)
   const facts = [
