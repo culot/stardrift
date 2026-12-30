@@ -2030,8 +2030,9 @@ button.active {
 }
 @media (max-width: 760px) {
   .storybook-page .storybook-character-panel {
-    width: min(88vw, 430px) !important;
+    width: min(76vw, 340px) !important;
     right: 8px !important;
+    gap: 6px;
   }
   .storybook-page .storybook-character-panel.luma-panel {
     top: 18% !important;
@@ -2039,12 +2040,18 @@ button.active {
   }
   .storybook-page .storybook-character-panel.novi-panel {
     top: 52% !important;
-    right: 24px !important;
+    right: 16px !important;
   }
   .storybook-page .storybook-page-firefly {
-    flex-basis: 58px;
-    width: 58px;
-    height: 66px;
+    flex-basis: 48px;
+    width: 48px;
+    height: 56px;
+  }
+  .storybook-page .storybook-speech,
+  .storybook-page .novi-speech {
+    padding: 7px 9px;
+    font-size: 12px;
+    line-height: 1.35;
   }
 }
 
