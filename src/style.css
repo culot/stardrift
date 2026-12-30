@@ -927,6 +927,25 @@ button.active {
   accent-color:var(--cyan);
 }
 
+/* Keep the tutorial preference checkbox and its label together. */
+.settings-panel .tutorial-visibility-setting {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:11px 0 2px;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:.12em;
+  cursor:pointer;
+}
+.settings-panel .tutorial-visibility-setting input {
+  flex:0 0 auto;
+  width:auto;
+  margin:0;
+  padding:0;
+  accent-color:var(--cyan);
+}
+
 .planet-compass {
   position: fixed;
   top: 22px;
