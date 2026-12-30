@@ -3552,7 +3552,7 @@ document.addEventListener('stardrift:open-tutorial', (event) => {
     storybook.close()
     return
   }
-  const language = /** @type {CustomEvent<{ language?: 'en'|'fr'|'de' }> } */ (event).detail?.language || i18n.getLanguage()
+  const language = /** @type {CustomEvent<{ language?: 'en'|'fr'|'de'|'nl'|'pt' }> } */ (event).detail?.language || i18n.getLanguage()
 
   // Keep the entire experience in the language selected for the tutorial.
   i18n.setLanguage(language)
