@@ -3574,7 +3574,7 @@ function moveToStoryDestination(destination) {
 let activeStoryTutorialId = ''
 /**
  * @typedef {{
- *   begin: (language?: 'en'|'fr'|'de'|'nl'|'pt') => void,
+ *   begin: (language?: 'en'|'fr'|'de'|'nl'|'pt'|'es'|'it') => void,
  *   close: () => void,
  *   completeExternalAction: (actionId: string) => void
  * }} StorybookController
