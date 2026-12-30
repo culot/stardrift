@@ -18,13 +18,17 @@ function activateDestination(destination) {
     && sidebar?.classList.contains('is-open')
 
   if (destination === 'tutorial') {
-    closePanel()
     const opening = tutorialMenu?.hidden ?? true
+    closePanel()
     closeTutorialMenu()
     if (opening && tutorialMenu) {
       tutorialMenu.hidden = false
       tutorialButton?.setAttribute('aria-expanded', 'true')
       tutorialButton?.classList.add('active')
+      const preferred = (() => {
+        try { return localStorage.getItem('stardrift.language') || 'en' } catch { return 'en' }
+      })()
+      tutorialLanguages.forEach((choice) => choice.setAttribute('aria-pressed', String(choice.dataset.tutorialLanguage === preferred)))
     }
     return
   }
