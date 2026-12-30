@@ -579,6 +579,13 @@ Object.assign(translations.it, {
   "Sun":"Sole","Sagittarius A*":"Sagittarius A*","Interplanetary space":"Spazio interplanetario","Deep space":"Spazio profondo"
 });
 
+Object.assign(translations.fr, { "HIDE THE TUTORIAL BUTTON": "MASQUER LE BOUTON DU TUTORIEL" });
+Object.assign(translations.de, { "HIDE THE TUTORIAL BUTTON": "TUTORIAL-SCHALTFLÄCHE AUSBLENDEN" });
+Object.assign(translations.nl, { "HIDE THE TUTORIAL BUTTON": "TUTORIALKNOP VERBERGEN" });
+Object.assign(translations.pt, { "HIDE THE TUTORIAL BUTTON": "OCULTAR O BOTÃO DO TUTORIAL" });
+Object.assign(translations.es, { "HIDE THE TUTORIAL BUTTON": "OCULTAR EL BOTÓN DEL TUTORIAL" });
+Object.assign(translations.it, { "HIDE THE TUTORIAL BUTTON": "NASCONDI IL PULSANTE DEL TUTORIAL" });
+
 /** Create a small, offline-first translation controller for the interface. */
 export function createI18n() {
   /** @type {'en' | 'fr' | 'de' | 'nl' | 'pt' | 'es' | 'it'} */
