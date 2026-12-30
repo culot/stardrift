@@ -263,6 +263,8 @@ Object.assign(translations.de, {
 });
 
 
+translations.nl = {};
+translations.pt = {};
 Object.assign(translations.nl, {
   "MILKY WAY EXPLORER":"MELKWEGVERKENNER","SETTINGS":"INSTELLINGEN","LANGUAGE":"TAAL",
   "EXPLORE":"Verkennen","DRIFT":"Drijven","LEARN":"Leren","SETTINGS_NAV":"Instellingen","TUTORIAL":"Handleiding",
