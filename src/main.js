@@ -3553,6 +3553,14 @@ document.addEventListener('stardrift:open-tutorial', (event) => {
     return
   }
   const language = /** @type {CustomEvent<{ language?: 'en'|'fr'|'de' }> } */ (event).detail?.language || i18n.getLanguage()
+
+  // Keep the entire experience in the language selected for the tutorial.
+  i18n.setLanguage(language)
+  languageSelect.value = language
+  showThought(thoughtHistory[thoughtHistoryPosition])
+  if (currentObjectDetails) showObjectInfo(currentObjectDetails.name, currentObjectDetails.details)
+  renderDriftSession(driftSession.getSnapshot())
+
   storybook.begin(language)
 })
 document.addEventListener('stardrift:close-tutorial', () => {
