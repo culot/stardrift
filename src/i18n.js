@@ -553,6 +553,20 @@ Object.assign(translations.it, {
   "Deep space":"Spazio profondo","Interplanetary space":"Spazio interplanetario"
 });
 
+
+Object.assign(translations.es, {
+  "Galaxy":"Galaxia","Solar System":"Sistema Solar","Gaia DR3 source_id… or object name":"Gaia DR3 source_id… o nombre del objeto","Galaxy landmarks":"Lugares destacados de la galaxia","Star clusters":"Cúmulos estelares","Planets and major satellites":"Planetas y satélites principales",
+  "Select an object…":"Selecciona un objeto…","↳ Phobos":"↳ Fobos","↳ Io":"↳ Ío","↳ Ganymede":"↳ Ganímedes","↳ Callisto":"↳ Calisto","↳ Enceladus":"↳ Encélado","↳ Tethys":"↳ Tetis","↳ Rhea":"↳ Rea","↳ Iapetus":"↳ Jápeto","↳ Oberon":"↳ Oberón","↳ Triton":"↳ Tritón","↳ Nereid":"↳ Nereida","Dwarf planets & small bodies":"Planetas enanos y cuerpos pequeños","Comets":"Cometas","Spacecraft":"Naves espaciales","Heliosphere":"Heliosfera",
+  "5 minutes":"5 minutos","10 minutes":"10 minutos","15 minutes":"15 minutos","20 minutes":"20 minutos","Gaia DR3 catalogue stars":"Estrellas del catálogo Gaia DR3","Procedural spiral-arm stars":"Estrellas procedimentales de los brazos espirales","Famous comets and illustrative tails":"Cometas famosos y colas ilustrativas","Globular and open star clusters":"Cúmulos estelares globulares y abiertos",
+  "SETTINGS":"AJUSTES","OBSERVER LOCATION ON EARTH":"UBICACIÓN DEL OBSERVADOR EN LA TIERRA","LATITUDE":"LATITUD","LONGITUDE":"LONGITUD","APPLY LOCATION":"APLICAR UBICACIÓN","SHOW CONSTELLATIONS":"MOSTRAR CONSTELACIONES","SHOW NEBULA NAMES":"MOSTRAR NOMBRES DE NEBULOSAS"
+});
+Object.assign(translations.it, {
+  "Galaxy":"Galassia","Solar System":"Sistema solare","Gaia DR3 source_id… or object name":"Gaia DR3 source_id… o nome dell’oggetto","Galaxy landmarks":"Luoghi notevoli della galassia","Star clusters":"Ammassi stellari","Planets and major satellites":"Pianeti e satelliti principali",
+  "Select an object…":"Seleziona un oggetto…","↳ Phobos":"↳ Fobos","↳ Ganymede":"↳ Ganimede","↳ Callisto":"↳ Callisto","↳ Enceladus":"↳ Encelado","↳ Tethys":"↳ Teti","↳ Rhea":"↳ Rea","↳ Iapetus":"↳ Giapeto","↳ Oberon":"↳ Oberon","↳ Triton":"↳ Tritone","↳ Nereid":"↳ Nereide","Dwarf planets & small bodies":"Pianeti nani e piccoli corpi","Comets":"Comete","Spacecraft":"Sonde spaziali","Heliosphere":"Eliosfera",
+  "5 minutes":"5 minuti","10 minutes":"10 minuti","15 minutes":"15 minuti","20 minutes":"20 minuti","Gaia DR3 catalogue stars":"Stelle del catalogo Gaia DR3","Procedural spiral-arm stars":"Stelle procedurali dei bracci a spirale","Famous comets and illustrative tails":"Comete famose e code illustrative","Globular and open star clusters":"Ammassi stellari globulari e aperti",
+  "SETTINGS":"IMPOSTAZIONI","OBSERVER LOCATION ON EARTH":"POSIZIONE DELL’OSSERVATORE SULLA TERRA","LATITUDE":"LATITUDINE","LONGITUDE":"LONGITUDINE","APPLY LOCATION":"APPLICA POSIZIONE","SHOW CONSTELLATIONS":"MOSTRA LE COSTELLAZIONI","SHOW NEBULA NAMES":"MOSTRA I NOMI DELLE NEBULOSE"
+});
+
 /** Create a small, offline-first translation controller for the interface. */
 export function createI18n() {
   /** @type {'en' | 'fr' | 'de' | 'nl' | 'pt' | 'es' | 'it'} */
