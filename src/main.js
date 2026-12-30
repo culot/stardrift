@@ -1625,6 +1625,7 @@ function activateMarsSurfaceView() {
   ++cameraAnimationToken;
   viewTransitioning = false;
   viewMode = 'mars';
+  renderEnvironment('Mars');
   galaxy.visible = false;
   solarSystem.visible = false;
   cosmicBackground.visible = false;
@@ -1716,6 +1717,7 @@ function activateVenusSurfaceView() {
   ++cameraAnimationToken;
   viewTransitioning = false;
   viewMode = 'venus';
+  renderEnvironment('Venus');
   galaxy.visible = false;
   solarSystem.visible = false;
   cosmicBackground.visible = false;
@@ -1802,6 +1804,7 @@ function activateMercurySurfaceView() {
   ++cameraAnimationToken;
   viewTransitioning = false;
   viewMode = 'mercury';
+  renderEnvironment('Mercury');
   galaxy.visible = false;
   solarSystem.visible = false;
   cosmicBackground.visible = false;
@@ -1895,6 +1898,7 @@ function activateMoonSurfaceView() {
   ++cameraAnimationToken;
   viewTransitioning = false;
   viewMode = 'moon';
+  renderEnvironment('Moon');
   galaxy.visible = false;
   solarSystem.visible = false;
   cosmicBackground.visible = false;
@@ -2022,6 +2026,7 @@ function activateEarthSkyView() {
   ++cameraAnimationToken;
   viewTransitioning = false;
   viewMode = 'earth';
+  renderEnvironment('Earth');
   galaxy.visible = false;
   solarSystem.visible = false;
   scene.background = defaultSceneBackground;
@@ -2092,6 +2097,7 @@ function enterEarthSkyView(animate = true) {
 /** Apply the local Solar System scene and its camera after reaching the Sun. */
 function activateSolarSystemView() {
   viewMode = 'solar';
+  renderEnvironment('Sun');
   earthSky.group.visible = false;
   earthSky.celestialGroup.visible = false;
   marsSurface.group.visible = false;
@@ -2148,6 +2154,7 @@ function enterSolarSystem(animate = true) {
 /** Apply the Galaxy scene with the camera arriving close to the Sun. */
 function activateGalaxyViewAtSun() {
   viewMode = 'galaxy';
+  renderEnvironment('');
   earthSky.group.visible = false;
   earthSky.celestialGroup.visible = false;
   marsSurface.group.visible = false;
@@ -3048,6 +3055,112 @@ const inspectText = /** @type {HTMLElement} */ (
 const inspect = /** @type {HTMLElement} */ (
   getRequiredElement('#inspect')
 )
+const environmentPanel = /** @type {HTMLElement} */ (getRequiredElement('#environmentPanel'))
+const environmentImage = /** @type {HTMLCanvasElement} */ (getRequiredElement('#environmentImage'))
+const environmentName = getRequiredElement('#environmentName')
+const environmentType = getRequiredElement('#environmentType')
+const environmentFacts = getRequiredElement('#environmentFacts')
+
+/**
+ * Approximate reference conditions for selected worlds.
+ * Gas-giant temperatures and gravity refer to the visible cloud-top region;
+ * solid-world values are broad global averages or representative ranges.
+ * @type {Record<string, {type:string, temperature:string, atmosphere:string, pressure:string, gravity:string}>}
+ */
+const environmentData = {
+  Sun: { type: 'Star · photosphere', temperature: '~5,500 °C', atmosphere: 'Hydrogen and helium', pressure: 'Not applicable', gravity: '274 m/s²' },
+  Mercury: { type: 'Rocky planet', temperature: '~167 °C average', atmosphere: 'Extremely thin exosphere', pressure: 'Near vacuum', gravity: '3.70 m/s²' },
+  Venus: { type: 'Rocky planet', temperature: '~465 °C', atmosphere: '96.5% CO₂ · 3.5% N₂', pressure: '~92 bar', gravity: '8.87 m/s²' },
+  Earth: { type: 'Rocky planet · our home', temperature: '~15 °C average', atmosphere: '78% N₂ · 21% O₂', pressure: '~1 bar', gravity: '9.81 m/s²' },
+  Moon: { type: 'Natural satellite', temperature: '−173 to +127 °C', atmosphere: 'Extremely thin exosphere', pressure: 'Near vacuum', gravity: '1.62 m/s²' },
+  Mars: { type: 'Rocky planet', temperature: '~−65 °C average', atmosphere: '95.3% CO₂', pressure: '~0.006 bar', gravity: '3.71 m/s²' },
+  Jupiter: { type: 'Gas giant · cloud tops', temperature: '~−110 °C', atmosphere: '~90% H₂ · ~10% He', pressure: '1-bar reference level', gravity: '24.79 m/s²' },
+  Saturn: { type: 'Gas giant · cloud tops', temperature: '~−140 °C', atmosphere: '~96% H₂ · ~3% He', pressure: '1-bar reference level', gravity: '10.44 m/s²' },
+  Uranus: { type: 'Ice giant · cloud tops', temperature: '~−195 °C', atmosphere: 'Hydrogen, helium, methane', pressure: '1-bar reference level', gravity: '8.69 m/s²' },
+  Neptune: { type: 'Ice giant · cloud tops', temperature: '~−200 °C', atmosphere: 'Hydrogen, helium, methane', pressure: '1-bar reference level', gravity: '11.15 m/s²' },
+  Pluto: { type: 'Dwarf planet', temperature: '~−225 °C', atmosphere: 'Nitrogen · methane · CO', pressure: 'A few microbars', gravity: '0.62 m/s²' },
+  Io: { type: 'Moon of Jupiter', temperature: '~−130 °C average', atmosphere: 'Very thin · mostly SO₂', pressure: 'Near vacuum', gravity: '1.80 m/s²' },
+  Europa: { type: 'Moon of Jupiter', temperature: '~−160 °C', atmosphere: 'Trace oxygen exosphere', pressure: 'Near vacuum', gravity: '1.31 m/s²' },
+  Ganymede: { type: 'Moon of Jupiter', temperature: '~−163 °C', atmosphere: 'Trace oxygen exosphere', pressure: 'Near vacuum', gravity: '1.43 m/s²' },
+  Callisto: { type: 'Moon of Jupiter', temperature: '~−139 °C', atmosphere: 'Extremely thin CO₂/O₂', pressure: 'Near vacuum', gravity: '1.24 m/s²' },
+  Enceladus: { type: 'Moon of Saturn', temperature: '~−201 °C', atmosphere: 'Very thin · water vapour', pressure: 'Near vacuum', gravity: '0.11 m/s²' },
+  Titan: { type: 'Moon of Saturn', temperature: '~−179 °C', atmosphere: '~95% N₂ · ~5% methane', pressure: '~1.5 bar', gravity: '1.35 m/s²' }
+}
+
+/** @type {Map<string, HTMLCanvasElement>} */
+const environmentPortraits = new Map()
+
+/** Draw a small shaded globe using the same procedural surface texture as the 3D scene. @param {string} name */
+function drawEnvironmentPortrait(name) {
+  const cached = environmentPortraits.get(name)
+  const context = environmentImage.getContext('2d')
+  if (!context) return
+  context.clearRect(0, 0, environmentImage.width, environmentImage.height)
+  if (cached) {
+    context.drawImage(cached, 0, 0)
+    return
+  }
+
+  const source = name === 'Sun' ? createSunTexture().image : createPlanetTexture(name).image
+  const portrait = document.createElement('canvas')
+  portrait.width = 128
+  portrait.height = 128
+  const portraitContext = portrait.getContext('2d')
+  if (!portraitContext) return
+  const cx = 64, cy = 64, radius = 57
+  portraitContext.save()
+  portraitContext.beginPath()
+  portraitContext.arc(cx, cy, radius, 0, Math.PI * 2)
+  portraitContext.clip()
+  portraitContext.fillStyle = '#101b2c'
+  portraitContext.fillRect(0, 0, 128, 128)
+  // The equirectangular texture is cropped into a circular planetary portrait.
+  portraitContext.drawImage(source, 0, 0, 1024, 512, 0, 0, 128, 128)
+  const shade = portraitContext.createRadialGradient(42, 34, 5, 76, 72, 83)
+  shade.addColorStop(0, 'rgba(255,255,255,.12)')
+  shade.addColorStop(.58, 'rgba(8,15,28,.02)')
+  shade.addColorStop(1, 'rgba(1,5,14,.82)')
+  portraitContext.fillStyle = shade
+  portraitContext.fillRect(0, 0, 128, 128)
+  portraitContext.restore()
+  portraitContext.beginPath()
+  portraitContext.arc(cx, cy, radius, 0, Math.PI * 2)
+  portraitContext.strokeStyle = 'rgba(172,220,255,.42)'
+  portraitContext.lineWidth = 2
+  portraitContext.stroke()
+  environmentPortraits.set(name, portrait)
+  context.drawImage(portrait, 0, 0)
+}
+
+/** @param {string} name */
+function renderEnvironment(name) {
+  const data = environmentData[name]
+  if (!data) {
+    environmentPanel.hidden = true
+    return
+  }
+  environmentPanel.hidden = false
+  environmentName.textContent = name
+  environmentType.textContent = t(data.type)
+  drawEnvironmentPortrait(name)
+  const facts = [
+    [t('Temperature'), data.temperature],
+    [t('Atmosphere'), t(data.atmosphere)],
+    [t('Surface pressure'), t(data.pressure)],
+    [t('Gravity'), data.gravity]
+  ]
+  environmentFacts.replaceChildren()
+  for (const [label, value] of facts) {
+    const item = document.createElement('div')
+    item.className = 'environment-fact'
+    const term = document.createElement('dt')
+    term.textContent = label
+    const description = document.createElement('dd')
+    description.textContent = value
+    item.append(term, description)
+    environmentFacts.append(item)
+  }
+}
 
 /** @type {{ name: string, details: string } | null} */
 let currentObjectDetails = null
@@ -3061,6 +3174,7 @@ function showObjectInfo(name, details) {
   inspectName.textContent = name
   inspectText.innerHTML = t(details)
   inspect.style.display = 'block'
+  renderEnvironment(name)
 }
 
 renderer.domElement.addEventListener('click',ev=>{
