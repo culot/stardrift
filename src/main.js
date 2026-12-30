@@ -2398,6 +2398,7 @@ planetSurfaceSelect.addEventListener('change', () => {
       else stableMoonChecks = 0
       if (stableMoonChecks >= 8) {
         if (
+          storybook &&
           activeStoryTutorialId === 'choose-moon' &&
           document.body.classList.contains('storybook-is-open')
         ) {
