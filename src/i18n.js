@@ -262,16 +262,52 @@ Object.assign(translations.de, {
   "NASA spacecraft exploring the Kuiper Belt. Approximate heliocentric distance: 66.35 AU (21 Dec 2026). Direction and 3D placement are schematic.": "NASA-Raumsonde zur Erforschung des Kuipergürtels. Ungefähre Entfernung von der Sonne: 66,35 AE (21. Dezember 2026). Richtung und 3D-Position sind schematisch."
 });
 
+
+Object.assign(translations.nl, {
+  "MILKY WAY EXPLORER":"MELKWEGVERKENNER","SETTINGS":"INSTELLINGEN","LANGUAGE":"TAAL",
+  "EXPLORE":"Verkennen","DRIFT":"Drijven","LEARN":"Leren","SETTINGS_NAV":"Instellingen","TUTORIAL":"Handleiding",
+  "MOON":"MAAN","MERCURY":"MERCURIUS","VENUS":"VENUS","MARS":"MARS",
+  "A MOMENT TO WONDER":"EEN MOMENT OM JE TE VERWONDEREN","SEARCH":"ZOEKEN","GO":"GA",
+  "VIEW & LAYERS":"WEERGAVE EN LAGEN","EARTH":"AARDE","PLANETS AND SATELLITES":"PLANETEN EN MANEN","GALAXY":"MELKWEG","SOLAR SYSTEM":"ZONNESTELSEL",
+  "OBSERVER LOCATION ON EARTH":"WAARNEMINGSLOCATIE OP AARDE","LATITUDE":"BREEDTEGRAAD","LONGITUDE":"LENGTEGRAAD","APPLY LOCATION":"LOCATIE TOEPASSEN","SHOW CONSTELLATIONS":"STERRENBEELDEN TONEN","SHOW NEBULA NAMES":"NEVELNAMEN TONEN","Constellations and nebulae":"Sterrenbeelden en nevels","CONSTELLATIONS":"STERRENBEELDEN","NEBULAE":"NEVELS",
+  "OBJECT TO FOCUS":"OBJECT OM OP TE RICHTEN","Earth":"Aarde","↳ Moon":"↳ Maan","Saturn":"Saturnus","Jupiter":"Jupiter","Mercury":"Mercurius","Venus":"Venus","Mars":"Mars","Uranus":"Uranus","Neptune":"Neptunus","Planets and major satellites":"PLANETEN EN BELANGRIJKE MANEN",
+  "DRIFT MODE":"DRIFTMODUS","A quiet journey through space, at your own pace.":"Een rustige reis door de ruimte, in je eigen tempo.","GUIDED BREATHING":"BEGELEIDE ADEMHALING","AMBIENT SOUND":"ACHTERGRONDGELUID","JOURNEY":"REIS",
+  "SESSION LENGTH":"SESSIEDUUR","BEGIN JOURNEY":"BEGIN DE REIS","PAUSE":"PAUZEREN","RESUME":"HERVATTEN","END":"BEËINDIGEN","OBJECT INFORMATION":"OBJECTINFORMATIE",
+  "No object selected":"Geen object geselecteerd","Select a star or another object to inspect it.":"Selecteer een ster of een ander object om het te bekijken.",
+  "MAP LEGEND":"LEGENDA","Gaia DR3 catalogue stars":"Sterren uit de Gaia DR3-catalogus","Procedural spiral-arm stars":"Procedureel gegenereerde sterren in de spiraalarmen","Famous comets and illustrative tails":"Bekende kometen en schematische staarten","Globular and open star clusters":"Bolvormige en open sterrenhopen","Planet and comet scales are illustrative; comet orbits and tails are schematic.":"De afmetingen van planeten en kometen zijn illustratief; komeetbanen en staarten zijn schematisch.",
+  "CHOOSE A VIEW":"KIES EEN WEERGAVE","SHOWER THOUGHTS":"GEDACHTEN OM BIJ STIL TE STAAN","THOUGHT NAVIGATION":"Gedachten navigeren","PREVIOUS THOUGHT":"Vorige gedachte","NEXT THOUGHT":"Volgende gedachte","Gaia DR3 source_id… or object name":"Gaia DR3 source_id… of objectnaam",
+  "SESSION COMPLETE":"SESSIE VOLTOOID","TAKE YOUR TIME":"NEEM DE TIJD","READY TO BREATHE":"KLAAR OM TE ADEMEN","5 SECONDS IN · 5 SECONDS OUT":"5 SECONDEN INADEMEN · 5 SECONDEN UITADEMEN","PAUSED":"GEPAUZEERD","INHALE":"INademen","EXHALE":"UITademen","RESUME WHEN READY":"HERVAT WANNEER JE KLAAR BENT",
+  "{seconds} SECONDS":"{seconds} SECONDEN","READY WHEN YOU ARE":"KLAAR WANNEER JIJ DAT BENT","SESSION ACTIVE":"SESSIE ACTIEF","JOURNEY PAUSED":"REIS GEPAUZEERD","JOURNEY ENDED":"REIS BEËINDIGD","JOURNEY COMPLETE":"REIS VOLTOOID","START ANOTHER JOURNEY":"BEGIN EEN NIEUWE REIS",
+  "Solar System object<br>Distance from Sun: {distance} AU":"Object in het zonnestelsel<br>Afstand tot de zon: {distance} AE"
+});
+Object.assign(translations.pt, {
+  "MILKY WAY EXPLORER":"EXPLORADOR DA VIA LÁCTEA","SETTINGS":"DEFINIÇÕES","LANGUAGE":"IDIOMA",
+  "EXPLORE":"Explorar","DRIFT":"Deriva","LEARN":"Aprender","SETTINGS_NAV":"Definições","TUTORIAL":"Tutorial",
+  "MOON":"LUA","MERCURY":"MERCÚRIO","VENUS":"VÉNUS","MARS":"MARTE",
+  "A MOMENT TO WONDER":"UM MOMENTO PARA CONTEMPLAR","SEARCH":"PESQUISAR","GO":"IR",
+  "VIEW & LAYERS":"VISTA E CAMADAS","EARTH":"TERRA","PLANETS AND SATELLITES":"PLANETAS E SATÉLITES","GALAXY":"GALÁXIA","SOLAR SYSTEM":"SISTEMA SOLAR",
+  "OBSERVER LOCATION ON EARTH":"LOCALIZAÇÃO DO OBSERVADOR NA TERRA","LATITUDE":"LATITUDE","LONGITUDE":"LONGITUDE","APPLY LOCATION":"APLICAR LOCALIZAÇÃO","SHOW CONSTELLATIONS":"MOSTRAR CONSTELAÇÕES","SHOW NEBULA NAMES":"MOSTRAR NOMES DAS NEBULOSAS","Constellations and nebulae":"Constelações e nebulosas","CONSTELLATIONS":"CONSTELAÇÕES","NEBULAE":"NEBULOSAS",
+  "OBJECT TO FOCUS":"OBJETO EM DESTAQUE","Earth":"Terra","↳ Moon":"↳ Lua","Saturn":"Saturno","Jupiter":"Júpiter","Mercury":"Mercúrio","Venus":"Vénus","Mars":"Marte","Uranus":"Úrano","Neptune":"Neptuno","Planets and major satellites":"PLANETAS E SATÉLITES PRINCIPAIS",
+  "DRIFT MODE":"MODO DE DERIVA","A quiet journey through space, at your own pace.":"Uma viagem tranquila pelo espaço, ao teu ritmo.","GUIDED BREATHING":"RESPIRAÇÃO GUIADA","AMBIENT SOUND":"SOM AMBIENTE","JOURNEY":"VIAGEM",
+  "SESSION LENGTH":"DURAÇÃO DA SESSÃO","BEGIN JOURNEY":"INICIAR VIAGEM","PAUSE":"PAUSAR","RESUME":"RETOMAR","END":"TERMINAR","OBJECT INFORMATION":"INFORMAÇÃO DO OBJETO",
+  "No object selected":"Nenhum objeto selecionado","Select a star or another object to inspect it.":"Seleciona uma estrela ou outro objeto para o observar.",
+  "MAP LEGEND":"LEGENDA","Gaia DR3 catalogue stars":"Estrelas do catálogo Gaia DR3","Procedural spiral-arm stars":"Estrelas procedurais dos braços espirais","Famous comets and illustrative tails":"Cometas famosos e caudas ilustrativas","Globular and open star clusters":"Enxames globulares e abertos","Planet and comet scales are illustrative; comet orbits and tails are schematic.":"As dimensões dos planetas e cometas são ilustrativas; as órbitas e caudas dos cometas são esquemáticas.",
+  "CHOOSE A VIEW":"ESCOLHER UMA VISTA","SHOWER THOUGHTS":"PENSAMENTOS PARA REFLETIR","THOUGHT NAVIGATION":"Navegação pelos pensamentos","PREVIOUS THOUGHT":"Pensamento anterior","NEXT THOUGHT":"Pensamento seguinte","Gaia DR3 source_id… or object name":"source_id Gaia DR3… ou nome do objeto",
+  "SESSION COMPLETE":"SESSÃO CONCLUÍDA","TAKE YOUR TIME":"SEM PRESSA","READY TO BREATHE":"PRONTO PARA RESPIRAR","5 SECONDS IN · 5 SECONDS OUT":"5 SEGUNDOS A INSPIRAR · 5 SEGUNDOS A EXPIRAR","PAUSED":"EM PAUSA","INHALE":"INSPIRAR","EXHALE":"EXPIRAR","RESUME WHEN READY":"RETOMA QUANDO ESTIVERES PRONTO",
+  "{seconds} SECONDS":"{seconds} SEGUNDOS","READY WHEN YOU ARE":"QUANDO ESTIVERES PRONTO","SESSION ACTIVE":"SESSÃO ATIVA","JOURNEY PAUSED":"VIAGEM EM PAUSA","JOURNEY ENDED":"VIAGEM TERMINADA","JOURNEY COMPLETE":"VIAGEM CONCLUÍDA","START ANOTHER JOURNEY":"INICIAR OUTRA VIAGEM",
+  "Solar System object<br>Distance from Sun: {distance} AU":"Objeto do Sistema Solar<br>Distância ao Sol: {distance} UA"
+});
+
 /** Create a small, offline-first translation controller for the interface. */
 export function createI18n() {
-  /** @type {'en' | 'fr' | 'de'} */
+  /** @type {'en' | 'fr' | 'de' | 'nl' | 'pt'} */
   let language = "en";
   try {
     const saved = localStorage.getItem("stardrift.language");
     const preferred = (navigator.languages?.[0] || navigator.language || "en").slice(0, 2).toLowerCase();
-    language = saved === "fr" || saved === "de" || saved === "en"
-      ? saved
-      : (preferred === "fr" || preferred === "de" ? preferred : "en");
+    language = ["en", "fr", "de", "nl", "pt"].includes(saved || "")
+      ? /** @type {"en" | "fr" | "de" | "nl" | "pt"} */ (saved)
+      : (["fr", "de", "nl", "pt"].includes(preferred) ? /** @type {"fr" | "de" | "nl" | "pt"} */ (preferred) : "en");
   } catch {
     language = "en";
   }
@@ -303,7 +339,7 @@ export function createI18n() {
 
   /** @param {string} nextLanguage */
   function setLanguage(nextLanguage) {
-    if (nextLanguage !== "en" && nextLanguage !== "fr" && nextLanguage !== "de") return;
+    if (!["en", "fr", "de", "nl", "pt"].includes(nextLanguage)) return;
     language = nextLanguage;
     try { localStorage.setItem("stardrift.language", language); } catch { /* Storage may be unavailable. */ }
     apply();
