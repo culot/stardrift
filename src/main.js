@@ -3662,6 +3662,7 @@ async function ensureStorybook() {
       'search-object': 'explore',
       'galaxy-legend': 'explore',
       'galaxy-shortcut': 'explore',
+      'where-are-we': 'discover',
       'shower-thoughts': 'discover',
       'learn-intro': 'discover',
       'drift-mode': 'drift',
