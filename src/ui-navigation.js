@@ -1,10 +1,12 @@
 const destinations = /** @type {HTMLButtonElement[]} */ (
   Array.from(document.querySelectorAll('.navigation-destination'))
 )
-const sidebar = document.querySelector('#sidebar')
-const tutorialMenu = document.querySelector('#tutorialLanguageMenu')
+const sidebar = /** @type {HTMLElement|null} */ (document.querySelector('#sidebar'))
+const tutorialMenu = /** @type {HTMLDivElement|null} */ (document.querySelector('#tutorialLanguageMenu'))
 const tutorialButton = destinations.find((button) => button.dataset.destination === 'tutorial')
-const tutorialLanguages = Array.from(document.querySelectorAll('[data-tutorial-language]'))
+const tutorialLanguages = /** @type {HTMLButtonElement[]} */ (
+  Array.from(document.querySelectorAll('[data-tutorial-language]'))
+)
 
 function closeTutorialMenu() {
   if (tutorialMenu) tutorialMenu.hidden = true
