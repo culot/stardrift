@@ -86,7 +86,7 @@ export const storyPages = [
       text: 'And look at that little compass on the screen. It helps us keep our bearings while we explore a world’s surface. The red end points north.',
       prompt: 'Oh, now I know which way is north!',
     },
-    thought: 'The Moon is slowly drifting away from Earth by about 3.8 centimetres every year.',
+    thought: 'the Moon is slowly drifting away from Earth by about 3.8 centimetres every year.',
   },
   {
     id: 'moon-farewell',
@@ -142,7 +142,7 @@ export const storyPages = [
     chapterTitle: 'The giant worlds',
     title: 'King of the planets',
     scene: 'solar',
-    luma: 'Now I could travel to Jupiter, the largest planet in our Solar System. It is a world of clouds, immense storms, and powerful gravity. Let us take a closer look.',
+    luma: 'Now we could travel to Jupiter, the largest planet in our Solar System. It is a world of clouds, immense storms, and powerful gravity. Let us take a closer look.',
     child: 'Oh yes! Let’s go and see the giant planet!',
     action: {
       id: 'focus:Jupiter',
@@ -229,7 +229,7 @@ export const storyPages = [
       text: 'Explore also has a Search section. It is useful when we already know the name of a comet or spacecraft. Let’s search for a famous comet together.',
       prompt: 'I can type its name here. Let’s find Halley!',
     },
-    thought: 'A comet’s tails are pushed away from the Sun by sunlight and the solar wind, so they do not simply trail behind the comet.',
+    thought: 'a comet’s tails are pushed away from the Sun by sunlight and the solar wind, so they do not simply trail behind the comet.',
     action: {
       id: 'focus:1P/Halley',
       label: 'Find Halley’s Comet',
@@ -303,6 +303,7 @@ export const storyPages = [
     luma: 'New Horizons carried our curiosity to Pluto and beyond. It revealed a surprisingly varied icy world, then continued into the Kuiper Belt, where many small frozen bodies orbit the Sun.',
     child: 'There is so much waiting beyond Neptune!',
     thought: 'The New Horizons flyby transformed Pluto from a distant point of light into a world with mountains, plains, and complex geology.',
+    actionTiming: 'on-entry',
     action: {
       id: 'focus:New Horizons',
       label: 'Follow New Horizons',
@@ -412,7 +413,7 @@ const storyTranslations = {
       'mars-invitation': ['Une voisine couleur de rouille', 'Nous voici, Novi : sur la planète rouge ! Sa couleur rouillée vient des poussières riches en fer. Regardons autour de nous pour découvrir ce qui rend ce monde si particulier.', 'Nous y sommes ! Mars est si différente de chez nous !'],
       'mars-surface': ['Un paysage de géants', 'Les plaines rouillées de Mars s’étendent au pied d’immenses montagnes et de vallées profondes. Son atmosphère est ténue, froide et composée surtout de dioxyde de carbone. Et regarde là-haut : deux minuscules lunes, Phobos et Déimos, traversent le ciel poussiéreux. Phobos est plus proche et paraît plus grand ; Déimos n’est qu’un tout petit point.', 'Je les vois ! Elles sont si petites à côté de notre Lune !'],
       'mars-moons': ['Deux minuscules lunes', 'Mars a deux petits compagnons : Phobos et Déimos. Ils sont bien plus petits que notre Lune. Phobos se rapproche lentement de Mars, tandis que Déimos suit une orbite plus lointaine.', 'Vus du sol, ils semblent si différents ! Je me demande comment ils tournent autour de Mars !'],
-      'jupiter-arrival': ['Le roi des planètes', 'Je pourrais maintenant voyager jusqu’à Jupiter, la plus grande planète de notre système solaire. C’est un monde de nuages, de tempêtes gigantesques et d’une gravité puissante. Approchons-nous pour mieux le regarder.', 'Oh oui ! Allons voir cette planète géante !'],
+      'jupiter-arrival': ['Le roi des planètes', 'Nous pourrions maintenant voyager jusqu’à Jupiter, la plus grande planète de notre système solaire. C’est un monde de nuages, de tempêtes gigantesques et d’une gravité puissante. Approchons-nous pour mieux le regarder.', 'Oh oui ! Allons voir cette planète géante !'],
       'jupiter-reaction': ['Une géante parmi les planètes', 'Nous y voilà, Novi. Jupiter est si grande que plus de mille Terres pourraient tenir à l’intérieur. Ses bandes nuageuses colorées sont entraînées par des vents très puissants.', 'Waouh ! Jupiter est vraiment immense !'],
       'jupiter-moons': ['Des mondes autour d’un monde', 'Jupiter possède toute une famille de lunes. Io est volcanique, Europe cache peut-être un océan sous sa glace, Ganymède est plus grande que Mercure et Callisto est couverte de cratères anciens.', 'Quatre petits mondes à explorer !'],
       'saturn-arrival': ['Une planète aux anneaux', 'Et voici Saturne. Ses magnifiques anneaux sont constitués surtout d’innombrables morceaux de glace d’eau, des grains minuscules jusqu’à de gros blocs. Ils sont très étendus, mais étonnamment fins.', 'Oui ! Je veux voir les anneaux de Saturne !'],
@@ -433,13 +434,13 @@ const storyTranslations = {
     },
     thoughts: {
       'earth-stars': 'Les étoiles d’une constellation peuvent être séparées par des centaines d’années-lumière. Elles semblent voisines uniquement parce que, depuis la Terre, nous les voyons presque dans la même direction.',
-      'moon-surface': 'La Lune s’éloigne lentement de la Terre, d’environ 3,8 centimètres par an.',
+      'moon-surface': 'la Lune s’éloigne lentement de la Terre d’environ 3,8 centimètres par an.',
       'mars-surface': 'Olympus Mons s’élève à environ 22 kilomètres au-dessus des plaines voisines, soit près de trois fois la hauteur de l’Everest.',
       'mars-moons': 'Phobos pourrait un jour se désagréger ou entrer en collision avec Mars, tandis que Déimos s’en éloigne lentement.',
       'jupiter-moons': 'Europe pourrait abriter sous sa croûte glacée davantage d’eau liquide que tous les océans de la Terre réunis.',
       'saturn-arrival': 'Les anneaux de Saturne s’étendent sur des centaines de milliers de kilomètres, mais leurs couches visibles sont remarquablement fines.',
       'saturn-moons': 'Titan est le seul monde connu, avec la Terre, à posséder des lacs et des mers stables à sa surface. Mais ses liquides sont des hydrocarbures.',
-      'comets': 'Les queues des comètes sont repoussées par la lumière du Soleil et le vent solaire : elles ne traînent donc pas simplement derrière la comète.',
+      'comets': 'les queues des comètes sont repoussées par la lumière du Soleil et le vent solaire : elles ne traînent donc pas simplement derrière la comète.',
       'rosetta': 'Rosetta a étudié la comète 67P de près pendant plus de deux ans.',
       'voyagers': 'Voyager 1 transporte le Disque d’or : des sons et des images choisis pour représenter la vie et la culture sur Terre.',
       'new-horizons': 'Le survol de Pluton par New Horizons a transformé un point lumineux lointain en un monde doté de montagnes, de plaines et d’une géologie complexe.',
@@ -512,7 +513,7 @@ const storyTranslations = {
     },
     thoughts: {
       'earth-stars': 'Die Sterne eines Sternbilds können Hunderte Lichtjahre voneinander entfernt sein. Sie wirken nur deshalb wie Nachbarn, weil wir sie von der Erde aus fast in derselben Richtung sehen.',
-      'moon-surface': 'Der Mond entfernt sich jedes Jahr um etwa 3,8 Zentimeter langsam von der Erde.',
+      'moon-surface': 'der Mond entfernt sich jedes Jahr um etwa 3,8 Zentimeter langsam von der Erde.',
       'mars-surface': 'Der Olympus Mons erhebt sich etwa 22 Kilometer über die umliegenden Ebenen – fast dreimal so hoch wie der Mount Everest.',
       'mars-moons': 'Phobos könnte eines Tages auseinanderbrechen oder mit Mars kollidieren, während Deimos sich langsam weiter entfernt.',
       'jupiter-moons': 'Unter Europas Eiskruste könnte sich mehr flüssiges Wasser befinden als in allen Ozeanen der Erde zusammen.',
@@ -571,7 +572,7 @@ const storyTranslations = {
       'mars-invitation': ['Een roestkleurige buur', 'Daar zijn we, Novi — op de rode planeet! Zijn roestkleur komt door stof dat rijk is aan ijzer. Laten we om ons heen kijken en ontdekken wat deze wereld zo bijzonder maakt.', 'Het is gelukt! Mars ziet er heel anders uit dan ons thuis!'],
       'mars-surface': ['Een landschap van reuzen', 'De roestkleurige vlakten van Mars lopen over in enorme bergen en diepe valleien. De atmosfeer is dun, koud en bestaat vooral uit koolstofdioxide. En kijk omhoog: twee piepkleine manen, Phobos en Deimos, trekken door de stoffige hemel. Phobos staat dichterbij en lijkt groter; Deimos is maar een klein stipje.', 'Ik zie ze! Ze zijn zo klein vergeleken met onze maan!'],
       'mars-moons': ['Twee piepkleine manen', 'Mars heeft twee kleine begeleiders: Phobos en Deimos. Ze zijn veel kleiner dan onze maan. Phobos beweegt langzaam naar binnen, terwijl Deimos een ruimere baan volgt.', 'Vanaf het oppervlak zien ze er zo verschillend uit! Hoe zouden ze om Mars heen bewegen?'],
-      'jupiter-arrival': ['Koning van de planeten', 'Nu zou ik naar Jupiter kunnen reizen, de grootste planeet van ons zonnestelsel. Het is een wereld van wolken, enorme stormen en krachtige zwaartekracht. Laten we dichterbij gaan kijken.', 'O ja! Laten we de reuzenplaneet bekijken!'],
+      'jupiter-arrival': ['Koning van de planeten', 'Nu zouden we naar Jupiter kunnen reizen, de grootste planeet van ons zonnestelsel. Het is een wereld van wolken, enorme stormen en krachtige zwaartekracht. Laten we dichterbij gaan kijken.', 'O ja! Laten we de reuzenplaneet bekijken!'],
       'jupiter-reaction': ['Een reus tussen de planeten', 'Daar zijn we, Novi. Jupiter is zo groot dat er meer dan duizend aardes in zouden passen. De kleurrijke wolkenbanden worden voortgestuwd door krachtige winden.', 'Wauw! Jupiter is echt enorm!'],
       'jupiter-moons': ['Werelden rond een wereld', 'Jupiter heeft een hele familie manen. Io is vulkanisch, Europa verbergt misschien een oceaan onder het ijs, Ganymedes is groter dan Mercurius en Callisto is bedekt met oude kraters.', 'Vier kleine werelden om te ontdekken!'],
       'saturn-arrival': ['Een planeet met ringen', 'En hier is Saturnus. Zijn prachtige ringen bestaan grotendeels uit talloze stukjes waterijs, van piepkleine korrels tot grote brokken. Ze zijn heel breed, maar verbazingwekkend dun.', 'Ja! Ik wil de ringen van Saturnus zien!'],
@@ -592,7 +593,7 @@ const storyTranslations = {
     },
     thoughts: {
       'earth-stars': 'De sterren in een sterrenbeeld kunnen honderden lichtjaren van elkaar verwijderd zijn. Ze lijken alleen buren omdat we ze vanaf de aarde bijna in dezelfde richting zien.',
-      'moon-surface': 'De maan verwijdert zich elk jaar ongeveer 3,8 centimeter van de aarde.',
+      'moon-surface': 'de maan verwijdert zich elk jaar ongeveer 3,8 centimeter van de aarde.',
       'mars-surface': 'Olympus Mons steekt ongeveer 22 kilometer boven de omliggende vlakten uit — bijna drie keer zo hoog als de Mount Everest.',
       'mars-moons': 'Phobos kan ooit uiteenvallen of op Mars neerstorten, terwijl Deimos langzaam verder weg beweegt.',
       'jupiter-moons': 'Onder Europa’s ijskorst kan meer vloeibaar water liggen dan in alle oceanen op aarde samen.',
@@ -650,7 +651,7 @@ const storyTranslations = {
       'mars-invitation': ['Um vizinho cor de ferrugem', 'Chegámos, Novi — ao planeta vermelho! A sua cor enferrujada vem do pó rico em ferro. Vamos olhar à nossa volta e descobrir o que torna este mundo tão especial.', 'Conseguimos! Marte é tão diferente da nossa casa!'],
       'mars-surface': ['Uma paisagem de gigantes', 'As planícies avermelhadas de Marte estendem-se até montanhas enormes e vales profundos. A sua atmosfera é fina, fria e composta sobretudo por dióxido de carbono. E olha para cima: duas luas minúsculas, Fobos e Deimos, atravessam o céu poeirento. Fobos está mais perto e parece maior; Deimos é apenas um pequeno ponto.', 'Consigo vê-las! São tão pequenas comparadas com a nossa Lua!'],
       'mars-moons': ['Duas luas minúsculas', 'Marte tem dois pequenos companheiros: Fobos e Deimos. São muito mais pequenos do que a nossa Lua. Fobos está lentamente a aproximar-se, enquanto Deimos segue uma órbita mais afastada.', 'Vistas do solo, parecem tão diferentes! Como será que giram à volta de Marte?'],
-      'jupiter-arrival': ['O rei dos planetas', 'Agora poderia viajar até Júpiter, o maior planeta do nosso Sistema Solar. É um mundo de nuvens, tempestades imensas e uma gravidade poderosa. Vamos aproximar-nos para o observar melhor.', 'Oh, sim! Vamos ver o planeta gigante!'],
+      'jupiter-arrival': ['O rei dos planetas', 'Agora poderíamos viajar até Júpiter, o maior planeta do nosso Sistema Solar. É um mundo de nuvens, tempestades imensas e uma gravidade poderosa. Vamos aproximar-nos para o observar melhor.', 'Oh, sim! Vamos ver o planeta gigante!'],
       'jupiter-reaction': ['Um gigante entre os planetas', 'Aqui estamos, Novi. Júpiter é tão grande que caberiam mais de mil Terras no seu interior. As suas bandas coloridas de nuvens são empurradas por ventos poderosos.', 'Uau! Júpiter é mesmo enorme!'],
       'jupiter-moons': ['Mundos à volta de um mundo', 'Júpiter tem toda uma família de luas. Io é vulcânica, Europa poderá esconder um oceano sob o gelo, Ganimedes é maior do que Mercúrio e Calisto está coberta de crateras antigas.', 'Quatro pequenos mundos para explorar!'],
       'saturn-arrival': ['Um planeta com anéis', 'E aqui está Saturno. Os seus magníficos anéis são feitos sobretudo de incontáveis pedaços de gelo de água, desde grãos minúsculos a grandes blocos. São muito largos, mas surpreendentemente finos.', 'Sim! Quero ver os anéis de Saturno!'],
@@ -671,7 +672,7 @@ const storyTranslations = {
     },
     thoughts: {
       'earth-stars': 'As estrelas de uma constelação podem estar separadas por centenas de anos-luz. Só parecem vizinhas porque, vistas da Terra, estão quase na mesma direção.',
-      'moon-surface': 'A Lua afasta-se lentamente da Terra cerca de 3,8 centímetros por ano.',
+      'moon-surface': 'a Lua afasta-se lentamente da Terra cerca de 3,8 centímetros por ano.',
       'mars-surface': 'O Monte Olimpo eleva-se cerca de 22 quilómetros acima das planícies à sua volta — quase três vezes a altura do Evereste.',
       'mars-moons': 'Fobos poderá um dia desfazer-se ou colidir com Marte, enquanto Deimos se afasta lentamente.',
       'jupiter-moons': 'Europa poderá conter, sob a sua crosta gelada, mais água líquida do que todos os oceanos da Terra juntos.',
@@ -939,7 +940,9 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
       learnIntro.hidden = true
     } else {
       typeDialogue([
-        { element: luma, text: storyLanguage === 'fr' ? 'Au fait, Novi, savais-tu que...' : storyLanguage === 'de' ? 'Übrigens, Novi, wusstest du, dass...' : storyLanguage === 'nl' ? 'Trouwens, Novi, wist je dat...' : storyLanguage === 'pt' ? 'A propósito, Novi, sabias que...' : 'Oh, and by the way, Novi, did you know that...' },
+        { element: luma, text: page.id === 'comets'
+          ? (storyLanguage === 'fr' ? 'Bravo, tu as trouvé Halley ! Savais-tu que...' : storyLanguage === 'de' ? 'Toll, du hast Halley gefunden! Wusstest du, dass...' : storyLanguage === 'nl' ? 'Goed gedaan, je hebt Halley gevonden! Wist je dat...' : storyLanguage === 'pt' ? 'Muito bem, encontraste Halley! Sabias que...' : 'Great, you found Halley! And did you know that...')
+          : (storyLanguage === 'fr' ? 'Au fait, Novi, savais-tu :' : storyLanguage === 'de' ? 'Übrigens, Novi, wusstest du:' : storyLanguage === 'nl' ? 'Trouwens, Novi, wist je:' : storyLanguage === 'pt' ? 'A propósito, Novi, sabias:' : 'Oh, and by the way, Novi, did you know:') },
         ...(page.thought ? [{ element: thought, text: page.thought }] : []),
         { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
       ])
