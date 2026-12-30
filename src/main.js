@@ -1513,8 +1513,42 @@ function focusSolarTarget(name, onComplete) {
     : distanceFromSun > 8 ? 4.5
     : Math.max(2.2, target.size * 8)) * SOLAR_DISPLAY_SCALE
 
-  const cameraPosition = target.position.clone().add(direction.multiplyScalar(viewDistance))
-  animateCamera(cameraPosition, target.position, onComplete)
+  if (name === 'Jupiter') {
+    // The procedural Jupiter texture places the Great Red Spot at UV (0.69, 0.57).
+    // Aim at that surface feature rather than the planet's geometric centre.
+    const jupiter = solarSystem.children.find((child) => child.userData.name === 'Jupiter')
+    if (jupiter instanceof THREE.Mesh) {
+      jupiter.updateWorldMatrix(true, false)
+      const phi = Math.PI * 2 * .69
+      const theta = Math.PI * .57
+      const eyeDirection = new THREE.Vector3(
+        -Math.cos(phi) * Math.sin(theta),
+        Math.cos(theta),
+        Math.sin(phi) * Math.sin(theta)
+      )
+      const worldQuaternion = jupiter.getWorldQuaternion(new THREE.Quaternion())
+      eyeDirection.applyQuaternion(worldQuaternion)
+      const eyePosition = jupiter.getWorldPosition(new THREE.Vector3()).add(
+        eyeDirection.multiplyScalar(.12)
+      )
+      const eyeCameraPosition = eyePosition.clone().add(direction.multiplyScalar(.55))
+      animateCamera(eyeCameraPosition, eyePosition, onComplete)
+      showObjectInfo(target.name, target.description)
+      status.textContent = 'SOLAR SYSTEM · FOCUS: JUPITER’S GREAT RED SPOT'
+      return
+    }
+  }
+
+  if (name === 'Voyager 1') {
+    // Place the spacecraft between the camera and the Sun, so the view
+    // communicates its immense distance from the centre of the Solar System.
+    const outward = target.position.clone().normalize()
+    const cameraPosition = target.position.clone().add(outward.multiplyScalar(viewDistance))
+    animateCamera(cameraPosition, new THREE.Vector3(0, 0, 0), onComplete)
+  } else {
+    const cameraPosition = target.position.clone().add(direction.multiplyScalar(viewDistance))
+    animateCamera(cameraPosition, target.position, onComplete)
+  }
   showObjectInfo(target.name, target.description)
   status.textContent = 'SOLAR SYSTEM · FOCUS: ' + target.name.toUpperCase()
 }
