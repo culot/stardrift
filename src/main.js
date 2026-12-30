@@ -2778,6 +2778,7 @@ applyObserverLocationButton.addEventListener('click', () => {
   }
   status.textContent = 'OBSERVER LOCATION UPDATED · ' + latitude.toFixed(4) + ', ' + longitude.toFixed(4)
 })
+/** @param {boolean} hidden */
 function setTutorialButtonHidden(hidden) {
   hideTutorialButtonInput.checked = hidden
   tutorialNavigationButton.hidden = hidden
