@@ -2097,7 +2097,7 @@ function enterEarthSkyView(animate = true) {
 /** Apply the local Solar System scene and its camera after reaching the Sun. */
 function activateSolarSystemView() {
   viewMode = 'solar';
-  renderEnvironment('Sun');
+  renderEnvironment('Interplanetary space');
   earthSky.group.visible = false;
   earthSky.celestialGroup.visible = false;
   marsSurface.group.visible = false;
@@ -2255,6 +2255,7 @@ function updateObjectFocusOptions() {
   const groups = Array.from(solarObjectSelect.querySelectorAll('optgroup'))
   const galaxyGroup = groups.find(group => group.dataset.i18nLabel === 'Galaxy landmarks')
   const clusterGroup = groups.find(group => group.dataset.i18nLabel === 'Star clusters')
+  const starsGroup = groups.find(group => group.dataset.i18nLabel === 'Stars')
 
   if (viewMode === 'venus' || viewMode === 'mercury' || viewMode === 'moon') {
     for (const group of groups) group.hidden = true
@@ -2290,8 +2291,9 @@ function updateObjectFocusOptions() {
     for (const group of groups) {
       const isGalaxy = group === galaxyGroup
       const isCluster = group === clusterGroup
+      const isStar = group === starsGroup
       group.hidden = viewMode === 'galaxy'
-        ? !isGalaxy
+        ? !isGalaxy && !isStar
         : isGalaxy || isCluster
     }
   }
