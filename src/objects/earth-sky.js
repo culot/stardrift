@@ -396,6 +396,7 @@ export function createEarthSky(THREE, observer) {
   let starCount = 0
   let showNebulaNames = false
   let showMoon = true
+  /** @type {THREE.Vector3 | null} */
   let storyMoonDirection = null
   let currentObserver = observer
 
