@@ -623,7 +623,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     }
     next.setAttribute('aria-label', 'Continue to the next part of the story')
   }
-  function begin() {
+  function begin(language = 'en') {
     currentIndex = 0
     cover.hidden = true
     pagePanel.hidden = false
