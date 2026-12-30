@@ -561,8 +561,8 @@ export function createI18n() {
     const saved = localStorage.getItem("stardrift.language");
     const preferred = (navigator.languages?.[0] || navigator.language || "en").slice(0, 2).toLowerCase();
     language = ["en", "fr", "de", "nl", "pt", "es", "it"].includes(saved || "")
-      ? /** @type {"en" | "fr" | "de" | "nl" | "pt"} */ (saved)
-      : (["fr", "de", "nl", "pt", "es", "it"].includes(preferred) ? /** @type {"fr" | "de" | "nl" | "pt"} */ (preferred) : "en");
+      ? /** @type {"en" | "fr" | "de" | "nl" | "pt" | "es" | "it"} */ (saved)
+      : (["fr", "de", "nl", "pt", "es", "it"].includes(preferred) ? /** @type {"fr" | "de" | "nl" | "pt" | "es" | "it"} */ (preferred) : "en");
   } catch {
     language = "en";
   }
