@@ -407,6 +407,36 @@ Object.assign(translations.pt, {
   "5 minutes":"5 minutos","10 minutes":"10 minutos","15 minutes":"15 minutos","20 minutes":"20 minutos"
 });
 
+
+Object.assign(translations.nl, {
+  "The supermassive black hole at the centre of the Milky Way.":"Het superzware zwarte gat in het centrum van de Melkweg.",
+  "The supermassive black hole at the Galactic Centre.":"Het superzware zwarte gat in het galactische centrum.",
+  "Our star, located about 8.1 kpc from the Galactic Centre.":"Onze ster, op ongeveer 8,1 kpc van het galactische centrum.",
+  "The star at the centre of our Solar System.":"De ster in het centrum van ons zonnestelsel.",
+  "Earth’s natural satellite. Mean distance from Earth: about 384,400 km (0.00257 AU). The Moon’s size and orbital separation are exaggerated for visibility in this view.":"De natuurlijke satelliet van de aarde. Gemiddelde afstand tot de aarde: ongeveer 384.400 km (0,00257 AE). De grootte en baanafstand van de maan zijn in deze weergave overdreven om ze zichtbaar te maken.",
+  "Earth’s natural satellite · mean distance from Earth about 384,400 km (0.00257 AU). Its size and orbital separation are exaggerated for visibility.":"De natuurlijke satelliet van de aarde · gemiddelde afstand tot de aarde ongeveer 384.400 km (0,00257 AE). De grootte en baanafstand zijn overdreven om ze zichtbaar te maken.",
+  "Illustrative population of small icy bodies between roughly 30 and 55 AU.":"Illustratieve populatie van kleine ijsachtige objecten op ongeveer 30 tot 55 AE van de zon.",
+  "Approximate outer boundary of the heliosphere. No wireframe is drawn in this view.":"De geschatte buitengrens van de heliosfeer. In deze weergave wordt geen draadmodel getoond.",
+  "Historical heliopause-crossing reference. Position is schematic, not a reconstructed trajectory.":"Historisch referentiepunt voor de passage van de heliopauze. De positie is schematisch en geen gereconstrueerd traject.",
+  "Historical heliopause-crossing reference. Position is schematic.":"Historisch referentiepunt voor de passage van de heliopauze. De positie is schematisch.",
+  "Reference structure or historical event. Distances and geometry are illustrative.":"Referentiestructuur of historische gebeurtenis. Afstanden en geometrie zijn illustratief.",
+  "Planet · mean orbital distance {distance} AU. Inner-system spacing is visually expanded.":"Planeet · gemiddelde baanafstand {distance} AE. De afstanden in het binnenste zonnestelsel zijn visueel vergroot."
+});
+Object.assign(translations.pt, {
+  "The supermassive black hole at the centre of the Milky Way.":"O buraco negro supermassivo no centro da Via Láctea.",
+  "The supermassive black hole at the Galactic Centre.":"O buraco negro supermassivo no centro galáctico.",
+  "Our star, located about 8.1 kpc from the Galactic Centre.":"A nossa estrela, situada a cerca de 8,1 kpc do centro galáctico.",
+  "The star at the centre of our Solar System.":"A estrela no centro do nosso Sistema Solar.",
+  "Earth’s natural satellite. Mean distance from Earth: about 384,400 km (0.00257 AU). The Moon’s size and orbital separation are exaggerated for visibility in this view.":"O satélite natural da Terra. Distância média à Terra: cerca de 384.400 km (0,00257 UA). O tamanho e a separação orbital da Lua estão exagerados nesta vista para serem visíveis.",
+  "Earth’s natural satellite · mean distance from Earth about 384,400 km (0.00257 AU). Its size and orbital separation are exaggerated for visibility.":"O satélite natural da Terra · distância média à Terra de cerca de 384.400 km (0,00257 UA). O tamanho e a separação orbital estão exagerados para serem visíveis.",
+  "Illustrative population of small icy bodies between roughly 30 and 55 AU.":"População ilustrativa de pequenos corpos gelados entre cerca de 30 e 55 UA.",
+  "Approximate outer boundary of the heliosphere. No wireframe is drawn in this view.":"Limite exterior aproximado da heliosfera. Não é apresentada qualquer estrutura em arame nesta vista.",
+  "Historical heliopause-crossing reference. Position is schematic, not a reconstructed trajectory.":"Referência histórica da travessia da heliopausa. A posição é esquemática e não representa uma trajetória reconstruída.",
+  "Historical heliopause-crossing reference. Position is schematic.":"Referência histórica da travessia da heliopausa. A posição é esquemática.",
+  "Reference structure or historical event. Distances and geometry are illustrative.":"Estrutura de referência ou acontecimento histórico. As distâncias e a geometria são ilustrativas.",
+  "Planet · mean orbital distance {distance} AU. Inner-system spacing is visually expanded.":"Planeta · distância orbital média de {distance} UA. O espaçamento no sistema interior está visualmente ampliado."
+});
+
 /** Create a small, offline-first translation controller for the interface. */
 export function createI18n() {
   /** @type {'en' | 'fr' | 'de' | 'nl' | 'pt'} */
