@@ -486,6 +486,8 @@ Object.assign(translations.pt, {
 });
 
 
+translations.es = {};
+translations.it = {};
 Object.assign(translations.es, {
   "MILKY WAY EXPLORER":"EXPLORADOR DE LA VÍA LÁCTEA","SETTINGS":"AJUSTES","LANGUAGE":"IDIOMA",
   "EXPLORE":"Explorar","DRIFT":"Deriva","LEARN":"Aprender","SETTINGS_NAV":"Ajustes","TUTORIAL":"Tutorial",
@@ -553,14 +555,14 @@ Object.assign(translations.it, {
 
 /** Create a small, offline-first translation controller for the interface. */
 export function createI18n() {
-  /** @type {'en' | 'fr' | 'de' | 'nl' | 'pt'} */
+  /** @type {'en' | 'fr' | 'de' | 'nl' | 'pt' | 'es' | 'it'} */
   let language = "en";
   try {
     const saved = localStorage.getItem("stardrift.language");
     const preferred = (navigator.languages?.[0] || navigator.language || "en").slice(0, 2).toLowerCase();
-    language = ["en", "fr", "de", "nl", "pt"].includes(saved || "")
+    language = ["en", "fr", "de", "nl", "pt", "es", "it"].includes(saved || "")
       ? /** @type {"en" | "fr" | "de" | "nl" | "pt"} */ (saved)
-      : (["fr", "de", "nl", "pt"].includes(preferred) ? /** @type {"fr" | "de" | "nl" | "pt"} */ (preferred) : "en");
+      : (["fr", "de", "nl", "pt", "es", "it"].includes(preferred) ? /** @type {"fr" | "de" | "nl" | "pt"} */ (preferred) : "en");
   } catch {
     language = "en";
   }
@@ -592,7 +594,7 @@ export function createI18n() {
 
   /** @param {string} nextLanguage */
   function setLanguage(nextLanguage) {
-    if (nextLanguage !== "en" && nextLanguage !== "fr" && nextLanguage !== "de" && nextLanguage !== "nl" && nextLanguage !== "pt") return;
+    if (nextLanguage !== "en" && nextLanguage !== "fr" && nextLanguage !== "de" && nextLanguage !== "nl" && nextLanguage !== "pt" && nextLanguage !== "es" && nextLanguage !== "it") return;
     language = nextLanguage;
     try { localStorage.setItem("stardrift.language", language); } catch { /* Storage may be unavailable. */ }
     apply();
