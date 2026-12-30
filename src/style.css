@@ -2030,7 +2030,7 @@ button.active {
 }
 @media (max-width: 760px) {
   .storybook-page .storybook-character-panel {
-    width: min(76vw, 340px) !important;
+    width: min(70vw, 310px) !important;
     right: 8px !important;
     gap: 6px;
   }
@@ -2050,6 +2050,10 @@ button.active {
   .storybook-page .storybook-speech,
   .storybook-page .novi-speech {
     padding: 7px 9px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .storybook-page .storybook-child {
     font-size: 12px;
     line-height: 1.35;
   }
