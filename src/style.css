@@ -2015,7 +2015,7 @@ button.active {
 .storybook-child {
   color: #d9f3b5 !important;
   font-weight: 400;
-  font-size: 16px;
+  font-size: 14px;
 }
 .storybook-click-hint {
   display: block;
