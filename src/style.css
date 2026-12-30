@@ -2014,7 +2014,7 @@ button.active {
 }
 .storybook-child {
   color: #d9f3b5 !important;
-  font-weight: 700;
+  font-weight: 400;
   font-size: 16px;
 }
 .storybook-click-hint {
@@ -2495,4 +2495,54 @@ body[data-active-destination="settings"] .sidebar-settings-footer {
   padding-top: 9px;
   border-top: 1px solid rgba(238, 219, 180, .25);
   color: #f8eedc !important;
+}
+
+
+/* Tutorial language picker opens above the persistent bottom navigation. */
+.tutorial-language-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  z-index: 120;
+  display: grid;
+  gap: 4px;
+  min-width: 174px;
+  padding: 10px;
+  border: 1px solid rgba(220, 184, 116, .35);
+  border-radius: 13px;
+  background: rgba(7, 17, 31, .96);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .45);
+  backdrop-filter: blur(14px);
+}
+.tutorial-language-menu[hidden] { display: none !important; }
+.tutorial-language-heading {
+  padding: 2px 8px 7px;
+  color: #d7bd8e;
+  font: 10px/1.3 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.tutorial-language-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #f5ead4;
+  background: transparent;
+  text-align: left;
+  font-size: 12px;
+  cursor: pointer;
+}
+.tutorial-language-menu button:hover,
+.tutorial-language-menu button[aria-pressed="true"] {
+  border-color: rgba(220, 184, 116, .34);
+  background: rgba(224, 185, 119, .13);
+}
+.storybook-is-open.storybook-panel-open .storybook-page .storybook-character-panel {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
