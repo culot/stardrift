@@ -485,6 +485,72 @@ Object.assign(translations.pt, {
   "Near vacuum":"Quase vácuo","Interstellar space":"Espaço interestelar","Space between the planets":"Espaço entre os planetas","Diffuse gas and dust":"Gás e poeira difusos","Solar wind and sparse particles":"Vento solar e partículas dispersas","Varies by location":"Varia consoante a localização","Cosmic microwave background: ~−270.4 °C":"Radiação cósmica de fundo: ~−270,4 °C","No single ambient temperature":"Não existe uma temperatura ambiente única","Not applicable":"Não aplicável","1-bar reference level":"Nível de referência de 1 bar","A few microbars":"Alguns microbares"
 });
 
+
+Object.assign(translations.es, {
+  "MILKY WAY EXPLORER":"EXPLORADOR DE LA VÍA LÁCTEA","SETTINGS":"AJUSTES","LANGUAGE":"IDIOMA",
+  "EXPLORE":"Explorar","DRIFT":"Deriva","LEARN":"Aprender","SETTINGS_NAV":"Ajustes","TUTORIAL":"Tutorial",
+  "MOON":"LUNA","MERCURY":"MERCURIO","VENUS":"VENUS","MARS":"MARTE","A MOMENT TO WONDER":"UN MOMENTO PARA MARAVILLARSE",
+  "SEARCH":"BUSCAR","GO":"IR","VIEW & LAYERS":"VISTA Y CAPAS","EARTH":"TIERRA","PLANETS AND SATELLITES":"PLANETAS Y SATÉLITES","GALAXY":"GALAXIA","SOLAR SYSTEM":"SISTEMA SOLAR",
+  "OBSERVER LOCATION ON EARTH":"UBICACIÓN DEL OBSERVADOR EN LA TIERRA","LATITUDE":"LATITUD","LONGITUDE":"LONGITUD","APPLY LOCATION":"APLICAR UBICACIÓN",
+  "SHOW CONSTELLATIONS":"MOSTRAR CONSTELACIONES","SHOW NEBULA NAMES":"MOSTRAR NOMBRES DE NEBULOSAS","Constellations and nebulae":"Constelaciones y nebulosas","CONSTELLATIONS":"CONSTELACIONES","NEBULAE":"NEBULOSAS",
+  "OBJECT TO FOCUS":"OBJETO EN EL QUE CENTRARSE","Earth":"Tierra","↳ Moon":"↳ Luna","Saturn":"Saturno","Jupiter":"Júpiter","Mercury":"Mercurio","Venus":"Venus","Mars":"Marte","Uranus":"Urano","Neptune":"Neptuno",
+  "Planets and major satellites":"PLANETAS Y SATÉLITES PRINCIPALES","DRIFT MODE":"MODO DERIVA","A quiet journey through space, at your own pace.":"Un viaje tranquilo por el espacio, a tu propio ritmo.",
+  "GUIDED BREATHING":"RESPIRACIÓN GUIADA","AMBIENT SOUND":"SONIDO AMBIENTE","JOURNEY":"VIAJE","SESSION LENGTH":"DURACIÓN DE LA SESIÓN","BEGIN JOURNEY":"COMENZAR EL VIAJE",
+  "PAUSE":"PAUSAR","RESUME":"REANUDAR","END":"TERMINAR","OBJECT INFORMATION":"INFORMACIÓN DEL OBJETO","No object selected":"Ningún objeto seleccionado","Select a star or another object to inspect it.":"Selecciona una estrella u otro objeto para explorarlo.",
+  "MAP LEGEND":"LEYENDA DEL MAPA","Gaia DR3 catalogue stars":"Estrellas del catálogo Gaia DR3","Procedural spiral-arm stars":"Estrellas procedimentales de los brazos espirales",
+  "Famous comets and illustrative tails":"Cometas famosos y colas ilustrativas","Globular and open star clusters":"Cúmulos estelares globulares y abiertos",
+  "Planet and comet scales are illustrative; comet orbits and tails are schematic.":"Las escalas de planetas y cometas son ilustrativas; las órbitas y colas de los cometas son esquemáticas.",
+  "CHOOSE A VIEW":"ELEGIR UNA VISTA","SHOWER THOUGHTS":"PENSAMIENTOS PARA REFLEXIONAR","THOUGHT NAVIGATION":"Navegación por los pensamientos","PREVIOUS THOUGHT":"Pensamiento anterior","NEXT THOUGHT":"Pensamiento siguiente",
+  "SESSION COMPLETE":"SESIÓN COMPLETADA","TAKE YOUR TIME":"TÓMATE TU TIEMPO","READY TO BREATHE":"PREPARADO PARA RESPIRAR",
+  "5 SECONDS IN · 5 SECONDS OUT":"5 SEGUNDOS DE INSPIRACIÓN · 5 SEGUNDOS DE ESPIRACIÓN","PAUSED":"EN PAUSA","INHALE":"INSPIRA","EXHALE":"ESPIRA",
+  "RESUME WHEN READY":"REANUDA CUANDO QUIERAS","{seconds} SECONDS":"{seconds} SEGUNDOS","READY WHEN YOU ARE":"CUANDO QUIERAS",
+  "SESSION ACTIVE":"SESIÓN ACTIVA","JOURNEY PAUSED":"VIAJE EN PAUSA","JOURNEY ENDED":"VIAJE FINALIZADO","JOURNEY COMPLETE":"VIAJE COMPLETADO","START ANOTHER JOURNEY":"EMPEZAR OTRO VIAJE",
+  "WHERE ARE WE?":"¿DÓNDE ESTAMOS?","Approximate conditions; gravity is relative to Earth (1 g); local values can vary.":"Condiciones aproximadas; la gravedad se expresa en relación con la Tierra (1 g); los valores locales pueden variar.",
+  "Temperature":"Temperatura","Atmosphere":"Atmósfera","Surface pressure":"Presión en superficie","Gravity":"Gravedad",
+  "Rocky planet":"Planeta rocoso","Rocky planet · our home":"Planeta rocoso · nuestro hogar","Natural satellite":"Satélite natural",
+  "Gas giant · cloud tops":"Gigante gaseoso · parte superior de las nubes","Ice giant · cloud tops":"Gigante helado · parte superior de las nubes","Dwarf planet":"Planeta enano",
+  "Moon of Jupiter":"Luna de Júpiter","Moon of Saturn":"Luna de Saturno","Star · photosphere":"Estrella · fotosfera",
+  "Hydrogen and helium":"Hidrógeno y helio","Extremely thin exosphere":"Exosfera extremadamente tenue","Trace oxygen exosphere":"Exosfera con trazas de oxígeno",
+  "Very thin · mostly SO₂":"Muy tenue · principalmente SO₂","Very thin · water vapour":"Muy tenue · vapor de agua","Extremely thin CO₂/O₂":"CO₂/O₂ extremadamente tenues",
+  "Near vacuum":"Vacío casi total","Interstellar space":"Espacio interestelar","Space between the planets":"Espacio entre los planetas","Diffuse gas and dust":"Gas y polvo difusos",
+  "Solar wind and sparse particles":"Viento solar y partículas dispersas","Varies by location":"Varía según la ubicación","Cosmic microwave background: ~−270.4 °C":"Radiación cósmica de fondo: ~−270,4 °C",
+  "No single ambient temperature":"No existe una temperatura ambiente única","Not applicable":"No aplicable","1-bar reference level":"Nivel de referencia de 1 bar","A few microbars":"Unos pocos microbares",
+  "Sun":"Sol","Pluto":"Plutón","Io":"Ío","Europa":"Europa","Ganymede":"Ganímedes","Callisto":"Calisto","Enceladus":"Encélado","Titan":"Titán",
+  "Deep space":"Espacio profundo","Interplanetary space":"Espacio interplanetario"
+});
+Object.assign(translations.it, {
+  "MILKY WAY EXPLORER":"ESPLORATORE DELLA VIA LATTEA","SETTINGS":"IMPOSTAZIONI","LANGUAGE":"LINGUA",
+  "EXPLORE":"Esplora","DRIFT":"Deriva","LEARN":"Impara","SETTINGS_NAV":"Impostazioni","TUTORIAL":"Tutorial",
+  "MOON":"LUNA","MERCURY":"MERCURIO","VENUS":"VENERE","MARS":"MARTE","A MOMENT TO WONDER":"UN MOMENTO PER MERAVIGLIARSI",
+  "SEARCH":"CERCA","GO":"VAI","VIEW & LAYERS":"VISTA E LIVELLI","EARTH":"TERRA","PLANETS AND SATELLITES":"PIANETI E SATELLITI","GALAXY":"GALASSIA","SOLAR SYSTEM":"SISTEMA SOLARE",
+  "OBSERVER LOCATION ON EARTH":"POSIZIONE DELL'OSSERVATORE SULLA TERRA","LATITUDE":"LATITUDINE","LONGITUDE":"LONGITUDINE","APPLY LOCATION":"APPLICA POSIZIONE",
+  "SHOW CONSTELLATIONS":"MOSTRA LE COSTELLAZIONI","SHOW NEBULA NAMES":"MOSTRA I NOMI DELLE NEBULOSE","Constellations and nebulae":"Costellazioni e nebulose","CONSTELLATIONS":"COSTELLAZIONI","NEBULAE":"NEBULOSE",
+  "OBJECT TO FOCUS":"OGGETTO DA OSSERVARE","Earth":"Terra","↳ Moon":"↳ Luna","Saturn":"Saturno","Jupiter":"Giove","Mercury":"Mercurio","Venus":"Venere","Mars":"Marte","Uranus":"Urano","Neptune":"Nettuno",
+  "Planets and major satellites":"PIANETI E SATELLITI PRINCIPALI","DRIFT MODE":"MODALITÀ DERIVA","A quiet journey through space, at your own pace.":"Un viaggio tranquillo nello spazio, al tuo ritmo.",
+  "GUIDED BREATHING":"RESPIRAZIONE GUIDATA","AMBIENT SOUND":"SUONI D'AMBIENTE","JOURNEY":"VIAGGIO","SESSION LENGTH":"DURATA DELLA SESSIONE","BEGIN JOURNEY":"INIZIA IL VIAGGIO",
+  "PAUSE":"PAUSA","RESUME":"RIPRENDI","END":"TERMINA","OBJECT INFORMATION":"INFORMAZIONI SULL'OGGETTO","No object selected":"Nessun oggetto selezionato","Select a star or another object to inspect it.":"Seleziona una stella o un altro oggetto per osservarlo.",
+  "MAP LEGEND":"LEGENDA DELLA MAPPA","Gaia DR3 catalogue stars":"Stelle del catalogo Gaia DR3","Procedural spiral-arm stars":"Stelle procedurali dei bracci a spirale",
+  "Famous comets and illustrative tails":"Comete famose e code illustrative","Globular and open star clusters":"Ammassi stellari globulari e aperti",
+  "Planet and comet scales are illustrative; comet orbits and tails are schematic.":"Le dimensioni di pianeti e comete sono illustrative; le orbite e le code delle comete sono schematiche.",
+  "CHOOSE A VIEW":"SCEGLI UNA VISTA","SHOWER THOUGHTS":"PENSIERI SU CUI RIFLETTERE","THOUGHT NAVIGATION":"Navigazione tra i pensieri","PREVIOUS THOUGHT":"Pensiero precedente","NEXT THOUGHT":"Pensiero successivo",
+  "SESSION COMPLETE":"SESSIONE COMPLETATA","TAKE YOUR TIME":"PRENDITI IL TUO TEMPO","READY TO BREATHE":"PRONTO A RESPIRARE",
+  "5 SECONDS IN · 5 SECONDS OUT":"5 SECONDI DI INSPIRAZIONE · 5 SECONDI DI ESPIRAZIONE","PAUSED":"IN PAUSA","INHALE":"INSPIRA","EXHALE":"ESPIRA",
+  "RESUME WHEN READY":"RIPRENDI QUANDO VUOI","{seconds} SECONDS":"{seconds} SECONDI","READY WHEN YOU ARE":"QUANDO VUOI",
+  "SESSION ACTIVE":"SESSIONE ATTIVA","JOURNEY PAUSED":"VIAGGIO IN PAUSA","JOURNEY ENDED":"VIAGGIO TERMINATO","JOURNEY COMPLETE":"VIAGGIO COMPLETATO","START ANOTHER JOURNEY":"INIZIA UN ALTRO VIAGGIO",
+  "WHERE ARE WE?":"DOVE CI TROVIAMO?","Approximate conditions; gravity is relative to Earth (1 g); local values can vary.":"Condizioni approssimative; la gravità è espressa rispetto alla Terra (1 g); i valori locali possono variare.",
+  "Temperature":"Temperatura","Atmosphere":"Atmosfera","Surface pressure":"Pressione al suolo","Gravity":"Gravità",
+  "Rocky planet":"Pianeta roccioso","Rocky planet · our home":"Pianeta roccioso · la nostra casa","Natural satellite":"Satellite naturale",
+  "Gas giant · cloud tops":"Gigante gassoso · sommità delle nubi","Ice giant · cloud tops":"Gigante ghiacciato · sommità delle nubi","Dwarf planet":"Pianeta nano",
+  "Moon of Jupiter":"Luna di Giove","Moon of Saturn":"Luna di Saturno","Star · photosphere":"Stella · fotosfera",
+  "Hydrogen and helium":"Idrogeno ed elio","Extremely thin exosphere":"Esosfera estremamente tenue","Trace oxygen exosphere":"Esosfera con tracce di ossigeno",
+  "Very thin · mostly SO₂":"Molto tenue · soprattutto SO₂","Very thin · water vapour":"Molto tenue · vapore acqueo","Extremely thin CO₂/O₂":"CO₂/O₂ estremamente tenui",
+  "Near vacuum":"Quasi vuoto","Interstellar space":"Spazio interstellare","Space between the planets":"Spazio tra i pianeti","Diffuse gas and dust":"Gas e polveri diffuse",
+  "Solar wind and sparse particles":"Vento solare e particelle sparse","Varies by location":"Varia in base alla posizione","Cosmic microwave background: ~−270.4 °C":"Radiazione cosmica di fondo: ~−270,4 °C",
+  "No single ambient temperature":"Non esiste una temperatura ambiente unica","Not applicable":"Non applicabile","1-bar reference level":"Livello di riferimento di 1 bar","A few microbars":"Pochi microbar",
+  "Sun":"Sole","Pluto":"Plutone","Io":"Io","Europa":"Europa","Ganymede":"Ganimede","Callisto":"Callisto","Enceladus":"Encelado","Titan":"Titano",
+  "Deep space":"Spazio profondo","Interplanetary space":"Spazio interplanetario"
+});
+
 /** Create a small, offline-first translation controller for the interface. */
 export function createI18n() {
   /** @type {'en' | 'fr' | 'de' | 'nl' | 'pt'} */
