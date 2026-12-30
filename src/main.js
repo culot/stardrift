@@ -21,7 +21,6 @@ import { createVenusSurface } from './objects/venus-surface.js'
 import { createMercurySurface } from './objects/mercury-surface.js'
 import { createMoonSurface } from './objects/moon-surface.js'
 import { createSolarBackground } from './objects/solar-background.js'
-import { createStorybook, storyPages } from './storybook.js'
 
 const i18n = createI18n()
 const t = i18n.t
@@ -3391,8 +3390,17 @@ function moveToStoryDestination(destination) {
 }
 
 let activeStoryTutorialId = ''
+/** @type {ReturnType<import('./storybook.js').createStorybook> | null} */
+let storybook = null
+let storybookLoadPromise = null
 
-const storybook = createStorybook({
+async function ensureStorybook() {
+  if (storybook) return storybook
+  if (storybookLoadPromise) return storybookLoadPromise
+
+  storybookLoadPromise = (async () => {
+    const { createStorybook, storyPages } = await import('./storybook.js')
+    storybook = createStorybook({
   root: storybookOverlay,
   pages: storyPages,
   onPageChange: (page, index) => {
@@ -3545,11 +3553,21 @@ const storybook = createStorybook({
       // The storybook remains available from its sidebar button if storage is unavailable.
     }
   }
-})
+    })
+    return storybook
+  })()
 
-document.addEventListener('stardrift:open-tutorial', (event) => {
+  try {
+    return await storybookLoadPromise
+  } catch (error) {
+    storybookLoadPromise = null
+    throw error
+  }
+}
+
+document.addEventListener('stardrift:open-tutorial', async (event) => {
   if (document.body.classList.contains('storybook-is-open')) {
-    storybook.close()
+    storybook?.close()
     return
   }
   const language = /** @type {CustomEvent<{ language?: 'en'|'fr'|'de'|'nl'|'pt' }> } */ (event).detail?.language || i18n.getLanguage()
@@ -3561,11 +3579,12 @@ document.addEventListener('stardrift:open-tutorial', (event) => {
   if (currentObjectDetails) showObjectInfo(currentObjectDetails.name, currentObjectDetails.details)
   renderDriftSession(driftSession.getSnapshot())
 
-  storybook.begin(language)
+  const tutorial = await ensureStorybook()
+  tutorial.begin(language)
 })
 document.addEventListener('stardrift:close-tutorial', () => {
   activeStoryTutorialId = ''
-  storybook.close()
+  storybook?.close()
 })
 document.addEventListener('stardrift:destination-opened', (event) => {
   if (!document.body.classList.contains('storybook-is-open')) return
