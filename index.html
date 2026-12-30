@@ -190,6 +190,19 @@
     <p id="inspectText" data-i18n="Select a star or another object to inspect it.">Select a star or another object to inspect it.</p>
   </section>
 
+  <section id="environmentPanel" data-navigation-destination="explore" class="sidebar-section environment-panel" hidden>
+    <strong data-i18n="WHERE ARE WE?">WHERE ARE WE?</strong>
+    <div class="environment-summary">
+      <canvas id="environmentImage" width="128" height="128" aria-hidden="true"></canvas>
+      <div class="environment-heading">
+        <div id="environmentName"></div>
+        <span id="environmentType"></span>
+      </div>
+    </div>
+    <dl id="environmentFacts" class="environment-facts"></dl>
+    <p class="environment-note" data-i18n="Approximate conditions; local values can vary.">Approximate conditions; local values can vary.</p>
+  </section>
+
   <section id="legend" data-navigation-destination="explore" class="sidebar-section">
     <strong data-i18n="MAP LEGEND">MAP LEGEND</strong>
 
