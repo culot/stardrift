@@ -731,10 +731,247 @@ const storyTranslations = {
       1: 'Nuestro hogar entre las estrellas', 2: 'Nuestra tranquila vecina', 3: 'El planeta rojo',
       4: 'Los mundos gigantes', 5: 'Viajeros y exploradores', 6: 'Nuestra isla de estrellas', 7: 'Más allá de la Vía Láctea',
     },
-    pages: {},
-    thoughts: {},
-    tutorials: {},
-    actions: {},
+    pages: {
+  'earth-home': [
+    "Nuestro hogar bajo las estrellas",
+    "Mira, pequeño. Estamos en la Tierra, el planeta donde naciste. Es de noche y sobre nosotros se extiende un cielo lleno de estrellas. ¿Te gustaría mirar a tu alrededor?",
+    "¡Sí! ¡Quiero ver las estrellas sobre nuestro hogar!"
+  ],
+  'earth-stars': [
+    "Las historias de las estrellas",
+    "Mira hacia arriba. Esas pequeñas luces son estrellas, como nuestro Sol. Durante miles de años, las personas las han unido en dibujos llamados constelaciones. Ayudaban a los viajeros a orientarse, a seguir las estaciones y a compartir historias bajo el cielo nocturno. ¿Quieres que te las enseñe?",
+    "¡Sí! ¡Me encantaría ver esos dibujos!"
+  ],
+  'moon-invitation': [
+    "Un mundo plateado cercano",
+    "Mira allí, Novi. ¿Ves ese mundo brillante junto a las estrellas? Es nuestra Luna. ¿Viajamos hasta allí para contemplar la Tierra?",
+    "¡Sí! ¡Visitemos la Luna y miremos nuestro hogar!"
+  ],
+  'moon-surface': [
+    "Un mundo sin cielo azul",
+    "Ya estamos aquí. La Luna no tiene una capa de aire tan espesa como la Tierra, así que su cielo permanece negro incluso cuando brilla el Sol. Su superficie conserva las huellas de impactos muy antiguos. ¿Ves nuestro hogar azul?",
+    "¡Veo nuestro hogar azul! ¡Qué bonito se ve desde aquí!"
+  ],
+  'moon-farewell': [
+    "El viaje no ha hecho más que empezar",
+    "Desde este mundo silencioso, nuestro hogar parece lejano y precioso. Nos esperan desiertos rojos, planetas gigantes, cometas errantes y galaxias enteras. ¿Seguimos explorando?",
+    "¡Sí! ¡Vamos a conocer el planeta rojo!"
+  ],
+  'mars-invitation': [
+    "Una vecina de color rojizo",
+    "Aquí estamos, Novi: ¡en el planeta rojo! Su color oxidado se debe al polvo rico en hierro. Miremos alrededor y descubramos qué hace tan especial a este mundo.",
+    "¡Lo conseguimos! ¡Marte es tan distinto de nuestro hogar!"
+  ],
+  'mars-surface': [
+    "Un paisaje de gigantes",
+    "Las llanuras rojizas de Marte llegan hasta enormes montañas y profundos valles. Su atmósfera es tenue, fría y está compuesta sobre todo de dióxido de carbono. Mira arriba: dos lunas diminutas, Fobos y Deimos, cruzan el cielo polvoriento. Fobos está más cerca y parece mayor; Deimos es apenas un puntito.",
+    "¡Las veo! ¡Son diminutas comparadas con nuestra Luna!"
+  ],
+  'mars-moons': [
+    "Dos lunas diminutas",
+    "Marte tiene dos pequeñas compañeras: Fobos y Deimos. Son mucho más pequeñas que nuestra Luna. Fobos se acerca lentamente a Marte, mientras Deimos sigue una órbita más lejana.",
+    "¡Desde el suelo parecen tan diferentes! ¡Me pregunto cómo giran alrededor de Marte!"
+  ],
+  'jupiter-arrival': [
+    "El rey de los planetas",
+    "Ahora podríamos viajar hasta Júpiter, el planeta más grande del sistema solar. Es un mundo de nubes, tormentas inmensas y una gravedad poderosa. Acerquémonos para observarlo mejor.",
+    "¡Sí! ¡Vamos a ver ese planeta gigante!"
+  ],
+  'jupiter-reaction': [
+    "Un gigante entre los planetas",
+    "Ya estamos aquí, Novi. Júpiter es tan grande que cabrían más de mil Tierras en su interior. Sus coloridas bandas de nubes son arrastradas por vientos muy potentes.",
+    "¡Guau! ¡Júpiter es enorme!"
+  ],
+  'jupiter-moons': [
+    "Mundos alrededor de un mundo",
+    "Júpiter tiene toda una familia de lunas. Ío es volcánica, Europa quizá esconda un océano bajo el hielo, Ganímedes es mayor que Mercurio y Calisto está cubierta de cráteres antiguos.",
+    "¡Cuatro pequeños mundos por explorar!"
+  ],
+  'saturn-arrival': [
+    "Un planeta con anillos",
+    "Y aquí está Saturno. Sus magníficos anillos están formados sobre todo por innumerables fragmentos de hielo de agua, desde granos diminutos hasta grandes bloques. Son muy extensos, pero sorprendentemente finos.",
+    "¡Sí! ¡Quiero ver los anillos de Saturno!"
+  ],
+  'saturn-reaction': [
+    "Un mundo de anillos",
+    "¡Ahí están! Los anillos de Saturno están hechos de incontables fragmentos de hielo y roca que orbitan juntos alrededor del planeta.",
+    "¡Oh, mira qué preciosos son esos anillos!"
+  ],
+  'saturn-moons': [
+    "Una luna con lagos",
+    "Saturno tiene muchas lunas. Titán posee ríos, lagos y mares llenos de metano y etano líquidos. Encélado, otra luna, lanza penachos de hielo al espacio.",
+    "¡Oh, no creo que pudiera vivir allí!"
+  ],
+  'comets': [
+    "Visitantes llegados de lejos",
+    "No todos los viajeros siguen una órbita casi circular. Los cometas proceden de las regiones frías y exteriores del sistema solar. Cuando el Sol los calienta, liberan gas y polvo, creando una coma brillante y largas colas.",
+    "¡Sigamos a uno! ¡Quiero ver su cola brillante!"
+  ],
+  'comet-reaction': [
+    "Un cometa bajo la luz del Sol",
+    "Ahí está, Novi. Cuando el Sol calienta el cometa, el gas y el polvo salen despedidos y forman su coma brillante y sus colas.",
+    "¡Parece una pequeña estrella con el pelo luminoso!"
+  ],
+  'rosetta': [
+    "Una visitante junto a un cometa",
+    "La humanidad ha enviado sondas para encontrarse con estos viajeros. La misión europea Rosetta acompañó al cometa 67P, y su pequeño módulo Philae llegó a la superficie.",
+    "¿Una nave que visita un cometa? ¡Vamos a encontrarla!"
+  ],
+  'rosetta-reaction': [
+    "Una sonda junto a un cometa",
+    "Rosetta viajó junto al cometa 67P y observó cómo cambiaba al acercarse al Sol. Su módulo Philae incluso llegó a tocar la superficie del cometa.",
+    "¡Enviamos a un pequeño explorador a un cometa!"
+  ],
+  'voyagers': [
+    "Mensajes hacia el espacio interestelar",
+    "Estas son Voyager 1 y Voyager 2. Lanzadas en 1977, pasaron junto a los planetas gigantes y siguieron hacia el exterior. Ambas han cruzado la heliopausa y ahora exploran el espacio interestelar.",
+    "¡Sigamos a Voyager en su increíble viaje!"
+  ],
+  'voyager-reaction': [
+    "Todavía de viaje",
+    "Voyager 1 y Voyager 2 han viajado más lejos del Sol que cualquier otra nave. Sus señales aún llegan a las grandes antenas de la Tierra.",
+    "¿Todavía siguen viajando por ahí? ¡Qué increíble!"
+  ],
+  'new-horizons': [
+    "Más allá de los planetas conocidos",
+    "New Horizons llevó nuestra curiosidad hasta Plutón y más allá. Nos reveló un mundo helado sorprendentemente variado y después continuó hacia el cinturón de Kuiper, donde orbitan muchos pequeños cuerpos congelados.",
+    "¡Hay tanto esperándonos más allá de Neptuno!"
+  ],
+  'new-horizons-reaction': [
+    "Un mundo nuevo al descubierto",
+    "Esta es New Horizons, la nave que nos permitió ver Plutón de cerca. Nos mostró que incluso un mundo pequeño y lejano puede estar lleno de sorpresas.",
+    "¡Hay tanto esperándonos más allá de Neptuno!"
+  ],
+  'milky-way-home': [
+    "Nuestro lugar en la Vía Láctea",
+    "Dejemos atrás los planetas y contemplemos nuestro hogar mucho más grande. El Sol es solo una estrella entre los cientos de miles de millones de la Vía Láctea, una inmensa galaxia moldeada por la gravedad.",
+    "¿Nuestro Sol es solo una estrella entre tantísimas?"
+  ],
+  'galactic-centre': [
+    "El corazón de la galaxia",
+    "Muy lejos, entre las estrellas, está el centro galáctico. Oculto tras nubes de gas y polvo se encuentra Sagitario A*, un agujero negro supermasivo alrededor del cual las estrellas se mueven a gran velocidad.",
+    "¡Un agujero negro en el corazón de nuestro hogar!"
+  ],
+  'beyond-the-milky-way': [
+    "Un universo de galaxias",
+    "Nuestra Vía Láctea no está sola. Más allá de sus estrellas hay otras galaxias: enormes islas de estrellas, gas y polvo, cada una con su propia historia. En el universo observable hay tantas que los astrónomos las estudian mediante grandes sondeos en lugar de contarlas una a una.",
+    "¿Nuestra galaxia es solo una entre muchas?"
+  ],
+  'story-continues': [
+    "El viaje nunca termina",
+    "Hemos viajado desde nuestro pequeño mundo hasta el umbral de una historia mucho más grande. Siempre habrá otra estrella, otro mundo y otra pregunta esperando más allá de la página. Y ahora, Novi, el universo es tuyo para explorar.",
+    "¡Quiero descubrirlo todo!"
+  ]
+},
+    thoughts: {
+  'earth-stars': "Las estrellas de una constelación pueden estar separadas por cientos de años luz. Parecen vecinas solo porque desde la Tierra las vemos casi en la misma dirección.",
+  'moon-surface': "La Luna se aleja lentamente de la Tierra unos 3,8 centímetros cada año.",
+  'mars-surface': "El Monte Olimpo se eleva unos 22 kilómetros sobre las llanuras vecinas: casi tres veces la altura del Everest.",
+  'mars-moons': "Fobos podría acabar fragmentándose o chocando con Marte, mientras Deimos se aleja lentamente.",
+  'jupiter-moons': "Europa podría albergar bajo su corteza helada más agua líquida que todos los océanos de la Tierra juntos.",
+  'saturn-arrival': "Los anillos de Saturno se extienden cientos de miles de kilómetros, pero sus capas visibles son extraordinariamente finas.",
+  'saturn-moons': "Titán es el único mundo conocido, además de la Tierra, con lagos y mares estables en su superficie. Sus líquidos son hidrocarburos.",
+  'comets': "La luz solar y el viento solar empujan las colas de los cometas en dirección contraria al Sol; no quedan simplemente detrás de ellos.",
+  'rosetta': "Rosetta estudió de cerca el cometa 67P durante más de dos años.",
+  'voyagers': "Voyager 1 lleva el Disco de Oro: sonidos e imágenes elegidos para representar la vida y la cultura de la Tierra.",
+  'new-horizons': "El sobrevuelo de Plutón convirtió un lejano punto de luz en un mundo con montañas, llanuras y una geología compleja.",
+  'milky-way-home': "El Sol tarda unos 225-250 millones de años en completar una órbita alrededor del centro de la Vía Láctea.",
+  'galactic-centre': "Sagitario A* tiene una masa unas cuatro millones de veces mayor que la de nuestro Sol.",
+  'beyond-the-milky-way': "La galaxia de Andrómeda es nuestra gran vecina espiral, a unos 2,5 millones de años luz. Su luz comenzó el viaje hacia nosotros mucho antes de que existieran los humanos.",
+  'story-continues': "Cada vez que miramos más lejos en el espacio, también miramos más atrás en el tiempo."
+},
+    tutorials: {
+  'constellations': [
+    "¡Mira, Novi! ¿Ves el pequeño engranaje de la barra inferior? Son los Ajustes. Allí están los controles que cambian lo que aparece en nuestro cielo. Vamos a mostrar juntos las constelaciones.",
+    "¡Qué bien! ¡Quiero probar esas herramientas iluminadas!"
+  ],
+  'choose-moon': [
+    "Antes de viajar, déjame enseñarte a explorar. Abre Explorar desde la barra inferior. Allí puedes elegir el mundo que quieres visitar. ¡Seleccionemos la Luna!",
+    "¡He encontrado el selector de mundos! ¡Vamos a la Luna!"
+  ],
+  'surface-compass': [
+    "Mira también esa pequeña brújula en la pantalla. Nos ayuda a orientarnos mientras exploramos la superficie de un mundo. El extremo rojo señala el norte.",
+    "¡Ahora ya sé dónde está el norte!"
+  ],
+  'search-object': [
+    "Explorar también tiene una sección de búsqueda. Es útil cuando conocemos el nombre de un cometa o una nave espacial. Busquemos juntos un cometa famoso.",
+    "Puedo escribir su nombre aquí. ¡Busquemos el Halley!"
+  ],
+  'galaxy-legend': [
+    "En Explorar, la leyenda del mapa nos ayuda a interpretar esta vista. Las estrellas de tonos cálidos son estrellas reales medidas por el telescopio espacial Gaia. Las azules se han generado para representar las muchas estrellas lejanas que aún no podemos cartografiar una a una. Ambas nos ayudan a imaginar nuestra galaxia.",
+    "¡Algunas estrellas se han medido y otras completan la imagen!"
+  ],
+  'galaxy-shortcut': [
+    "Cuando queramos volver a esta vista panorámica, podemos abrir Explorar y elegir Galaxia en la sección Vistas y capas.",
+    "¡He encontrado el acceso directo a la Galaxia! ¡Qué vista tan maravillosa!"
+  ],
+  'where-are-we': [
+    "También hay un lugar estupendo para aprender dónde estamos. Abre Aprender desde la barra inferior: encontrarás ¿Dónde estamos?, con un pequeño retrato y datos sobre temperatura, atmósfera, presión y gravedad. A medida que viajamos, cambia para reflejar nuestro entorno.",
+    "¡Una pequeña guía espacial! ¡Ahora puedo aprender sobre cada lugar que visitamos!"
+  ],
+  'drift-mode': [
+    "Hay otra forma preciosa de explorar: Deriva. Ábrela desde la barra inferior y Stardrift nos llevará lentamente por la Galaxia o el Sistema Solar. Puedes disfrutar del viaje en silencio, activar un sonido ambiental suave y mantener la guía de respiración encendida o apagarla.",
+    "¿Un viaje tranquilo por el espacio, con música o sin ella? ¡Me encanta!"
+  ]
+},
+    actions: {
+  'show-constellations': [
+    "Mostrar las constelaciones",
+    "Podemos pedir al cielo que dibuje los patrones que la gente imaginó entre las estrellas."
+  ],
+  'choose-moon': [
+    "Viajar a la Luna",
+    "Dejemos la Tierra y visitemos a nuestra tranquila vecina."
+  ],
+  'travel-to-moon': [
+    "Viajar a la Luna",
+    "Dejemos la Tierra y visitemos a nuestra tranquila vecina."
+  ],
+  'focus:Mars': [
+    "Conocer Fobos",
+    "Busquemos una de las pequeñas lunas de Marte en el Sistema Solar."
+  ],
+  'focus:Jupiter': [
+    "Visitar Júpiter",
+    "La cámara viajará hasta el planeta gigante."
+  ],
+  'focus:Europa': [
+    "Encontrar Europa",
+    "Visitemos una de las lunas más fascinantes de Júpiter."
+  ],
+  'focus:Saturn': [
+    "Visitar Saturno",
+    "Admiremos el planeta de los anillos."
+  ],
+  'focus:Titan': [
+    "Descubrir Titán",
+    "Busquemos la luna más grande de Saturno."
+  ],
+  'focus:1P/Halley': [
+    "Encontrar el cometa Halley",
+    "Sigamos a uno de los cometas periódicos más famosos."
+  ],
+  'focus:67P/Churyumov–Gerasimenko': [
+    "Encontrar el cometa 67P",
+    "Visitemos el cometa estudiado por Rosetta."
+  ],
+  'focus:Voyager 1': [
+    "Seguir a Voyager 1",
+    "Busquemos la sonda lejana en su viaje hacia el exterior."
+  ],
+  'focus:New Horizons': [
+    "Seguir a New Horizons",
+    "Busquemos la sonda que visitó Plutón."
+  ],
+  'focus:Sun': [
+    "Encontrar nuestro Sol",
+    "Localicemos nuestra pequeña estrella en esta enorme espiral."
+  ],
+  'focus:Sagittarius A*': [
+    "Mirar hacia el centro galáctico",
+    "Acerquémonos al corazón de la Vía Láctea."
+  ]
+},
     reactions: ['¡Qué interesante!', '¡Increíble! ¡No lo sabía!', '¡Qué descubrimiento tan maravilloso!', '¡Me encanta aprender estos pequeños secretos!', '¡Ahora tengo aún más curiosidad!'],
     cover: ['UN PEQUEÑO LIBRO DE MARAVILLAS', 'Una historia sobre el universo', 'Ven conmigo.', '¡Descubramos juntos!', 'O explora libremente.', '¡Estaré aquí mismo!', 'Un viaje con Luma y Novi', 'Dos pequeñas luces. Un universo infinito.', 'Elige el camino que te llame.'],
     ui: { continue: 'Continuar la historia', tap: 'TOCA PARA CONTINUAR', wonder: '¿Seguimos nuestro viaje?', continuePart: 'Continuar con la siguiente parte de la historia', continueHighlight: 'Continuar después de probar el control destacado', learn: 'Si te gustan estos pequeños secretos, toca Aprender para descubrir muchos más. Si tienes un poco de paciencia, aparecerá automáticamente un nuevo secreto de vez en cuando. También puedes descubrirlos usando las pequeñas flechas para ver el pensamiento siguiente o el anterior.' },
@@ -744,10 +981,247 @@ const storyTranslations = {
       1: 'La nostra casa tra le stelle', 2: 'La nostra tranquilla vicina', 3: 'Il pianeta rosso',
       4: 'I mondi giganti', 5: 'Viaggiatori ed esploratori', 6: 'La nostra isola di stelle', 7: 'Oltre la Via Lattea',
     },
-    pages: {},
-    thoughts: {},
-    tutorials: {},
-    actions: {},
+    pages: {
+  'earth-home': [
+    "La nostra casa sotto le stelle",
+    "Guarda, piccolino. Siamo sulla Terra, il pianeta dove sei nato. È notte e sopra di noi si stende un cielo pieno di stelle. Ti va di guardarti intorno?",
+    "Sì! Voglio vedere le stelle sopra la nostra casa!"
+  ],
+  'earth-stars': [
+    "Le storie tra le stelle",
+    "Alza gli occhi. Quelle piccole luci sono stelle, proprio come il nostro Sole. Per migliaia di anni le persone le hanno unite in disegni chiamati costellazioni. Queste figure aiutavano i viaggiatori a orientarsi, a seguire le stagioni e a condividere storie sotto il cielo notturno. Vuoi che te le mostri?",
+    "Oh sì! Mi piacerebbe tantissimo vedere quei disegni!"
+  ],
+  'moon-invitation': [
+    "Un mondo d’argento qui vicino",
+    "Guarda laggiù, Novi. Vedi quel mondo luminoso accanto alle stelle? È la nostra Luna. Ti va di andarci e guardare la Terra da lassù?",
+    "Oh sì! Andiamo sulla Luna a guardare la nostra casa!"
+  ],
+  'moon-surface': [
+    "Un mondo senza cielo azzurro",
+    "Eccoci. La Luna non ha uno spesso strato d’aria come la Terra, perciò il cielo resta nero anche quando splende il Sole. La sua superficie conserva i segni di impatti antichissimi. Riesci a vedere la nostra casa blu?",
+    "Vedo la nostra casa blu! Da qui è così bella."
+  ],
+  'moon-farewell': [
+    "Il viaggio è appena cominciato",
+    "Da questo mondo silenzioso, la nostra casa sembra lontana e preziosa. Ci aspettano deserti rossi, pianeti giganti, comete vagabonde e intere galassie. Continuiamo a esplorare?",
+    "Oh sì! Andiamo a conoscere il pianeta rosso!"
+  ],
+  'mars-invitation': [
+    "Una vicina color ruggine",
+    "Eccoci, Novi: sul pianeta rosso! Il suo colore è dovuto alla polvere ricca di ferro. Guardiamoci intorno e scopriamo cosa rende questo mondo così speciale.",
+    "Ce l’abbiamo fatta! Marte è così diverso da casa nostra!"
+  ],
+  'mars-surface': [
+    "Un paesaggio di giganti",
+    "Le pianure color ruggine di Marte si estendono ai piedi di montagne immense e valli profonde. L’atmosfera è tenue, fredda e composta soprattutto da anidride carbonica. Guarda lassù: due minuscole lune, Fobos e Deimos, attraversano il cielo polveroso. Fobos è più vicina e sembra più grande; Deimos è appena un puntino.",
+    "Le vedo! Sono così piccole rispetto alla nostra Luna!"
+  ],
+  'mars-moons': [
+    "Due lune minuscole",
+    "Marte ha due piccole compagne: Fobos e Deimos. Sono molto più piccole della nostra Luna. Fobos si avvicina lentamente a Marte, mentre Deimos segue un’orbita più lontana.",
+    "Viste dal suolo sembrano così diverse! Mi chiedo come girino intorno a Marte!"
+  ],
+  'jupiter-arrival': [
+    "Il re dei pianeti",
+    "Ora potremmo viaggiare fino a Giove, il pianeta più grande del Sistema solare. È un mondo di nuvole, tempeste immense e gravità potentissima. Avviciniamoci per osservarlo meglio.",
+    "Oh sì! Andiamo a vedere il pianeta gigante!"
+  ],
+  'jupiter-reaction': [
+    "Un gigante tra i pianeti",
+    "Eccoci, Novi. Giove è così grande che al suo interno potrebbero entrare più di mille Terre. Le sue bande colorate di nubi sono spinte da venti potentissimi.",
+    "Wow! Giove è davvero enorme!"
+  ],
+  'jupiter-moons': [
+    "Mondi intorno a un mondo",
+    "Giove ha un’intera famiglia di lune. Io è vulcanica, Europa potrebbe nascondere un oceano sotto il ghiaccio, Ganimede è più grande di Mercurio e Callisto è ricoperta di antichi crateri.",
+    "Quattro piccoli mondi da esplorare!"
+  ],
+  'saturn-arrival': [
+    "Un pianeta con gli anelli",
+    "Ed ecco Saturno. I suoi magnifici anelli sono composti soprattutto da innumerevoli frammenti di ghiaccio d’acqua, dai granelli minuscoli ai blocchi più grandi. Sono vastissimi, ma incredibilmente sottili.",
+    "Sì! Voglio vedere gli anelli di Saturno!"
+  ],
+  'saturn-reaction': [
+    "Un mondo di anelli",
+    "Eccoli! Gli anelli di Saturno sono formati da innumerevoli frammenti di ghiaccio e roccia che orbitano insieme intorno al pianeta.",
+    "Oh, guarda quanto sono belli questi anelli!"
+  ],
+  'saturn-moons': [
+    "Una luna con i laghi",
+    "Saturno ha molte lune. Titano possiede fiumi, laghi e mari pieni di metano ed etano liquidi. Encelado, un’altra luna, lancia pennacchi di ghiaccio nello spazio.",
+    "Oh, non credo che potrei vivere lassù!"
+  ],
+  'comets': [
+    "Visitatrici da lontano",
+    "Non tutti i viaggiatori seguono un’orbita quasi circolare. Le comete arrivano dalle regioni fredde e lontane del Sistema solare. Quando il Sole le riscalda, liberano gas e polvere, formando una chioma luminosa e lunghe code.",
+    "Seguiamone una! Voglio vedere la sua coda luminosa!"
+  ],
+  'comet-reaction': [
+    "Una cometa alla luce del Sole",
+    "Eccola, Novi. Quando il Sole riscalda la cometa, gas e polvere si disperdono formando la sua chioma luminosa e le sue code.",
+    "Oh, sembra una piccola stella con i capelli luminosi!"
+  ],
+  'rosetta': [
+    "Una visitatrice accanto a una cometa",
+    "Gli esseri umani hanno inviato sonde per incontrare queste viaggiatrici. La missione europea Rosetta ha accompagnato la cometa 67P e il suo piccolo lander Philae è arrivato sulla superficie.",
+    "Una sonda che visita una cometa? Andiamo a cercarla!"
+  ],
+  'rosetta-reaction': [
+    "Una sonda accanto a una cometa",
+    "Rosetta ha viaggiato insieme alla cometa 67P e l’ha osservata cambiare mentre si avvicinava al Sole. Il lander Philae è persino atterrato sulla cometa.",
+    "Abbiamo davvero mandato un piccolo esploratore su una cometa!"
+  ],
+  'voyagers': [
+    "Messaggi verso lo spazio interstellare",
+    "Queste sono Voyager 1 e Voyager 2. Lanciate nel 1977, sono passate vicino ai pianeti giganti e hanno proseguito verso l’esterno. Entrambe hanno attraversato l’eliopausa e ora esplorano lo spazio interstellare.",
+    "Seguiamo Voyager nel suo viaggio incredibile!"
+  ],
+  'voyager-reaction': [
+    "Ancora in viaggio",
+    "Voyager 1 e Voyager 2 si sono spinte più lontano dal Sole di qualsiasi altra sonda. I loro segnali raggiungono ancora le grandi antenne sulla Terra.",
+    "Stanno ancora viaggiando là fuori? È incredibile!"
+  ],
+  'new-horizons': [
+    "Oltre i pianeti conosciuti",
+    "New Horizons ha portato la nostra curiosità fino a Plutone e oltre. Ci ha svelato un mondo ghiacciato sorprendentemente vario, poi ha proseguito verso la fascia di Kuiper, dove orbitano molti piccoli corpi gelati.",
+    "Quante cose ci aspettano oltre Nettuno!"
+  ],
+  'new-horizons-reaction': [
+    "Un nuovo mondo svelato",
+    "Questa è New Horizons, la sonda che ci ha permesso di osservare Plutone da vicino. Ci ha mostrato che anche un piccolo mondo lontano può essere pieno di sorprese.",
+    "Quante cose ci aspettano oltre Nettuno!"
+  ],
+  'milky-way-home': [
+    "Il nostro posto nella Via Lattea",
+    "Lasciamo i pianeti alle spalle e ammiriamo la nostra casa molto più grande. Il Sole è solo una delle centinaia di miliardi di stelle della Via Lattea, un’enorme galassia modellata dalla gravità.",
+    "Il nostro Sole è solo una stella fra tantissime?"
+  ],
+  'galactic-centre': [
+    "Il cuore della galassia",
+    "Lontano, tra le stelle, si trova il Centro galattico. Nascosto dietro nubi di gas e polvere c’è Sagittarius A*, un buco nero supermassiccio attorno al quale le stelle corrono a grande velocità.",
+    "Un buco nero nel cuore della nostra casa!"
+  ],
+  'beyond-the-milky-way': [
+    "Un universo di galassie",
+    "La nostra Via Lattea non è sola. Oltre le sue stelle si trovano altre galassie: immense isole di stelle, gas e polvere, ognuna con la propria storia. Nell’universo osservabile sono così numerose che gli astronomi le studiano con grandi campagne di osservazione invece di contarle una per una.",
+    "Quindi la nostra galassia è solo una fra tante?"
+  ],
+  'story-continues': [
+    "Il viaggio non finisce mai",
+    "Abbiamo viaggiato dal nostro piccolo mondo fino alla soglia di una storia molto più grande. Ci sarà sempre un’altra stella, un altro mondo, un’altra domanda da esplorare oltre la pagina. E ora, Novi, l’universo è tutto tuo da scoprire.",
+    "Voglio scoprire tutto!"
+  ]
+},
+    thoughts: {
+  'earth-stars': "Le stelle di una costellazione possono essere separate da centinaia di anni luce. Sembrano vicine solo perché dalla Terra le vediamo quasi nella stessa direzione.",
+  'moon-surface': "La Luna si allontana lentamente dalla Terra di circa 3,8 centimetri all’anno.",
+  'mars-surface': "L’Olympus Mons si innalza per circa 22 chilometri sopra le pianure circostanti: quasi tre volte l’altezza dell’Everest.",
+  'mars-moons': "Fobos potrebbe un giorno disgregarsi o entrare in collisione con Marte, mentre Deimos si allontana lentamente.",
+  'jupiter-moons': "Europa potrebbe nascondere sotto la sua crosta ghiacciata più acqua liquida di quanta ne contengano tutti gli oceani della Terra.",
+  'saturn-arrival': "Gli anelli di Saturno si estendono per centinaia di migliaia di chilometri, ma i loro strati visibili sono incredibilmente sottili.",
+  'saturn-moons': "Titano è l’unico mondo conosciuto, oltre alla Terra, ad avere laghi e mari stabili in superficie. I suoi liquidi, però, sono idrocarburi.",
+  'comets': "Le code delle comete vengono spinte lontano dal Sole dalla luce solare e dal vento solare: non restano semplicemente dietro la cometa.",
+  'rosetta': "Rosetta ha studiato da vicino la cometa 67P per più di due anni.",
+  'voyagers': "Voyager 1 porta con sé il Disco d’Oro: suoni e immagini scelti per rappresentare la vita e la cultura sulla Terra.",
+  'new-horizons': "Il sorvolo di Plutone di New Horizons ha trasformato un lontano punto luminoso in un mondo con montagne, pianure e una geologia complessa.",
+  'milky-way-home': "Il Sole impiega circa 225-250 milioni di anni per completare un’orbita intorno al centro della Via Lattea.",
+  'galactic-centre': "Sagittarius A* ha una massa circa quattro milioni di volte quella del nostro Sole.",
+  'beyond-the-milky-way': "La galassia di Andromeda è la nostra grande vicina a spirale, a circa 2,5 milioni di anni luce. La sua luce ha iniziato il viaggio verso di noi molto prima della comparsa degli esseri umani.",
+  'story-continues': "Ogni volta che guardiamo più lontano nello spazio, guardiamo anche più indietro nel tempo."
+},
+    tutorials: {
+  'constellations': [
+    "Guarda, Novi! Vedi il piccolo ingranaggio nella barra in basso? Sono le Impostazioni. Qui trovi gli interruttori che cambiano ciò che appare nel nostro cielo. Usiamoli per mostrare insieme le costellazioni.",
+    "Che bello! Voglio provare quegli strumenti illuminati!"
+  ],
+  'choose-moon': [
+    "Prima di partire, lascia che ti mostri come esplorare. Apri Esplora dalla barra in basso. Qui puoi scegliere il mondo che vuoi visitare. Selezioniamo insieme la Luna!",
+    "Ho trovato il selettore dei mondi! Andiamo sulla Luna!"
+  ],
+  'surface-compass': [
+    "Guarda quella piccola bussola sullo schermo. Ci aiuta a orientarci mentre esploriamo la superficie di un mondo. L’estremità rossa indica il nord.",
+    "Oh, adesso so dov’è il nord!"
+  ],
+  'search-object': [
+    "In Esplora c’è anche una sezione di ricerca. È utile quando conosciamo il nome di una cometa o di una sonda. Cerchiamo insieme una cometa famosa.",
+    "Posso scrivere qui il suo nome. Troviamo Halley!"
+  ],
+  'galaxy-legend': [
+    "In Esplora, la legenda della mappa ci aiuta a leggere questa vista. Le stelle dai colori caldi sono stelle reali misurate dal telescopio spaziale Gaia. Quelle blu sono generate per rappresentare le tante stelle lontane che non possiamo ancora mappare una per una. Entrambe ci aiutano a immaginare la nostra galassia.",
+    "Quindi alcune stelle sono state misurate e altre completano il quadro!"
+  ],
+  'galaxy-shortcut': [
+    "Quando vogliamo tornare a questa vista panoramica, possiamo aprire Esplora e scegliere Galassia nella sezione Viste e livelli.",
+    "Ho trovato il collegamento rapido alla Galassia. Che vista meravigliosa!"
+  ],
+  'where-are-we': [
+    "C’è anche un posto speciale dove imparare dove ci troviamo. Apri Impara dalla barra in basso: troverai Dove siamo?, con un piccolo ritratto e informazioni su temperatura, atmosfera, pressione e gravità. Durante il viaggio, i dati cambiano per adattarsi all’ambiente che ci circonda.",
+    "Una piccola guida spaziale! Ora posso imparare qualcosa su ogni luogo che visitiamo!"
+  ],
+  'drift-mode': [
+    "C’è un altro modo meraviglioso per esplorare: Deriva. Aprila dalla barra in basso e Stardrift ci accompagnerà lentamente attraverso la Galassia o il Sistema solare. Puoi goderti il viaggio in silenzio, attivare un delicato suono d’ambiente e tenere accesa la guida alla respirazione oppure spegnerla.",
+    "Un viaggio tranquillo nello spazio, con o senza musica? Mi piace tantissimo!"
+  ]
+},
+    actions: {
+  'show-constellations': [
+    "Mostra le costellazioni",
+    "Possiamo chiedere al cielo di disegnare le figure che le persone hanno immaginato tra le stelle."
+  ],
+  'choose-moon': [
+    "Viaggia verso la Luna",
+    "Lasciamo la Terra e andiamo a trovare la nostra tranquilla vicina."
+  ],
+  'travel-to-moon': [
+    "Viaggia verso la Luna",
+    "Lasciamo la Terra e andiamo a trovare la nostra tranquilla vicina."
+  ],
+  'focus:Mars': [
+    "Incontra Fobos",
+    "Cerchiamo una delle piccole lune di Marte nel Sistema solare."
+  ],
+  'focus:Jupiter': [
+    "Visita Giove",
+    "La visuale si sposterà verso il pianeta gigante."
+  ],
+  'focus:Europa': [
+    "Trova Europa",
+    "Visitiamo una delle lune più affascinanti di Giove."
+  ],
+  'focus:Saturn': [
+    "Visita Saturno",
+    "Ammiriamo il pianeta degli anelli."
+  ],
+  'focus:Titan': [
+    "Scopri Titano",
+    "Cerchiamo la luna più grande di Saturno."
+  ],
+  'focus:1P/Halley': [
+    "Trova la cometa Halley",
+    "Seguiamo una delle comete periodiche più famose."
+  ],
+  'focus:67P/Churyumov–Gerasimenko': [
+    "Trova la cometa 67P",
+    "Visitiamo la cometa studiata dalla missione Rosetta."
+  ],
+  'focus:Voyager 1': [
+    "Segui Voyager 1",
+    "Troviamo la sonda lontana nel suo viaggio verso l’esterno."
+  ],
+  'focus:New Horizons': [
+    "Segui New Horizons",
+    "Troviamo la sonda che ha visitato Plutone."
+  ],
+  'focus:Sun': [
+    "Trova il nostro Sole",
+    "Individuiamo la nostra piccola stella in questa enorme spirale."
+  ],
+  'focus:Sagittarius A*': [
+    "Guarda verso il Centro galattico",
+    "Avviciniamoci al cuore della Via Lattea."
+  ]
+},
     reactions: ['Che interessante!', 'Incredibile! Non lo sapevo!', 'Che scoperta meravigliosa!', 'Adoro imparare questi piccoli segreti!', 'Ora sono ancora più curioso!'],
     cover: ['UN PICCOLO LIBRO DI MERAVIGLIE', 'Una storia sull’universo', 'Vieni con me.', 'Scopriamo insieme!', 'Oppure esplora liberamente.', 'Sarò proprio qui!', 'Un viaggio con Luma e Novi', 'Due piccole luci. Un universo senza fine.', 'Scegli il percorso che ti chiama.'],
     ui: { continue: 'Continua la storia', tap: 'TOCCA PER CONTINUARE', wonder: 'Continuiamo il nostro viaggio?', continuePart: 'Continua con la parte successiva della storia', continueHighlight: 'Continua dopo aver provato il controllo evidenziato', learn: 'Se ti piacciono questi piccoli segreti, tocca Impara per scoprirne molti altri. Se avrai un po’ di pazienza, ogni tanto ne apparirà automaticamente uno nuovo. Puoi anche scoprirli usando le piccole frecce per vedere il pensiero successivo o quello precedente.' },
