@@ -135,6 +135,7 @@ Object.assign(translations.fr, {
   "Solar System object<br>Distance from Sun: {distance} AU": "Objet du Système solaire<br>Distance au Soleil : {distance} UA",
   "Planet and comet scales are illustrative; comet orbits and tails are schematic.": "Les tailles des planètes et des comètes sont illustratives ; les orbites et les queues des comètes sont schématiques.",
   "Galaxy landmarks": "Repères galactiques",
+  "Stars": "Étoiles",
   "Star clusters": "Amas d’étoiles",
   "Planets and major satellites": "Planètes et satellites principaux",
   "Dwarf planets & small bodies": "Planètes naines et petits corps",
@@ -205,6 +206,7 @@ Object.assign(translations.de, {
   "Solar System object<br>Distance from Sun: {distance} AU": "Objekt des Sonnensystems<br>Entfernung zur Sonne: {distance} AE",
   "Planet and comet scales are illustrative; comet orbits and tails are schematic.": "Die Größen von Planeten und Kometen dienen der Veranschaulichung; Kometenbahnen und Schweife sind schematisch.",
   "Galaxy landmarks": "Markante Orte der Galaxie",
+  "Stars": "Sterne",
   "Star clusters": "Sternhaufen",
   "Planets and major satellites": "Planeten und wichtige Monde",
   "Dwarf planets & small bodies": "Zwergplaneten und Kleinkörper",
@@ -388,7 +390,7 @@ Object.assign(translations.pt, {
 
 
 Object.assign(translations.nl, {
-  "Galaxy":"Melkweg","Solar System":"Zonnestelsel","Galaxy landmarks":"Oriëntatiepunten in de Melkweg","Star clusters":"Sterrenhopen",
+  "Galaxy":"Melkweg","Solar System":"Zonnestelsel","Galaxy landmarks":"Oriëntatiepunten in de Melkweg","Stars":"Sterren","Star clusters":"Sterrenhopen",
   "Planets and major satellites":"Planeten en grote manen","Dwarf planets & small bodies":"Dwergplaneten en kleine hemellichamen",
   "Comets":"Kometen","Spacecraft":"Ruimtevaartuigen","Heliosphere":"Heliosfeer","Select an object…":"Selecteer een object…",
   "↳ Phobos":"↳ Phobos","↳ Deimos":"↳ Deimos","↳ Io":"↳ Io","↳ Europa":"↳ Europa","↳ Ganymede":"↳ Ganymedes","↳ Callisto":"↳ Callisto",
@@ -398,7 +400,7 @@ Object.assign(translations.nl, {
   "INHALE":"INADEMEN","EXHALE":"UITADEMEN"
 });
 Object.assign(translations.pt, {
-  "Galaxy":"Galáxia","Solar System":"Sistema Solar","Galaxy landmarks":"Referências da galáxia","Star clusters":"Enxames estelares",
+  "Galaxy":"Galáxia","Solar System":"Sistema Solar","Galaxy landmarks":"Referências da galáxia","Stars":"Estrelas","Star clusters":"Enxames estelares",
   "Planets and major satellites":"Planetas e satélites principais","Dwarf planets & small bodies":"Planetas anões e pequenos corpos",
   "Comets":"Cometas","Spacecraft":"Sondas espaciais","Heliosphere":"Heliosfera","Select an object…":"Seleciona um objeto…",
   "↳ Phobos":"↳ Fobos","↳ Deimos":"↳ Deimos","↳ Io":"↳ Io","↳ Europa":"↳ Europa","↳ Ganymede":"↳ Ganimedes","↳ Callisto":"↳ Calisto",
