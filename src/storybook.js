@@ -1451,7 +1451,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     } else {
       typeDialogue([
         { element: luma, text: page.id === 'comets'
-          ? (storyLanguage === 'fr' ? 'Bravo, tu as trouvé Halley ! Savais-tu que...' : storyLanguage === 'de' ? 'Toll, du hast Halley gefunden! Wusstest du, dass...' : storyLanguage === 'nl' ? 'Goed gedaan, je hebt Halley gevonden! Wist je dat...' : storyLanguage === 'pt' ? 'Muito bem, encontraste Halley! Sabias que...' : 'Great, you found Halley! And did you know that...')
+          ? (storyLanguage === 'fr' ? 'Bravo, tu as trouvé Halley ! Savais-tu que...' : storyLanguage === 'de' ? 'Toll, du hast Halley gefunden! Wusstest du, dass...' : storyLanguage === 'nl' ? 'Goed gedaan, je hebt Halley gevonden! Wist je dat...' : storyLanguage === 'pt' ? 'Muito bem, encontraste Halley! Sabias que...' : storyLanguage === 'es' ? '¡Muy bien, has encontrado a Halley! ¿Sabías que…?' : storyLanguage === 'it' ? 'Ben fatto, hai trovato Halley! Lo sapevi che…?' : 'Great, you found Halley! And did you know that...')
           : (storyLanguage === 'fr' ? 'Au fait, Novi, savais-tu :' : storyLanguage === 'de' ? 'Übrigens, Novi, wusstest du:' : storyLanguage === 'nl' ? 'Trouwens, Novi, wist je:' : storyLanguage === 'pt' ? 'A propósito, Novi, sabias:' : storyLanguage === 'es' ? 'A propósito, Novi, ¿sabías que…?' : storyLanguage === 'it' ? 'A proposito, Novi, lo sapevi?' : 'Oh, and by the way, Novi, did you know:') },
         ...(page.thought ? [{ element: thought, text: page.thought }] : []),
         { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
