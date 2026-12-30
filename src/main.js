@@ -3156,7 +3156,7 @@ function renderEnvironment(name) {
   const resolvedName = environmentData[name]
     ? name
     : (viewMode === 'galaxy' ? 'Deep space' : 'Interplanetary space')
-  const data = environmentData[resolvedName]
+  const data = environmentData[resolvedName] || environmentData['Deep space']
   environmentPanel.hidden = false
   environmentName.textContent = resolvedName
   environmentType.textContent = t(data.type)
