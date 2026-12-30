@@ -2549,7 +2549,7 @@ body[data-active-destination="settings"] .sidebar-settings-footer {
 
 
 /* Where are we? — compact environmental context for the current destination. */
-.environment-panel[hidden] { display: none !important; }
+#sidebar .environment-panel[hidden] { display: none !important; }
 .environment-summary {
   display: flex;
   align-items: center;
