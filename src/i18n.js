@@ -427,7 +427,7 @@ export function createI18n() {
 
   /** @param {string} nextLanguage */
   function setLanguage(nextLanguage) {
-    if (!["en", "fr", "de", "nl", "pt"].includes(nextLanguage)) return;
+    if (nextLanguage !== "en" && nextLanguage !== "fr" && nextLanguage !== "de" && nextLanguage !== "nl" && nextLanguage !== "pt") return;
     language = nextLanguage;
     try { localStorage.setItem("stardrift.language", language); } catch { /* Storage may be unavailable. */ }
     apply();
