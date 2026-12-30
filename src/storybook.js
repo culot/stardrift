@@ -395,6 +395,11 @@ export const storyPages = [
         text: 'There is one more lovely way to explore: Drift. Open it from the bottom bar and Stardrift can carry us slowly through the Galaxy or Solar System. You can enjoy the journey in silence, switch on the gentle ambient sound, and keep the breathing guide on or turn it off.',
         prompt: 'A quiet journey through space, with or without music? I love that idea!',
       },
+      {
+        id: 'hide-tutorial-button',
+        text: 'You now know the most important things to explore out there, Novi. I’ll let you discover the rest at your own pace. And if you ever need me again, you can always bring me back from Settings.',
+        prompt: 'Thank you, Luma! I know you’ll be nearby whenever I need you.',
+      },
     ],
     thought: 'Every time we look farther into space, we also look farther back in time.',
   },
@@ -1228,6 +1233,33 @@ const storyTranslations = {
   },
 }
 
+// Final tutorial moment: point out that Luma can be brought back from Settings.
+storyTranslations.fr.tutorials['hide-tutorial-button'] = [
+  'Tu connais maintenant les choses les plus importantes à explorer, Novi. Je vais te laisser découvrir le reste à ton rythme. Et si tu as de nouveau besoin de moi, tu pourras toujours me retrouver dans les paramètres.',
+  'Merci, Luma ! Je sais que tu ne seras jamais bien loin si j’ai besoin de toi.',
+]
+storyTranslations.de.tutorials['hide-tutorial-button'] = [
+  'Jetzt kennst du die wichtigsten Dinge, die es dort draußen zu entdecken gibt, Novi. Ich lasse dich den Rest ganz in deinem eigenen Tempo erkunden. Und wenn du mich wieder brauchst, kannst du mich jederzeit über die Einstellungen zurückholen.',
+  'Danke, Luma! Ich weiß, dass du ganz in der Nähe bist, wenn ich dich brauche.',
+]
+storyTranslations.nl.tutorials['hide-tutorial-button'] = [
+  'Nu weet je de belangrijkste dingen die je daarbuiten kunt ontdekken, Novi. Ik laat je de rest op je eigen tempo verkennen. En als je me ooit weer nodig hebt, kun je me altijd terughalen via Instellingen.',
+  'Dank je, Luma! Ik weet dat je in de buurt bent als ik je nodig heb.',
+]
+storyTranslations.pt.tutorials['hide-tutorial-button'] = [
+  'Agora já conheces as coisas mais importantes para explorar por aí, Novi. Vou deixar-te descobrir o resto ao teu próprio ritmo. E, se voltares a precisar de mim, podes sempre chamar-me novamente nas Definições.',
+  'Obrigada, Luma! Sei que estarás por perto sempre que precisar de ti.',
+]
+storyTranslations.es.tutorials['hide-tutorial-button'] = [
+  'Ahora ya conoces las cosas más importantes que puedes explorar ahí fuera, Novi. Te dejaré descubrir el resto a tu propio ritmo. Y, si alguna vez vuelves a necesitarme, siempre podrás recuperarme desde Ajustes.',
+  '¡Gracias, Luma! Sé que estarás cerca cuando te necesite.',
+]
+storyTranslations.it.tutorials['hide-tutorial-button'] = [
+  'Ora conosci le cose più importanti da esplorare là fuori, Novi. Ti lascio scoprire il resto con i tuoi tempi. E se avrai ancora bisogno di me, potrai sempre richiamarmi dalle Impostazioni.',
+  'Grazie, Luma! So che sarai qui vicino ogni volta che avrò bisogno di te.',
+]
+
+
 /**
  * Create a reusable dialogue navigator. Novi's speech bubble is the only
  * page-advance control; on discovery pages it performs the scene action too.
@@ -1237,10 +1269,11 @@ const storyTranslations = {
  *   onPageChange: (page: StoryPage, index: number) => void | Promise<void>,
  *   onAction?: (actionId: string, page: StoryPage) => void | Promise<void>,
  *   onTutorial?: (tutorialId: string, page: StoryPage) => void,
+ *   onComplete?: () => void,
  *   onClose: () => void
  * }} options
  */
-export function createStorybook({ root, pages, onPageChange, onAction, onTutorial, onClose }) {
+export function createStorybook({ root, pages, onPageChange, onAction, onTutorial, onComplete, onClose }) {
   root.innerHTML = `
     <section class="storybook-cover" aria-labelledby="storybookCoverTitle">
       <div class="storybook-cover-stars" aria-hidden="true"></div>
@@ -1572,6 +1605,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     }
 
     if (currentIndex >= activePages.length - 1) {
+      onComplete?.()
       closeStory()
       return
     }
