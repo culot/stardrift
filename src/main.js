@@ -3068,23 +3068,25 @@ const environmentFacts = getRequiredElement('#environmentFacts')
  * @type {Record<string, {type:string, temperature:string, atmosphere:string, pressure:string, gravity:string}>}
  */
 const environmentData = {
-  Sun: { type: 'Star · photosphere', temperature: '~5,500 °C', atmosphere: 'Hydrogen and helium', pressure: 'Not applicable', gravity: '274 m/s²' },
-  Mercury: { type: 'Rocky planet', temperature: '~167 °C average', atmosphere: 'Extremely thin exosphere', pressure: 'Near vacuum', gravity: '3.70 m/s²' },
-  Venus: { type: 'Rocky planet', temperature: '~465 °C', atmosphere: '96.5% CO₂ · 3.5% N₂', pressure: '~92 bar', gravity: '8.87 m/s²' },
-  Earth: { type: 'Rocky planet · our home', temperature: '~15 °C average', atmosphere: '78% N₂ · 21% O₂', pressure: '~1 bar', gravity: '9.81 m/s²' },
-  Moon: { type: 'Natural satellite', temperature: '−173 to +127 °C', atmosphere: 'Extremely thin exosphere', pressure: 'Near vacuum', gravity: '1.62 m/s²' },
-  Mars: { type: 'Rocky planet', temperature: '~−65 °C average', atmosphere: '95.3% CO₂', pressure: '~0.006 bar', gravity: '3.71 m/s²' },
-  Jupiter: { type: 'Gas giant · cloud tops', temperature: '~−110 °C', atmosphere: '~90% H₂ · ~10% He', pressure: '1-bar reference level', gravity: '24.79 m/s²' },
-  Saturn: { type: 'Gas giant · cloud tops', temperature: '~−140 °C', atmosphere: '~96% H₂ · ~3% He', pressure: '1-bar reference level', gravity: '10.44 m/s²' },
-  Uranus: { type: 'Ice giant · cloud tops', temperature: '~−195 °C', atmosphere: 'Hydrogen, helium, methane', pressure: '1-bar reference level', gravity: '8.69 m/s²' },
-  Neptune: { type: 'Ice giant · cloud tops', temperature: '~−200 °C', atmosphere: 'Hydrogen, helium, methane', pressure: '1-bar reference level', gravity: '11.15 m/s²' },
-  Pluto: { type: 'Dwarf planet', temperature: '~−225 °C', atmosphere: 'Nitrogen · methane · CO', pressure: 'A few microbars', gravity: '0.62 m/s²' },
-  Io: { type: 'Moon of Jupiter', temperature: '~−130 °C average', atmosphere: 'Very thin · mostly SO₂', pressure: 'Near vacuum', gravity: '1.80 m/s²' },
-  Europa: { type: 'Moon of Jupiter', temperature: '~−160 °C', atmosphere: 'Trace oxygen exosphere', pressure: 'Near vacuum', gravity: '1.31 m/s²' },
-  Ganymede: { type: 'Moon of Jupiter', temperature: '~−163 °C', atmosphere: 'Trace oxygen exosphere', pressure: 'Near vacuum', gravity: '1.43 m/s²' },
-  Callisto: { type: 'Moon of Jupiter', temperature: '~−139 °C', atmosphere: 'Extremely thin CO₂/O₂', pressure: 'Near vacuum', gravity: '1.24 m/s²' },
-  Enceladus: { type: 'Moon of Saturn', temperature: '~−201 °C', atmosphere: 'Very thin · water vapour', pressure: 'Near vacuum', gravity: '0.11 m/s²' },
-  Titan: { type: 'Moon of Saturn', temperature: '~−179 °C', atmosphere: '~95% N₂ · ~5% methane', pressure: '~1.5 bar', gravity: '1.35 m/s²' }
+  Sun: { type: 'Star · photosphere', temperature: '~5,500 °C', atmosphere: 'Hydrogen and helium', pressure: 'Not applicable', gravity: '27.94 g' },
+  Mercury: { type: 'Rocky planet', temperature: '~167 °C average', atmosphere: 'Extremely thin exosphere', pressure: 'Near vacuum', gravity: '0.38 g' },
+  Venus: { type: 'Rocky planet', temperature: '~465 °C', atmosphere: '96.5% CO₂ · 3.5% N₂', pressure: '~92 bar', gravity: '0.90 g' },
+  Earth: { type: 'Rocky planet · our home', temperature: '~15 °C average', atmosphere: '78% N₂ · 21% O₂', pressure: '~1 bar', gravity: '1.00 g' },
+  Moon: { type: 'Natural satellite', temperature: '−173 to +127 °C', atmosphere: 'Extremely thin exosphere', pressure: 'Near vacuum', gravity: '0.17 g' },
+  Mars: { type: 'Rocky planet', temperature: '~−65 °C average', atmosphere: '95.3% CO₂', pressure: '~0.006 bar', gravity: '0.38 g' },
+  Jupiter: { type: 'Gas giant · cloud tops', temperature: '~−110 °C', atmosphere: '~90% H₂ · ~10% He', pressure: '1-bar reference level', gravity: '2.53 g' },
+  Saturn: { type: 'Gas giant · cloud tops', temperature: '~−140 °C', atmosphere: '~96% H₂ · ~3% He', pressure: '1-bar reference level', gravity: '1.06 g' },
+  Uranus: { type: 'Ice giant · cloud tops', temperature: '~−195 °C', atmosphere: 'Hydrogen, helium, methane', pressure: '1-bar reference level', gravity: '0.89 g' },
+  Neptune: { type: 'Ice giant · cloud tops', temperature: '~−200 °C', atmosphere: 'Hydrogen, helium, methane', pressure: '1-bar reference level', gravity: '1.14 g' },
+  Pluto: { type: 'Dwarf planet', temperature: '~−225 °C', atmosphere: 'Nitrogen · methane · CO', pressure: 'A few microbars', gravity: '0.06 g' },
+  Io: { type: 'Moon of Jupiter', temperature: '~−130 °C average', atmosphere: 'Very thin · mostly SO₂', pressure: 'Near vacuum', gravity: '0.18 g' },
+  Europa: { type: 'Moon of Jupiter', temperature: '~−160 °C', atmosphere: 'Trace oxygen exosphere', pressure: 'Near vacuum', gravity: '0.13 g' },
+  Ganymede: { type: 'Moon of Jupiter', temperature: '~−163 °C', atmosphere: 'Trace oxygen exosphere', pressure: 'Near vacuum', gravity: '0.15 g' },
+  Callisto: { type: 'Moon of Jupiter', temperature: '~−139 °C', atmosphere: 'Extremely thin CO₂/O₂', pressure: 'Near vacuum', gravity: '0.13 g' },
+  Enceladus: { type: 'Moon of Saturn', temperature: '~−201 °C', atmosphere: 'Very thin · water vapour', pressure: 'Near vacuum', gravity: '0.01 g' },
+  Titan: { type: 'Moon of Saturn', temperature: '~−179 °C', atmosphere: '~95% N₂ · ~5% methane', pressure: '~1.5 bar', gravity: '0.14 g' },
+  'Deep space': { type: 'Interstellar space', temperature: 'Cosmic background: ~−270.4 °C', atmosphere: 'Diffuse gas and dust', pressure: 'Near vacuum', gravity: 'Varies by location' },
+  'Interplanetary space': { type: 'Space between the planets', temperature: 'Sunlight-dependent; varies widely', atmosphere: 'Solar wind and sparse particles', pressure: 'Near vacuum', gravity: 'Varies by location' }
 }
 
 /** @type {Map<string, HTMLCanvasElement>} */
@@ -3101,7 +3103,6 @@ function drawEnvironmentPortrait(name) {
     return
   }
 
-  const source = name === 'Sun' ? createSunTexture().image : createPlanetTexture(name).image
   const portrait = document.createElement('canvas')
   portrait.width = 128
   portrait.height = 128
@@ -3112,16 +3113,34 @@ function drawEnvironmentPortrait(name) {
   portraitContext.beginPath()
   portraitContext.arc(cx, cy, radius, 0, Math.PI * 2)
   portraitContext.clip()
-  portraitContext.fillStyle = '#101b2c'
-  portraitContext.fillRect(0, 0, 128, 128)
-  // The equirectangular texture is cropped into a circular planetary portrait.
-  portraitContext.drawImage(source, 0, 0, 1024, 512, 0, 0, 128, 128)
-  const shade = portraitContext.createRadialGradient(42, 34, 5, 76, 72, 83)
-  shade.addColorStop(0, 'rgba(255,255,255,.12)')
-  shade.addColorStop(.58, 'rgba(8,15,28,.02)')
-  shade.addColorStop(1, 'rgba(1,5,14,.82)')
-  portraitContext.fillStyle = shade
-  portraitContext.fillRect(0, 0, 128, 128)
+  if (name === 'Deep space' || name === 'Interplanetary space') {
+    const background = portraitContext.createRadialGradient(48, 42, 4, 64, 64, 90)
+    background.addColorStop(0, '#172b48')
+    background.addColorStop(1, '#030711')
+    portraitContext.fillStyle = background
+    portraitContext.fillRect(0, 0, 128, 128)
+    for (let i = 0; i < 42; i++) {
+      const x = (Math.sin(i * 127.1 + 4.2) * 43758.5453 % 1 + 1) % 1 * 128
+      const y = (Math.sin(i * 269.5 + 1.7) * 24634.6345 % 1 + 1) % 1 * 128
+      const size = i % 9 === 0 ? 1.35 : 0.65
+      portraitContext.beginPath()
+      portraitContext.arc(x, y, size, 0, Math.PI * 2)
+      portraitContext.fillStyle = i % 5 === 0 ? 'rgba(170,215,255,.95)' : 'rgba(235,242,255,.75)'
+      portraitContext.fill()
+    }
+  } else {
+    const source = name === 'Sun' ? createSunTexture().image : createPlanetTexture(name).image
+    portraitContext.fillStyle = '#101b2c'
+    portraitContext.fillRect(0, 0, 128, 128)
+    // The equirectangular texture is cropped into a circular planetary portrait.
+    portraitContext.drawImage(source, 0, 0, 1024, 512, 0, 0, 128, 128)
+    const shade = portraitContext.createRadialGradient(42, 34, 5, 76, 72, 83)
+    shade.addColorStop(0, 'rgba(255,255,255,.12)')
+    shade.addColorStop(.58, 'rgba(8,15,28,.02)')
+    shade.addColorStop(1, 'rgba(1,5,14,.82)')
+    portraitContext.fillStyle = shade
+    portraitContext.fillRect(0, 0, 128, 128)
+  }
   portraitContext.restore()
   portraitContext.beginPath()
   portraitContext.arc(cx, cy, radius, 0, Math.PI * 2)
@@ -3134,20 +3153,19 @@ function drawEnvironmentPortrait(name) {
 
 /** @param {string} name */
 function renderEnvironment(name) {
-  const data = environmentData[name]
-  if (!data) {
-    environmentPanel.hidden = true
-    return
-  }
+  const resolvedName = environmentData[name]
+    ? name
+    : (viewMode === 'galaxy' ? 'Deep space' : 'Interplanetary space')
+  const data = environmentData[resolvedName]
   environmentPanel.hidden = false
-  environmentName.textContent = name
+  environmentName.textContent = resolvedName
   environmentType.textContent = t(data.type)
-  drawEnvironmentPortrait(name)
+  drawEnvironmentPortrait(resolvedName)
   const facts = [
     [t('Temperature'), data.temperature],
     [t('Atmosphere'), t(data.atmosphere)],
     [t('Surface pressure'), t(data.pressure)],
-    [t('Gravity'), data.gravity]
+    [t('Gravity'), t(data.gravity)]
   ]
   environmentFacts.replaceChildren()
   for (const [label, value] of facts) {
