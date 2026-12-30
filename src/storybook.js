@@ -142,7 +142,7 @@ export const storyPages = [
     chapterTitle: 'The giant worlds',
     title: 'King of the planets',
     scene: 'solar',
-    luma: 'Now we meet Jupiter, the largest planet in our Solar System. It is a world of clouds, immense storms, and powerful gravity. Let us take a closer look.',
+    luma: 'Now I could travel to Jupiter, the largest planet in our Solar System. It is a world of clouds, immense storms, and powerful gravity. Let us take a closer look.',
     child: 'Oh yes! Let’s go and see the giant planet!',
     action: {
       id: 'focus:Jupiter',
