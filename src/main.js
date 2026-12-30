@@ -2729,12 +2729,20 @@ driftStopButton.addEventListener('click', () => {
 /* Settings: language changes apply immediately and are remembered locally. */
 const settingsPanel = /** @type {HTMLElement} */ (getRequiredElement('#settingsPanel'))
 const languageSelect = /** @type {HTMLSelectElement} */ (getRequiredElement('#languageSelect'))
+const hideTutorialButtonInput = /** @type {HTMLInputElement} */ (getRequiredElement('#hideTutorialButton'))
+const tutorialNavigationButton = /** @type {HTMLButtonElement} */ (getRequiredElement('.navigation-tutorial'))
 const observerLatitudeInput = /** @type {HTMLInputElement} */ (getRequiredElement('#observerLatitude'))
 const observerLongitudeInput = /** @type {HTMLInputElement} */ (getRequiredElement('#observerLongitude'))
 const constellationOverlayInput = /** @type {HTMLInputElement} */ (getRequiredElement('#constellationOverlay'))
 const nebulaNamesOverlayInput = /** @type {HTMLInputElement} */ (getRequiredElement('#nebulaNamesOverlay'))
 const applyObserverLocationButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#applyObserverLocation'))
 languageSelect.value = i18n.getLanguage()
+try {
+  hideTutorialButtonInput.checked = localStorage.getItem('stardrift.hide-tutorial-button') === 'true'
+} catch {
+  hideTutorialButtonInput.checked = false
+}
+tutorialNavigationButton.hidden = hideTutorialButtonInput.checked
 observerLatitudeInput.value = String(observerCoordinates.latitude)
 observerLongitudeInput.value = String(observerCoordinates.longitude)
 constellationOverlayInput.checked = false
@@ -2770,6 +2778,23 @@ applyObserverLocationButton.addEventListener('click', () => {
   }
   status.textContent = 'OBSERVER LOCATION UPDATED · ' + latitude.toFixed(4) + ', ' + longitude.toFixed(4)
 })
+function setTutorialButtonHidden(hidden) {
+  hideTutorialButtonInput.checked = hidden
+  tutorialNavigationButton.hidden = hidden
+  try {
+    localStorage.setItem('stardrift.hide-tutorial-button', String(hidden))
+  } catch {
+    // The preference still applies for the current session if storage is unavailable.
+  }
+}
+
+hideTutorialButtonInput.addEventListener('change', () => {
+  settingsPanel.classList.remove('storybook-highlight')
+  hideTutorialButtonInput.closest('label')?.classList.remove('storybook-highlight')
+  setTutorialButtonHidden(hideTutorialButtonInput.checked)
+  clearStorybookHighlight()
+})
+
 languageSelect.addEventListener('change', () => {
   i18n.setLanguage(languageSelect.value)
   showThought(thoughtHistory[thoughtHistoryPosition])
@@ -3681,6 +3706,7 @@ async function ensureStorybook() {
       'shower-thoughts': 'discover',
       'learn-intro': 'discover',
       'drift-mode': 'drift',
+      'hide-tutorial-button': 'settings',
     }
     const destination = destinationByTutorial[tutorialId]
     if (destination) {
@@ -3698,6 +3724,9 @@ async function ensureStorybook() {
     if (tutorialId === 'surface-compass') {
       surfaceCompass.classList.add('storybook-highlight')
     }
+  },
+  onComplete: () => {
+    setTutorialButtonHidden(true)
   },
   onAction: (actionId) => {
     if (actionId === 'show-constellations') {
@@ -3790,6 +3819,13 @@ document.addEventListener('stardrift:destination-opened', (event) => {
 
   if (activeStoryTutorialId === 'constellations' && destination === 'settings') {
     const toggle = /** @type {HTMLElement | null} */ (constellationOverlayInput.closest('label'))
+    toggle?.classList.add('storybook-highlight')
+    toggle?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    return
+  }
+
+  if (activeStoryTutorialId === 'hide-tutorial-button' && destination === 'settings') {
+    const toggle = /** @type {HTMLElement | null} */ (hideTutorialButtonInput.closest('label'))
     toggle?.classList.add('storybook-highlight')
     toggle?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
     return
