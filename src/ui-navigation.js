@@ -4,6 +4,11 @@ const destinations = /** @type {HTMLButtonElement[]} */ (
 const sidebar = /** @type {HTMLElement|null} */ (document.querySelector('#sidebar'))
 const tutorialMenu = /** @type {HTMLDivElement|null} */ (document.querySelector('#tutorialLanguageMenu'))
 const tutorialButton = destinations.find((button) => button.dataset.destination === 'tutorial')
+try {
+  if (tutorialButton) tutorialButton.hidden = localStorage.getItem('stardrift.hide-tutorial-button') === 'true'
+} catch {
+  // Keep the tutorial button visible when local storage is unavailable.
+}
 const tutorialLanguages = /** @type {HTMLButtonElement[]} */ (
   Array.from(document.querySelectorAll('[data-tutorial-language]'))
 )
