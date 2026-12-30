@@ -567,6 +567,18 @@ Object.assign(translations.it, {
   "SETTINGS":"IMPOSTAZIONI","OBSERVER LOCATION ON EARTH":"POSIZIONE DELL’OSSERVATORE SULLA TERRA","LATITUDE":"LATITUDINE","LONGITUDE":"LONGITUDINE","APPLY LOCATION":"APPLICA POSIZIONE","SHOW CONSTELLATIONS":"MOSTRA LE COSTELLAZIONI","SHOW NEBULA NAMES":"MOSTRA I NOMI DELLE NEBULOSE"
 });
 
+
+Object.assign(translations.es, {
+  "Phobos":"Fobos","Deimos":"Deimos","Mimas":"Mimas","Tethys":"Tetis","Dione":"Dione","Rhea":"Rea","Iapetus":"Jápeto",
+  "Miranda":"Miranda","Ariel":"Ariel","Umbriel":"Umbriel","Titania":"Titania","Oberon":"Oberón","Triton":"Tritón","Nereid":"Nereida",
+  "Sun":"Sol","Sagittarius A*":"Sagitario A*","Interplanetary space":"Espacio interplanetario","Deep space":"Espacio profundo"
+});
+Object.assign(translations.it, {
+  "Phobos":"Fobos","Deimos":"Deimos","Mimas":"Mimas","Tethys":"Teti","Dione":"Dione","Rhea":"Rea","Iapetus":"Giapeto",
+  "Miranda":"Miranda","Ariel":"Ariel","Umbriel":"Umbriel","Titania":"Titania","Oberon":"Oberon","Triton":"Tritone","Nereid":"Nereide",
+  "Sun":"Sole","Sagittarius A*":"Sagittarius A*","Interplanetary space":"Spazio interplanetario","Deep space":"Spazio profondo"
+});
+
 /** Create a small, offline-first translation controller for the interface. */
 export function createI18n() {
   /** @type {'en' | 'fr' | 'de' | 'nl' | 'pt' | 'es' | 'it'} */
