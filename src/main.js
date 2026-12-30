@@ -3547,9 +3547,13 @@ const storybook = createStorybook({
   }
 })
 
-document.addEventListener('stardrift:open-tutorial', () => {
-  if (document.body.classList.contains('storybook-is-open')) storybook.close()
-  else storybook.begin()
+document.addEventListener('stardrift:open-tutorial', (event) => {
+  if (document.body.classList.contains('storybook-is-open')) {
+    storybook.close()
+    return
+  }
+  const language = /** @type {CustomEvent<{ language?: 'en'|'fr'|'de' }> } */ (event).detail?.language || i18n.getLanguage()
+  storybook.begin(language)
 })
 document.addEventListener('stardrift:close-tutorial', () => {
   activeStoryTutorialId = ''
