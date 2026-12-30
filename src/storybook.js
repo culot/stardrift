@@ -930,7 +930,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     const isMoonLearningMoment = page.id === 'moon-surface'
     if (isMoonLearningMoment) {
       typeDialogue([
-        { element: luma, text: storyLanguage === 'fr' ? `Savais-tu que ${page.thought || ''}` : storyLanguage === 'de' ? `Wusstest du, dass ${page.thought || ''}` : storyLanguage === 'nl' ? `Wist je dat ${page.thought || ''}` : storyLanguage === 'pt' ? `Sabias que ${page.thought || ''}` : `Did you know that ${page.thought || ''}` },
+        { element: luma, text: storyLanguage === 'fr' ? `Savais-tu : ${page.thought || ''}` : storyLanguage === 'de' ? `Wusstest du: ${page.thought || ''}` : storyLanguage === 'nl' ? `Wist je: ${page.thought || ''}` : storyLanguage === 'pt' ? `Sabias: ${page.thought || ''}` : `Did you know: ${page.thought || ''}` },
         { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
         {
           element: learnIntro,
