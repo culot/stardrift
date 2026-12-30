@@ -2,6 +2,15 @@ const destinations = /** @type {HTMLButtonElement[]} */ (
   Array.from(document.querySelectorAll('.navigation-destination'))
 )
 const sidebar = document.querySelector('#sidebar')
+const tutorialMenu = document.querySelector('#tutorialLanguageMenu')
+const tutorialButton = destinations.find((button) => button.dataset.destination === 'tutorial')
+const tutorialLanguages = Array.from(document.querySelectorAll('[data-tutorial-language]'))
+
+function closeTutorialMenu() {
+  if (tutorialMenu) tutorialMenu.hidden = true
+  tutorialButton?.setAttribute('aria-expanded', 'false')
+  tutorialButton?.classList.remove('active')
+}
 
 /** @param {string} destination */
 function activateDestination(destination) {
@@ -10,7 +19,13 @@ function activateDestination(destination) {
 
   if (destination === 'tutorial') {
     closePanel()
-    document.dispatchEvent(new CustomEvent('stardrift:open-tutorial'))
+    const opening = tutorialMenu?.hidden ?? true
+    closeTutorialMenu()
+    if (opening && tutorialMenu) {
+      tutorialMenu.hidden = false
+      tutorialButton?.setAttribute('aria-expanded', 'true')
+      tutorialButton?.classList.add('active')
+    }
     return
   }
 
@@ -19,6 +34,8 @@ function activateDestination(destination) {
     return
   }
 
+  closeTutorialMenu()
+  document.body.classList.add('storybook-panel-open')
   document.body.dataset.activeDestination = destination
   sidebar?.classList.add('is-open')
   sidebar?.setAttribute('aria-hidden', 'false')
@@ -38,6 +55,8 @@ function activateDestination(destination) {
 
 /** Close the contextual panel and clear the selected destination. */
 function closePanel() {
+  document.body.classList.remove('storybook-panel-open')
+  closeTutorialMenu()
   sidebar?.classList.remove('is-open')
   sidebar?.setAttribute('aria-hidden', 'true')
   delete document.body.dataset.activeDestination
@@ -57,3 +76,13 @@ for (const button of destinations) {
 
 
 closePanel()
+
+for (const button of tutorialLanguages) {
+  button.addEventListener('click', () => {
+    const language = button.dataset.tutorialLanguage
+    if (!language) return
+    tutorialLanguages.forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)))
+    closeTutorialMenu()
+    document.dispatchEvent(new CustomEvent('stardrift:open-tutorial', { detail: { language } }))
+  })
+}
