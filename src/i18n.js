@@ -80,6 +80,7 @@ const translations = {
 
 // Content translations: Shower Thoughts and astronomical object descriptions.
 Object.assign(translations.fr, {
+  "Sun":"Soleil","Earth":"Terre","Moon":"Lune","Mercury":"Mercure","Venus":"Vénus","Mars":"Mars","Jupiter":"Jupiter","Saturn":"Saturne","Uranus":"Uranus","Neptune":"Neptune","Pluto":"Pluton","Io":"Io","Europa":"Europe","Ganymede":"Ganymède","Callisto":"Callisto","Enceladus":"Encelade","Titan":"Titan","Deep space":"Espace profond","Interplanetary space":"Espace interplanétaire",
   "If we counted the Sun’s age in galactic years, it would be about 20. Dinosaurs appeared roughly one galactic year ago.": "Si l’on comptait l’âge du Soleil en années galactiques, il en aurait environ 20. Les dinosaures sont apparus il y a à peu près une année galactique.",
   "Sunlight takes about 8 minutes and 20 seconds to reach Earth. When you see the Sun, you see it as it was a little while ago.": "La lumière du Soleil met environ 8 minutes et 20 secondes à atteindre la Terre. Quand vous regardez le Soleil, vous le voyez donc tel qu’il était un peu plus tôt.",
   "The Moon is slowly drifting away from Earth by about 3.8 centimetres every year.": "La Lune s’éloigne lentement de la Terre, d’environ 3,8 centimètres chaque année.",
@@ -151,6 +152,7 @@ Object.assign(translations.fr, {
   "20 minutes": "20 minutes"
 });
 Object.assign(translations.de, {
+  "Sun":"Sonne","Earth":"Erde","Moon":"Mond","Mercury":"Merkur","Venus":"Venus","Mars":"Mars","Jupiter":"Jupiter","Saturn":"Saturn","Uranus":"Uranus","Neptune":"Neptun","Pluto":"Pluto","Io":"Io","Europa":"Europa","Ganymede":"Ganymed","Callisto":"Kallisto","Enceladus":"Enceladus","Titan":"Titan","Deep space":"Tiefer Weltraum","Interplanetary space":"Interplanetarer Raum",
   "If we counted the Sun’s age in galactic years, it would be about 20. Dinosaurs appeared roughly one galactic year ago.": "Würden wir das Alter der Sonne in galaktischen Jahren zählen, wäre sie etwa 20. Dinosaurier erschienen vor ungefähr einem galaktischen Jahr.",
   "Sunlight takes about 8 minutes and 20 seconds to reach Earth. When you see the Sun, you see it as it was a little while ago.": "Das Sonnenlicht braucht etwa 8 Minuten und 20 Sekunden bis zur Erde. Wenn du die Sonne siehst, siehst du sie also so, wie sie ein wenig zuvor war.",
   "The Moon is slowly drifting away from Earth by about 3.8 centimetres every year.": "Der Mond entfernt sich jedes Jahr um etwa 3,8 Zentimeter langsam von der Erde.",
@@ -268,6 +270,7 @@ Object.assign(translations.de, {
 translations.nl = {};
 translations.pt = {};
 Object.assign(translations.nl, {
+  "Sun":"Zon","Earth":"Aarde","Moon":"Maan","Mercury":"Mercurius","Venus":"Venus","Mars":"Mars","Jupiter":"Jupiter","Saturn":"Saturnus","Uranus":"Uranus","Neptune":"Neptunus","Pluto":"Pluto","Io":"Io","Europa":"Europa","Ganymede":"Ganymedes","Callisto":"Callisto","Enceladus":"Enceladus","Titan":"Titan","Deep space":"Diepe ruimte","Interplanetary space":"Interplanetaire ruimte",
   "MILKY WAY EXPLORER":"MELKWEGVERKENNER","SETTINGS":"INSTELLINGEN","LANGUAGE":"TAAL",
   "EXPLORE":"Verkennen","DRIFT":"Drijven","LEARN":"Leren","SETTINGS_NAV":"Instellingen","TUTORIAL":"Handleiding",
   "MOON":"MAAN","MERCURY":"MERCURIUS","VENUS":"VENUS","MARS":"MARS",
@@ -285,6 +288,7 @@ Object.assign(translations.nl, {
   "Solar System object<br>Distance from Sun: {distance} AU":"Object in het zonnestelsel<br>Afstand tot de zon: {distance} AE"
 });
 Object.assign(translations.pt, {
+  "Sun":"Sol","Earth":"Terra","Moon":"Lua","Mercury":"Mercúrio","Venus":"Vénus","Mars":"Marte","Jupiter":"Júpiter","Saturn":"Saturno","Uranus":"Úrano","Neptune":"Neptuno","Pluto":"Plutão","Io":"Io","Europa":"Europa","Ganymede":"Ganimedes","Callisto":"Calisto","Enceladus":"Encélado","Titan":"Titã","Deep space":"Espaço profundo","Interplanetary space":"Espaço interplanetário",
   "MILKY WAY EXPLORER":"EXPLORADOR DA VIA LÁCTEA","SETTINGS":"DEFINIÇÕES","LANGUAGE":"IDIOMA",
   "EXPLORE":"Explorar","DRIFT":"Deriva","LEARN":"Aprender","SETTINGS_NAV":"Definições","TUTORIAL":"Tutorial",
   "MOON":"LUA","MERCURY":"MERCÚRIO","VENUS":"VÉNUS","MARS":"MARTE",
