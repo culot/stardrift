@@ -396,6 +396,7 @@ export const storyPages = [
 
 
 // The story has its own language, independent from the application's interface.
+/** @type {Record<string, { chapters: Record<number, string>, pages: Record<string, string[]>, thoughts: Record<string, string>, tutorials: Record<string, string[]>, actions: Record<string, string[]>, reactions: string[], cover: string[], ui: Record<string, string> }>} */
 const storyTranslations = {
   fr: {
     chapters: {
@@ -779,13 +780,14 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
       learnIntro.hidden = true
     } else {
       typeDialogue([
-        { element: luma, text: 'Oh, and by the way, Novi, did you know that...' },
+        { element: luma, text: storyLanguage === 'fr' ? 'Au fait, Novi, savais-tu que...' : storyLanguage === 'de' ? 'Übrigens, Novi, wusstest du, dass...' : 'Oh, and by the way, Novi, did you know that...' },
         ...(page.thought ? [{ element: thought, text: page.thought }] : []),
         { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
       ])
     }
     next.setAttribute('aria-label', storyTranslations[storyLanguage]?.ui.continuePart || 'Continue to the next part of the story')
   }
+  /** @param {'en'|'fr'|'de'} [language='en'] */
   function begin(language = 'en') {
     storyLanguage = storyTranslations[language] ? language : 'en'
     const locale = storyTranslations[storyLanguage]
@@ -811,21 +813,23 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     })
     const coverCopy = locale?.cover
     if (coverCopy) {
-      const coverText = [
-        '.storybook-cover-eyebrow', '.storybook-cover-subtitle', '.bubble-luma', '.bubble-luma',
-        '.bubble-novi', '.bubble-novi', '.storybook-cover-byline',
-      ]
-      const coverValues = coverCopy.slice(0, 7)
-      coverText.forEach((selector, index) => {
-        const element = root.querySelectorAll(selector)[selector === '.bubble-luma' ? (index === 2 ? 0 : 0) : 0]
-        if (element && coverValues[index]) element.textContent = coverValues[index]
-      })
+      const eyebrow = root.querySelector('.storybook-cover-eyebrow')
+      const subtitle = root.querySelector('.storybook-cover-subtitle')
+      const lumaBubble = root.querySelector('.bubble-luma')
+      const noviBubble = root.querySelector('.bubble-novi')
+      const byline = root.querySelector('.storybook-cover-byline')
       const intro = root.querySelector('.storybook-cover-intro p')
+      if (eyebrow) eyebrow.textContent = coverCopy[0]
+      if (subtitle) subtitle.textContent = coverCopy[1]
+      if (lumaBubble) lumaBubble.innerHTML = coverCopy[2] + '<br>' + coverCopy[3]
+      if (noviBubble) noviBubble.innerHTML = coverCopy[4] + '<br>' + coverCopy[5]
+      if (byline) byline.textContent = coverCopy[6]
       if (intro) intro.innerHTML = coverCopy[7] + '<br>' + coverCopy[8]
     }
     const uiCopy = locale?.ui
     if (uiCopy) {
-      next.querySelector('.storybook-click-hint').textContent = uiCopy.tap
+      const clickHint = next.querySelector('.storybook-click-hint')
+      if (clickHint) clickHint.textContent = uiCopy.tap
       wonderQuestion.textContent = uiCopy.wonder
     }
     currentIndex = 0
@@ -908,7 +912,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
    * @param {string} actionId
    */
   function completeExternalAction(actionId) {
-    const page = pages[currentIndex]
+    const page = activePages[currentIndex]
     if (!page || page.action?.id !== actionId) return
     actionExecuted = true
     if (isTyping) finishTyping()
