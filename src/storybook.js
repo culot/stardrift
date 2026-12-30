@@ -341,6 +341,11 @@ export const storyPages = [
         text: 'Whenever we want to return to this wide view, we can open Explore and choose Galaxy in its Views & Layers section.',
         prompt: 'I found the Galaxy shortcut. What a wonderful view!',
       },
+      {
+        id: 'where-are-we',
+        text: 'There is also a lovely place to learn about where we are. Open Learn from the bottom bar: you will find Where are we? with a little portrait and facts about temperature, atmosphere, pressure and gravity. As we travel, it changes to match our surroundings.',
+        prompt: 'A little space guide! Now I can learn about every place we visit!',
+      },
     ],
     thought: 'The Sun takes roughly 225 to 250 million years to complete one orbit around the centre of the Milky Way.',
     action: {
@@ -456,6 +461,7 @@ const storyTranslations = {
       'search-object': ['Dans Explore, il y a aussi une section Recherche. Elle est pratique lorsque nous connaissons déjà le nom d’une comète ou d’une sonde. Cherchons ensemble une comète célèbre.', 'Je peux écrire son nom ici. Trouvons Halley !'],
       'galaxy-legend': ['Dans Explore, la légende nous aide à comprendre cette vue. Les étoiles aux couleurs chaudes sont de vraies étoiles mesurées par le télescope spatial Gaia. Les étoiles bleues sont générées avec soin pour représenter les nombreuses étoiles lointaines que nous ne pouvons pas encore cartographier individuellement. Ensemble, elles nous aident à imaginer notre galaxie.', 'Certaines étoiles sont donc mesurées, et d’autres complètent le tableau !'],
       'galaxy-shortcut': ['Pour revenir à cette vue d’ensemble, ouvrons Explore et choisissons Galaxie dans la section Vues et couches.', 'J’ai trouvé le raccourci vers la Galaxie. Quelle vue merveilleuse !'],
+      'where-are-we': ['Il existe aussi un endroit très pratique pour découvrir le lieu où nous nous trouvons. Ouvrons Apprendre depuis la barre du bas : tu y trouveras « Où sommes-nous ? », avec un petit portrait et des informations sur la température, l’atmosphère, la pression et la gravité. Cette fiche change au fil de nos voyages pour décrire notre environnement.', 'Un petit guide de l’espace ! Je vais pouvoir découvrir chaque endroit que nous visitons !'],
       'drift-mode': ['Il existe une autre belle façon d’explorer : Drift. Ouvre-le depuis la barre du bas et Stardrift nous emmènera doucement à travers la Galaxie ou le système solaire. Tu peux profiter du voyage en silence, activer une douce ambiance sonore et garder le guide respiratoire activé ou le désactiver.', 'Un voyage paisible dans l’espace, avec ou sans musique ? J’adore cette idée !'],
     },
     actions: {
@@ -535,6 +541,7 @@ const storyTranslations = {
       'search-object': ['In Explore gibt es auch einen Suchbereich. Er ist praktisch, wenn wir den Namen eines Kometen oder einer Raumsonde bereits kennen. Suchen wir gemeinsam nach einem berühmten Kometen.', 'Ich kann seinen Namen hier eingeben. Lass uns Halley suchen!'],
       'galaxy-legend': ['In Explore hilft uns die Kartenlegende, diese Ansicht zu verstehen. Die warm gefärbten Sterne sind echte Sterne, die vom Weltraumteleskop Gaia vermessen wurden. Die blauen Sterne wurden sorgfältig erzeugt, um die vielen weit entfernten Sterne darzustellen, die wir noch nicht einzeln kartieren können. Zusammen helfen sie uns, unsere Galaxie vorzustellen.', 'Einige Sterne wurden also vermessen, und andere vervollständigen das Bild!'],
       'galaxy-shortcut': ['Wenn wir zu dieser Gesamtansicht zurückkehren möchten, öffnen wir Explore und wählen im Bereich Ansichten und Ebenen die Galaxie aus.', 'Ich habe den Galaxie-Kurzbefehl gefunden. Was für eine wunderbare Aussicht!'],
+      'where-are-we': ['Es gibt auch einen schönen Ort, an dem wir mehr über unsere Umgebung erfahren können. Öffnen wir Lernen über die Leiste unten: Dort findest du „Wo sind wir?“ mit einem kleinen Bild und Angaben zu Temperatur, Atmosphäre, Druck und Schwerkraft. Auf unseren Reisen passt sich die Karte immer an unseren Aufenthaltsort an.', 'Ein kleiner Weltraumführer! Jetzt kann ich an jedem besuchten Ort etwas lernen!'],
       'drift-mode': ['Es gibt noch eine schöne Art zu erkunden: Drift. Öffne es in der unteren Leiste, und Stardrift trägt uns langsam durch die Galaxie oder das Sonnensystem. Du kannst die Reise in Stille genießen, sanfte Hintergrundklänge einschalten und die Atemhilfe aktiviert lassen oder ausschalten.', 'Eine ruhige Reise durchs All, mit oder ohne Musik? Das gefällt mir!'],
     },
     actions: {
@@ -615,6 +622,7 @@ const storyTranslations = {
       'search-object': ['In Verkennen is ook een zoekgedeelte. Dat is handig als we de naam van een komeet of ruimtesonde al kennen. Laten we samen een beroemde komeet zoeken.', 'Ik kan zijn naam hier invoeren. Laten we Halley zoeken!'],
       'galaxy-legend': ['In Verkennen helpt de legenda ons deze weergave te begrijpen. De warmgekleurde sterren zijn echte sterren die door de ruimtetelescoop Gaia zijn gemeten. De blauwe sterren zijn zorgvuldig gegenereerd om de vele verre sterren weer te geven die we nog niet afzonderlijk in kaart kunnen brengen. Samen helpen ze ons onze Melkweg voor te stellen.', 'Sommige sterren zijn dus gemeten en andere vullen het beeld aan!'],
       'galaxy-shortcut': ['Als we naar dit overzicht willen terugkeren, openen we Verkennen en kiezen we Melkweg bij Weergave en lagen.', 'Ik heb de snelkoppeling naar de Melkweg gevonden. Wat een prachtig uitzicht!'],
+      'where-are-we': ['Er is ook een fijne plek waar we meer kunnen leren over onze omgeving. Open Leren via de balk onderaan: daar vind je ‘Waar zijn we?’ met een kleine afbeelding en informatie over temperatuur, atmosfeer, druk en zwaartekracht. Tijdens onze reis verandert de kaart mee met onze omgeving.', 'Een kleine ruimtegids! Nu kan ik iets leren over elke plek die we bezoeken!'],
       'drift-mode': ['Er is nog een fijne manier om te ontdekken: Drift. Open die optie in de balk onderaan en Stardrift neemt ons langzaam mee door de Melkweg of het zonnestelsel. Je kunt in stilte reizen, zachte achtergrondgeluiden inschakelen en de ademhalingshulp aan- of uitzetten.', 'Een rustige reis door de ruimte, met of zonder muziek? Dat klinkt heerlijk!'],
     },
     actions: {
@@ -694,6 +702,7 @@ const storyTranslations = {
       'search-object': ['Em Explorar também existe uma área de pesquisa. É útil quando já sabemos o nome de um cometa ou de uma sonda espacial. Vamos procurar juntos um cometa famoso.', 'Posso escrever aqui o nome. Vamos procurar Halley!'],
       'galaxy-legend': ['Em Explorar, a legenda ajuda-nos a compreender esta vista. As estrelas de tons quentes são estrelas reais medidas pelo telescópio espacial Gaia. As estrelas azuis foram geradas cuidadosamente para representar as muitas estrelas distantes que ainda não conseguimos mapear individualmente. Juntas, ajudam-nos a imaginar a nossa galáxia.', 'Algumas estrelas foram medidas e outras completam a imagem!'],
       'galaxy-shortcut': ['Para regressarmos a esta vista geral, abrimos Explorar e escolhemos Galáxia na secção Vista e camadas.', 'Encontrei o atalho para a Galáxia. Que vista maravilhosa!'],
+      'where-are-we': ['Há também um lugar muito interessante onde podemos aprender sobre o sítio onde estamos. Abre Aprender na barra inferior: encontrarás «Onde estamos?», com uma pequena imagem e informações sobre a temperatura, a atmosfera, a pressão e a gravidade. À medida que viajamos, o cartão adapta-se ao ambiente que nos rodeia.', 'Um pequeno guia espacial! Agora posso aprender sobre todos os lugares que visitamos!'],
       'drift-mode': ['Há outra forma bonita de explorar: Deriva. Abre-a na barra inferior e o Stardrift leva-nos lentamente pela Galáxia ou pelo Sistema Solar. Podes desfrutar da viagem em silêncio, ligar sons ambientes suaves e manter o guia de respiração ligado ou desligá-lo.', 'Uma viagem tranquila pelo espaço, com ou sem música? Gosto dessa ideia!'],
     },
     actions: {
