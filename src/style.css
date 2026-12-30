@@ -2608,3 +2608,9 @@ body[data-active-destination="settings"] .sidebar-settings-footer {
   #environmentImage { flex-basis: 64px; width: 64px; height: 64px; }
   .environment-facts { gap: 8px 10px; }
 }
+
+
+/* The tutorial shortcut can be hidden from the user's saved preferences. */
+.navigation-tutorial[hidden] {
+  display: none !important;
+}
