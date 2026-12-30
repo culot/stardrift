@@ -3085,8 +3085,8 @@ const environmentData = {
   Callisto: { type: 'Moon of Jupiter', temperature: '~−139 °C', atmosphere: 'Extremely thin CO₂/O₂', pressure: 'Near vacuum', gravity: '0.13 g' },
   Enceladus: { type: 'Moon of Saturn', temperature: '~−201 °C', atmosphere: 'Very thin · water vapour', pressure: 'Near vacuum', gravity: '0.01 g' },
   Titan: { type: 'Moon of Saturn', temperature: '~−179 °C', atmosphere: '~95% N₂ · ~5% methane', pressure: '~1.5 bar', gravity: '0.14 g' },
-  'Deep space': { type: 'Interstellar space', temperature: 'Cosmic background: ~−270.4 °C', atmosphere: 'Diffuse gas and dust', pressure: 'Near vacuum', gravity: 'Varies by location' },
-  'Interplanetary space': { type: 'Space between the planets', temperature: 'Sunlight-dependent; varies widely', atmosphere: 'Solar wind and sparse particles', pressure: 'Near vacuum', gravity: 'Varies by location' }
+  'Deep space': { type: 'Interstellar space', temperature: 'Cosmic microwave background: ~−270.4 °C', atmosphere: 'Diffuse gas and dust', pressure: 'Near vacuum', gravity: 'Varies by location' },
+  'Interplanetary space': { type: 'Space between the planets', temperature: 'No single ambient temperature', atmosphere: 'Solar wind and sparse particles', pressure: 'Near vacuum', gravity: 'Varies by location' }
 }
 
 /** @type {Map<string, HTMLCanvasElement>} */
@@ -3162,7 +3162,7 @@ function renderEnvironment(name) {
   environmentType.textContent = t(data.type)
   drawEnvironmentPortrait(resolvedName)
   const facts = [
-    [t('Temperature'), data.temperature],
+    [t('Temperature'), t(data.temperature)],
     [t('Atmosphere'), t(data.atmosphere)],
     [t('Surface pressure'), t(data.pressure)],
     [t('Gravity'), t(data.gravity)]
@@ -3179,6 +3179,9 @@ function renderEnvironment(name) {
     environmentFacts.append(item)
   }
 }
+
+// The app opens in the Galaxy, so the Learn drawer has useful context immediately.
+renderEnvironment('')
 
 /** @type {{ name: string, details: string } | null} */
 let currentObjectDetails = null
