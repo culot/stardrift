@@ -3390,8 +3390,16 @@ function moveToStoryDestination(destination) {
 }
 
 let activeStoryTutorialId = ''
-/** @type {ReturnType<import('./storybook.js').createStorybook> | null} */
+/**
+ * @typedef {{
+ *   begin: (language?: 'en'|'fr'|'de'|'nl'|'pt') => void,
+ *   close: () => void,
+ *   completeExternalAction: (actionId: string) => void
+ * }} StorybookController
+ */
+/** @type {StorybookController | null} */
 let storybook = null
+/** @type {Promise<StorybookController> | null} */
 let storybookLoadPromise = null
 
 async function ensureStorybook() {
