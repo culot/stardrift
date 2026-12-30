@@ -386,6 +386,27 @@ Object.assign(translations.pt, {
   "Voyager 1 and Voyager 2 have both crossed the heliopause, the boundary where the solar wind gives way to the interstellar environment.":"A Voyager 1 e a Voyager 2 já atravessaram a heliopausa, a fronteira onde o vento solar dá lugar ao ambiente interestelar."
 });
 
+
+Object.assign(translations.nl, {
+  "Galaxy":"Melkweg","Solar System":"Zonnestelsel","Galaxy landmarks":"Oriëntatiepunten in de Melkweg","Star clusters":"Sterrenhopen",
+  "Planets and major satellites":"Planeten en grote manen","Dwarf planets & small bodies":"Dwergplaneten en kleine hemellichamen",
+  "Comets":"Kometen","Spacecraft":"Ruimtevaartuigen","Heliosphere":"Heliosfeer","Select an object…":"Selecteer een object…",
+  "↳ Phobos":"↳ Phobos","↳ Deimos":"↳ Deimos","↳ Io":"↳ Io","↳ Europa":"↳ Europa","↳ Ganymede":"↳ Ganymedes","↳ Callisto":"↳ Callisto",
+  "↳ Mimas":"↳ Mimas","↳ Enceladus":"↳ Enceladus","↳ Tethys":"↳ Tethys","↳ Dione":"↳ Dione","↳ Rhea":"↳ Rhea","↳ Titan":"↳ Titan","↳ Iapetus":"↳ Japetus",
+  "↳ Miranda":"↳ Miranda","↳ Ariel":"↳ Ariël","↳ Umbriel":"↳ Umbriël","↳ Titania":"↳ Titania","↳ Oberon":"↳ Oberon","↳ Triton":"↳ Triton","↳ Nereid":"↳ Nereïde",
+  "5 minutes":"5 minuten","10 minutes":"10 minuten","15 minutes":"15 minuten","20 minutes":"20 minuten",
+  "INHALE":"INADEMEN","EXHALE":"UITADEMEN"
+});
+Object.assign(translations.pt, {
+  "Galaxy":"Galáxia","Solar System":"Sistema Solar","Galaxy landmarks":"Referências da galáxia","Star clusters":"Enxames estelares",
+  "Planets and major satellites":"Planetas e satélites principais","Dwarf planets & small bodies":"Planetas anões e pequenos corpos",
+  "Comets":"Cometas","Spacecraft":"Sondas espaciais","Heliosphere":"Heliosfera","Select an object…":"Seleciona um objeto…",
+  "↳ Phobos":"↳ Fobos","↳ Deimos":"↳ Deimos","↳ Io":"↳ Io","↳ Europa":"↳ Europa","↳ Ganymede":"↳ Ganimedes","↳ Callisto":"↳ Calisto",
+  "↳ Mimas":"↳ Mimas","↳ Enceladus":"↳ Encélado","↳ Tethys":"↳ Tétis","↳ Dione":"↳ Dione","↳ Rhea":"↳ Reia","↳ Titan":"↳ Titã","↳ Iapetus":"↳ Jápeto",
+  "↳ Miranda":"↳ Miranda","↳ Ariel":"↳ Ariel","↳ Umbriel":"↳ Umbriel","↳ Titania":"↳ Titânia","↳ Oberon":"↳ Oberon","↳ Triton":"↳ Tritão","↳ Nereid":"↳ Nereida",
+  "5 minutes":"5 minutos","10 minutes":"10 minutos","15 minutes":"15 minutos","20 minutes":"20 minutos"
+});
+
 /** Create a small, offline-first translation controller for the interface. */
 export function createI18n() {
   /** @type {'en' | 'fr' | 'de' | 'nl' | 'pt'} */
