@@ -437,6 +437,48 @@ Object.assign(translations.pt, {
   "Planet · mean orbital distance {distance} AU. Inner-system spacing is visually expanded.":"Planeta · distância orbital média de {distance} UA. O espaçamento no sistema interior está visualmente ampliado."
 });
 
+
+Object.assign(translations.fr, {
+  "WHERE ARE WE?":"OÙ SOMMES-NOUS ?","Approximate conditions; local values can vary.":"Conditions approximatives ; les valeurs locales peuvent varier.",
+  "Temperature":"Température","Atmosphere":"Atmosphère","Surface pressure":"Pression au sol","Gravity":"Gravité",
+  "Rocky planet":"Planète rocheuse","Rocky planet · our home":"Planète rocheuse · notre maison","Natural satellite":"Satellite naturel",
+  "Gas giant · cloud tops":"Géante gazeuse · sommet des nuages","Ice giant · cloud tops":"Géante glacée · sommet des nuages","Dwarf planet":"Planète naine",
+  "Moon of Jupiter":"Lune de Jupiter","Moon of Saturn":"Lune de Saturne","Star · photosphere":"Étoile · photosphère",
+  "Hydrogen and helium":"Hydrogène et hélium","Extremely thin exosphere":"Exosphère extrêmement ténue","Trace oxygen exosphere":"Exosphère avec traces d’oxygène",
+  "Very thin · mostly SO₂":"Très ténue · principalement SO₂","Very thin · water vapour":"Très ténue · vapeur d’eau","Extremely thin CO₂/O₂":"CO₂/O₂ extrêmement ténus",
+  "Near vacuum":"Quasi-vide","Not applicable":"Sans objet","1-bar reference level":"Niveau de référence à 1 bar","A few microbars":"Quelques microbars"
+});
+Object.assign(translations.de, {
+  "WHERE ARE WE?":"WO SIND WIR?","Approximate conditions; local values can vary.":"Ungefähre Bedingungen; lokale Werte können abweichen.",
+  "Temperature":"Temperatur","Atmosphere":"Atmosphäre","Surface pressure":"Oberflächendruck","Gravity":"Schwerkraft",
+  "Rocky planet":"Gesteinsplanet","Rocky planet · our home":"Gesteinsplanet · unsere Heimat","Natural satellite":"Natürlicher Satellit",
+  "Gas giant · cloud tops":"Gasriese · Wolkenobergrenze","Ice giant · cloud tops":"Eisriese · Wolkenobergrenze","Dwarf planet":"Zwergplanet",
+  "Moon of Jupiter":"Jupitermond","Moon of Saturn":"Saturnmond","Star · photosphere":"Stern · Photosphäre",
+  "Hydrogen and helium":"Wasserstoff und Helium","Extremely thin exosphere":"Äußerst dünne Exosphäre","Trace oxygen exosphere":"Exosphäre mit Spuren von Sauerstoff",
+  "Very thin · mostly SO₂":"Sehr dünn · überwiegend SO₂","Very thin · water vapour":"Sehr dünn · Wasserdampf","Extremely thin CO₂/O₂":"Äußerst dünnes CO₂/O₂",
+  "Near vacuum":"Nahezu Vakuum","Not applicable":"Nicht zutreffend","1-bar reference level":"1-bar-Referenzniveau","A few microbars":"Einige Mikrobar"
+});
+Object.assign(translations.nl, {
+  "WHERE ARE WE?":"WAAR ZIJN WE?","Approximate conditions; local values can vary.":"Benaderende omstandigheden; lokale waarden kunnen variëren.",
+  "Temperature":"Temperatuur","Atmosphere":"Atmosfeer","Surface pressure":"Oppervlaktedruk","Gravity":"Zwaartekracht",
+  "Rocky planet":"Rotsplaneet","Rocky planet · our home":"Rotsplaneet · ons thuis","Natural satellite":"Natuurlijke satelliet",
+  "Gas giant · cloud tops":"Gasreus · wolkentoppen","Ice giant · cloud tops":"IJsreus · wolkentoppen","Dwarf planet":"Dwergplaneet",
+  "Moon of Jupiter":"Maan van Jupiter","Moon of Saturn":"Maan van Saturnus","Star · photosphere":"Ster · fotosfeer",
+  "Hydrogen and helium":"Waterstof en helium","Extremely thin exosphere":"Uiterst ijle exosfeer","Trace oxygen exosphere":"Exosfeer met sporen zuurstof",
+  "Very thin · mostly SO₂":"Zeer ijl · voornamelijk SO₂","Very thin · water vapour":"Zeer ijl · waterdamp","Extremely thin CO₂/O₂":"Uiterst ijl CO₂/O₂",
+  "Near vacuum":"Bijna vacuüm","Not applicable":"Niet van toepassing","1-bar reference level":"Referentieniveau van 1 bar","A few microbars":"Enkele microbar"
+});
+Object.assign(translations.pt, {
+  "WHERE ARE WE?":"ONDE ESTAMOS?","Approximate conditions; local values can vary.":"Condições aproximadas; os valores locais podem variar.",
+  "Temperature":"Temperatura","Atmosphere":"Atmosfera","Surface pressure":"Pressão à superfície","Gravity":"Gravidade",
+  "Rocky planet":"Planeta rochoso","Rocky planet · our home":"Planeta rochoso · a nossa casa","Natural satellite":"Satélite natural",
+  "Gas giant · cloud tops":"Gigante gasoso · topo das nuvens","Ice giant · cloud tops":"Gigante gelado · topo das nuvens","Dwarf planet":"Planeta anão",
+  "Moon of Jupiter":"Lua de Júpiter","Moon of Saturn":"Lua de Saturno","Star · photosphere":"Estrela · fotosfera",
+  "Hydrogen and helium":"Hidrogénio e hélio","Extremely thin exosphere":"Exosfera extremamente ténue","Trace oxygen exosphere":"Exosfera com vestígios de oxigénio",
+  "Very thin · mostly SO₂":"Muito ténue · sobretudo SO₂","Very thin · water vapour":"Muito ténue · vapor de água","Extremely thin CO₂/O₂":"CO₂/O₂ extremamente ténues",
+  "Near vacuum":"Quase vácuo","Not applicable":"Não aplicável","1-bar reference level":"Nível de referência de 1 bar","A few microbars":"Alguns microbares"
+});
+
 /** Create a small, offline-first translation controller for the interface. */
 export function createI18n() {
   /** @type {'en' | 'fr' | 'de' | 'nl' | 'pt'} */
