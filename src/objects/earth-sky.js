@@ -396,6 +396,7 @@ export function createEarthSky(THREE, observer) {
   let starCount = 0
   let showNebulaNames = false
   let showMoon = true
+  let storyMoonDirection = null
   let currentObserver = observer
 
   // The Moon is a real sky object, positioned from a lightweight orbital model.
@@ -564,6 +565,7 @@ export function createEarthSky(THREE, observer) {
       }
       // Keep the Moon's true apparent size and identify it for the story only.
       showMoon = true
+      storyMoonDirection = direction.clone()
       moon.scale.setScalar(1)
       moon.visible = true
       moon.position.copy(direction.clone().multiplyScalar(radius * .992))
@@ -600,13 +602,25 @@ export function createEarthSky(THREE, observer) {
       sunCoordinates.ra, sunCoordinates.dec, nextObserver.latitude, siderealHours
     )
     moon.scale.setScalar(1)
-    moonLabel.visible = false
-    moon.visible = showMoon && moonDirection.y > 0.015
-    if (moon.visible) {
-      moon.position.copy(moonDirection.clone().multiplyScalar(radius * .992))
+    if (storyMoonDirection) {
+      // Keep the tutorial's deliberately positioned Moon visible even when
+      // the real Moon is below the horizon at the selected date and location.
+      moon.visible = showMoon
+      moonLabel.visible = showMoon
+      moon.position.copy(storyMoonDirection.clone().multiplyScalar(radius * .992))
+      moonLabel.position.copy(moon.position).add(new THREE.Vector3(0, 1.15, 0))
       moonMaterial.uniforms.uLightDirection.value.copy(
-        sunDirection.clone().multiplyScalar(389).sub(moonDirection).normalize()
+        sunDirection.clone().multiplyScalar(389).sub(storyMoonDirection).normalize()
       )
+    } else {
+      moonLabel.visible = false
+      moon.visible = showMoon && moonDirection.y > 0.015
+      if (moon.visible) {
+        moon.position.copy(moonDirection.clone().multiplyScalar(radius * .992))
+        moonMaterial.uniforms.uLightDirection.value.copy(
+          sunDirection.clone().multiplyScalar(389).sub(moonDirection).normalize()
+        )
+      }
     }
     const positions = []
     const colors = []
@@ -872,6 +886,7 @@ export function createEarthSky(THREE, observer) {
 
   /** @param {boolean} visible */
   function setMoonVisible(visible) {
+    storyMoonDirection = null
     showMoon = Boolean(visible)
     if (showMoon) {
       updateObserver(currentObserver)
