@@ -2773,7 +2773,11 @@ applyObserverLocationButton.addEventListener('click', () => {
 languageSelect.addEventListener('change', () => {
   i18n.setLanguage(languageSelect.value)
   showThought(thoughtHistory[thoughtHistoryPosition])
-  if (currentObjectDetails) showObjectInfo(currentObjectDetails.name, currentObjectDetails.details)
+  if (currentObjectDetails) {
+    inspectName.textContent = currentObjectDetails.name
+    inspectText.innerHTML = t(currentObjectDetails.details)
+  }
+  renderEnvironment(currentEnvironmentName)
   renderDriftSession(driftSession.getSnapshot())
 })
 
@@ -3094,6 +3098,11 @@ const environmentData = {
 /** @type {Map<string, HTMLCanvasElement>} */
 const environmentPortraits = new Map()
 
+// Keep the selected environment independent from the currently inspected object.
+// This matters for surface views, which set their own environment without opening
+// an object-information panel.
+let currentEnvironmentName = ''
+
 /** Draw a small shaded globe using the same procedural surface texture as the 3D scene. @param {string} name */
 function drawEnvironmentPortrait(name) {
   const cached = environmentPortraits.get(name)
@@ -3158,6 +3167,7 @@ function renderEnvironment(name) {
   const resolvedName = environmentData[name]
     ? name
     : (viewMode === 'galaxy' ? 'Deep space' : 'Interplanetary space')
+  currentEnvironmentName = resolvedName
   const data = environmentData[resolvedName] || environmentData['Deep space']
   environmentPanel.hidden = false
   environmentName.textContent = resolvedName
