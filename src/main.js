@@ -3847,6 +3847,22 @@ document.addEventListener('stardrift:destination-opened', (event) => {
     return
   }
 
+  if (activeStoryTutorialId === 'galaxy-legend' && destination === 'explore') {
+    const legend = document.querySelector('#legend')
+    legend?.classList.add('storybook-highlight')
+    legend?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    return
+  }
+
+  if (activeStoryTutorialId === 'galaxy-shortcut' && destination === 'explore') {
+    const controlsSection = document.querySelector('#controls')
+    controlsSection?.classList.remove('is-collapsed')
+    controlsSection?.querySelector('.section-toggle')?.setAttribute('aria-expanded', 'true')
+    galaxyViewButton.classList.add('storybook-highlight')
+    galaxyViewButton.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    return
+  }
+
   if (activeStoryTutorialId === 'search-object' && destination === 'explore') {
     const searchSection = searchInput.closest('.collapsible-section')
     searchSection?.classList.remove('is-collapsed')
