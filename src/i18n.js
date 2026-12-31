@@ -587,13 +587,13 @@ Object.assign(translations.es, { "HIDE THE TUTORIAL BUTTON": "OCULTAR EL BOTÓN 
 Object.assign(translations.it, { "HIDE THE TUTORIAL BUTTON": "NASCONDI IL PULSANTE DEL TUTORIAL" });
 
 /** Create a small, offline-first translation controller for the interface. */
-Object.assign(translations.en, { "SHOW CELESTIAL BODY LABELS": "Show celestial body labels" })
-Object.assign(translations.fr, { "SHOW CELESTIAL BODY LABELS": "Afficher les noms des corps célestes" })
-Object.assign(translations.de, { "SHOW CELESTIAL BODY LABELS": "Himmelskörper beschriften" })
-Object.assign(translations.nl, { "SHOW CELESTIAL BODY LABELS": "Namen van hemellichamen tonen" })
-Object.assign(translations.pt, { "SHOW CELESTIAL BODY LABELS": "Mostrar nomes dos corpos celestes" })
-Object.assign(translations.es, { "SHOW CELESTIAL BODY LABELS": "Mostrar nombres de los cuerpos celestes" })
-Object.assign(translations.it, { "SHOW CELESTIAL BODY LABELS": "Mostra i nomi dei corpi celesti" })
+Object.assign(translations.en, { "SHOW CELESTIAL BODY LABELS": "SHOW CELESTIAL BODY LABELS" })
+Object.assign(translations.fr, { "SHOW CELESTIAL BODY LABELS": "AFFICHER LES NOMS DES CORPS CÉLESTES" })
+Object.assign(translations.de, { "SHOW CELESTIAL BODY LABELS": "HIMMELSKÖRPER BESCHRIFTEN" })
+Object.assign(translations.nl, { "SHOW CELESTIAL BODY LABELS": "NAMEN VAN HEMELLICHAMEN TONEN" })
+Object.assign(translations.pt, { "SHOW CELESTIAL BODY LABELS": "MOSTRAR NOMES DOS CORPOS CELESTES" })
+Object.assign(translations.es, { "SHOW CELESTIAL BODY LABELS": "MOSTRAR NOMBRES DE LOS CUERPOS CELESTES" })
+Object.assign(translations.it, { "SHOW CELESTIAL BODY LABELS": "MOSTRA I NOMI DEI CORPI CELESTI" })
 
 
 export function createI18n() {
