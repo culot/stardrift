@@ -1528,10 +1528,13 @@ function focusSolarTarget(name, onComplete) {
       )
       const worldQuaternion = jupiter.getWorldQuaternion(new THREE.Quaternion())
       eyeDirection.applyQuaternion(worldQuaternion)
+      const eyeNormal = eyeDirection.normalize()
       const eyePosition = jupiter.getWorldPosition(new THREE.Vector3()).add(
-        eyeDirection.multiplyScalar(.12)
+        eyeNormal.clone().multiplyScalar(.12)
       )
-      const eyeCameraPosition = eyePosition.clone().add(direction.multiplyScalar(.55))
+      // Approach from the same side as the Great Red Spot, regardless of
+      // the direction from which the previous camera view was looking.
+      const eyeCameraPosition = eyePosition.clone().add(eyeNormal.multiplyScalar(.55))
       animateCamera(eyeCameraPosition, eyePosition, onComplete)
       showObjectInfo(target.name, target.description)
       status.textContent = 'SOLAR SYSTEM · FOCUS: JUPITER’S GREAT RED SPOT'
