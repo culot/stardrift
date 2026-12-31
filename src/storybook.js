@@ -118,22 +118,6 @@ export const storyPages = [
     child: 'I can see them! They are so tiny compared with our Moon!',
     thought: 'Olympus Mons rises about 22 kilometres above the surrounding plains — nearly three times the height of Mount Everest.',
   },
-  {
-    id: 'mars-moons',
-    chapter: 3,
-    chapterTitle: 'The red world',
-    title: 'Two tiny moons',
-    scene: 'solar',
-    luma: 'Mars has two small companions: Phobos and Deimos. They are much smaller than our Moon. Phobos is slowly spiralling inward, while Deimos follows a wider path.',
-    child: 'They look so different from the ground! I wonder how they travel around Mars!',
-    thought: 'Phobos may eventually break apart or collide with Mars, while Deimos is slowly drifting farther away.',
-    actionTiming: 'on-entry',
-    action: {
-      id: 'focus:Mars',
-      label: 'Meet Phobos',
-      hint: 'Let us find one of Mars’s tiny moons in the Solar System.',
-    },
-  },
 
   // Chapter 4 — Jupiter and Saturn
   {
@@ -422,7 +406,6 @@ const storyTranslations = {
       'moon-farewell': ['Le voyage ne fait que commencer', 'Depuis ce monde silencieux, notre maison paraît à la fois lointaine et précieuse. Tant d’autres lieux nous attendent : des déserts rouges, des planètes géantes, des comètes vagabondes et des galaxies entières. Continuerons-nous notre exploration ?', 'Oh oui ! Allons rencontrer la planète rouge !'],
       'mars-invitation': ['Une voisine couleur de rouille', 'Nous voici, Novi : sur la planète rouge ! Sa couleur rouillée vient des poussières riches en fer. Regardons autour de nous pour découvrir ce qui rend ce monde si particulier.', 'Nous y sommes ! Mars est si différente de chez nous !'],
       'mars-surface': ['Un paysage de géants', 'Les plaines rouillées de Mars s’étendent au pied d’immenses montagnes et de vallées profondes. Son atmosphère est ténue, froide et composée surtout de dioxyde de carbone. Et regarde là-haut : deux minuscules lunes, Phobos et Déimos, traversent le ciel poussiéreux. Phobos est plus proche et paraît plus grand ; Déimos n’est qu’un tout petit point.', 'Je les vois ! Elles sont si petites à côté de notre Lune !'],
-      'mars-moons': ['Deux minuscules lunes', 'Mars a deux petits compagnons : Phobos et Déimos. Ils sont bien plus petits que notre Lune. Phobos se rapproche lentement de Mars, tandis que Déimos suit une orbite plus lointaine.', 'Vus du sol, ils semblent si différents ! Je me demande comment ils tournent autour de Mars !'],
       'jupiter-arrival': ['Le roi des planètes', 'Nous pourrions maintenant voyager jusqu’à Jupiter, la plus grande planète de notre système solaire. C’est un monde de nuages, de tempêtes gigantesques et d’une gravité puissante. Approchons-nous pour mieux le regarder.', 'Oh oui ! Allons voir cette planète géante !'],
       'jupiter-reaction': ['Une géante parmi les planètes', 'Nous y voilà, Novi. Jupiter est si grande que plus de mille Terres pourraient tenir à l’intérieur. Ses bandes nuageuses colorées sont entraînées par des vents très puissants.', 'Waouh ! Jupiter est vraiment immense !'],
       'jupiter-moons': ['Des mondes autour d’un monde', 'Jupiter possède toute une famille de lunes. Io est volcanique, Europe cache peut-être un océan sous sa glace, Ganymède est plus grande que Mercure et Callisto est couverte de cratères anciens.', 'Quatre petits mondes à explorer !'],
@@ -446,7 +429,6 @@ const storyTranslations = {
       'earth-stars': 'Les étoiles d’une constellation peuvent être séparées par des centaines d’années-lumière. Elles semblent voisines uniquement parce que, depuis la Terre, nous les voyons presque dans la même direction.',
       'moon-surface': 'la Lune s’éloigne lentement de la Terre d’environ 3,8 centimètres par an.',
       'mars-surface': 'Olympus Mons s’élève à environ 22 kilomètres au-dessus des plaines voisines, soit près de trois fois la hauteur de l’Everest.',
-      'mars-moons': 'Phobos pourrait un jour se désagréger ou entrer en collision avec Mars, tandis que Déimos s’en éloigne lentement.',
       'jupiter-moons': 'Europe pourrait abriter sous sa croûte glacée davantage d’eau liquide que tous les océans de la Terre réunis.',
       'saturn-arrival': 'Les anneaux de Saturne s’étendent sur des centaines de milliers de kilomètres, mais leurs couches visibles sont remarquablement fines.',
       'saturn-moons': 'Titan est le seul monde connu, avec la Terre, à posséder des lacs et des mers stables à sa surface. Mais ses liquides sont des hydrocarbures.',
@@ -473,7 +455,6 @@ const storyTranslations = {
       'show-constellations': ['Révéler les constellations', 'Nous pouvons demander au ciel de dessiner les figures imaginées par les humains parmi les étoiles.'],
       'choose-moon': ['Voyager vers la Lune', 'Quittons la Terre pour rendre visite à notre paisible voisine.'],
       'travel-to-moon': ['Voyager vers la Lune', 'Quittons la Terre pour rendre visite à notre paisible voisine.'],
-      'focus:Mars': ['Rencontrer Phobos', 'Partons à la recherche de l’une des petites lunes de Mars.'],
       'focus:Jupiter': ['Visiter Jupiter', 'La caméra va nous emmener vers la planète géante.'],
       'focus:Europa': ['Trouver Europe', 'Visitons l’une des lunes les plus intrigantes de Jupiter.'],
       'focus:Saturn': ['Visiter Saturne', 'Admirons la planète aux anneaux.'],
@@ -502,7 +483,6 @@ const storyTranslations = {
       'moon-farewell': ['Unsere Reise hat gerade erst begonnen', 'Von dieser stillen Welt aus wirkt unser Zuhause fern und zugleich kostbar. Noch so viele Orte warten auf uns: rote Wüsten, riesige Planeten, wandernde Kometen und ganze Galaxien. Wollen wir weiterforschen?', 'Oh ja! Lass uns den roten Planeten kennenlernen!'],
       'mars-invitation': ['Ein rostiger Nachbar', 'Da sind wir, Novi – auf dem roten Planeten! Seine rostige Farbe stammt von eisenreichem Staub. Lass uns umsehen und entdecken, was diese Welt so besonders macht.', 'Wir haben es geschafft! Mars sieht ganz anders aus als unsere Heimat!'],
       'mars-surface': ['Eine Landschaft der Giganten', 'Die rostfarbenen Ebenen des Mars reichen bis zu gewaltigen Bergen und tiefen Tälern. Seine Atmosphäre ist dünn, kalt und besteht hauptsächlich aus Kohlendioxid. Und schau nach oben: Zwei winzige Monde, Phobos und Deimos, ziehen über den staubigen Himmel. Phobos ist näher und erscheint größer; Deimos ist nur ein winziger Punkt.', 'Ich sehe sie! Sie sind so winzig im Vergleich zu unserem Mond!'],
-      'mars-moons': ['Zwei winzige Monde', 'Mars hat zwei kleine Begleiter: Phobos und Deimos. Sie sind viel kleiner als unser Mond. Phobos spiralt langsam nach innen, während Deimos eine weiter außen liegende Bahn zieht.', 'Vom Boden aus sehen sie so unterschiedlich aus! Wie sie wohl um Mars kreisen?'],
       'jupiter-arrival': ['König der Planeten', 'Jetzt könnten wir zum Jupiter reisen, dem größten Planeten unseres Sonnensystems. Er ist eine Welt voller Wolken, gewaltiger Stürme und starker Schwerkraft. Schauen wir ihn uns genauer an.', 'Oh ja! Lass uns den Riesenplaneten ansehen!'],
       'jupiter-reaction': ['Ein Riese unter den Planeten', 'Da sind wir, Novi. Jupiter ist so groß, dass mehr als tausend Erden hineinpassen würden. Seine farbigen Wolkenbänder werden von mächtigen Winden bewegt.', 'Wow! Jupiter ist wirklich riesig!'],
       'jupiter-moons': ['Welten um eine Welt', 'Jupiter hat eine ganze Familie von Monden. Io ist vulkanisch, Europa verbirgt vielleicht einen Ozean unter seinem Eis, Ganymed ist größer als Merkur und Callisto ist von uralten Kratern bedeckt.', 'Vier kleine Welten zum Erkunden!'],
@@ -526,7 +506,6 @@ const storyTranslations = {
       'earth-stars': 'Die Sterne eines Sternbilds können Hunderte Lichtjahre voneinander entfernt sein. Sie wirken nur deshalb wie Nachbarn, weil wir sie von der Erde aus fast in derselben Richtung sehen.',
       'moon-surface': 'der Mond entfernt sich jedes Jahr um etwa 3,8 Zentimeter langsam von der Erde.',
       'mars-surface': 'Der Olympus Mons erhebt sich etwa 22 Kilometer über die umliegenden Ebenen – fast dreimal so hoch wie der Mount Everest.',
-      'mars-moons': 'Phobos könnte eines Tages auseinanderbrechen oder mit Mars kollidieren, während Deimos sich langsam weiter entfernt.',
       'jupiter-moons': 'Unter Europas Eiskruste könnte sich mehr flüssiges Wasser befinden als in allen Ozeanen der Erde zusammen.',
       'saturn-arrival': 'Saturns Ringe erstrecken sich über Hunderttausende Kilometer, doch ihre sichtbaren Schichten sind erstaunlich dünn.',
       'saturn-moons': 'Titan ist neben der Erde die einzige bekannte Welt mit stabilen Seen und Meeren an der Oberfläche. Ihre Flüssigkeiten sind jedoch Kohlenwasserstoffe.',
@@ -553,7 +532,6 @@ const storyTranslations = {
       'show-constellations': ['Sternbilder einblenden', 'Wir können den Himmel bitten, die Muster zu zeichnen, die Menschen zwischen den Sternen erkannt haben.'],
       'choose-moon': ['Zum Mond reisen', 'Verlassen wir die Erde und besuchen unseren stillen Nachbarn.'],
       'travel-to-moon': ['Zum Mond reisen', 'Verlassen wir die Erde und besuchen unseren stillen Nachbarn.'],
-      'focus:Mars': ['Phobos kennenlernen', 'Suchen wir einen der kleinen Monde des Mars.'],
       'focus:Jupiter': ['Jupiter besuchen', 'Die Kamera reist zum Riesenplaneten.'],
       'focus:Europa': ['Europa finden', 'Besuchen wir einen der faszinierendsten Monde des Jupiter.'],
       'focus:Saturn': ['Saturn besuchen', 'Bewundern wir den Ringplaneten.'],
@@ -583,7 +561,6 @@ const storyTranslations = {
       'moon-farewell': ['De reis is nog maar net begonnen', 'Vanaf deze stille wereld lijkt ons thuis ver weg en toch kostbaar. Er wachten nog zoveel plekken op ons: rode woestijnen, reuzenplaneten, zwervende kometen en hele sterrenstelsels. Zullen we verder ontdekken?', 'O ja! Laten we de rode planeet ontmoeten!'],
       'mars-invitation': ['Een roestkleurige buur', 'Daar zijn we, Novi — op de rode planeet! Zijn roestkleur komt door stof dat rijk is aan ijzer. Laten we om ons heen kijken en ontdekken wat deze wereld zo bijzonder maakt.', 'Het is gelukt! Mars ziet er heel anders uit dan ons thuis!'],
       'mars-surface': ['Een landschap van reuzen', 'De roestkleurige vlakten van Mars lopen over in enorme bergen en diepe valleien. De atmosfeer is dun, koud en bestaat vooral uit koolstofdioxide. En kijk omhoog: twee piepkleine manen, Phobos en Deimos, trekken door de stoffige hemel. Phobos staat dichterbij en lijkt groter; Deimos is maar een klein stipje.', 'Ik zie ze! Ze zijn zo klein vergeleken met onze maan!'],
-      'mars-moons': ['Twee piepkleine manen', 'Mars heeft twee kleine begeleiders: Phobos en Deimos. Ze zijn veel kleiner dan onze maan. Phobos beweegt langzaam naar binnen, terwijl Deimos een ruimere baan volgt.', 'Vanaf het oppervlak zien ze er zo verschillend uit! Hoe zouden ze om Mars heen bewegen?'],
       'jupiter-arrival': ['Koning van de planeten', 'Nu zouden we naar Jupiter kunnen reizen, de grootste planeet van ons zonnestelsel. Het is een wereld van wolken, enorme stormen en krachtige zwaartekracht. Laten we dichterbij gaan kijken.', 'O ja! Laten we de reuzenplaneet bekijken!'],
       'jupiter-reaction': ['Een reus tussen de planeten', 'Daar zijn we, Novi. Jupiter is zo groot dat er meer dan duizend aardes in zouden passen. De kleurrijke wolkenbanden worden voortgestuwd door krachtige winden.', 'Wauw! Jupiter is echt enorm!'],
       'jupiter-moons': ['Werelden rond een wereld', 'Jupiter heeft een hele familie manen. Io is vulkanisch, Europa verbergt misschien een oceaan onder het ijs, Ganymedes is groter dan Mercurius en Callisto is bedekt met oude kraters.', 'Vier kleine werelden om te ontdekken!'],
@@ -607,7 +584,6 @@ const storyTranslations = {
       'earth-stars': 'De sterren in een sterrenbeeld kunnen honderden lichtjaren van elkaar verwijderd zijn. Ze lijken alleen buren omdat we ze vanaf de aarde bijna in dezelfde richting zien.',
       'moon-surface': 'de maan verwijdert zich elk jaar ongeveer 3,8 centimeter van de aarde.',
       'mars-surface': 'Olympus Mons steekt ongeveer 22 kilometer boven de omliggende vlakten uit — bijna drie keer zo hoog als de Mount Everest.',
-      'mars-moons': 'Phobos kan ooit uiteenvallen of op Mars neerstorten, terwijl Deimos langzaam verder weg beweegt.',
       'jupiter-moons': 'Onder Europa’s ijskorst kan meer vloeibaar water liggen dan in alle oceanen op aarde samen.',
       'saturn-arrival': 'De ringen van Saturnus strekken zich over honderdduizenden kilometers uit, maar de zichtbare lagen zijn opvallend dun.',
       'saturn-moons': 'Titan is naast de aarde de enige bekende wereld met stabiele meren en zeeën aan het oppervlak. De vloeistoffen bestaan daar uit koolwaterstoffen.',
@@ -634,7 +610,6 @@ const storyTranslations = {
       'show-constellations': ['Sterrenbeelden tonen', 'We kunnen de hemel vragen de patronen te tekenen die mensen tussen de sterren hebben gezien.'],
       'choose-moon': ['Naar de maan reizen', 'Laten we de aarde verlaten en onze stille buur bezoeken.'],
       'travel-to-moon': ['Naar de maan reizen', 'Laten we de aarde verlaten en onze stille buur bezoeken.'],
-      'focus:Mars': ['Phobos ontmoeten', 'Laten we een van de kleine manen van Mars opzoeken.'],
       'focus:Jupiter': ['Jupiter bezoeken', 'De camera reist naar de reuzenplaneet.'],
       'focus:Europa': ['Europa vinden', 'Laten we een van de meest fascinerende manen van Jupiter bezoeken.'],
       'focus:Saturn': ['Saturnus bezoeken', 'Laten we de planeet met de ringen bewonderen.'],
@@ -663,7 +638,6 @@ const storyTranslations = {
       'moon-farewell': ['A viagem está apenas a começar', 'Deste mundo silencioso, a nossa casa parece distante e preciosa ao mesmo tempo. Há tantos lugares à nossa espera: desertos vermelhos, planetas gigantes, cometas errantes e galáxias inteiras. Continuamos a explorar?', 'Oh, sim! Vamos conhecer o planeta vermelho!'],
       'mars-invitation': ['Um vizinho cor de ferrugem', 'Chegámos, Novi — ao planeta vermelho! A sua cor enferrujada vem do pó rico em ferro. Vamos olhar à nossa volta e descobrir o que torna este mundo tão especial.', 'Conseguimos! Marte é tão diferente da nossa casa!'],
       'mars-surface': ['Uma paisagem de gigantes', 'As planícies avermelhadas de Marte estendem-se até montanhas enormes e vales profundos. A sua atmosfera é fina, fria e composta sobretudo por dióxido de carbono. E olha para cima: duas luas minúsculas, Fobos e Deimos, atravessam o céu poeirento. Fobos está mais perto e parece maior; Deimos é apenas um pequeno ponto.', 'Consigo vê-las! São tão pequenas comparadas com a nossa Lua!'],
-      'mars-moons': ['Duas luas minúsculas', 'Marte tem dois pequenos companheiros: Fobos e Deimos. São muito mais pequenos do que a nossa Lua. Fobos está lentamente a aproximar-se, enquanto Deimos segue uma órbita mais afastada.', 'Vistas do solo, parecem tão diferentes! Como será que giram à volta de Marte?'],
       'jupiter-arrival': ['O rei dos planetas', 'Agora poderíamos viajar até Júpiter, o maior planeta do nosso Sistema Solar. É um mundo de nuvens, tempestades imensas e uma gravidade poderosa. Vamos aproximar-nos para o observar melhor.', 'Oh, sim! Vamos ver o planeta gigante!'],
       'jupiter-reaction': ['Um gigante entre os planetas', 'Aqui estamos, Novi. Júpiter é tão grande que caberiam mais de mil Terras no seu interior. As suas bandas coloridas de nuvens são empurradas por ventos poderosos.', 'Uau! Júpiter é mesmo enorme!'],
       'jupiter-moons': ['Mundos à volta de um mundo', 'Júpiter tem toda uma família de luas. Io é vulcânica, Europa poderá esconder um oceano sob o gelo, Ganimedes é maior do que Mercúrio e Calisto está coberta de crateras antigas.', 'Quatro pequenos mundos para explorar!'],
@@ -687,7 +661,6 @@ const storyTranslations = {
       'earth-stars': 'As estrelas de uma constelação podem estar separadas por centenas de anos-luz. Só parecem vizinhas porque, vistas da Terra, estão quase na mesma direção.',
       'moon-surface': 'a Lua afasta-se lentamente da Terra cerca de 3,8 centímetros por ano.',
       'mars-surface': 'O Monte Olimpo eleva-se cerca de 22 quilómetros acima das planícies à sua volta — quase três vezes a altura do Evereste.',
-      'mars-moons': 'Fobos poderá um dia desfazer-se ou colidir com Marte, enquanto Deimos se afasta lentamente.',
       'jupiter-moons': 'Europa poderá conter, sob a sua crosta gelada, mais água líquida do que todos os oceanos da Terra juntos.',
       'saturn-arrival': 'Os anéis de Saturno estendem-se por centenas de milhares de quilómetros, mas as suas camadas visíveis são surpreendentemente finas.',
       'saturn-moons': 'Titã é, além da Terra, o único mundo conhecido com lagos e mares estáveis à superfície. Os seus líquidos são hidrocarbonetos.',
@@ -714,7 +687,6 @@ const storyTranslations = {
       'show-constellations': ['Mostrar constelações', 'Podemos pedir ao céu que desenhe os padrões que as pessoas imaginaram entre as estrelas.'],
       'choose-moon': ['Viajar até à Lua', 'Vamos deixar a Terra e visitar a nossa vizinha tranquila.'],
       'travel-to-moon': ['Viajar até à Lua', 'Vamos deixar a Terra e visitar a nossa vizinha tranquila.'],
-      'focus:Mars': ['Conhecer Fobos', 'Vamos encontrar uma das pequenas luas de Marte.'],
       'focus:Jupiter': ['Visitar Júpiter', 'A câmara vai viajar até ao planeta gigante.'],
       'focus:Europa': ['Encontrar Europa', 'Vamos visitar uma das luas mais intrigantes de Júpiter.'],
       'focus:Saturn': ['Visitar Saturno', 'Vamos admirar o planeta dos anéis.'],
@@ -771,11 +743,6 @@ const storyTranslations = {
     "Un paisaje de gigantes",
     "Las llanuras rojizas de Marte llegan hasta enormes montañas y profundos valles. Su atmósfera es tenue, fría y está compuesta sobre todo de dióxido de carbono. Mira arriba: dos lunas diminutas, Fobos y Deimos, cruzan el cielo polvoriento. Fobos está más cerca y parece mayor; Deimos es apenas un puntito.",
     "¡Las veo! ¡Son diminutas comparadas con nuestra Luna!"
-  ],
-  'mars-moons': [
-    "Dos lunas diminutas",
-    "Marte tiene dos pequeñas compañeras: Fobos y Deimos. Son mucho más pequeñas que nuestra Luna. Fobos se acerca lentamente a Marte, mientras Deimos sigue una órbita más lejana.",
-    "¡Desde el suelo parecen tan diferentes! ¡Me pregunto cómo giran alrededor de Marte!"
   ],
   'jupiter-arrival': [
     "El rey de los planetas",
@@ -872,7 +839,6 @@ const storyTranslations = {
   'earth-stars': "Las estrellas de una constelación pueden estar separadas por cientos de años luz. Parecen vecinas solo porque desde la Tierra las vemos casi en la misma dirección.",
   'moon-surface': "La Luna se aleja lentamente de la Tierra unos 3,8 centímetros cada año.",
   'mars-surface': "El Monte Olimpo se eleva unos 22 kilómetros sobre las llanuras vecinas: casi tres veces la altura del Everest.",
-  'mars-moons': "Fobos podría acabar fragmentándose o chocando con Marte, mientras Deimos se aleja lentamente.",
   'jupiter-moons': "Europa podría albergar bajo su corteza helada más agua líquida que todos los océanos de la Tierra juntos.",
   'saturn-arrival': "Los anillos de Saturno se extienden cientos de miles de kilómetros, pero sus capas visibles son extraordinariamente finas.",
   'saturn-moons': "Titán es el único mundo conocido, además de la Tierra, con lagos y mares estables en su superficie. Sus líquidos son hidrocarburos.",
@@ -932,7 +898,6 @@ const storyTranslations = {
     "Viajar a la Luna",
     "Dejemos la Tierra y visitemos a nuestra tranquila vecina."
   ],
-  'focus:Mars': [
     "Conocer Fobos",
     "Busquemos una de las pequeñas lunas de Marte en el Sistema Solar."
   ],
@@ -1021,11 +986,6 @@ const storyTranslations = {
     "Un paesaggio di giganti",
     "Le pianure color ruggine di Marte si estendono ai piedi di montagne immense e valli profonde. L’atmosfera è tenue, fredda e composta soprattutto da anidride carbonica. Guarda lassù: due minuscole lune, Fobos e Deimos, attraversano il cielo polveroso. Fobos è più vicina e sembra più grande; Deimos è appena un puntino.",
     "Le vedo! Sono così piccole rispetto alla nostra Luna!"
-  ],
-  'mars-moons': [
-    "Due lune minuscole",
-    "Marte ha due piccole compagne: Fobos e Deimos. Sono molto più piccole della nostra Luna. Fobos si avvicina lentamente a Marte, mentre Deimos segue un’orbita più lontana.",
-    "Viste dal suolo sembrano così diverse! Mi chiedo come girino intorno a Marte!"
   ],
   'jupiter-arrival': [
     "Il re dei pianeti",
@@ -1122,7 +1082,6 @@ const storyTranslations = {
   'earth-stars': "Le stelle di una costellazione possono essere separate da centinaia di anni luce. Sembrano vicine solo perché dalla Terra le vediamo quasi nella stessa direzione.",
   'moon-surface': "La Luna si allontana lentamente dalla Terra di circa 3,8 centimetri all’anno.",
   'mars-surface': "L’Olympus Mons si innalza per circa 22 chilometri sopra le pianure circostanti: quasi tre volte l’altezza dell’Everest.",
-  'mars-moons': "Fobos potrebbe un giorno disgregarsi o entrare in collisione con Marte, mentre Deimos si allontana lentamente.",
   'jupiter-moons': "Europa potrebbe nascondere sotto la sua crosta ghiacciata più acqua liquida di quanta ne contengano tutti gli oceani della Terra.",
   'saturn-arrival': "Gli anelli di Saturno si estendono per centinaia di migliaia di chilometri, ma i loro strati visibili sono incredibilmente sottili.",
   'saturn-moons': "Titano è l’unico mondo conosciuto, oltre alla Terra, ad avere laghi e mari stabili in superficie. I suoi liquidi, però, sono idrocarburi.",
@@ -1182,7 +1141,6 @@ const storyTranslations = {
     "Viaggia verso la Luna",
     "Lasciamo la Terra e andiamo a trovare la nostra tranquilla vicina."
   ],
-  'focus:Mars': [
     "Incontra Fobos",
     "Cerchiamo una delle piccole lune di Marte nel Sistema solare."
   ],
