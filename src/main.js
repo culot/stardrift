@@ -1636,7 +1636,7 @@ function activateMarsSurfaceView() {
   earthSky.celestialGroup.visible = true;
   earthSky.setMoonVisible(false);
   moonSurface.setStoryLabels(null);
-  marsSurface.setStoryLabels({ earth: t('EARTH'), sun: t('SUN') });
+  updateSurfaceBodyLabels()
   earthSky.celestialGroup.scale.setScalar(2);
   marsSurface.group.visible = true;
   venusSurface.group.visible = false;
@@ -1816,6 +1816,7 @@ function activateMercurySurfaceView() {
   earthSky.group.visible = false;
   earthSky.celestialGroup.visible = true;
   earthSky.celestialGroup.scale.setScalar(2);
+  updateSurfaceBodyLabels()
   marsSurface.group.visible = false;
   venusSurface.group.visible = false;
   mercurySurface.group.visible = true;
@@ -1910,7 +1911,7 @@ function activateMoonSurfaceView() {
   earthSky.group.visible = false;
   earthSky.celestialGroup.visible = true;
   earthSky.setMoonVisible(false);
-  moonSurface.setStoryLabels({ earth: t('EARTH'), sun: t('SUN') });
+  updateSurfaceBodyLabels()
   earthSky.celestialGroup.scale.setScalar(2);
   marsSurface.group.visible = false;
   venusSurface.group.visible = false;
@@ -2809,7 +2810,7 @@ languageSelect.addEventListener('change', () => {
     inspectText.innerHTML = t(currentObjectDetails.details)
   }
   renderEnvironment(currentEnvironmentName)
-  if (viewMode === 'mars') marsSurface.setStoryLabels({ earth: t('EARTH'), sun: t('SUN') })
+  updateSurfaceBodyLabels()
   renderDriftSession(driftSession.getSnapshot())
 })
 
@@ -3098,6 +3099,35 @@ const environmentImage = /** @type {HTMLCanvasElement} */ (getRequiredElement('#
 const environmentName = getRequiredElement('#environmentName')
 const environmentType = getRequiredElement('#environmentType')
 const environmentFacts = getRequiredElement('#environmentFacts')
+const showMainBodyLabelsInput = /** @type {HTMLInputElement} */ (
+  getRequiredElement('#showMainBodyLabels')
+)
+let showMainBodyLabels = false
+try {
+  showMainBodyLabels = localStorage.getItem('stardrift.show-main-body-labels') === 'true'
+} catch {
+  showMainBodyLabels = false
+}
+showMainBodyLabelsInput.checked = showMainBodyLabels
+
+/** Apply the Learn drawer preference to labels in the current surface sky. */
+function updateSurfaceBodyLabels() {
+  const visible = showMainBodyLabels || document.body.classList.contains('storybook-is-open')
+  const names = visible ? { earth: t('EARTH'), sun: t('SUN') } : null
+  if (viewMode === 'mars') marsSurface.setStoryLabels(names)
+  else if (viewMode === 'moon') moonSurface.setStoryLabels(names)
+  else if (viewMode === 'mercury') mercurySurface.setSunLabel(visible ? t('SUN') : null)
+}
+
+showMainBodyLabelsInput.addEventListener('change', () => {
+  showMainBodyLabels = showMainBodyLabelsInput.checked
+  try {
+    localStorage.setItem('stardrift.show-main-body-labels', String(showMainBodyLabels))
+  } catch {
+    // The preference still applies for this session if storage is unavailable.
+  }
+  updateSurfaceBodyLabels()
+})
 
 /**
  * Approximate reference conditions for selected worlds.
@@ -3802,7 +3832,7 @@ document.addEventListener('stardrift:open-tutorial', async (event) => {
   // Keep the entire experience in the language selected for the tutorial.
   i18n.setLanguage(language)
   languageSelect.value = language
-  if (viewMode === 'mars') marsSurface.setStoryLabels({ earth: t('EARTH'), sun: t('SUN') })
+  updateSurfaceBodyLabels()
   showThought(thoughtHistory[thoughtHistoryPosition])
   if (currentObjectDetails) showObjectInfo(currentObjectDetails.name, currentObjectDetails.details)
   renderDriftSession(driftSession.getSnapshot())
