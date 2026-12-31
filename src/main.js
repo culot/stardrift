@@ -2500,6 +2500,17 @@ const breathingOrb = /** @type {HTMLElement} */ (
 const breathingGuide = /** @type {HTMLElement} */ (
   getRequiredElement('.breathing-guide')
 )
+const floatingBreathingWidget = /** @type {HTMLElement} */ (
+  getRequiredElement('#driftBreathingWidget')
+)
+const floatingBreathingOrb = /** @type {HTMLElement} */ (
+  getRequiredElement('#floatingBreathingOrb')
+)
+const floatingBreathingInstruction = getRequiredElement('#floatingBreathingInstruction')
+const floatingBreathingCountdown = getRequiredElement('#floatingBreathingCountdown')
+const floatingBreathingWidgetHandle = /** @type {HTMLButtonElement} */ (
+  getRequiredElement('#driftBreathingWidgetHandle')
+)
 const breathingEnabled = /** @type {HTMLInputElement} */ (
   getRequiredElement('#driftBreathingEnabled')
 )
@@ -2518,30 +2529,37 @@ const driftStopButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#driftStop')
 )
 
-/** @type {Animation | null} */
-let breathingAnimation = null
-/** @type {'inhale' | 'exhale' | null} */
-let breathingAnimationPhase = null
+/** @type {{drawer: Animation | null, floating: Animation | null}} */
+const breathingAnimations = { drawer: null, floating: null }
+/** @type {{drawer: 'inhale' | 'exhale' | null, floating: 'inhale' | 'exhale' | null}} */
+const breathingAnimationPhases = { drawer: null, floating: null }
 
-/** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot @param {boolean} inhaling @param {number} phaseElapsed */
-function syncBreathingOrb(snapshot, inhaling, phaseElapsed) {
+/**
+ * Keep both presentations synchronized to the same Drift session clock.
+ * @param {HTMLElement} orb
+ * @param {'drawer' | 'floating'} presentation
+ * @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot
+ * @param {boolean} inhaling
+ * @param {number} phaseElapsed
+ */
+function syncBreathingOrb(orb, presentation, snapshot, inhaling, phaseElapsed) {
   if (snapshot.status !== 'running' && snapshot.status !== 'paused') {
-    breathingAnimation?.cancel()
-    breathingAnimation = null
-    breathingAnimationPhase = null
-    breathingOrb.style.transform = 'scale(.76)'
+    breathingAnimations[presentation]?.cancel()
+    breathingAnimations[presentation] = null
+    breathingAnimationPhases[presentation] = null
+    orb.style.transform = 'scale(.76)'
     return
   }
 
   const phase = inhaling ? 'inhale' : 'exhale'
-  if (breathingAnimationPhase !== phase) {
-    breathingAnimation?.cancel()
+  if (breathingAnimationPhases[presentation] !== phase) {
+    breathingAnimations[presentation]?.cancel()
 
     const startScale = inhaling ? .76 : 1.48
     const endScale = inhaling ? 1.48 : .76
-    breathingOrb.style.transform = `scale(${startScale})`
+    orb.style.transform = `scale(${startScale})`
 
-    breathingAnimation = breathingOrb.animate(
+    const animation = orb.animate(
       [
         { transform: `scale(${startScale})` },
         { transform: `scale(${endScale})` }
@@ -2552,11 +2570,12 @@ function syncBreathingOrb(snapshot, inhaling, phaseElapsed) {
         fill: 'forwards'
       }
     )
-    breathingAnimation.currentTime = Math.min(5000, phaseElapsed * 1000)
-    breathingAnimationPhase = phase
+    animation.currentTime = Math.min(5000, phaseElapsed * 1000)
+    breathingAnimations[presentation] = animation
+    breathingAnimationPhases[presentation] = phase
   }
 
-  const animation = breathingAnimation
+  const animation = breathingAnimations[presentation]
   if (!animation) return
 
   if (snapshot.status === 'paused' && animation.playState === 'running') {
@@ -2574,40 +2593,62 @@ function formatDriftTime(seconds) {
   return `${String(minutes).padStart(2, '0')}:${String(wholeSeconds % 60).padStart(2, '0')}`
 }
 
-/** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot */
+/**
+ * The drawer and floating widget are two views of one breathing cycle.
+ * @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot
+ */
 function renderBreathingGuide(snapshot) {
   const active = snapshot.status === 'running' || snapshot.status === 'paused'
   const enabled = breathingEnabled.checked
   breathingGuide.hidden = !enabled
   breathingEnabled.disabled = active
 
-  if (!enabled) return
+  const driftDrawerOpen = document.body.dataset.activeDestination === 'drift'
+    && getRequiredElement('#sidebar').classList.contains('is-open')
+  floatingBreathingWidget.hidden = !(active && enabled && !driftDrawerOpen)
 
-  if (!active) {
-    syncBreathingOrb(snapshot, false, 0)
+  if (!enabled) {
+    syncBreathingOrb(breathingOrb, 'drawer', snapshot, false, 0)
+    syncBreathingOrb(floatingBreathingOrb, 'floating', snapshot, false, 0)
     breathingOrb.classList.remove('is-inhaling', 'is-exhaling', 'is-paused')
-    breathingInstruction.textContent =
-      snapshot.status === 'completed' ? t('SESSION COMPLETE') :
-      snapshot.status === 'stopped' ? t('TAKE YOUR TIME') : t('READY TO BREATHE')
-    breathingCountdown.textContent = t('5 SECONDS IN · 5 SECONDS OUT')
+    floatingBreathingOrb.classList.remove('is-inhaling', 'is-exhaling', 'is-paused')
     return
   }
 
-  const cyclePosition = snapshot.elapsedSeconds % 10
-  const inhaling = cyclePosition < 5
-  const phaseElapsed = inhaling ? cyclePosition : cyclePosition - 5
-  const secondsRemaining = Math.max(1, Math.ceil(5 - phaseElapsed))
+  let inhaling = false
+  let phaseElapsed = 0
+  let secondsRemaining = 5
 
-  syncBreathingOrb(snapshot, inhaling, phaseElapsed)
-  breathingOrb.classList.toggle('is-inhaling', inhaling)
-  breathingOrb.classList.toggle('is-exhaling', !inhaling)
-  breathingOrb.classList.toggle('is-paused', snapshot.status === 'paused')
-  breathingInstruction.textContent =
-    snapshot.status === 'paused' ? t('PAUSED') : inhaling ? t('INHALE') : t('EXHALE')
-  breathingCountdown.textContent =
-    snapshot.status === 'paused'
+  if (active) {
+    const cyclePosition = snapshot.elapsedSeconds % 10
+    inhaling = cyclePosition < 5
+    phaseElapsed = inhaling ? cyclePosition : cyclePosition - 5
+    secondsRemaining = Math.max(1, Math.ceil(5 - phaseElapsed))
+  }
+
+  syncBreathingOrb(breathingOrb, 'drawer', snapshot, inhaling, phaseElapsed)
+  syncBreathingOrb(floatingBreathingOrb, 'floating', snapshot, inhaling, phaseElapsed)
+
+  for (const orb of [breathingOrb, floatingBreathingOrb]) {
+    orb.classList.toggle('is-inhaling', active && inhaling)
+    orb.classList.toggle('is-exhaling', active && !inhaling)
+    orb.classList.toggle('is-paused', snapshot.status === 'paused')
+  }
+
+  const instruction = !active
+    ? snapshot.status === 'completed' ? t('SESSION COMPLETE') :
+      snapshot.status === 'stopped' ? t('TAKE YOUR TIME') : t('READY TO BREATHE')
+    : snapshot.status === 'paused' ? t('PAUSED') : inhaling ? t('INHALE') : t('EXHALE')
+  const countdown = !active
+    ? t('5 SECONDS IN · 5 SECONDS OUT')
+    : snapshot.status === 'paused'
       ? t('RESUME WHEN READY')
       : t('{seconds} SECONDS').replace('{seconds}', String(secondsRemaining))
+
+  breathingInstruction.textContent = instruction
+  floatingBreathingInstruction.textContent = instruction
+  breathingCountdown.textContent = countdown
+  floatingBreathingCountdown.textContent = countdown
 }
 
 /** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot */
@@ -2667,6 +2708,92 @@ ambientSoundEnabled.addEventListener('change', () => {
 
 driftSession.subscribe(renderDriftSession)
 renderDriftSession(driftSession.getSnapshot())
+
+document.addEventListener('stardrift:destination-opened', () => {
+  renderBreathingGuide(driftSession.getSnapshot())
+})
+document.addEventListener('stardrift:panel-closed', () => {
+  renderBreathingGuide(driftSession.getSnapshot())
+})
+
+/* A discreet drag handle lets the breathing widget stay wherever it feels least distracting. */
+const breathingWidgetPositionKey = 'stardrift.drift-breathing-widget-position'
+/** @type {{pointerId: number, offsetX: number, offsetY: number} | null} */
+let breathingWidgetDrag = null
+
+function clampBreathingWidgetPosition() {
+  if (floatingBreathingWidget.dataset.positioned !== 'true') return
+  const rect = floatingBreathingWidget.getBoundingClientRect()
+  const left = Math.max(8, Math.min(rect.left, window.innerWidth - rect.width - 8))
+  const top = Math.max(8, Math.min(rect.top, window.innerHeight - rect.height - 8))
+  floatingBreathingWidget.style.left = `${left}px`
+  floatingBreathingWidget.style.top = `${top}px`
+}
+
+function restoreBreathingWidgetPosition() {
+  try {
+    const saved = localStorage.getItem(breathingWidgetPositionKey)
+    if (!saved) return
+    const position = JSON.parse(saved)
+    if (!Number.isFinite(position.left) || !Number.isFinite(position.top)) return
+    floatingBreathingWidget.dataset.positioned = 'true'
+    floatingBreathingWidget.style.left = `${position.left}px`
+    floatingBreathingWidget.style.top = `${position.top}px`
+    floatingBreathingWidget.style.right = 'auto'
+    floatingBreathingWidget.style.bottom = 'auto'
+    clampBreathingWidgetPosition()
+  } catch {
+    // The widget keeps its default bottom-right position if storage is unavailable.
+  }
+}
+
+floatingBreathingWidgetHandle.addEventListener('pointerdown', (event) => {
+  if (event.button !== 0) return
+  const rect = floatingBreathingWidget.getBoundingClientRect()
+  breathingWidgetDrag = {
+    pointerId: event.pointerId,
+    offsetX: event.clientX - rect.left,
+    offsetY: event.clientY - rect.top
+  }
+  floatingBreathingWidgetHandle.setPointerCapture(event.pointerId)
+  event.preventDefault()
+})
+
+floatingBreathingWidgetHandle.addEventListener('pointermove', (event) => {
+  if (!breathingWidgetDrag || breathingWidgetDrag.pointerId !== event.pointerId) return
+  const left = Math.max(8, Math.min(
+    event.clientX - breathingWidgetDrag.offsetX,
+    window.innerWidth - floatingBreathingWidget.offsetWidth - 8
+  ))
+  const top = Math.max(8, Math.min(
+    event.clientY - breathingWidgetDrag.offsetY,
+    window.innerHeight - floatingBreathingWidget.offsetHeight - 8
+  ))
+  floatingBreathingWidget.dataset.positioned = 'true'
+  floatingBreathingWidget.style.left = `${left}px`
+  floatingBreathingWidget.style.top = `${top}px`
+  floatingBreathingWidget.style.right = 'auto'
+  floatingBreathingWidget.style.bottom = 'auto'
+})
+
+function finishBreathingWidgetDrag(event) {
+  if (!breathingWidgetDrag || breathingWidgetDrag.pointerId !== event.pointerId) return
+  breathingWidgetDrag = null
+  const rect = floatingBreathingWidget.getBoundingClientRect()
+  try {
+    localStorage.setItem(breathingWidgetPositionKey, JSON.stringify({
+      left: Math.round(rect.left),
+      top: Math.round(rect.top)
+    }))
+  } catch {
+    // Dragging still works for the current session when storage is unavailable.
+  }
+}
+
+floatingBreathingWidgetHandle.addEventListener('pointerup', finishBreathingWidgetDrag)
+floatingBreathingWidgetHandle.addEventListener('pointercancel', finishBreathingWidgetDrag)
+window.addEventListener('resize', clampBreathingWidgetPosition)
+restoreBreathingWidgetPosition()
 
 /**
  * Build a slow, scenic route through the selected view. The first waypoint is
