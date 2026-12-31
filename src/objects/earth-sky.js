@@ -156,7 +156,7 @@ for (let i = 0; i < 260; i++) {
  * Approximate geocentric equatorial coordinates for the Moon.
  * A compact orbital model is sufficient for a natural-looking sky placement.
  * @param {Date} date
- * @returns {{ra:number, dec:number}}
+ * @returns {{ra:number, dec:number, distanceEarthRadii:number}}
  */
 function moonEquatorialCoordinates(date) {
   const jd = date.getTime() / 86400000 + 2440587.5
@@ -188,14 +188,15 @@ function moonEquatorialCoordinates(date) {
   const equatorialZ = eclipticY * Math.sin(obliquity) + eclipticZ * Math.cos(obliquity)
   return {
     ra: (Math.atan2(equatorialY, eclipticX) * 12 / Math.PI + 24) % 24,
-    dec: Math.atan2(equatorialZ, Math.hypot(eclipticX, equatorialY)) / radians
+    dec: Math.atan2(equatorialZ, Math.hypot(eclipticX, equatorialY)) / radians,
+    distanceEarthRadii: distance * 60.2666
   }
 }
 
 /**
- * Approximate the Sun's geocentric equatorial direction.
+ * Approximate the Sun's geocentric equatorial direction and distance.
  * @param {Date} date
- * @returns {{ra:number, dec:number}}
+ * @returns {{ra:number, dec:number, distanceEarthRadii:number}}
  */
 function sunEquatorialCoordinates(date) {
   const jd = date.getTime() / 86400000 + 2440587.5
@@ -209,9 +210,12 @@ function sunEquatorialCoordinates(date) {
   const x = Math.cos(longitude)
   const y = Math.sin(longitude) * Math.cos(obliquity)
   const z = Math.sin(longitude) * Math.sin(obliquity)
+  const distanceAu = 1.00014 - 0.01671 * Math.cos(meanAnomaly)
+    - 0.00014 * Math.cos(2 * meanAnomaly)
   return {
     ra: (Math.atan2(y, x) * 12 / Math.PI + 24) % 24,
-    dec: Math.atan2(z, Math.hypot(x, y)) / radians
+    dec: Math.atan2(z, Math.hypot(x, y)) / radians,
+    distanceEarthRadii: distanceAu * 23454.8
   }
 }
 
@@ -540,14 +544,15 @@ export function createEarthSky(THREE, observer) {
   moonSurfaceStoryLabels.add(sunSurfaceLabel)
 
   /**
-   * Keep the tutorial labels anchored to the Sun and Earth's approximate
-   * directions in the lunar sky. From the Moon, Earth appears nearly
-   * opposite the Sun; the small lunar parallax is negligible at this scale.
+   * Place the tutorial labels using geocentric equatorial vectors translated
+   * to the Moon's viewpoint, then expressed in the same local-sky frame as the
+   * star field. Earth and Sun are not assumed to be opposite one another.
    * @param {THREE.Vector3} sunDirection
+   * @param {THREE.Vector3} earthDirection
    */
-  function updateMoonSurfaceLabelPositions(sunDirection) {
+  function updateMoonSurfaceLabelPositions(sunDirection, earthDirection) {
     const sunPosition = sunDirection.clone().normalize().multiplyScalar(radius * 1.006)
-    const earthPosition = sunPosition.clone().negate()
+    const earthPosition = earthDirection.clone().normalize().multiplyScalar(radius * 1.006)
     sunSurfaceLabel.position.copy(sunPosition)
     earthSurfaceLabel.position.copy(earthPosition)
     sunSurfaceLabel.position.y += 0.9
@@ -662,7 +667,30 @@ export function createEarthSky(THREE, observer) {
     const sunDirection = equatorialToLocal(
       sunCoordinates.ra, sunCoordinates.dec, nextObserver.latitude, siderealHours
     )
-    updateMoonSurfaceLabelPositions(sunDirection)
+    const radians = Math.PI / 180
+    const toEquatorialVector = (coordinates) => {
+      const rightAscension = coordinates.ra * Math.PI / 12
+      const declination = coordinates.dec * radians
+      const cosDeclination = Math.cos(declination)
+      return new THREE.Vector3(
+        cosDeclination * Math.cos(rightAscension),
+        cosDeclination * Math.sin(rightAscension),
+        Math.sin(declination)
+      ).multiplyScalar(coordinates.distanceEarthRadii)
+    }
+    const moonEquatorialPosition = toEquatorialVector(moonCoordinates)
+    const sunEquatorialPosition = toEquatorialVector(sunCoordinates)
+    const earthFromMoonEquatorial = moonEquatorialPosition.clone().negate()
+    const sunFromMoonEquatorial = sunEquatorialPosition.sub(moonEquatorialPosition)
+    const toLocalDirection = (vector) => {
+      const ra = (Math.atan2(vector.y, vector.x) * 12 / Math.PI + 24) % 24
+      const dec = Math.atan2(vector.z, Math.hypot(vector.x, vector.y)) / radians
+      return equatorialToLocal(ra, dec, nextObserver.latitude, siderealHours)
+    }
+    updateMoonSurfaceLabelPositions(
+      toLocalDirection(sunFromMoonEquatorial),
+      toLocalDirection(earthFromMoonEquatorial)
+    )
     moon.scale.setScalar(1)
     if (storyMoonDirection) {
       // Keep the tutorial's deliberately positioned Moon visible even when
