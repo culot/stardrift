@@ -2045,6 +2045,7 @@ function activateEarthSkyView() {
   earthSky.group.visible = true;
   earthSky.celestialGroup.visible = true;
   earthSky.setMoonVisible(true);
+  updateSurfaceBodyLabels()
   earthSky.celestialGroup.scale.setScalar(1);
   earthSky.celestialGroup.position.set(0, 0, 0);
   earthSky.setConstellationsVisible(constellationOverlayInput.checked);
@@ -3117,6 +3118,7 @@ function updateSurfaceBodyLabels() {
   if (viewMode === 'mars') marsSurface.setStoryLabels(names)
   else if (viewMode === 'moon') moonSurface.setStoryLabels(names)
   else if (viewMode === 'mercury') mercurySurface.setSunLabel(visible ? t('SUN') : null)
+  else if (viewMode === 'earth') earthSky.setMoonLabelVisible(visible)
 }
 
 showMainBodyLabelsInput.addEventListener('change', () => {
@@ -3804,6 +3806,7 @@ async function ensureStorybook() {
     clearStorybookHighlight()
     document.querySelectorAll('.storybook-highlight').forEach((element) => element.classList.remove('storybook-highlight'))
     scheduleThoughtRotation()
+    window.setTimeout(updateSurfaceBodyLabels, 0)
     try {
       localStorage.setItem('stardrift.storybook.intro-seen', 'true')
     } catch {
