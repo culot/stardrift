@@ -1,7 +1,7 @@
 /** @type {Record<string, Record<string, string>>} */
 const translations = {
   en: {
-    "EXPLORE":"Explore","DRIFT":"Drift","LEARN":"Learn","SETTINGS_NAV":"Settings","TUTORIAL":"Tutorial"
+    "EXPLORE":"Explore","DRIFT":"Drift","MOVE BREATHING GUIDE":"Move breathing guide","LEARN":"Learn","SETTINGS_NAV":"Settings","TUTORIAL":"Tutorial"
   },
   fr: {
     "MILKY WAY EXPLORER":"EXPLORATEUR DE LA VOIE LACTÉE","SETTINGS":"PARAMÈTRES","LANGUAGE":"LANGUE",
@@ -21,7 +21,7 @@ const translations = {
     "Uranus":"Uranus",
     "Neptune":"Neptune","Planets and major satellites":"PLANÈTES ET SATELLITES PRINCIPAUX","DRIFT MODE":"MODE DÉRIVE",
     "A quiet journey through space, at your own pace.":"Un voyage paisible dans l'espace, à votre rythme.",
-    "GUIDED BREATHING":"RESPIRATION GUIDÉE","AMBIENT SOUND":"AMBIANCE SONORE","JOURNEY":"VOYAGE",
+    "MOVE BREATHING GUIDE":"Déplacer le guide respiratoire","GUIDED BREATHING":"RESPIRATION GUIDÉE","AMBIENT SOUND":"AMBIANCE SONORE","JOURNEY":"VOYAGE",
     "SESSION LENGTH":"DURÉE DE LA SESSION","BEGIN JOURNEY":"COMMENCER LE VOYAGE","PAUSE":"PAUSE",
     "RESUME":"REPRENDRE","END":"TERMINER","OBJECT INFORMATION":"INFORMATIONS SUR L'OBJET",
     "No object selected":"Aucun objet sélectionné","Select a star or another object to inspect it.":"Sélectionnez une étoile ou un autre objet pour l'observer.",
@@ -57,7 +57,7 @@ const translations = {
     "Uranus":"Uranus",
     "Neptune":"Neptun","Planets and major satellites":"PLANETEN UND WICHTIGE MONDE","DRIFT MODE":"DRIFT-MODUS",
     "A quiet journey through space, at your own pace.":"Eine ruhige Reise durch den Weltraum, in deinem eigenen Tempo.",
-    "GUIDED BREATHING":"GEFÜHRTE ATMUNG","AMBIENT SOUND":"HINTERGRUNDMUSIK","JOURNEY":"REISE",
+    "MOVE BREATHING GUIDE":"Atemhilfe verschieben","GUIDED BREATHING":"GEFÜHRTE ATMUNG","AMBIENT SOUND":"HINTERGRUNDMUSIK","JOURNEY":"REISE",
     "SESSION LENGTH":"SITZUNGSDAUER","BEGIN JOURNEY":"REISE BEGINNEN","PAUSE":"PAUSE",
     "RESUME":"FORTSETZEN","END":"BEENDEN","OBJECT INFORMATION":"OBJEKTINFORMATIONEN",
     "No object selected":"Kein Objekt ausgewählt","Select a star or another object to inspect it.":"Wähle einen Stern oder ein anderes Objekt aus, um es zu untersuchen.",
@@ -278,7 +278,7 @@ Object.assign(translations.nl, {
   "VIEW & LAYERS":"WEERGAVE EN LAGEN","EARTH":"AARDE","PLANETS AND SATELLITES":"PLANETEN EN MANEN","GALAXY":"MELKWEG","SOLAR SYSTEM":"ZONNESTELSEL",
   "OBSERVER LOCATION ON EARTH":"WAARNEMINGSLOCATIE OP AARDE","LATITUDE":"BREEDTEGRAAD","LONGITUDE":"LENGTEGRAAD","APPLY LOCATION":"LOCATIE TOEPASSEN","SHOW CONSTELLATIONS":"STERRENBEELDEN TONEN","SHOW NEBULA NAMES":"NEVELNAMEN TONEN","Constellations and nebulae":"Sterrenbeelden en nevels","CONSTELLATIONS":"STERRENBEELDEN","NEBULAE":"NEVELS",
   "OBJECT TO FOCUS":"OBJECT OM OP TE RICHTEN","Planets and major satellites":"PLANETEN EN BELANGRIJKE MANEN",
-  "DRIFT MODE":"DRIFTMODUS","A quiet journey through space, at your own pace.":"Een rustige reis door de ruimte, in je eigen tempo.","GUIDED BREATHING":"BEGELEIDE ADEMHALING","AMBIENT SOUND":"ACHTERGRONDGELUID","JOURNEY":"REIS",
+  "DRIFT MODE":"DRIFTMODUS","A quiet journey through space, at your own pace.":"Een rustige reis door de ruimte, in je eigen tempo.","MOVE BREATHING GUIDE":"Ademhalingshulp verplaatsen","GUIDED BREATHING":"BEGELEIDE ADEMHALING","AMBIENT SOUND":"ACHTERGRONDGELUID","JOURNEY":"REIS",
   "SESSION LENGTH":"SESSIEDUUR","BEGIN JOURNEY":"BEGIN DE REIS","PAUSE":"PAUZEREN","RESUME":"HERVATTEN","END":"BEËINDIGEN","OBJECT INFORMATION":"OBJECTINFORMATIE",
   "No object selected":"Geen object geselecteerd","Select a star or another object to inspect it.":"Selecteer een ster of een ander object om het te bekijken.",
   "MAP LEGEND":"LEGENDA","Gaia DR3 catalogue stars":"Sterren uit de Gaia DR3-catalogus","Procedural spiral-arm stars":"Procedureel gegenereerde sterren in de spiraalarmen","Famous comets and illustrative tails":"Bekende kometen en schematische staarten","Globular and open star clusters":"Bolvormige en open sterrenhopen","Planet and comet scales are illustrative; comet orbits and tails are schematic.":"De afmetingen van planeten en kometen zijn illustratief; komeetbanen en staarten zijn schematisch.",
@@ -296,7 +296,7 @@ Object.assign(translations.pt, {
   "VIEW & LAYERS":"VISTA E CAMADAS","EARTH":"TERRA","PLANETS AND SATELLITES":"PLANETAS E SATÉLITES","GALAXY":"GALÁXIA","SOLAR SYSTEM":"SISTEMA SOLAR",
   "OBSERVER LOCATION ON EARTH":"LOCALIZAÇÃO DO OBSERVADOR NA TERRA","LATITUDE":"LATITUDE","LONGITUDE":"LONGITUDE","APPLY LOCATION":"APLICAR LOCALIZAÇÃO","SHOW CONSTELLATIONS":"MOSTRAR CONSTELAÇÕES","SHOW NEBULA NAMES":"MOSTRAR NOMES DAS NEBULOSAS","Constellations and nebulae":"Constelações e nebulosas","CONSTELLATIONS":"CONSTELAÇÕES","NEBULAE":"NEBULOSAS",
   "OBJECT TO FOCUS":"OBJETO EM DESTAQUE","Planets and major satellites":"PLANETAS E SATÉLITES PRINCIPAIS",
-  "DRIFT MODE":"MODO DE DERIVA","A quiet journey through space, at your own pace.":"Uma viagem tranquila pelo espaço, ao teu ritmo.","GUIDED BREATHING":"RESPIRAÇÃO GUIADA","AMBIENT SOUND":"SOM AMBIENTE","JOURNEY":"VIAGEM",
+  "DRIFT MODE":"MODO DE DERIVA","A quiet journey through space, at your own pace.":"Uma viagem tranquila pelo espaço, ao teu ritmo.","MOVE BREATHING GUIDE":"Mover guia de respiração","GUIDED BREATHING":"RESPIRAÇÃO GUIADA","AMBIENT SOUND":"SOM AMBIENTE","JOURNEY":"VIAGEM",
   "SESSION LENGTH":"DURAÇÃO DA SESSÃO","BEGIN JOURNEY":"INICIAR VIAGEM","PAUSE":"PAUSAR","RESUME":"RETOMAR","END":"TERMINAR","OBJECT INFORMATION":"INFORMAÇÃO DO OBJETO",
   "No object selected":"Nenhum objeto selecionado","Select a star or another object to inspect it.":"Seleciona uma estrela ou outro objeto para o observar.",
   "MAP LEGEND":"LEGENDA","Gaia DR3 catalogue stars":"Estrelas do catálogo Gaia DR3","Procedural spiral-arm stars":"Estrelas procedurais dos braços espirais","Famous comets and illustrative tails":"Cometas famosos e caudas ilustrativas","Globular and open star clusters":"Enxames globulares e abertos","Planet and comet scales are illustrative; comet orbits and tails are schematic.":"As dimensões dos planetas e cometas são ilustrativas; as órbitas e caudas dos cometas são esquemáticas.",
@@ -497,7 +497,7 @@ Object.assign(translations.es, {
   "SHOW CONSTELLATIONS":"MOSTRAR CONSTELACIONES","SHOW NEBULA NAMES":"MOSTRAR NOMBRES DE NEBULOSAS","Constellations and nebulae":"Constelaciones y nebulosas","CONSTELLATIONS":"CONSTELACIONES","NEBULAE":"NEBULOSAS",
   "OBJECT TO FOCUS":"OBJETO EN EL QUE CENTRARSE","Earth":"Tierra","↳ Moon":"↳ Luna","Saturn":"Saturno","Jupiter":"Júpiter","Mercury":"Mercurio","Venus":"Venus","Mars":"Marte","Uranus":"Urano","Neptune":"Neptuno",
   "Planets and major satellites":"PLANETAS Y SATÉLITES PRINCIPALES","DRIFT MODE":"MODO DERIVA","A quiet journey through space, at your own pace.":"Un viaje tranquilo por el espacio, a tu propio ritmo.",
-  "GUIDED BREATHING":"RESPIRACIÓN GUIADA","AMBIENT SOUND":"SONIDO AMBIENTE","JOURNEY":"VIAJE","SESSION LENGTH":"DURACIÓN DE LA SESIÓN","BEGIN JOURNEY":"COMENZAR EL VIAJE",
+  "MOVE BREATHING GUIDE":"Mover guía de respiración","GUIDED BREATHING":"RESPIRACIÓN GUIADA","AMBIENT SOUND":"SONIDO AMBIENTE","JOURNEY":"VIAJE","SESSION LENGTH":"DURACIÓN DE LA SESIÓN","BEGIN JOURNEY":"COMENZAR EL VIAJE",
   "PAUSE":"PAUSAR","RESUME":"REANUDAR","END":"TERMINAR","OBJECT INFORMATION":"INFORMACIÓN DEL OBJETO","No object selected":"Ningún objeto seleccionado","Select a star or another object to inspect it.":"Selecciona una estrella u otro objeto para explorarlo.",
   "MAP LEGEND":"LEYENDA DEL MAPA","Gaia DR3 catalogue stars":"Estrellas del catálogo Gaia DR3","Procedural spiral-arm stars":"Estrellas procedimentales de los brazos espirales",
   "Famous comets and illustrative tails":"Cometas famosos y colas ilustrativas","Globular and open star clusters":"Cúmulos estelares globulares y abiertos",
@@ -529,7 +529,7 @@ Object.assign(translations.it, {
   "SHOW CONSTELLATIONS":"MOSTRA LE COSTELLAZIONI","SHOW NEBULA NAMES":"MOSTRA I NOMI DELLE NEBULOSE","Constellations and nebulae":"Costellazioni e nebulose","CONSTELLATIONS":"COSTELLAZIONI","NEBULAE":"NEBULOSE",
   "OBJECT TO FOCUS":"OGGETTO DA OSSERVARE","Earth":"Terra","↳ Moon":"↳ Luna","Saturn":"Saturno","Jupiter":"Giove","Mercury":"Mercurio","Venus":"Venere","Mars":"Marte","Uranus":"Urano","Neptune":"Nettuno",
   "Planets and major satellites":"PIANETI E SATELLITI PRINCIPALI","DRIFT MODE":"MODALITÀ DERIVA","A quiet journey through space, at your own pace.":"Un viaggio tranquillo nello spazio, al tuo ritmo.",
-  "GUIDED BREATHING":"RESPIRAZIONE GUIDATA","AMBIENT SOUND":"SUONI D'AMBIENTE","JOURNEY":"VIAGGIO","SESSION LENGTH":"DURATA DELLA SESSIONE","BEGIN JOURNEY":"INIZIA IL VIAGGIO",
+  "MOVE BREATHING GUIDE":"Sposta guida alla respirazione","GUIDED BREATHING":"RESPIRAZIONE GUIDATA","AMBIENT SOUND":"SUONI D'AMBIENTE","JOURNEY":"VIAGGIO","SESSION LENGTH":"DURATA DELLA SESSIONE","BEGIN JOURNEY":"INIZIA IL VIAGGIO",
   "PAUSE":"PAUSA","RESUME":"RIPRENDI","END":"TERMINA","OBJECT INFORMATION":"INFORMAZIONI SULL'OGGETTO","No object selected":"Nessun oggetto selezionato","Select a star or another object to inspect it.":"Seleziona una stella o un altro oggetto per osservarlo.",
   "MAP LEGEND":"LEGENDA DELLA MAPPA","Gaia DR3 catalogue stars":"Stelle del catalogo Gaia DR3","Procedural spiral-arm stars":"Stelle procedurali dei bracci a spirale",
   "Famous comets and illustrative tails":"Comete famose e code illustrative","Globular and open star clusters":"Ammassi stellari globulari e aperti",
