@@ -68,7 +68,7 @@ export function createMoonSurface(THREE, earthTexture) {
    * Story labels live beside the bodies they identify, so they inherit the
    * exact same fixed presentation positions in the lunar scene.
    * @param {string} name
-   * @returns {THREE.Sprite}
+   * @returns {import('three').Sprite}
    */
   const makeStoryLabel = (name) => {
     const canvas = document.createElement('canvas')
@@ -231,6 +231,7 @@ export function createMoonSurface(THREE, earthTexture) {
    * @param {{earth:string, sun:string} | null} names
    */
   function setStoryLabels(names) {
+    /** @param {import('three').Sprite} sprite @param {string} name */
     const updateLabel = (sprite, name) => {
       if (!name) {
         sprite.visible = false
