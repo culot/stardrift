@@ -118,9 +118,6 @@ export const storyPages = [
     child: 'I can see them! They are so tiny compared with our Moon!',
     thought: 'Olympus Mons rises about 22 kilometres above the surrounding plains — nearly three times the height of Mount Everest.',
   },
-  {
-  },
-
   // Chapter 4 — Jupiter and Saturn
   {
     id: 'jupiter-arrival',
