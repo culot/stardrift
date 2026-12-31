@@ -539,6 +539,21 @@ export function createEarthSky(THREE, observer) {
   sunSurfaceLabel.position.set(15, 8, -82)
   moonSurfaceStoryLabels.add(sunSurfaceLabel)
 
+  /**
+   * Keep the tutorial labels anchored to the Sun and Earth's approximate
+   * directions in the lunar sky. From the Moon, Earth appears nearly
+   * opposite the Sun; the small lunar parallax is negligible at this scale.
+   * @param {THREE.Vector3} sunDirection
+   */
+  function updateMoonSurfaceLabelPositions(sunDirection) {
+    const sunPosition = sunDirection.clone().normalize().multiplyScalar(radius * 1.006)
+    const earthPosition = sunPosition.clone().negate()
+    sunSurfaceLabel.position.copy(sunPosition)
+    earthSurfaceLabel.position.copy(earthPosition)
+    sunSurfaceLabel.position.y += 0.9
+    earthSurfaceLabel.position.y += 0.9
+  }
+
   /** @param {string} name */
   function makeNebulaLabel(name) {
     const canvas = document.createElement('canvas')
@@ -647,6 +662,7 @@ export function createEarthSky(THREE, observer) {
     const sunDirection = equatorialToLocal(
       sunCoordinates.ra, sunCoordinates.dec, nextObserver.latitude, siderealHours
     )
+    updateMoonSurfaceLabelPositions(sunDirection)
     moon.scale.setScalar(1)
     if (storyMoonDirection) {
       // Keep the tutorial's deliberately positioned Moon visible even when
