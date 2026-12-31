@@ -71,6 +71,7 @@ function closePanel() {
   sidebar?.classList.remove('is-open')
   sidebar?.setAttribute('aria-hidden', 'true')
   delete document.body.dataset.activeDestination
+  document.dispatchEvent(new CustomEvent('stardrift:panel-closed'))
 
   for (const button of destinations) {
     button.classList.remove('active')
