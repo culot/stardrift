@@ -2633,3 +2633,92 @@ body[data-active-destination="settings"] .sidebar-settings-footer {
 .navigation-tutorial[hidden] {
   display: none !important;
 }
+
+
+/* Floating Drift breathing guide — a compact, draggable companion to the drawer. */
+.drift-breathing-widget {
+  position: fixed;
+  z-index: 90;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  width: 132px;
+  padding: 5px 10px 10px;
+  border: 1px solid rgba(104, 197, 235, .2);
+  border-radius: 16px;
+  background: rgba(5, 17, 33, .62);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .28), inset 0 0 22px rgba(49, 160, 211, .06);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-x pan-y;
+}
+.drift-breathing-widget[hidden] {
+  display: none !important;
+}
+.drift-breathing-widget-handle {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 17px;
+  margin: 0 auto 1px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  clip-path: none;
+  color: rgba(157, 205, 229, .62);
+  background: transparent;
+  box-shadow: none;
+  font: 18px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+  cursor: grab;
+  touch-action: none;
+}
+.drift-breathing-widget-handle:hover,
+.drift-breathing-widget-handle:focus-visible {
+  color: #c9efff;
+  background: rgba(65, 167, 220, .12);
+  box-shadow: none;
+}
+.drift-breathing-widget-handle:active {
+  cursor: grabbing;
+}
+.drift-breathing-widget-orbit {
+  width: 76px;
+  height: 76px;
+  border-color: rgba(104, 197, 235, .15);
+  box-shadow: 0 0 17px rgba(49, 160, 211, .06), inset 0 0 13px rgba(49, 160, 211, .05);
+}
+.drift-breathing-widget .breathing-orb {
+  width: 36px;
+  height: 36px;
+}
+.drift-breathing-widget .breathing-instruction {
+  margin-top: 5px;
+  font-size: 9px;
+  letter-spacing: .14em;
+}
+.drift-breathing-widget .breathing-countdown {
+  margin-top: 1px;
+  font-size: 9px;
+}
+@media (max-width: 760px) {
+  .drift-breathing-widget {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(90px + env(safe-area-inset-bottom));
+    width: 112px;
+    padding: 4px 7px 8px;
+  }
+  .drift-breathing-widget-orbit {
+    width: 66px;
+    height: 66px;
+  }
+  .drift-breathing-widget .breathing-orb {
+    width: 32px;
+    height: 32px;
+  }
+}
