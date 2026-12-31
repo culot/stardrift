@@ -4,7 +4,7 @@
  * not a reconstruction of a specific rover panorama.
  * @param {typeof import('three')} THREE
  */
-export function createMarsSurface(THREE) {
+export function createMarsSurface(THREE, earthTexture) {
   const group = new THREE.Group()
   group.name = 'Mars surface · Gale Crater'
   const terrainSize = 240
@@ -106,6 +106,75 @@ export function createMarsSurface(THREE) {
   sun.position.set(-48, 27, -118)
   group.add(sun)
 
+  // Earth is a small but recognisable bright world in the Martian sky.
+  // These tutorial positions are illustrative, not a live ephemeris.
+  const earth = new THREE.Mesh(
+    new THREE.SphereGeometry(0.82, 32, 24),
+    new THREE.MeshBasicMaterial({ map: earthTexture, fog: false })
+  )
+  earth.name = 'Earth'
+  earth.position.set(44, 34, -132)
+  group.add(earth)
+
+  const earthAtmosphere = new THREE.Mesh(
+    new THREE.SphereGeometry(0.94, 32, 24),
+    new THREE.MeshBasicMaterial({
+      color: 0x78baff,
+      transparent: true,
+      opacity: 0.22,
+      depthWrite: false,
+      fog: false
+    })
+  )
+  earthAtmosphere.position.copy(earth.position)
+  group.add(earthAtmosphere)
+
+  const earthLabel = makeMoonLabel('EARTH')
+  earthLabel.scale.set(9, 2.25, 1)
+  earthLabel.position.copy(earth.position).add(new THREE.Vector3(0, 2.4, 0))
+  earthLabel.visible = false
+  group.add(earthLabel)
+
+  const sunLabel = makeMoonLabel('SUN')
+  sunLabel.scale.set(9, 2.25, 1)
+  sunLabel.position.copy(sun.position).add(new THREE.Vector3(0, 2.2, 0))
+  sunLabel.visible = false
+  group.add(sunLabel)
+
+  /**
+   * Show and localise the tutorial labels while keeping their bodies fixed.
+   * @param {{earth:string, sun:string} | null} names
+   */
+  function setStoryLabels(names) {
+    /** @param {THREE.Sprite} sprite @param {string} name */
+    const updateLabel = (sprite, name) => {
+      if (!name) {
+        sprite.visible = false
+        return
+      }
+      sprite.material.map?.dispose()
+      const canvas = document.createElement('canvas')
+      canvas.width = 512
+      canvas.height = 128
+      const context = canvas.getContext('2d')
+      if (context) {
+        context.font = 'bold 54px system-ui, sans-serif'
+        context.textAlign = 'center'
+        context.textBaseline = 'middle'
+        context.fillStyle = '#fff0d6'
+        context.shadowColor = '#1b0e09'
+        context.shadowBlur = 12
+        context.fillText(name.toUpperCase(), 256, 64)
+      }
+      sprite.material.map = new THREE.CanvasTexture(canvas)
+      sprite.material.map.colorSpace = THREE.SRGBColorSpace
+      sprite.material.needsUpdate = true
+      sprite.visible = true
+    }
+    updateLabel(earthLabel, names?.earth ?? '')
+    updateLabel(sunLabel, names?.sun ?? '')
+  }
+
   const terrainGeometry = new THREE.PlaneGeometry(terrainSize, terrainSize, segments, segments)
   terrainGeometry.rotateX(-Math.PI / 2)
   /**
@@ -200,5 +269,5 @@ export function createMarsSurface(THREE) {
   group.add(sunlight)
   group.add(new THREE.HemisphereLight(0xd69a78, 0x43251e, 1.0))
 
-  return { group }
+  return { group, setStoryLabels }
 }
