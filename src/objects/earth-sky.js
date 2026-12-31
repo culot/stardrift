@@ -893,7 +893,6 @@ export function createEarthSky(THREE, observer) {
   function setMoonVisible(visible) {
     storyMoonDirection = null
     showMoon = Boolean(visible)
-    if (visible) moonSurfaceStoryLabels.visible = false
     if (showMoon) {
       updateObserver(currentObserver)
     } else {
