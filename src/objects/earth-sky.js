@@ -498,67 +498,6 @@ export function createEarthSky(THREE, observer) {
   moonLabel.renderOrder = 4
   celestialGroup.add(moonLabel)
 
-  // Tutorial-only landmarks for the lunar surface: Earth and the Sun share
-  // the same restrained golden typography as the Moon label in the Earth sky.
-  const moonSurfaceStoryLabels = new THREE.Group()
-  moonSurfaceStoryLabels.name = 'Story-only Earth and Sun labels'
-  moonSurfaceStoryLabels.visible = false
-  celestialGroup.add(moonSurfaceStoryLabels)
-
-  /**
-   * @param {string} name
-   * @returns {THREE.Sprite}
-   */
-  function makeMoonSurfaceStoryLabel(name) {
-    const canvas = document.createElement('canvas')
-    canvas.width = 320
-    canvas.height = 80
-    const context = canvas.getContext('2d')
-    if (context) {
-      context.font = 'bold 38px sans-serif'
-      context.textAlign = 'center'
-      context.textBaseline = 'middle'
-      context.fillStyle = '#ffd45f'
-      context.shadowColor = 'rgba(255, 190, 55, .8)'
-      context.shadowBlur = 12
-      context.fillText(name.toUpperCase(), 160, 40)
-    }
-    const texture = new THREE.CanvasTexture(canvas)
-    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: texture,
-      transparent: true,
-      depthWrite: false,
-      depthTest: false,
-      toneMapped: false
-    }))
-    sprite.scale.set(5.6, 1.4, 1)
-    sprite.renderOrder = 4
-    return sprite
-  }
-
-  const earthSurfaceLabel = makeMoonSurfaceStoryLabel('EARTH')
-  earthSurfaceLabel.position.set(-15, 8, -82)
-  moonSurfaceStoryLabels.add(earthSurfaceLabel)
-  const sunSurfaceLabel = makeMoonSurfaceStoryLabel('SUN')
-  sunSurfaceLabel.position.set(15, 8, -82)
-  moonSurfaceStoryLabels.add(sunSurfaceLabel)
-
-  /**
-   * Place the tutorial labels using geocentric equatorial vectors translated
-   * to the Moon's viewpoint, then expressed in the same local-sky frame as the
-   * star field. Earth and Sun are not assumed to be opposite one another.
-   * @param {THREE.Vector3} sunDirection
-   * @param {THREE.Vector3} earthDirection
-   */
-  function updateMoonSurfaceLabelPositions(sunDirection, earthDirection) {
-    const sunPosition = sunDirection.clone().normalize().multiplyScalar(radius * 1.006)
-    const earthPosition = earthDirection.clone().normalize().multiplyScalar(radius * 1.006)
-    sunSurfaceLabel.position.copy(sunPosition)
-    earthSurfaceLabel.position.copy(earthPosition)
-    sunSurfaceLabel.position.y += 0.9
-    earthSurfaceLabel.position.y += 0.9
-  }
-
   /** @param {string} name */
   function makeNebulaLabel(name) {
     const canvas = document.createElement('canvas')
@@ -666,32 +605,6 @@ export function createEarthSky(THREE, observer) {
     )
     const sunDirection = equatorialToLocal(
       sunCoordinates.ra, sunCoordinates.dec, nextObserver.latitude, siderealHours
-    )
-    const radians = Math.PI / 180
-    /** @param {{ra:number, dec:number, distanceEarthRadii:number}} coordinates */
-    const toEquatorialVector = (coordinates) => {
-      const rightAscension = coordinates.ra * Math.PI / 12
-      const declination = coordinates.dec * radians
-      const cosDeclination = Math.cos(declination)
-      return new THREE.Vector3(
-        cosDeclination * Math.cos(rightAscension),
-        cosDeclination * Math.sin(rightAscension),
-        Math.sin(declination)
-      ).multiplyScalar(coordinates.distanceEarthRadii)
-    }
-    const moonEquatorialPosition = toEquatorialVector(moonCoordinates)
-    const sunEquatorialPosition = toEquatorialVector(sunCoordinates)
-    const earthFromMoonEquatorial = moonEquatorialPosition.clone().negate()
-    const sunFromMoonEquatorial = sunEquatorialPosition.sub(moonEquatorialPosition)
-    /** @param {THREE.Vector3} vector */
-    const toLocalDirection = (vector) => {
-      const ra = (Math.atan2(vector.y, vector.x) * 12 / Math.PI + 24) % 24
-      const dec = Math.atan2(vector.z, Math.hypot(vector.x, vector.y)) / radians
-      return equatorialToLocal(ra, dec, nextObserver.latitude, siderealHours)
-    }
-    updateMoonSurfaceLabelPositions(
-      toLocalDirection(sunFromMoonEquatorial),
-      toLocalDirection(earthFromMoonEquatorial)
     )
     moon.scale.setScalar(1)
     if (storyMoonDirection) {
@@ -1046,38 +959,6 @@ export function createEarthSky(THREE, observer) {
     setConstellationsVisible,
     setNebulaNamesVisible,
     setMoonVisible,
-    /** @param {{earth:string, sun:string} | null} names */
-    setMoonSurfaceLabels(names) {
-      moonSurfaceStoryLabels.visible = Boolean(names)
-      if (names) {
-        earthSurfaceLabel.material.map?.dispose()
-        sunSurfaceLabel.material.map?.dispose()
-        /**
-         * @param {THREE.Sprite} sprite
-         * @param {string} name
-         */
-        const updateLabel = (sprite, name) => {
-          const canvas = document.createElement('canvas')
-          canvas.width = 320
-          canvas.height = 80
-          const context = canvas.getContext('2d')
-          if (context) {
-            context.font = 'bold 38px sans-serif'
-            context.textAlign = 'center'
-            context.textBaseline = 'middle'
-            context.fillStyle = '#ffd45f'
-            context.shadowColor = 'rgba(255, 190, 55, .8)'
-            context.shadowBlur = 12
-            context.fillText(name.toUpperCase(), 160, 40)
-          }
-          const texture = new THREE.CanvasTexture(canvas)
-          sprite.material.map = texture
-          sprite.material.needsUpdate = true
-        }
-        updateLabel(earthSurfaceLabel, names.earth)
-        updateLabel(sunSurfaceLabel, names.sun)
-      }
-    },
     getFocusTargets,
     getMoonDirection,
     get starCount() { return starCount }
