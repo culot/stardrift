@@ -3112,7 +3112,7 @@ try {
 }
 showMainBodyLabelsInput.checked = showMainBodyLabels
 
-/** Apply the Learn drawer preference to labels in the current surface sky. */
+/** Apply the Settings preference to labels in the current surface sky. */
 function updateSurfaceBodyLabels() {
   const visible = showMainBodyLabels || document.body.classList.contains('storybook-is-open')
   const names = visible ? { earth: t('EARTH'), sun: t('SUN') } : null
