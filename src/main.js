@@ -2609,7 +2609,7 @@ function renderBreathingGuide(snapshot) {
   if (!floatingBreathingWidget.hidden) clampBreathingWidgetPosition()
 
   if (!enabled) {
-    const inactiveSnapshot = { ...snapshot, status: 'idle' }
+    const inactiveSnapshot = { ...snapshot, status: /** @type {'idle'} */ ('idle') }
     syncBreathingOrb(breathingOrb, 'drawer', inactiveSnapshot, false, 0)
     syncBreathingOrb(floatingBreathingOrb, 'floating', inactiveSnapshot, false, 0)
     breathingOrb.classList.remove('is-inhaling', 'is-exhaling', 'is-paused')
