@@ -400,6 +400,7 @@ export function createEarthSky(THREE, observer) {
   let starCount = 0
   let showNebulaNames = false
   let showMoon = true
+  let showMoonLabel = false
   /** @type {THREE.Vector3 | null} */
   let storyMoonDirection = null
   let currentObserver = observer
@@ -618,8 +619,8 @@ export function createEarthSky(THREE, observer) {
         sunDirection.clone().multiplyScalar(389).sub(storyMoonDirection).normalize()
       )
     } else {
-      moonLabel.visible = false
       moon.visible = showMoon && moonDirection.y > 0.015
+      moonLabel.visible = showMoonLabel && moon.visible
       if (moon.visible) {
         moon.position.copy(moonDirection.clone().multiplyScalar(radius * .992))
         moonMaterial.uniforms.uLightDirection.value.copy(
@@ -901,6 +902,12 @@ export function createEarthSky(THREE, observer) {
     }
   }
 
+  /** @param {boolean} visible */
+  function setMoonLabelVisible(visible) {
+    showMoonLabel = Boolean(visible)
+    if (!storyMoonDirection) moonLabel.visible = showMoonLabel && moon.visible
+  }
+
   /**
    * Return currently visible constellations and nebulae as local sky directions.
    * @param {{latitude:number, longitude:number, date?:Date}} nextObserver
@@ -958,6 +965,7 @@ export function createEarthSky(THREE, observer) {
     setConstellationsVisible,
     setNebulaNamesVisible,
     setMoonVisible,
+    setMoonLabelVisible,
     getFocusTargets,
     getMoonDirection,
     get starCount() { return starCount }
