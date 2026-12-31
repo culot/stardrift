@@ -118,6 +118,8 @@ export const storyPages = [
     child: 'I can see them! They are so tiny compared with our Moon!',
     thought: 'Olympus Mons rises about 22 kilometres above the surrounding plains — nearly three times the height of Mount Everest.',
   },
+  {
+  },
 
   // Chapter 4 — Jupiter and Saturn
   {
@@ -455,6 +457,7 @@ const storyTranslations = {
       'show-constellations': ['Révéler les constellations', 'Nous pouvons demander au ciel de dessiner les figures imaginées par les humains parmi les étoiles.'],
       'choose-moon': ['Voyager vers la Lune', 'Quittons la Terre pour rendre visite à notre paisible voisine.'],
       'travel-to-moon': ['Voyager vers la Lune', 'Quittons la Terre pour rendre visite à notre paisible voisine.'],
+      'focus:Mars': ['Rencontrer Phobos', 'Partons à la recherche de l’une des petites lunes de Mars.'],
       'focus:Jupiter': ['Visiter Jupiter', 'La caméra va nous emmener vers la planète géante.'],
       'focus:Europa': ['Trouver Europe', 'Visitons l’une des lunes les plus intrigantes de Jupiter.'],
       'focus:Saturn': ['Visiter Saturne', 'Admirons la planète aux anneaux.'],
@@ -532,6 +535,7 @@ const storyTranslations = {
       'show-constellations': ['Sternbilder einblenden', 'Wir können den Himmel bitten, die Muster zu zeichnen, die Menschen zwischen den Sternen erkannt haben.'],
       'choose-moon': ['Zum Mond reisen', 'Verlassen wir die Erde und besuchen unseren stillen Nachbarn.'],
       'travel-to-moon': ['Zum Mond reisen', 'Verlassen wir die Erde und besuchen unseren stillen Nachbarn.'],
+      'focus:Mars': ['Phobos kennenlernen', 'Suchen wir einen der kleinen Monde des Mars.'],
       'focus:Jupiter': ['Jupiter besuchen', 'Die Kamera reist zum Riesenplaneten.'],
       'focus:Europa': ['Europa finden', 'Besuchen wir einen der faszinierendsten Monde des Jupiter.'],
       'focus:Saturn': ['Saturn besuchen', 'Bewundern wir den Ringplaneten.'],
@@ -610,6 +614,7 @@ const storyTranslations = {
       'show-constellations': ['Sterrenbeelden tonen', 'We kunnen de hemel vragen de patronen te tekenen die mensen tussen de sterren hebben gezien.'],
       'choose-moon': ['Naar de maan reizen', 'Laten we de aarde verlaten en onze stille buur bezoeken.'],
       'travel-to-moon': ['Naar de maan reizen', 'Laten we de aarde verlaten en onze stille buur bezoeken.'],
+      'focus:Mars': ['Phobos ontmoeten', 'Laten we een van de kleine manen van Mars opzoeken.'],
       'focus:Jupiter': ['Jupiter bezoeken', 'De camera reist naar de reuzenplaneet.'],
       'focus:Europa': ['Europa vinden', 'Laten we een van de meest fascinerende manen van Jupiter bezoeken.'],
       'focus:Saturn': ['Saturnus bezoeken', 'Laten we de planeet met de ringen bewonderen.'],
@@ -687,6 +692,7 @@ const storyTranslations = {
       'show-constellations': ['Mostrar constelações', 'Podemos pedir ao céu que desenhe os padrões que as pessoas imaginaram entre as estrelas.'],
       'choose-moon': ['Viajar até à Lua', 'Vamos deixar a Terra e visitar a nossa vizinha tranquila.'],
       'travel-to-moon': ['Viajar até à Lua', 'Vamos deixar a Terra e visitar a nossa vizinha tranquila.'],
+      'focus:Mars': ['Conhecer Fobos', 'Vamos encontrar uma das pequenas luas de Marte.'],
       'focus:Jupiter': ['Visitar Júpiter', 'A câmara vai viajar até ao planeta gigante.'],
       'focus:Europa': ['Encontrar Europa', 'Vamos visitar uma das luas mais intrigantes de Júpiter.'],
       'focus:Saturn': ['Visitar Saturno', 'Vamos admirar o planeta dos anéis.'],
@@ -898,6 +904,7 @@ const storyTranslations = {
     "Viajar a la Luna",
     "Dejemos la Tierra y visitemos a nuestra tranquila vecina."
   ],
+  'focus:Mars': [
     "Conocer Fobos",
     "Busquemos una de las pequeñas lunas de Marte en el Sistema Solar."
   ],
@@ -1141,6 +1148,7 @@ const storyTranslations = {
     "Viaggia verso la Luna",
     "Lasciamo la Terra e andiamo a trovare la nostra tranquilla vicina."
   ],
+  'focus:Mars': [
     "Incontra Fobos",
     "Cerchiamo una delle piccole lune di Marte nel Sistema solare."
   ],
