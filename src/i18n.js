@@ -594,7 +594,15 @@ export function createI18n() {
     const saved = localStorage.getItem("stardrift.language");
     const preferred = (navigator.languages?.[0] || navigator.language || "en").slice(0, 2).toLowerCase();
     language = ["en", "fr", "de", "nl", "pt", "es", "it"].includes(saved || "")
-      ? /** @type {"en" | "fr" | "de" | "nl" | "pt" | "es" | "it"} */ (saved)
+      ? Object.assign(translations.en, { "SHOW CELESTIAL BODY LABELS": "Show celestial body labels" })
+Object.assign(translations.fr, { "SHOW CELESTIAL BODY LABELS": "Afficher les noms des corps célestes" })
+Object.assign(translations.de, { "SHOW CELESTIAL BODY LABELS": "Himmelskörper beschriften" })
+Object.assign(translations.nl, { "SHOW CELESTIAL BODY LABELS": "Namen van hemellichamen tonen" })
+Object.assign(translations.pt, { "SHOW CELESTIAL BODY LABELS": "Mostrar nomes dos corpos celestes" })
+Object.assign(translations.es, { "SHOW CELESTIAL BODY LABELS": "Mostrar nombres de los cuerpos celestes" })
+Object.assign(translations.it, { "SHOW CELESTIAL BODY LABELS": "Mostra i nomi dei corpi celesti" })
+
+/** @type {"en" | "fr" | "de" | "nl" | "pt" | "es" | "it"} */ (saved)
       : (["fr", "de", "nl", "pt", "es", "it"].includes(preferred) ? /** @type {"fr" | "de" | "nl" | "pt" | "es" | "it"} */ (preferred) : "en");
   } catch {
     language = "en";
