@@ -81,6 +81,43 @@ export function createMercurySurface(THREE) {
   sun.position.set(-58, 38, -132)
   group.add(sun)
 
+  const sunLabel = new THREE.Sprite(new THREE.SpriteMaterial({
+    transparent: true,
+    depthTest: false,
+    depthWrite: false
+  }))
+  sunLabel.position.copy(sun.position).add(new THREE.Vector3(0, 4.5, 0))
+  sunLabel.scale.set(9, 2.25, 1)
+  sunLabel.renderOrder = 20
+  sunLabel.visible = false
+  group.add(sunLabel)
+
+  /** @param {string | null} name */
+  function setSunLabel(name) {
+    if (!name) {
+      sunLabel.visible = false
+      return
+    }
+    sunLabel.material.map?.dispose()
+    const canvas = document.createElement('canvas')
+    canvas.width = 512
+    canvas.height = 128
+    const context = canvas.getContext('2d')
+    if (context) {
+      context.font = 'bold 54px system-ui, sans-serif'
+      context.textAlign = 'center'
+      context.textBaseline = 'middle'
+      context.fillStyle = '#fff0d6'
+      context.shadowColor = '#1b0e09'
+      context.shadowBlur = 12
+      context.fillText(name.toUpperCase(), 256, 64)
+    }
+    sunLabel.material.map = new THREE.CanvasTexture(canvas)
+    sunLabel.material.map.colorSpace = THREE.SRGBColorSpace
+    sunLabel.material.needsUpdate = true
+    sunLabel.visible = true
+  }
+
   const terrainSize = 240
   const segments = 220
   const craters = [
@@ -157,5 +194,5 @@ export function createMercurySurface(THREE) {
   group.add(sunlight)
   group.add(new THREE.HemisphereLight(0xb7b0a5, 0x252321, 0.32))
 
-  return { group }
+  return { group, setSunLabel }
 }
