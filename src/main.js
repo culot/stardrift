@@ -92,7 +92,7 @@ earthSky.group.visible = false;
 earthSky.celestialGroup.visible = false;
 scene.add(earthSky.group);
 scene.add(earthSky.celestialGroup);
-const marsSurface = createMarsSurface(THREE);
+const marsSurface = createMarsSurface(THREE, createPlanetTexture('Earth'));
 marsSurface.group.visible = false;
 scene.add(marsSurface.group);
 const venusSurface = createVenusSurface(THREE);
@@ -1633,6 +1633,7 @@ function activateMarsSurfaceView() {
   earthSky.celestialGroup.visible = true;
   earthSky.setMoonVisible(false);
   moonSurface.setStoryLabels(null);
+  marsSurface.setStoryLabels({ earth: t('EARTH'), sun: t('SUN') });
   earthSky.celestialGroup.scale.setScalar(2);
   marsSurface.group.visible = true;
   venusSurface.group.visible = false;
@@ -2806,6 +2807,7 @@ languageSelect.addEventListener('change', () => {
     inspectText.innerHTML = t(currentObjectDetails.details)
   }
   renderEnvironment(currentEnvironmentName)
+  if (viewMode === 'mars') marsSurface.setStoryLabels({ earth: t('EARTH'), sun: t('SUN') })
   renderDriftSession(driftSession.getSnapshot())
 })
 
@@ -3798,6 +3800,7 @@ document.addEventListener('stardrift:open-tutorial', async (event) => {
   // Keep the entire experience in the language selected for the tutorial.
   i18n.setLanguage(language)
   languageSelect.value = language
+  if (viewMode === 'mars') marsSurface.setStoryLabels({ earth: t('EARTH'), sun: t('SUN') })
   showThought(thoughtHistory[thoughtHistoryPosition])
   if (currentObjectDetails) showObjectInfo(currentObjectDetails.name, currentObjectDetails.details)
   renderDriftSession(driftSession.getSnapshot())
