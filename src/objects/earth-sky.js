@@ -1006,6 +1006,10 @@ export function createEarthSky(THREE, observer) {
       if (names) {
         earthSurfaceLabel.material.map?.dispose()
         sunSurfaceLabel.material.map?.dispose()
+        /**
+         * @param {THREE.Sprite} sprite
+         * @param {string} name
+         */
         const updateLabel = (sprite, name) => {
           const canvas = document.createElement('canvas')
           canvas.width = 320
