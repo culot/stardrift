@@ -2776,6 +2776,7 @@ floatingBreathingWidgetHandle.addEventListener('pointermove', (event) => {
   floatingBreathingWidget.style.bottom = 'auto'
 })
 
+/** @param {PointerEvent} event */
 function finishBreathingWidgetDrag(event) {
   if (!breathingWidgetDrag || breathingWidgetDrag.pointerId !== event.pointerId) return
   breathingWidgetDrag = null
