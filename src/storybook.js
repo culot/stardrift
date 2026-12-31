@@ -151,6 +151,7 @@ export const storyPages = [
     luma: 'Jupiter has a whole family of moons. Io is volcanic, Europa hides a possible ocean beneath its ice, Ganymede is larger than Mercury, and Callisto is covered in ancient craters.',
     child: 'Four little worlds to explore!',
     thought: 'Europa may contain more liquid water beneath its icy crust than all the oceans on Earth.',
+    actionTiming: 'on-entry',
     action: {
       id: 'focus:Europa',
       label: 'Find Europa',
@@ -346,6 +347,7 @@ export const storyPages = [
     luma: 'Far across the stars lies the Galactic Centre. There, hidden behind clouds of gas and dust, is Sagittarius A* — a supermassive black hole around which stars race.',
     child: 'A black hole at the heart of our home!',
     thought: 'Sagittarius A* has a mass about four million times that of our Sun.',
+    actionTiming: 'on-entry',
     action: {
       id: 'focus:Sagittarius A*',
       label: 'Look toward the Galactic Centre',
@@ -375,7 +377,7 @@ export const storyPages = [
     tutorials: [
       {
         id: 'drift-mode',
-        text: 'There is one more lovely way to explore: Drift. Open it from the bottom bar and Stardrift can carry us slowly through the Galaxy or Solar System. You can enjoy the journey in silence, switch on the gentle ambient sound, and keep the breathing guide on or turn it off.',
+        text: 'There is one more lovely way to explore: Drift. Open it from the bottom bar and Stardrift can carry us slowly through the Galaxy or Solar System. You can enjoy the journey in silence, switch on the gentle ambient sound, and we can even get help to guide our breathing and relax even more!',
         prompt: 'A quiet journey through space, with or without music? I love that idea!',
       },
       {
@@ -448,7 +450,7 @@ const storyTranslations = {
       'galaxy-legend': ['Dans Explore, la légende nous aide à comprendre cette vue. Les étoiles aux couleurs chaudes sont de vraies étoiles mesurées par le télescope spatial Gaia. Les étoiles bleues sont générées avec soin pour représenter les nombreuses étoiles lointaines que nous ne pouvons pas encore cartographier individuellement. Ensemble, elles nous aident à imaginer notre galaxie.', 'Certaines étoiles sont donc mesurées, et d’autres complètent le tableau !'],
       'galaxy-shortcut': ['Pour revenir à cette vue d’ensemble, ouvrons Explore et choisissons Galaxie dans la section Vues et couches.', 'J’ai trouvé le raccourci vers la Galaxie. Quelle vue merveilleuse !'],
       'where-are-we': ['Il existe aussi un endroit très pratique pour découvrir le lieu où nous nous trouvons. Ouvrons Apprendre depuis la barre du bas : tu y trouveras « Où sommes-nous ? », avec un petit portrait et des informations sur la température, l’atmosphère, la pression et la gravité. Cette fiche change au fil de nos voyages pour décrire notre environnement.', 'Un petit guide de l’espace ! Je vais pouvoir découvrir chaque endroit que nous visitons !'],
-      'drift-mode': ['Il existe une autre belle façon d’explorer : Drift. Ouvre-le depuis la barre du bas et Stardrift nous emmènera doucement à travers la Galaxie ou le système solaire. Tu peux profiter du voyage en silence, activer une douce ambiance sonore et garder le guide respiratoire activé ou le désactiver.', 'Un voyage paisible dans l’espace, avec ou sans musique ? J’adore cette idée !'],
+      'drift-mode': ['Il existe une autre belle façon d’explorer : Drift. Ouvre-le depuis la barre du bas et Stardrift nous emmènera doucement à travers la Galaxie ou le système solaire. Tu peux profiter du voyage en silence, activer une douce ambiance sonore et et même nous laisser guider dans notre respiration pour nous détendre encore davantage !', 'Un voyage paisible dans l’espace, avec ou sans musique ? J’adore cette idée !'],
     },
     actions: {
       'show-constellations': ['Révéler les constellations', 'Nous pouvons demander au ciel de dessiner les figures imaginées par les humains parmi les étoiles.'],
@@ -526,7 +528,7 @@ const storyTranslations = {
       'galaxy-legend': ['In Explore hilft uns die Kartenlegende, diese Ansicht zu verstehen. Die warm gefärbten Sterne sind echte Sterne, die vom Weltraumteleskop Gaia vermessen wurden. Die blauen Sterne wurden sorgfältig erzeugt, um die vielen weit entfernten Sterne darzustellen, die wir noch nicht einzeln kartieren können. Zusammen helfen sie uns, unsere Galaxie vorzustellen.', 'Einige Sterne wurden also vermessen, und andere vervollständigen das Bild!'],
       'galaxy-shortcut': ['Wenn wir zu dieser Gesamtansicht zurückkehren möchten, öffnen wir Explore und wählen im Bereich Ansichten und Ebenen die Galaxie aus.', 'Ich habe den Galaxie-Kurzbefehl gefunden. Was für eine wunderbare Aussicht!'],
       'where-are-we': ['Es gibt auch einen schönen Ort, an dem wir mehr über unsere Umgebung erfahren können. Öffnen wir Lernen über die Leiste unten: Dort findest du „Wo sind wir?“ mit einem kleinen Bild und Angaben zu Temperatur, Atmosphäre, Druck und Schwerkraft. Auf unseren Reisen passt sich die Karte immer an unseren Aufenthaltsort an.', 'Ein kleiner Weltraumführer! Jetzt kann ich an jedem besuchten Ort etwas lernen!'],
-      'drift-mode': ['Es gibt noch eine schöne Art zu erkunden: Drift. Öffne es in der unteren Leiste, und Stardrift trägt uns langsam durch die Galaxie oder das Sonnensystem. Du kannst die Reise in Stille genießen, sanfte Hintergrundklänge einschalten und die Atemhilfe aktiviert lassen oder ausschalten.', 'Eine ruhige Reise durchs All, mit oder ohne Musik? Das gefällt mir!'],
+      'drift-mode': ['Es gibt noch eine schöne Art zu erkunden: Drift. Öffne es in der unteren Leiste, und Stardrift trägt uns langsam durch die Galaxie oder das Sonnensystem. Du kannst die Reise in Stille genießen, sanfte Hintergrundklänge einschalten und und uns sogar dabei helfen lassen, unseren Atem zu begleiten und noch mehr zu entspannen!', 'Eine ruhige Reise durchs All, mit oder ohne Musik? Das gefällt mir!'],
     },
     actions: {
       'show-constellations': ['Sternbilder einblenden', 'Wir können den Himmel bitten, die Muster zu zeichnen, die Menschen zwischen den Sternen erkannt haben.'],
@@ -605,7 +607,7 @@ const storyTranslations = {
       'galaxy-legend': ['In Verkennen helpt de legenda ons deze weergave te begrijpen. De warmgekleurde sterren zijn echte sterren die door de ruimtetelescoop Gaia zijn gemeten. De blauwe sterren zijn zorgvuldig gegenereerd om de vele verre sterren weer te geven die we nog niet afzonderlijk in kaart kunnen brengen. Samen helpen ze ons onze Melkweg voor te stellen.', 'Sommige sterren zijn dus gemeten en andere vullen het beeld aan!'],
       'galaxy-shortcut': ['Als we naar dit overzicht willen terugkeren, openen we Verkennen en kiezen we Melkweg bij Weergave en lagen.', 'Ik heb de snelkoppeling naar de Melkweg gevonden. Wat een prachtig uitzicht!'],
       'where-are-we': ['Er is ook een fijne plek waar we meer kunnen leren over onze omgeving. Open Leren via de balk onderaan: daar vind je ‘Waar zijn we?’ met een kleine afbeelding en informatie over temperatuur, atmosfeer, druk en zwaartekracht. Tijdens onze reis verandert de kaart mee met onze omgeving.', 'Een kleine ruimtegids! Nu kan ik iets leren over elke plek die we bezoeken!'],
-      'drift-mode': ['Er is nog een fijne manier om te ontdekken: Drift. Open die optie in de balk onderaan en Stardrift neemt ons langzaam mee door de Melkweg of het zonnestelsel. Je kunt in stilte reizen, zachte achtergrondgeluiden inschakelen en de ademhalingshulp aan- of uitzetten.', 'Een rustige reis door de ruimte, met of zonder muziek? Dat klinkt heerlijk!'],
+      'drift-mode': ['Er is nog een fijne manier om te ontdekken: Drift. Open die optie in de balk onderaan en Stardrift neemt ons langzaam mee door de Melkweg of het zonnestelsel. Je kunt in stilte reizen, zachte achtergrondgeluiden inschakelen en en ons zelfs laten begeleiden bij onze ademhaling, zodat we nog meer kunnen ontspannen!', 'Een rustige reis door de ruimte, met of zonder muziek? Dat klinkt heerlijk!'],
     },
     actions: {
       'show-constellations': ['Sterrenbeelden tonen', 'We kunnen de hemel vragen de patronen te tekenen die mensen tussen de sterren hebben gezien.'],
@@ -683,7 +685,7 @@ const storyTranslations = {
       'galaxy-legend': ['Em Explorar, a legenda ajuda-nos a compreender esta vista. As estrelas de tons quentes são estrelas reais medidas pelo telescópio espacial Gaia. As estrelas azuis foram geradas cuidadosamente para representar as muitas estrelas distantes que ainda não conseguimos mapear individualmente. Juntas, ajudam-nos a imaginar a nossa galáxia.', 'Algumas estrelas foram medidas e outras completam a imagem!'],
       'galaxy-shortcut': ['Para regressarmos a esta vista geral, abrimos Explorar e escolhemos Galáxia na secção Vista e camadas.', 'Encontrei o atalho para a Galáxia. Que vista maravilhosa!'],
       'where-are-we': ['Há também um lugar muito interessante onde podemos aprender sobre o sítio onde estamos. Abre Aprender na barra inferior: encontrarás «Onde estamos?», com uma pequena imagem e informações sobre a temperatura, a atmosfera, a pressão e a gravidade. À medida que viajamos, o cartão adapta-se ao ambiente que nos rodeia.', 'Um pequeno guia espacial! Agora posso aprender sobre todos os lugares que visitamos!'],
-      'drift-mode': ['Há outra forma bonita de explorar: Deriva. Abre-a na barra inferior e o Stardrift leva-nos lentamente pela Galáxia ou pelo Sistema Solar. Podes desfrutar da viagem em silêncio, ligar sons ambientes suaves e manter o guia de respiração ligado ou desligá-lo.', 'Uma viagem tranquila pelo espaço, com ou sem música? Gosto dessa ideia!'],
+      'drift-mode': ['Há outra forma bonita de explorar: Deriva. Abre-a na barra inferior e o Stardrift leva-nos lentamente pela Galáxia ou pelo Sistema Solar. Podes desfrutar da viagem em silêncio, ligar sons ambientes suaves e e até receber ajuda para orientar a nossa respiração e relaxar ainda mais!', 'Uma viagem tranquila pelo espaço, com ou sem música? Gosto dessa ideia!'],
     },
     actions: {
       'show-constellations': ['Mostrar constelações', 'Podemos pedir ao céu que desenhe os padrões que as pessoas imaginaram entre as estrelas.'],
@@ -884,7 +886,7 @@ const storyTranslations = {
     "¡Una pequeña guía espacial! ¡Ahora puedo aprender sobre cada lugar que visitamos!"
   ],
   'drift-mode': [
-    "Hay otra forma preciosa de explorar: Deriva. Ábrela desde la barra inferior y Stardrift nos llevará lentamente por la Galaxia o el Sistema Solar. Puedes disfrutar del viaje en silencio, activar un sonido ambiental suave y mantener la guía de respiración encendida o apagarla.",
+    "Hay otra forma preciosa de explorar: Deriva. Ábrela desde la barra inferior y Stardrift nos llevará lentamente por la Galaxia o el Sistema Solar. Puedes disfrutar del viaje en silencio, activar un sonido ambiental suave y ¡e incluso recibir ayuda para guiar nuestra respiración y relajarnos aún más!",
     "¿Un viaje tranquilo por el espacio, con música o sin ella? ¡Me encanta!"
   ]
 },
@@ -1128,7 +1130,7 @@ const storyTranslations = {
     "Una piccola guida spaziale! Ora posso imparare qualcosa su ogni luogo che visitiamo!"
   ],
   'drift-mode': [
-    "C’è un altro modo meraviglioso per esplorare: Deriva. Aprila dalla barra in basso e Stardrift ci accompagnerà lentamente attraverso la Galassia o il Sistema solare. Puoi goderti il viaggio in silenzio, attivare un delicato suono d’ambiente e tenere accesa la guida alla respirazione oppure spegnerla.",
+    "C’è un altro modo meraviglioso per esplorare: Deriva. Aprila dalla barra in basso e Stardrift ci accompagnerà lentamente attraverso la Galassia o il Sistema solare. Puoi goderti il viaggio in silenzio, attivare un delicato suono d’ambiente e e persino lasciarci guidare nella respirazione per rilassarci ancora di più!",
     "Un viaggio tranquillo nello spazio, con o senza musica? Mi piace tantissimo!"
   ]
 },
@@ -1423,6 +1425,16 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   }
 
   /** @param {StoryPage} page */
+  const wonderIntros = {
+    en: ['Novi, here is something fascinating.', 'It is amazing to think that…', 'Here is a little secret about the universe.', 'One lovely thing to know is this:', 'And there is something else worth discovering:'],
+    fr: ['Novi, voici quelque chose de fascinant.', 'C’est étonnant quand on y pense…', 'Voici un petit secret de l’Univers.', 'Il y a aussi quelque chose de merveilleux à savoir :', 'Et voici une autre découverte étonnante :'],
+    de: ['Novi, das ist wirklich faszinierend.', 'Wenn man darüber nachdenkt, ist es erstaunlich …', 'Hier ist ein kleines Geheimnis des Universums.', 'Das ist auch noch gut zu wissen:', 'Und es gibt noch etwas Spannendes zu entdecken:'],
+    nl: ['Novi, dit is echt fascinerend.', 'Het is bijzonder als je bedenkt dat…', 'Hier is een klein geheim van het heelal.', 'Dit is ook mooi om te weten:', 'En er valt nog iets bijzonders te ontdekken:'],
+    pt: ['Novi, isto é fascinante.', 'É incrível pensar que…', 'Aqui vai um pequeno segredo do Universo.', 'Também é interessante saber que:', 'E há mais uma descoberta curiosa:'],
+    es: ['Novi, esto es fascinante.', 'Es increíble pensar que…', 'Aquí tienes un pequeño secreto del universo.', 'También es interesante saber que:', 'Y aún hay otra cosa sorprendente por descubrir:'],
+    it: ['Novi, questa cosa è affascinante.', 'È incredibile pensare che…', 'Ecco un piccolo segreto dell’Universo.', 'È interessante sapere anche che:', 'C’è ancora un’altra cosa sorprendente da scoprire:'],
+  }
+
   function showWonder(page) {
     showingWonder = true
     thought.textContent = page.thought || ''
@@ -1448,7 +1460,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
       typeDialogue([
         { element: luma, text: page.id === 'comets'
           ? (storyLanguage === 'fr' ? 'Bravo, tu as trouvé Halley ! Savais-tu que...' : storyLanguage === 'de' ? 'Toll, du hast Halley gefunden! Wusstest du, dass...' : storyLanguage === 'nl' ? 'Goed gedaan, je hebt Halley gevonden! Wist je dat...' : storyLanguage === 'pt' ? 'Muito bem, encontraste Halley! Sabias que...' : storyLanguage === 'es' ? '¡Muy bien, has encontrado a Halley! ¿Sabías que…?' : storyLanguage === 'it' ? 'Ben fatto, hai trovato Halley! Lo sapevi che…?' : 'Great, you found Halley! And did you know that...')
-          : (storyLanguage === 'fr' ? 'Au fait, Novi, savais-tu :' : storyLanguage === 'de' ? 'Übrigens, Novi, wusstest du:' : storyLanguage === 'nl' ? 'Trouwens, Novi, wist je:' : storyLanguage === 'pt' ? 'A propósito, Novi, sabias:' : storyLanguage === 'es' ? 'A propósito, Novi, ¿sabías que…?' : storyLanguage === 'it' ? 'A proposito, Novi, lo sapevi?' : 'Oh, and by the way, Novi, did you know:') },
+          : wonderIntros[storyLanguage][currentIndex % wonderIntros[storyLanguage].length] },
         ...(page.thought ? [{ element: thought, text: page.thought }] : []),
         { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
       ])
