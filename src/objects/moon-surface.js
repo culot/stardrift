@@ -64,6 +64,44 @@ export function createMoonSurface(THREE, earthTexture) {
   earthAtmosphere.position.copy(earth.position)
   group.add(earthAtmosphere)
 
+  /**
+   * Story labels live beside the bodies they identify, so they inherit the
+   * exact same fixed presentation positions in the lunar scene.
+   * @param {string} name
+   * @returns {THREE.Sprite}
+   */
+  const makeStoryLabel = (name) => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 320
+    canvas.height = 80
+    const context = canvas.getContext('2d')
+    if (context) {
+      context.font = 'bold 38px sans-serif'
+      context.textAlign = 'center'
+      context.textBaseline = 'middle'
+      context.fillStyle = '#ffd45f'
+      context.shadowColor = 'rgba(255, 190, 55, .8)'
+      context.shadowBlur = 12
+      context.fillText(name.toUpperCase(), 160, 40)
+    }
+    const texture = new THREE.CanvasTexture(canvas)
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: texture,
+      transparent: true,
+      depthWrite: false,
+      depthTest: false,
+      toneMapped: false
+    }))
+    sprite.scale.set(5.6, 1.4, 1)
+    sprite.renderOrder = 20
+    sprite.visible = false
+    return sprite
+  }
+
+  const earthLabel = makeStoryLabel('EARTH')
+  earthLabel.position.copy(earth.position).add(new THREE.Vector3(0, 3.2, 0))
+  group.add(earthLabel)
+
   // The Sun is a hard, brilliant point source; its apparent size is subtly exaggerated.
   const sun = new THREE.Mesh(
     new THREE.SphereGeometry(1.05, 32, 24),
@@ -71,6 +109,10 @@ export function createMoonSurface(THREE, earthTexture) {
   )
   sun.position.set(62, 38, -132)
   group.add(sun)
+
+  const sunLabel = makeStoryLabel('SUN')
+  sunLabel.position.copy(sun.position).add(new THREE.Vector3(0, 2.0, 0))
+  group.add(sunLabel)
 
   const craters = [
     { x: -18, z: -42, radius: 22, depth: 2.5, rim: 1.2 },
@@ -183,5 +225,38 @@ export function createMoonSurface(THREE, earthTexture) {
   group.add(sunlight)
   group.add(new THREE.HemisphereLight(0x5c6472, 0x211f1c, 0.16))
 
-  return { group }
+  /**
+   * Show and localise the tutorial labels without changing either body's
+   * fixed position in the scene.
+   * @param {{earth:string, sun:string} | null} names
+   */
+  function setStoryLabels(names) {
+    const updateLabel = (sprite, name) => {
+      if (!name) {
+        sprite.visible = false
+        return
+      }
+      sprite.material.map?.dispose()
+      const canvas = document.createElement('canvas')
+      canvas.width = 320
+      canvas.height = 80
+      const context = canvas.getContext('2d')
+      if (context) {
+        context.font = 'bold 38px sans-serif'
+        context.textAlign = 'center'
+        context.textBaseline = 'middle'
+        context.fillStyle = '#ffd45f'
+        context.shadowColor = 'rgba(255, 190, 55, .8)'
+        context.shadowBlur = 12
+        context.fillText(name.toUpperCase(), 160, 40)
+      }
+      sprite.material.map = new THREE.CanvasTexture(canvas)
+      sprite.material.needsUpdate = true
+      sprite.visible = true
+    }
+    updateLabel(earthLabel, names?.earth ?? '')
+    updateLabel(sunLabel, names?.sun ?? '')
+  }
+
+  return { group, setStoryLabels }
 }
