@@ -3115,10 +3115,10 @@ showMainBodyLabelsInput.checked = showMainBodyLabels
 /** Apply the Settings preference to labels in the current surface sky. */
 function updateSurfaceBodyLabels() {
   const visible = showMainBodyLabels || document.body.classList.contains('storybook-is-open')
-  const names = visible ? { earth: t('EARTH'), sun: t('SUN') } : null
+  const names = visible ? { earth: t('EARTH'), sun: t('Sun') } : null
   if (viewMode === 'mars') marsSurface.setStoryLabels(names)
   else if (viewMode === 'moon') moonSurface.setStoryLabels(names)
-  else if (viewMode === 'mercury') mercurySurface.setSunLabel(visible ? t('SUN') : null)
+  else if (viewMode === 'mercury') mercurySurface.setSunLabel(visible ? t('Sun') : null)
   else if (viewMode === 'earth') earthSky.setMoonLabelVisible(visible)
 }
 
