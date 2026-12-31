@@ -2606,10 +2606,12 @@ function renderBreathingGuide(snapshot) {
   const driftDrawerOpen = document.body.dataset.activeDestination === 'drift'
     && getRequiredElement('#sidebar').classList.contains('is-open')
   floatingBreathingWidget.hidden = !(active && enabled && !driftDrawerOpen)
+  if (!floatingBreathingWidget.hidden) clampBreathingWidgetPosition()
 
   if (!enabled) {
-    syncBreathingOrb(breathingOrb, 'drawer', snapshot, false, 0)
-    syncBreathingOrb(floatingBreathingOrb, 'floating', snapshot, false, 0)
+    const inactiveSnapshot = { ...snapshot, status: 'idle' }
+    syncBreathingOrb(breathingOrb, 'drawer', inactiveSnapshot, false, 0)
+    syncBreathingOrb(floatingBreathingOrb, 'floating', inactiveSnapshot, false, 0)
     breathingOrb.classList.remove('is-inhaling', 'is-exhaling', 'is-paused')
     floatingBreathingOrb.classList.remove('is-inhaling', 'is-exhaling', 'is-paused')
     return
