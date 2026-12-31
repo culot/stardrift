@@ -2310,7 +2310,6 @@ function updateViewButtons() {
   const galaxyActive = viewMode === 'galaxy'
   const solarActive = viewMode === 'solar'
   const surfaceActive = viewMode === 'earth' || viewMode === 'mars' || viewMode === 'venus' || viewMode === 'mercury' || viewMode === 'moon'
-  galaxyViewButton.classList.remove('storybook-highlight')
   galaxyViewButton.classList.toggle('active', galaxyActive)
   solarSystemViewButton.classList.toggle('active', solarActive)
   planetSurfaceSelect.classList.toggle('active', surfaceActive)
