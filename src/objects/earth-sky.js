@@ -612,7 +612,7 @@ export function createEarthSky(THREE, observer) {
       // Keep the tutorial's deliberately positioned Moon visible even when
       // the real Moon is below the horizon at the selected date and location.
       moon.visible = showMoon
-      moonLabel.visible = showMoon
+      moonLabel.visible = showMoonLabel && showMoon
       moon.position.copy(storyMoonDirection.clone().multiplyScalar(radius * .992))
       moonLabel.position.copy(moon.position).add(new THREE.Vector3(0, 1.15, 0))
       moonMaterial.uniforms.uLightDirection.value.copy(
@@ -905,7 +905,7 @@ export function createEarthSky(THREE, observer) {
   /** @param {boolean} visible */
   function setMoonLabelVisible(visible) {
     showMoonLabel = Boolean(visible)
-    if (!storyMoonDirection) moonLabel.visible = showMoonLabel && moon.visible
+    moonLabel.visible = showMoonLabel && moon.visible
   }
 
   /**
