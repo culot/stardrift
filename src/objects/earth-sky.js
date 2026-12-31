@@ -668,6 +668,7 @@ export function createEarthSky(THREE, observer) {
       sunCoordinates.ra, sunCoordinates.dec, nextObserver.latitude, siderealHours
     )
     const radians = Math.PI / 180
+    /** @param {{ra:number, dec:number, distanceEarthRadii:number}} coordinates */
     const toEquatorialVector = (coordinates) => {
       const rightAscension = coordinates.ra * Math.PI / 12
       const declination = coordinates.dec * radians
@@ -682,6 +683,7 @@ export function createEarthSky(THREE, observer) {
     const sunEquatorialPosition = toEquatorialVector(sunCoordinates)
     const earthFromMoonEquatorial = moonEquatorialPosition.clone().negate()
     const sunFromMoonEquatorial = sunEquatorialPosition.sub(moonEquatorialPosition)
+    /** @param {THREE.Vector3} vector */
     const toLocalDirection = (vector) => {
       const ra = (Math.atan2(vector.y, vector.x) * 12 / Math.PI + 24) % 24
       const dec = Math.atan2(vector.z, Math.hypot(vector.x, vector.y)) / radians
