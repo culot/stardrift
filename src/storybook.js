@@ -1424,7 +1424,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     }
   }
 
-  /** @param {StoryPage} page */
+  /** @type {Record<string, string[]>} */
   const wonderIntros = {
     en: ['Novi, here is something fascinating.', 'It is amazing to think that…', 'Here is a little secret about the universe.', 'One lovely thing to know is this:', 'And there is something else worth discovering:'],
     fr: ['Novi, voici quelque chose de fascinant.', 'C’est étonnant quand on y pense…', 'Voici un petit secret de l’Univers.', 'Il y a aussi quelque chose de merveilleux à savoir :', 'Et voici une autre découverte étonnante :'],
@@ -1435,6 +1435,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     it: ['Novi, questa cosa è affascinante.', 'È incredibile pensare che…', 'Ecco un piccolo segreto dell’Universo.', 'È interessante sapere anche che:', 'C’è ancora un’altra cosa sorprendente da scoprire:'],
   }
 
+  /** @param {StoryPage} page */
   function showWonder(page) {
     showingWonder = true
     thought.textContent = page.thought || ''
