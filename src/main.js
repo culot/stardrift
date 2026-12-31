@@ -1632,6 +1632,7 @@ function activateMarsSurfaceView() {
   earthSky.group.visible = false;
   earthSky.celestialGroup.visible = true;
   earthSky.setMoonVisible(false);
+  earthSky.setMoonSurfaceLabels({ earth: t('EARTH'), sun: t('SUN') });
   earthSky.celestialGroup.scale.setScalar(2);
   marsSurface.group.visible = true;
   venusSurface.group.visible = false;
