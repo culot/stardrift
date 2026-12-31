@@ -153,7 +153,8 @@ export function createMarsSurface(THREE, earthTexture) {
   function setStoryLabels(names) {
     /** @param {import('three').Sprite | null} sprite @param {string} name */
     const updateLabel = (sprite, name) => {
-      if (!sprite || !name) {
+      if (!sprite) return
+      if (!name) {
         sprite.visible = false
         return
       }
