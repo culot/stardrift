@@ -3,6 +3,7 @@
  * ground-level view. Terrain and Mount Sharp are procedural illustrations,
  * not a reconstruction of a specific rover panorama.
  * @param {typeof import('three')} THREE
+ * @param {import('three').Texture} earthTexture
  */
 export function createMarsSurface(THREE, earthTexture) {
   const group = new THREE.Group()
@@ -130,25 +131,29 @@ export function createMarsSurface(THREE, earthTexture) {
   group.add(earthAtmosphere)
 
   const earthLabel = makeMoonLabel('EARTH')
-  earthLabel.scale.set(9, 2.25, 1)
-  earthLabel.position.copy(earth.position).add(new THREE.Vector3(0, 2.4, 0))
-  earthLabel.visible = false
-  group.add(earthLabel)
+  if (earthLabel) {
+    earthLabel.scale.set(9, 2.25, 1)
+    earthLabel.position.copy(earth.position).add(new THREE.Vector3(0, 2.4, 0))
+    earthLabel.visible = false
+    group.add(earthLabel)
+  }
 
   const sunLabel = makeMoonLabel('SUN')
-  sunLabel.scale.set(9, 2.25, 1)
-  sunLabel.position.copy(sun.position).add(new THREE.Vector3(0, 2.2, 0))
-  sunLabel.visible = false
-  group.add(sunLabel)
+  if (sunLabel) {
+    sunLabel.scale.set(9, 2.25, 1)
+    sunLabel.position.copy(sun.position).add(new THREE.Vector3(0, 2.2, 0))
+    sunLabel.visible = false
+    group.add(sunLabel)
+  }
 
   /**
    * Show and localise the tutorial labels while keeping their bodies fixed.
    * @param {{earth:string, sun:string} | null} names
    */
   function setStoryLabels(names) {
-    /** @param {THREE.Sprite} sprite @param {string} name */
+    /** @param {import('three').Sprite | null} sprite @param {string} name */
     const updateLabel = (sprite, name) => {
-      if (!name) {
+      if (!sprite || !name) {
         sprite.visible = false
         return
       }
