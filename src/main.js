@@ -1815,6 +1815,7 @@ function activateMercurySurfaceView() {
   cosmicBackground.visible = false;
   earthSky.group.visible = false;
   earthSky.celestialGroup.visible = true;
+  earthSky.setMoonVisible(false);
   earthSky.celestialGroup.scale.setScalar(2);
   updateSurfaceBodyLabels()
   marsSurface.group.visible = false;
