@@ -2252,6 +2252,53 @@ const planetSurfaceSelect = /** @type {HTMLSelectElement} */ (
 )
 const surfaceCompass = /** @type {HTMLDivElement} */ (getRequiredElement('#surfaceCompass'))
 const compassNeedle = /** @type {HTMLDivElement} */ (surfaceCompass.querySelector('.compass-needle'))
+const viewsFloatingWidget = /** @type {HTMLElement} */ (getRequiredElement('#viewsFloatingWidget'))
+const floatingGalaxyViewButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#floatingGalaxyView'))
+const floatingSolarSystemViewButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#floatingSolarSystemView'))
+const floatingPlanetSurfaceSelect = /** @type {HTMLSelectElement} */ (getRequiredElement('#floatingPlanetSurfaceView'))
+const floatingSolarObjectSelect = /** @type {HTMLSelectElement} */ (getRequiredElement('#floatingSolarObjectSelect'))
+const extractViewsWidgetButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#extractViewsWidget'))
+const removeViewsWidgetButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#removeViewsWidget'))
+const viewsWidgetStorageKey = 'stardrift.widget.views'
+/** @type {{created:boolean, x:number|null, y:number|null}} */
+const viewsWidgetPreferences = { created:false, x:null, y:null }
+try {
+  const saved = JSON.parse(localStorage.getItem(viewsWidgetStorageKey) || 'null')
+  if (saved && typeof saved === 'object') {
+    viewsWidgetPreferences.created = saved.created === true
+    if (Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+      viewsWidgetPreferences.x = Math.max(0, Math.min(1, saved.x))
+      viewsWidgetPreferences.y = Math.max(0, Math.min(1, saved.y))
+    }
+  }
+} catch { /* Local storage may be unavailable. */ }
+viewsFloatingWidget.hidden = !viewsWidgetPreferences.created
+function persistViewsWidgetPreferences() {
+  try { localStorage.setItem(viewsWidgetStorageKey, JSON.stringify(viewsWidgetPreferences)) }
+  catch { /* The widget remains available for this session. */ }
+}
+function clampViewsWidgetPosition(force = false) {
+  if (viewsFloatingWidget.hidden || (viewsFloatingWidget.dataset.positioned === 'true' && !force)) return
+  const rect = viewsFloatingWidget.getBoundingClientRect()
+  const maxLeft = Math.max(8, window.innerWidth - rect.width - 8)
+  const maxTop = Math.max(8, window.innerHeight - rect.height - 8)
+  let left = rect.left, top = rect.top
+  if (viewsWidgetPreferences.x !== null && viewsWidgetPreferences.y !== null) {
+    left = 8 + viewsWidgetPreferences.x * Math.max(0, window.innerWidth - rect.width - 16)
+    top = 8 + viewsWidgetPreferences.y * Math.max(0, window.innerHeight - rect.height - 16)
+  }
+  viewsFloatingWidget.style.left = `${Math.max(8, Math.min(left, maxLeft))}px`
+  viewsFloatingWidget.style.top = `${Math.max(8, Math.min(top, maxTop))}px`
+  viewsFloatingWidget.style.right = 'auto'; viewsFloatingWidget.style.bottom = 'auto'
+  viewsFloatingWidget.dataset.positioned = 'true'
+}
+if (!viewsFloatingWidget.hidden) clampViewsWidgetPosition(true)
+function saveViewsWidgetPosition() {
+  const rect = viewsFloatingWidget.getBoundingClientRect()
+  viewsWidgetPreferences.x = Math.max(0, Math.min(1, (rect.left - 8) / Math.max(1, window.innerWidth - rect.width - 16)))
+  viewsWidgetPreferences.y = Math.max(0, Math.min(1, (rect.top - 8) / Math.max(1, window.innerHeight - rect.height - 16)))
+  persistViewsWidgetPreferences()
+}
 const solarObjectSelect = /** @type {HTMLSelectElement} */ (
   getRequiredElement('#solarObjectSelect')
 )
@@ -2260,6 +2307,18 @@ let earthFocusTargets = []
 /** @type {HTMLOptGroupElement[]} */
 let earthFocusGroups = []
 
+function syncViewsWidget() {
+  if (!viewsFloatingWidget) return
+  floatingGalaxyViewButton.classList.toggle('active', galaxyViewButton.classList.contains('active'))
+  floatingSolarSystemViewButton.classList.toggle('active', solarSystemViewButton.classList.contains('active'))
+  floatingGalaxyViewButton.setAttribute('aria-pressed', galaxyViewButton.getAttribute('aria-pressed') || 'false')
+  floatingSolarSystemViewButton.setAttribute('aria-pressed', solarSystemViewButton.getAttribute('aria-pressed') || 'false')
+  floatingPlanetSurfaceSelect.value = planetSurfaceSelect.value
+  floatingPlanetSurfaceSelect.classList.toggle('active', planetSurfaceSelect.classList.contains('active'))
+  const selected = floatingSolarObjectSelect.value
+  floatingSolarObjectSelect.replaceChildren(...Array.from(solarObjectSelect.children).map(child => child.cloneNode(true)))
+  floatingSolarObjectSelect.value = selected && Array.from(floatingSolarObjectSelect.options).some(option => option.value === selected) ? selected : ''
+}
 function updateObjectFocusOptions() {
   const groups = Array.from(solarObjectSelect.querySelectorAll('optgroup'))
   const galaxyGroup = groups.find(group => group.dataset.i18nLabel === 'Galaxy landmarks')
@@ -2307,7 +2366,54 @@ function updateObjectFocusOptions() {
     }
   }
   solarObjectSelect.value = ''
+  syncViewsWidget()
 }
+
+floatingGalaxyViewButton.addEventListener('click', () => galaxyViewButton.click())
+floatingSolarSystemViewButton.addEventListener('click', () => solarSystemViewButton.click())
+floatingPlanetSurfaceSelect.addEventListener('change', () => {
+  planetSurfaceSelect.value = floatingPlanetSurfaceSelect.value
+  planetSurfaceSelect.dispatchEvent(new Event('change', { bubbles:true }))
+})
+floatingSolarObjectSelect.addEventListener('change', () => {
+  solarObjectSelect.value = floatingSolarObjectSelect.value
+  solarObjectSelect.dispatchEvent(new Event('change', { bubbles:true }))
+})
+/** @type {{pointerId:number, offsetX:number, offsetY:number}|null} */
+let viewsWidgetDrag = null
+viewsFloatingWidget.addEventListener('pointerdown', event => {
+  if (event.button !== 0 || event.target instanceof Element && event.target.closest('button,select,input')) return
+  const rect = viewsFloatingWidget.getBoundingClientRect()
+  viewsWidgetDrag = { pointerId:event.pointerId, offsetX:event.clientX-rect.left, offsetY:event.clientY-rect.top }
+  viewsFloatingWidget.setPointerCapture(event.pointerId)
+  event.preventDefault()
+})
+viewsFloatingWidget.addEventListener('pointermove', event => {
+  if (!viewsWidgetDrag || viewsWidgetDrag.pointerId !== event.pointerId) return
+  const left = Math.max(8, Math.min(event.clientX-viewsWidgetDrag.offsetX, window.innerWidth-viewsFloatingWidget.offsetWidth-8))
+  const top = Math.max(8, Math.min(event.clientY-viewsWidgetDrag.offsetY, window.innerHeight-viewsFloatingWidget.offsetHeight-8))
+  viewsFloatingWidget.style.left = `${left}px`; viewsFloatingWidget.style.top = `${top}px`
+  viewsFloatingWidget.style.right = 'auto'; viewsFloatingWidget.style.bottom = 'auto'
+})
+function finishViewsWidgetDrag(event) {
+  if (!viewsWidgetDrag || viewsWidgetDrag.pointerId !== event.pointerId) return
+  viewsWidgetDrag = null; saveViewsWidgetPosition()
+}
+viewsFloatingWidget.addEventListener('pointerup', finishViewsWidgetDrag)
+viewsFloatingWidget.addEventListener('pointercancel', finishViewsWidgetDrag)
+extractViewsWidgetButton.addEventListener('click', () => {
+  if (viewsWidgetPreferences.created && !viewsFloatingWidget.hidden) return
+  viewsWidgetPreferences.created = true; viewsFloatingWidget.hidden = false
+  viewsFloatingWidget.dataset.positioned = 'false'
+  syncViewsWidget(); clampViewsWidgetPosition(true); persistViewsWidgetPreferences()
+})
+removeViewsWidgetButton.addEventListener('click', () => {
+  viewsWidgetPreferences.created = false; persistViewsWidgetPreferences(); viewsFloatingWidget.hidden = true
+})
+window.addEventListener('resize', () => {
+  clampViewsWidgetPosition(true)
+  if (!viewsFloatingWidget.hidden) saveViewsWidgetPosition()
+})
 
 function updateViewButtons() {
   const galaxyActive = viewMode === 'galaxy'
@@ -2319,6 +2425,7 @@ function updateViewButtons() {
   planetSurfaceSelect.value = surfaceActive ? viewMode : ''
   galaxyViewButton.setAttribute('aria-pressed', String(galaxyActive))
   solarSystemViewButton.setAttribute('aria-pressed', String(solarActive))
+  syncViewsWidget()
 }
 
 /** Highlight the destination view immediately while its transition is running.
@@ -2332,6 +2439,7 @@ function highlightViewButton(destination) {
   planetSurfaceSelect.value = surfaceActive ? destination : ''
   galaxyViewButton.setAttribute('aria-pressed', String(destination === 'galaxy'))
   solarSystemViewButton.setAttribute('aria-pressed', String(destination === 'solar'))
+  syncViewsWidget()
 }
 
 galaxyViewButton.addEventListener('click', () => {
