@@ -2395,6 +2395,7 @@ viewsFloatingWidget.addEventListener('pointermove', event => {
   viewsFloatingWidget.style.left = `${left}px`; viewsFloatingWidget.style.top = `${top}px`
   viewsFloatingWidget.style.right = 'auto'; viewsFloatingWidget.style.bottom = 'auto'
 })
+/** @param {PointerEvent} event */
 function finishViewsWidgetDrag(event) {
   if (!viewsWidgetDrag || viewsWidgetDrag.pointerId !== event.pointerId) return
   viewsWidgetDrag = null; saveViewsWidgetPosition()
