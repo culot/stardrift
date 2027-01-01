@@ -3261,6 +3261,28 @@ const environmentImage = /** @type {HTMLCanvasElement} */ (getRequiredElement('#
 const environmentName = getRequiredElement('#environmentName')
 const environmentType = getRequiredElement('#environmentType')
 const environmentFacts = getRequiredElement('#environmentFacts')
+const environmentFloatingWidget = /** @type {HTMLElement} */ (getRequiredElement('#environmentFloatingWidget'))
+const environmentWidgetHandle = /** @type {HTMLButtonElement} */ (getRequiredElement('#environmentWidgetHandle'))
+const environmentWidgetImage = /** @type {HTMLCanvasElement} */ (getRequiredElement('#environmentWidgetImage'))
+const environmentWidgetName = getRequiredElement('#environmentWidgetName')
+const environmentWidgetType = getRequiredElement('#environmentWidgetType')
+const environmentWidgetFacts = getRequiredElement('#environmentWidgetFacts')
+const extractEnvironmentWidgetButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#extractEnvironmentWidget'))
+const removeEnvironmentWidgetButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#removeEnvironmentWidget'))
+const environmentWidgetStorageKey = 'stardrift.widget.environment'
+/** @type {{created:boolean, x:number|null, y:number|null}} */
+const environmentWidgetPreferences = { created:false, x:null, y:null }
+try {
+  const saved = JSON.parse(localStorage.getItem(environmentWidgetStorageKey) || 'null')
+  if (saved && typeof saved === 'object') {
+    environmentWidgetPreferences.created = saved.created === true
+    if (Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+      environmentWidgetPreferences.x = Math.max(0, Math.min(1, saved.x))
+      environmentWidgetPreferences.y = Math.max(0, Math.min(1, saved.y))
+    }
+  }
+} catch { /* Local storage may be unavailable. */ }
+environmentFloatingWidget.hidden = !environmentWidgetPreferences.created
 const showMainBodyLabelsInput = /** @type {HTMLInputElement} */ (
   getRequiredElement('#showMainBodyLabels')
 )
@@ -3387,6 +3409,36 @@ function drawEnvironmentPortrait(name) {
   context.drawImage(portrait, 0, 0)
 }
 
+/** Keep the extracted card synchronized with the Learn drawer's current environment. */
+function renderEnvironmentWidget() {
+  if (environmentFloatingWidget.hidden) return
+  const context = environmentWidgetImage.getContext('2d')
+  if (context) {
+    context.clearRect(0, 0, environmentWidgetImage.width, environmentWidgetImage.height)
+    context.drawImage(environmentImage, 0, 0, environmentWidgetImage.width, environmentWidgetImage.height)
+  }
+  const data = environmentData[currentEnvironmentName] || environmentData['Deep space']
+  environmentWidgetName.textContent = t(currentEnvironmentName)
+  environmentWidgetType.textContent = t(data.type)
+  const facts = [
+    [t('Temperature'), t(data.temperature)],
+    [t('Atmosphere'), t(data.atmosphere)],
+    [t('Surface pressure'), t(data.pressure)],
+    [t('Gravity'), t(data.gravity)]
+  ]
+  environmentWidgetFacts.replaceChildren()
+  for (const [label, value] of facts) {
+    const item = document.createElement('div')
+    item.className = 'environment-widget-fact'
+    const term = document.createElement('dt')
+    term.textContent = label
+    const description = document.createElement('dd')
+    description.textContent = value
+    item.append(term, description)
+    environmentWidgetFacts.append(item)
+  }
+}
+
 /** @param {string} name */
 function renderEnvironment(name) {
   const resolvedName = environmentData[name]
@@ -3415,10 +3467,83 @@ function renderEnvironment(name) {
     item.append(term, description)
     environmentFacts.append(item)
   }
+  renderEnvironmentWidget()
 }
 
 // The app opens in the Galaxy, so the Learn drawer has useful context immediately.
 renderEnvironment('')
+
+function persistEnvironmentWidgetPreferences() {
+  try { localStorage.setItem(environmentWidgetStorageKey, JSON.stringify(environmentWidgetPreferences)) }
+  catch { /* The widget remains available for the current session. */ }
+}
+function clampEnvironmentWidgetPosition(force = false) {
+  if (environmentFloatingWidget.hidden || (environmentFloatingWidget.dataset.positioned === 'true' && !force)) return
+  const rect = environmentFloatingWidget.getBoundingClientRect()
+  const maxLeft = Math.max(8, window.innerWidth - rect.width - 8)
+  const maxTop = Math.max(8, window.innerHeight - rect.height - 8)
+  let left = rect.left, top = rect.top
+  if (environmentWidgetPreferences.x !== null && environmentWidgetPreferences.y !== null) {
+    left = 8 + environmentWidgetPreferences.x * Math.max(0, window.innerWidth - rect.width - 16)
+    top = 8 + environmentWidgetPreferences.y * Math.max(0, window.innerHeight - rect.height - 16)
+  }
+  environmentFloatingWidget.style.left = `${Math.max(8, Math.min(left, maxLeft))}px`
+  environmentFloatingWidget.style.top = `${Math.max(8, Math.min(top, maxTop))}px`
+  environmentFloatingWidget.style.right = 'auto'
+  environmentFloatingWidget.style.bottom = 'auto'
+  environmentFloatingWidget.dataset.positioned = 'true'
+}
+function saveEnvironmentWidgetPosition() {
+  const rect = environmentFloatingWidget.getBoundingClientRect()
+  environmentWidgetPreferences.x = Math.max(0, Math.min(1, (rect.left - 8) / Math.max(1, window.innerWidth - rect.width - 16)))
+  environmentWidgetPreferences.y = Math.max(0, Math.min(1, (rect.top - 8) / Math.max(1, window.innerHeight - rect.height - 16)))
+  persistEnvironmentWidgetPreferences()
+}
+/** @type {{pointerId:number, offsetX:number, offsetY:number}|null} */
+let environmentWidgetDrag = null
+environmentWidgetHandle.addEventListener('pointerdown', (event) => {
+  if (event.button !== 0) return
+  const rect = environmentFloatingWidget.getBoundingClientRect()
+  environmentWidgetDrag = { pointerId:event.pointerId, offsetX:event.clientX - rect.left, offsetY:event.clientY - rect.top }
+  environmentWidgetHandle.setPointerCapture(event.pointerId)
+  event.preventDefault()
+})
+environmentWidgetHandle.addEventListener('pointermove', (event) => {
+  if (!environmentWidgetDrag || environmentWidgetDrag.pointerId !== event.pointerId) return
+  const left = Math.max(8, Math.min(event.clientX - environmentWidgetDrag.offsetX, window.innerWidth - environmentFloatingWidget.offsetWidth - 8))
+  const top = Math.max(8, Math.min(event.clientY - environmentWidgetDrag.offsetY, window.innerHeight - environmentFloatingWidget.offsetHeight - 8))
+  environmentFloatingWidget.style.left = `${left}px`
+  environmentFloatingWidget.style.top = `${top}px`
+  environmentFloatingWidget.style.right = 'auto'
+  environmentFloatingWidget.style.bottom = 'auto'
+})
+/** @param {PointerEvent} event */
+function finishEnvironmentWidgetDrag(event) {
+  if (!environmentWidgetDrag || environmentWidgetDrag.pointerId !== event.pointerId) return
+  environmentWidgetDrag = null
+  saveEnvironmentWidgetPosition()
+}
+environmentWidgetHandle.addEventListener('pointerup', finishEnvironmentWidgetDrag)
+environmentWidgetHandle.addEventListener('pointercancel', finishEnvironmentWidgetDrag)
+extractEnvironmentWidgetButton.addEventListener('click', () => {
+  environmentWidgetPreferences.created = true
+  environmentFloatingWidget.hidden = false
+  environmentFloatingWidget.dataset.positioned = 'false'
+  renderEnvironmentWidget()
+  clampEnvironmentWidgetPosition(true)
+  persistEnvironmentWidgetPreferences()
+})
+removeEnvironmentWidgetButton.addEventListener('click', () => {
+  environmentWidgetPreferences.created = false
+  persistEnvironmentWidgetPreferences()
+  environmentFloatingWidget.hidden = true
+})
+window.addEventListener('resize', () => {
+  clampEnvironmentWidgetPosition(true)
+  if (!environmentFloatingWidget.hidden) saveEnvironmentWidgetPosition()
+})
+
+// The app opens in the Galaxy
 
 /** @type {{ name: string, details: string } | null} */
 let currentObjectDetails = null
