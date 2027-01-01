@@ -676,3 +676,11 @@ Object.assign(translations.nl, {"CREATE ENVIRONMENT WIDGET":"Waar zijn we?-widge
 Object.assign(translations.pt, {"CREATE ENVIRONMENT WIDGET":"Criar widget Onde estamos?","MOVE ENVIRONMENT WIDGET":"Mover widget Onde estamos?"});
 Object.assign(translations.es, {"CREATE ENVIRONMENT WIDGET":"Crear widget ¿Dónde estamos?","MOVE ENVIRONMENT WIDGET":"Mover widget ¿Dónde estamos?"});
 Object.assign(translations.it, {"CREATE ENVIRONMENT WIDGET":"Crea widget Dove siamo?","MOVE ENVIRONMENT WIDGET":"Sposta widget Dove siamo?"});
+
+Object.assign(translations.en, {"CREATE VIEWS WIDGET":"Create Views & Layers widget"});
+Object.assign(translations.fr, {"CREATE VIEWS WIDGET":"Créer le widget Vue et calques"});
+Object.assign(translations.de, {"CREATE VIEWS WIDGET":"Widget „Ansichten & Ebenen“ erstellen"});
+Object.assign(translations.nl, {"CREATE VIEWS WIDGET":"Widget Weergaven en lagen maken"});
+Object.assign(translations.pt, {"CREATE VIEWS WIDGET":"Criar widget Vistas e camadas"});
+Object.assign(translations.es, {"CREATE VIEWS WIDGET":"Crear widget Vistas y capas"});
+Object.assign(translations.it, {"CREATE VIEWS WIDGET":"Crea widget Viste e livelli"});
