@@ -2506,11 +2506,35 @@ const floatingBreathingWidget = /** @type {HTMLElement} */ (
 const floatingBreathingOrb = /** @type {HTMLElement} */ (
   getRequiredElement('#floatingBreathingOrb')
 )
-const floatingBreathingInstruction = getRequiredElement('#floatingBreathingInstruction')
-const floatingBreathingCountdown = getRequiredElement('#floatingBreathingCountdown')
-const floatingBreathingWidgetHandle = /** @type {HTMLButtonElement} */ (
-  getRequiredElement('#driftBreathingWidgetHandle')
-)
+const floatingDriftElapsed = getRequiredElement('#floatingDriftElapsed')
+const floatingDriftPlayPause = /** @type {HTMLButtonElement} */ (getRequiredElement('#floatingDriftPlayPause'))
+const floatingDriftStop = /** @type {HTMLButtonElement} */ (getRequiredElement('#floatingDriftStop'))
+const removeDriftWidgetButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#removeDriftWidget'))
+const extractDriftWidgetButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#extractDriftWidget'))
+const floatingBreathingWidgetHandle = /** @type {HTMLButtonElement} */ (getRequiredElement('#driftBreathingWidgetHandle'))
+const driftWidgetStorageKey = 'stardrift.widget.drift'
+/** @type {{created: boolean, x: number | null, y: number | null}} */
+const driftWidgetPreferences = { created: false, x: null, y: null }
+try {
+  const saved = JSON.parse(localStorage.getItem(driftWidgetStorageKey) || 'null')
+  if (saved && typeof saved === 'object') {
+    driftWidgetPreferences.created = saved.created === true
+    if (Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+      driftWidgetPreferences.x = Math.max(0, Math.min(1, saved.x))
+      driftWidgetPreferences.y = Math.max(0, Math.min(1, saved.y))
+    }
+  } else {
+    const legacy = localStorage.getItem('stardrift.drift-breathing-widget-position')
+    if (legacy) {
+      const position = JSON.parse(legacy)
+      if (Number.isFinite(position.left) && Number.isFinite(position.top)) {
+        driftWidgetPreferences.created = true
+        floatingBreathingWidget.dataset.legacyLeft = String(position.left)
+        floatingBreathingWidget.dataset.legacyTop = String(position.top)
+      }
+    }
+  }
+} catch { /* Local storage may be unavailable. */ }
 const breathingEnabled = /** @type {HTMLInputElement} */ (
   getRequiredElement('#driftBreathingEnabled')
 )
@@ -2603,9 +2627,8 @@ function renderBreathingGuide(snapshot) {
   breathingGuide.hidden = !enabled
   breathingEnabled.disabled = active
 
-  const driftDrawerOpen = document.body.dataset.activeDestination === 'drift'
-    && getRequiredElement('#sidebar').classList.contains('is-open')
-  floatingBreathingWidget.hidden = !(active && enabled && !driftDrawerOpen)
+  floatingBreathingWidget.hidden = !driftWidgetPreferences.created
+  floatingBreathingOrb.hidden = !enabled
   if (!floatingBreathingWidget.hidden) clampBreathingWidgetPosition()
 
   if (!enabled) {
@@ -2648,9 +2671,7 @@ function renderBreathingGuide(snapshot) {
       : t('{seconds} SECONDS').replace('{seconds}', String(secondsRemaining))
 
   breathingInstruction.textContent = instruction
-  floatingBreathingInstruction.textContent = instruction
   breathingCountdown.textContent = countdown
-  floatingBreathingCountdown.textContent = countdown
 }
 
 /** @param {{status: 'idle' | 'running' | 'paused' | 'stopped' | 'completed', destination: string, durationSeconds: number, elapsedSeconds: number, remainingSeconds: number}} snapshot */
@@ -2676,11 +2697,15 @@ function renderDriftSession(snapshot) {
   }
 
   driftSessionStatus.textContent = statusLabels[snapshot.status]
-  driftElapsed.textContent =
-    `${formatDriftTime(snapshot.elapsedSeconds)} / ${formatDriftTime(snapshot.durationSeconds)}`
+  const elapsedLabel = formatDriftTime(snapshot.elapsedSeconds) + ' / ' + formatDriftTime(snapshot.durationSeconds)
+  driftElapsed.textContent = elapsedLabel
+  floatingDriftElapsed.textContent = elapsedLabel
 
   const active = snapshot.status === 'running' || snapshot.status === 'paused'
-  controls.enabled = snapshot.status !== 'running'
+  floatingDriftStop.disabled = !active
+  floatingDriftPlayPause.innerHTML = active && snapshot.status !== 'paused'
+    ? '<span aria-hidden="true">Ⅱ</span>' : '<span aria-hidden="true">▶</span>'
+  floatingDriftPlayPause.setAttribute('aria-label', t(active && snapshot.status !== 'paused' ? 'PAUSE JOURNEY' : 'PLAY JOURNEY'))
   driftDestination.disabled = active
   driftDuration.disabled = active
   driftStartButton.hidden = active
@@ -2718,85 +2743,90 @@ document.addEventListener('stardrift:panel-closed', () => {
   renderBreathingGuide(driftSession.getSnapshot())
 })
 
-/* A discreet drag handle lets the breathing widget stay wherever it feels least distracting. */
-const breathingWidgetPositionKey = 'stardrift.drift-breathing-widget-position'
+/* Persistent floating widgets use normalized viewport coordinates, not stale pixels. */
 /** @type {{pointerId: number, offsetX: number, offsetY: number} | null} */
 let breathingWidgetDrag = null
-
+function persistDriftWidgetPreferences() {
+  try { localStorage.setItem(driftWidgetStorageKey, JSON.stringify(driftWidgetPreferences)) }
+  catch { /* The widget remains available for the current session. */ }
+}
 function clampBreathingWidgetPosition() {
-  if (floatingBreathingWidget.dataset.positioned !== 'true') return
+  if (floatingBreathingWidget.hidden) return
   const rect = floatingBreathingWidget.getBoundingClientRect()
-  const left = Math.max(8, Math.min(rect.left, window.innerWidth - rect.width - 8))
-  const top = Math.max(8, Math.min(rect.top, window.innerHeight - rect.height - 8))
-  floatingBreathingWidget.style.left = `${left}px`
-  floatingBreathingWidget.style.top = `${top}px`
-}
-
-function restoreBreathingWidgetPosition() {
-  try {
-    const saved = localStorage.getItem(breathingWidgetPositionKey)
-    if (!saved) return
-    const position = JSON.parse(saved)
-    if (!Number.isFinite(position.left) || !Number.isFinite(position.top)) return
-    floatingBreathingWidget.dataset.positioned = 'true'
-    floatingBreathingWidget.style.left = `${position.left}px`
-    floatingBreathingWidget.style.top = `${position.top}px`
-    floatingBreathingWidget.style.right = 'auto'
-    floatingBreathingWidget.style.bottom = 'auto'
-    clampBreathingWidgetPosition()
-  } catch {
-    // The widget keeps its default bottom-right position if storage is unavailable.
+  const maxLeft = Math.max(8, window.innerWidth - rect.width - 8)
+  const maxTop = Math.max(8, window.innerHeight - rect.height - 8)
+  let left = rect.left, top = rect.top
+  if (driftWidgetPreferences.x !== null && driftWidgetPreferences.y !== null) {
+    left = 8 + driftWidgetPreferences.x * Math.max(0, window.innerWidth - rect.width - 16)
+    top = 8 + driftWidgetPreferences.y * Math.max(0, window.innerHeight - rect.height - 16)
+  } else if (floatingBreathingWidget.dataset.legacyLeft && floatingBreathingWidget.dataset.legacyTop) {
+    left = Number(floatingBreathingWidget.dataset.legacyLeft)
+    top = Number(floatingBreathingWidget.dataset.legacyTop)
+    delete floatingBreathingWidget.dataset.legacyLeft
+    delete floatingBreathingWidget.dataset.legacyTop
   }
+  floatingBreathingWidget.style.left = `${Math.max(8, Math.min(left, maxLeft))}px`
+  floatingBreathingWidget.style.top = `${Math.max(8, Math.min(top, maxTop))}px`
+  floatingBreathingWidget.style.right = 'auto'
+  floatingBreathingWidget.style.bottom = 'auto'
+  floatingBreathingWidget.dataset.positioned = 'true'
 }
-
+function saveBreathingWidgetPosition() {
+  const rect = floatingBreathingWidget.getBoundingClientRect()
+  driftWidgetPreferences.x = Math.max(0, Math.min(1, (rect.left - 8) / Math.max(1, window.innerWidth - rect.width - 16)))
+  driftWidgetPreferences.y = Math.max(0, Math.min(1, (rect.top - 8) / Math.max(1, window.innerHeight - rect.height - 16)))
+  persistDriftWidgetPreferences()
+}
 floatingBreathingWidgetHandle.addEventListener('pointerdown', (event) => {
   if (event.button !== 0) return
   const rect = floatingBreathingWidget.getBoundingClientRect()
-  breathingWidgetDrag = {
-    pointerId: event.pointerId,
-    offsetX: event.clientX - rect.left,
-    offsetY: event.clientY - rect.top
-  }
+  breathingWidgetDrag = { pointerId: event.pointerId, offsetX: event.clientX - rect.left, offsetY: event.clientY - rect.top }
   floatingBreathingWidgetHandle.setPointerCapture(event.pointerId)
   event.preventDefault()
 })
-
 floatingBreathingWidgetHandle.addEventListener('pointermove', (event) => {
   if (!breathingWidgetDrag || breathingWidgetDrag.pointerId !== event.pointerId) return
-  const left = Math.max(8, Math.min(
-    event.clientX - breathingWidgetDrag.offsetX,
-    window.innerWidth - floatingBreathingWidget.offsetWidth - 8
-  ))
-  const top = Math.max(8, Math.min(
-    event.clientY - breathingWidgetDrag.offsetY,
-    window.innerHeight - floatingBreathingWidget.offsetHeight - 8
-  ))
-  floatingBreathingWidget.dataset.positioned = 'true'
+  const left = Math.max(8, Math.min(event.clientX - breathingWidgetDrag.offsetX, window.innerWidth - floatingBreathingWidget.offsetWidth - 8))
+  const top = Math.max(8, Math.min(event.clientY - breathingWidgetDrag.offsetY, window.innerHeight - floatingBreathingWidget.offsetHeight - 8))
   floatingBreathingWidget.style.left = `${left}px`
   floatingBreathingWidget.style.top = `${top}px`
   floatingBreathingWidget.style.right = 'auto'
   floatingBreathingWidget.style.bottom = 'auto'
 })
-
 /** @param {PointerEvent} event */
 function finishBreathingWidgetDrag(event) {
   if (!breathingWidgetDrag || breathingWidgetDrag.pointerId !== event.pointerId) return
   breathingWidgetDrag = null
-  const rect = floatingBreathingWidget.getBoundingClientRect()
-  try {
-    localStorage.setItem(breathingWidgetPositionKey, JSON.stringify({
-      left: Math.round(rect.left),
-      top: Math.round(rect.top)
-    }))
-  } catch {
-    // Dragging still works for the current session when storage is unavailable.
-  }
+  saveBreathingWidgetPosition()
 }
-
 floatingBreathingWidgetHandle.addEventListener('pointerup', finishBreathingWidgetDrag)
 floatingBreathingWidgetHandle.addEventListener('pointercancel', finishBreathingWidgetDrag)
-window.addEventListener('resize', clampBreathingWidgetPosition)
-restoreBreathingWidgetPosition()
+window.addEventListener('resize', () => {
+  clampBreathingWidgetPosition()
+  if (!floatingBreathingWidget.hidden) saveBreathingWidgetPosition()
+})
+extractDriftWidgetButton.addEventListener('click', () => {
+  driftWidgetPreferences.created = true
+  persistDriftWidgetPreferences()
+  renderBreathingGuide(driftSession.getSnapshot())
+})
+removeDriftWidgetButton.addEventListener('click', () => {
+  driftWidgetPreferences.created = false
+  persistDriftWidgetPreferences()
+  floatingBreathingWidget.hidden = true
+})
+floatingDriftPlayPause.addEventListener('click', () => {
+  const snapshot = driftSession.getSnapshot()
+  if (snapshot.status === 'running') driftSession.pause()
+  else if (snapshot.status === 'paused') driftSession.resume()
+  else if (snapshot.status === 'idle' || snapshot.status === 'stopped' || snapshot.status === 'completed') startDriftJourney()
+})
+floatingDriftStop.addEventListener('click', () => {
+  const status = driftSession.getSnapshot().status
+  if (status !== 'running' && status !== 'paused') return
+  driftTravel.stop()
+  driftSession.stop()
+})
 
 /**
  * Build a slow, scenic route through the selected view. The first waypoint is
@@ -2845,17 +2875,17 @@ function buildDriftRoute(destination) {
   return route
 }
 
-driftStartButton.addEventListener('click', () => {
+function startDriftJourney() {
   const destination = /** @type {'galaxy' | 'solar'} */ (driftDestination.value)
   ++cameraAnimationToken
   viewTransitioning = false
   if (destination === 'solar' && viewMode !== 'solar') enterSolarSystem(false)
   if (destination === 'galaxy' && viewMode !== 'galaxy') exitSolarSystem(false)
-
   const durationMinutes = Number(driftDuration.value)
   driftTravel.start(buildDriftRoute(destination), durationMinutes * 60)
   driftSession.start({ destination, durationMinutes })
-})
+}
+driftStartButton.addEventListener('click', startDriftJourney)
 driftPauseButton.addEventListener('click', () => driftSession.pause())
 driftResumeButton.addEventListener('click', () => driftSession.resume())
 driftStopButton.addEventListener('click', () => {

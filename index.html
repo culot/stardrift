@@ -144,7 +144,7 @@
   </section>
 
   <section id="driftMode" data-navigation-destination="drift" class="sidebar-section collapsible-section">
-    <button class="section-toggle" type="button" aria-expanded="true" aria-controls="driftModeContent" data-i18n="DRIFT MODE">DRIFT MODE</button>
+    <div class="section-heading-row"><button class="section-toggle" type="button" aria-expanded="true" aria-controls="driftModeContent" data-i18n="DRIFT MODE">DRIFT MODE</button><button id="extractDriftWidget" class="section-widget-button" type="button" aria-label="Create Drift widget" data-i18n-aria="CREATE DRIFT WIDGET" data-i18n-title="CREATE DRIFT WIDGET"><span aria-hidden="true">▣</span></button></div>
     <div class="section-content" id="driftModeContent">
     <p class="drift-description" data-i18n="A quiet journey through space, at your own pace.">A quiet journey through space, at your own pace.</p>
     <label class="drift-option">
@@ -290,14 +290,11 @@
 </aside>
 
 <div id="driftBreathingWidget" class="drift-breathing-widget" hidden>
-  <button id="driftBreathingWidgetHandle" class="drift-breathing-widget-handle" type="button" aria-label="Move breathing guide" data-i18n-aria="MOVE BREATHING GUIDE">
-    <span aria-hidden="true">⠿</span>
-  </button>
-  <div class="drift-breathing-widget-orbit breathing-orbit" aria-hidden="true">
-    <div id="floatingBreathingOrb" class="breathing-orb"></div>
-  </div>
-  <div id="floatingBreathingInstruction" class="breathing-instruction">INHALE</div>
-  <div id="floatingBreathingCountdown" class="breathing-countdown">5 SECONDS</div>
+  <button id="driftBreathingWidgetHandle" class="drift-breathing-widget-handle" type="button" aria-label="Move Drift widget" data-i18n-aria="MOVE DRIFT WIDGET"><span aria-hidden="true">⠿</span></button>
+  <button id="removeDriftWidget" class="drift-widget-remove" type="button" aria-label="Remove widget" data-i18n-aria="REMOVE WIDGET"><span aria-hidden="true">×</span></button>
+  <div class="drift-breathing-widget-orbit breathing-orbit" aria-hidden="true"><div id="floatingBreathingOrb" class="breathing-orb"></div></div>
+  <div id="floatingDriftElapsed" class="drift-widget-elapsed">00:00 / 05:00</div>
+  <div class="drift-widget-actions"><button id="floatingDriftPlayPause" type="button" aria-label="Play journey" data-i18n-aria="PLAY JOURNEY"><span aria-hidden="true">▶</span></button><button id="floatingDriftStop" type="button" aria-label="Stop journey" data-i18n-aria="STOP JOURNEY" disabled><span aria-hidden="true">■</span></button></div>
 </div>
 
 <div id="surfaceCompass" class="planet-compass" role="img" aria-label="Compass needle: red points north, dark points south" hidden>

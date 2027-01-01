@@ -596,6 +596,14 @@ Object.assign(translations.es, { "SHOW CELESTIAL BODY LABELS": "MOSTRAR NOMBRES 
 Object.assign(translations.it, { "SHOW CELESTIAL BODY LABELS": "MOSTRA I NOMI DEI CORPI CELESTI" })
 
 
+Object.assign(translations.en, {"CREATE DRIFT WIDGET":"Create Drift widget","MOVE DRIFT WIDGET":"Move Drift widget","REMOVE WIDGET":"Remove widget","PLAY JOURNEY":"Play journey","PAUSE JOURNEY":"Pause journey","STOP JOURNEY":"Stop journey"});
+Object.assign(translations.fr, {"CREATE DRIFT WIDGET":"Créer le widget Drift","MOVE DRIFT WIDGET":"Déplacer le widget Drift","REMOVE WIDGET":"Supprimer le widget","PLAY JOURNEY":"Lancer le voyage","PAUSE JOURNEY":"Mettre le voyage en pause","STOP JOURNEY":"Arrêter le voyage"});
+Object.assign(translations.de, {"CREATE DRIFT WIDGET":"Drift-Widget erstellen","MOVE DRIFT WIDGET":"Drift-Widget verschieben","REMOVE WIDGET":"Widget entfernen","PLAY JOURNEY":"Reise starten","PAUSE JOURNEY":"Reise pausieren","STOP JOURNEY":"Reise beenden"});
+Object.assign(translations.nl, {"CREATE DRIFT WIDGET":"Drift-widget maken","MOVE DRIFT WIDGET":"Drift-widget verplaatsen","REMOVE WIDGET":"Widget verwijderen","PLAY JOURNEY":"Reis starten","PAUSE JOURNEY":"Reis pauzeren","STOP JOURNEY":"Reis stoppen"});
+Object.assign(translations.pt, {"CREATE DRIFT WIDGET":"Criar widget Drift","MOVE DRIFT WIDGET":"Mover widget Drift","REMOVE WIDGET":"Remover widget","PLAY JOURNEY":"Iniciar viagem","PAUSE JOURNEY":"Pausar viagem","STOP JOURNEY":"Parar viagem"});
+Object.assign(translations.es, {"CREATE DRIFT WIDGET":"Crear widget Drift","MOVE DRIFT WIDGET":"Mover widget Drift","REMOVE WIDGET":"Eliminar widget","PLAY JOURNEY":"Iniciar viaje","PAUSE JOURNEY":"Pausar viaje","STOP JOURNEY":"Detener viaje"});
+Object.assign(translations.it, {"CREATE DRIFT WIDGET":"Crea widget Drift","MOVE DRIFT WIDGET":"Sposta widget Drift","REMOVE WIDGET":"Rimuovi widget","PLAY JOURNEY":"Avvia viaggio","PAUSE JOURNEY":"Metti in pausa il viaggio","STOP JOURNEY":"Ferma il viaggio"});
+
 export function createI18n() {
   /** @type {'en' | 'fr' | 'de' | 'nl' | 'pt' | 'es' | 'it'} */
   let language = "en";

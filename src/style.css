@@ -2635,90 +2635,21 @@ body[data-active-destination="settings"] .sidebar-settings-footer {
 }
 
 
-/* Floating Drift breathing guide — a compact, draggable companion to the drawer. */
-.drift-breathing-widget {
-  position: fixed;
-  z-index: 90;
-  right: max(22px, env(safe-area-inset-right));
-  bottom: max(22px, env(safe-area-inset-bottom));
-  display: grid;
-  justify-items: center;
-  gap: 3px;
-  width: 132px;
-  padding: 5px 10px 10px;
-  border: 1px solid rgba(104, 197, 235, .2);
-  border-radius: 16px;
-  background: rgba(5, 17, 33, .62);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, .28), inset 0 0 22px rgba(49, 160, 211, .06);
-  backdrop-filter: blur(9px);
-  -webkit-backdrop-filter: blur(9px);
-  pointer-events: auto;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: pan-x pan-y;
-}
-.drift-breathing-widget[hidden] {
-  display: none !important;
-}
-.drift-breathing-widget-handle {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 17px;
-  margin: 0 auto 1px;
-  padding: 0;
-  border: 0;
-  border-radius: 8px;
-  clip-path: none;
-  color: rgba(157, 205, 229, .62);
-  background: transparent;
-  box-shadow: none;
-  font: 18px/1 ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: 0;
-  cursor: grab;
-  touch-action: none;
-}
-.drift-breathing-widget-handle:hover,
-.drift-breathing-widget-handle:focus-visible {
-  color: #c9efff;
-  background: rgba(65, 167, 220, .12);
-  box-shadow: none;
-}
-.drift-breathing-widget-handle:active {
-  cursor: grabbing;
-}
-.drift-breathing-widget-orbit {
-  width: 76px;
-  height: 76px;
-  border-color: rgba(104, 197, 235, .15);
-  box-shadow: 0 0 17px rgba(49, 160, 211, .06), inset 0 0 13px rgba(49, 160, 211, .05);
-}
-.drift-breathing-widget .breathing-orb {
-  width: 36px;
-  height: 36px;
-}
-.drift-breathing-widget .breathing-instruction {
-  margin-top: 5px;
-  font-size: 9px;
-  letter-spacing: .14em;
-}
-.drift-breathing-widget .breathing-countdown {
-  margin-top: 1px;
-  font-size: 9px;
-}
-@media (max-width: 760px) {
-  .drift-breathing-widget {
-    right: max(12px, env(safe-area-inset-right));
-    bottom: calc(90px + env(safe-area-inset-bottom));
-    width: 112px;
-    padding: 4px 7px 8px;
-  }
-  .drift-breathing-widget-orbit {
-    width: 66px;
-    height: 66px;
-  }
-  .drift-breathing-widget .breathing-orb {
-    width: 32px;
-    height: 32px;
-  }
-}
+/* Persistent compact Drift widget. */
+.section-heading-row { display:flex; align-items:center; gap:8px; }
+.section-heading-row .section-toggle { flex:1; text-align:left; }
+.section-widget-button,.drift-widget-remove,.drift-widget-actions button { display:grid; place-items:center; flex:0 0 auto; border:1px solid rgba(104,197,235,.2); border-radius:8px; color:rgba(190,224,242,.85); background:rgba(24,66,94,.22); box-shadow:none; cursor:pointer; }
+.section-widget-button { width:30px; height:28px; font-size:15px; }
+.section-widget-button:hover,.drift-widget-remove:hover,.drift-widget-actions button:hover:not(:disabled) { color:#d7f3ff; background:rgba(65,167,220,.2); }
+.drift-breathing-widget { position:fixed; z-index:90; right:max(22px,env(safe-area-inset-right)); bottom:max(22px,env(safe-area-inset-bottom)); display:grid; grid-template-columns:1fr auto; justify-items:center; align-items:center; gap:4px 8px; width:126px; padding:6px 9px 9px; border:1px solid rgba(104,197,235,.2); border-radius:15px; background:rgba(5,17,33,.68); box-shadow:0 8px 28px rgba(0,0,0,.28),inset 0 0 22px rgba(49,160,211,.06); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); pointer-events:auto; user-select:none; -webkit-user-select:none; }
+.drift-breathing-widget[hidden] { display:none !important; }
+.drift-breathing-widget-handle { grid-column:1; grid-row:1; display:grid; place-items:center; width:34px; height:16px; margin:0 auto; padding:0; border:0; color:rgba(157,205,229,.62); background:transparent; box-shadow:none; font:18px/1 ui-sans-serif,system-ui,sans-serif; cursor:grab; touch-action:none; }
+.drift-breathing-widget-handle:hover,.drift-breathing-widget-handle:focus-visible { color:#c9efff; }
+.drift-widget-remove { grid-column:2; grid-row:1; width:22px; height:20px; padding:0; border:0; background:transparent; font-size:18px; }
+.drift-breathing-widget-orbit { grid-column:1 / -1; width:70px; height:70px; border-color:rgba(104,197,235,.15); box-shadow:0 0 17px rgba(49,160,211,.06),inset 0 0 13px rgba(49,160,211,.05); }
+.drift-breathing-widget .breathing-orb { width:34px; height:34px; }
+.drift-widget-elapsed { grid-column:1 / -1; color:rgba(218,239,250,.9); font:600 11px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.02em; font-variant-numeric:tabular-nums; }
+.drift-widget-actions { grid-column:1 / -1; display:flex; justify-content:center; gap:9px; }
+.drift-widget-actions button { width:29px; height:25px; padding:0; font-size:12px; }
+.drift-widget-actions button:disabled { opacity:.3; cursor:default; }
+@media (max-width:760px) { .drift-breathing-widget { width:116px; padding:5px 7px 8px; } .drift-breathing-widget-orbit { width:64px; height:64px; } .drift-breathing-widget .breathing-orb { width:31px; height:31px; } }
