@@ -2511,7 +2511,6 @@ const floatingDriftPlayPause = /** @type {HTMLButtonElement} */ (getRequiredElem
 const floatingDriftStop = /** @type {HTMLButtonElement} */ (getRequiredElement('#floatingDriftStop'))
 const removeDriftWidgetButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#removeDriftWidget'))
 const extractDriftWidgetButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#extractDriftWidget'))
-const floatingBreathingWidgetHandle = /** @type {HTMLButtonElement} */ (getRequiredElement('#driftBreathingWidgetHandle'))
 const driftWidgetStorageKey = 'stardrift.widget.drift'
 /** @type {{created: boolean, x: number | null, y: number | null}} */
 const driftWidgetPreferences = { created: false, x: null, y: null }
@@ -3262,7 +3261,6 @@ const environmentName = getRequiredElement('#environmentName')
 const environmentType = getRequiredElement('#environmentType')
 const environmentFacts = getRequiredElement('#environmentFacts')
 const environmentFloatingWidget = /** @type {HTMLElement} */ (getRequiredElement('#environmentFloatingWidget'))
-const environmentWidgetHandle = /** @type {HTMLButtonElement} */ (getRequiredElement('#environmentWidgetHandle'))
 const environmentWidgetImage = /** @type {HTMLCanvasElement} */ (getRequiredElement('#environmentWidgetImage'))
 const environmentWidgetName = getRequiredElement('#environmentWidgetName')
 const environmentWidgetType = getRequiredElement('#environmentWidgetType')
