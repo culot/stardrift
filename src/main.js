@@ -3731,6 +3731,7 @@ function clampWonderWidgetPosition(force = false) {
   wonderFloatingWidget.style.bottom = 'auto';
   wonderFloatingWidget.dataset.positioned = 'true';
 }
+if (!wonderFloatingWidget.hidden) clampWonderWidgetPosition(true);
 function saveWonderWidgetPosition() {
   const rect = wonderFloatingWidget.getBoundingClientRect();
   wonderWidgetPreferences.x = Math.max(0, Math.min(1, (rect.left - 8) / Math.max(1, window.innerWidth - rect.width - 16)));
