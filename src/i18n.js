@@ -79,6 +79,7 @@ const translations = {
 
 
 // Content translations: Shower Thoughts and astronomical object descriptions.
+Object.assign(translations.fr, {"WIDGET":"Widget"});
 Object.assign(translations.fr, {
   "Sun":"Soleil","Earth":"Terre","Moon":"Lune","Mercury":"Mercure","Venus":"Vénus","Mars":"Mars","Jupiter":"Jupiter","Saturn":"Saturne","Uranus":"Uranus","Neptune":"Neptune","Pluto":"Pluton","Io":"Io","Europa":"Europe","Ganymede":"Ganymède","Callisto":"Callisto","Enceladus":"Encelade","Titan":"Titan","Deep space":"Espace profond","Interplanetary space":"Espace interplanétaire",
   "If we counted the Sun’s age in galactic years, it would be about 20. Dinosaurs appeared roughly one galactic year ago.": "Si l’on comptait l’âge du Soleil en années galactiques, il en aurait environ 20. Les dinosaures sont apparus il y a à peu près une année galactique.",
@@ -151,6 +152,7 @@ Object.assign(translations.fr, {
   "15 minutes": "15 minutes",
   "20 minutes": "20 minutes"
 });
+Object.assign(translations.de, {"WIDGET":"Widget"});
 Object.assign(translations.de, {
   "Sun":"Sonne","Earth":"Erde","Moon":"Mond","Mercury":"Merkur","Venus":"Venus","Mars":"Mars","Jupiter":"Jupiter","Saturn":"Saturn","Uranus":"Uranus","Neptune":"Neptun","Pluto":"Pluto","Io":"Io","Europa":"Europa","Ganymede":"Ganymed","Callisto":"Kallisto","Enceladus":"Enceladus","Titan":"Titan","Deep space":"Tiefer Weltraum","Interplanetary space":"Interplanetarer Raum",
   "If we counted the Sun’s age in galactic years, it would be about 20. Dinosaurs appeared roughly one galactic year ago.": "Würden wir das Alter der Sonne in galaktischen Jahren zählen, wäre sie etwa 20. Dinosaurier erschienen vor ungefähr einem galaktischen Jahr.",
@@ -269,6 +271,7 @@ Object.assign(translations.de, {
 
 translations.nl = {};
 translations.pt = {};
+Object.assign(translations.nl, {"WIDGET":"Widget"});
 Object.assign(translations.nl, {
   "Sun":"Zon","Earth":"Aarde","Moon":"Maan","Mercury":"Mercurius","Venus":"Venus","Mars":"Mars","Jupiter":"Jupiter","Saturn":"Saturnus","Uranus":"Uranus","Neptune":"Neptunus","Pluto":"Pluto","Io":"Io","Europa":"Europa","Ganymede":"Ganymedes","Callisto":"Callisto","Enceladus":"Enceladus","Titan":"Titan","Deep space":"Diepe ruimte","Interplanetary space":"Interplanetaire ruimte",
   "MILKY WAY EXPLORER":"MELKWEGVERKENNER","SETTINGS":"INSTELLINGEN","LANGUAGE":"TAAL",
@@ -287,6 +290,7 @@ Object.assign(translations.nl, {
   "{seconds} SECONDS":"{seconds} SECONDEN","READY WHEN YOU ARE":"KLAAR WANNEER JIJ DAT BENT","SESSION ACTIVE":"SESSIE ACTIEF","JOURNEY PAUSED":"REIS GEPAUZEERD","JOURNEY ENDED":"REIS BEËINDIGD","JOURNEY COMPLETE":"REIS VOLTOOID","START ANOTHER JOURNEY":"BEGIN EEN NIEUWE REIS",
   "Solar System object<br>Distance from Sun: {distance} AU":"Object in het zonnestelsel<br>Afstand tot de zon: {distance} AE"
 });
+Object.assign(translations.pt, {"WIDGET":"Widget"});
 Object.assign(translations.pt, {
   "Sun":"Sol","Earth":"Terra","Moon":"Lua","Mercury":"Mercúrio","Venus":"Vénus","Mars":"Marte","Jupiter":"Júpiter","Saturn":"Saturno","Uranus":"Úrano","Neptune":"Neptuno","Pluto":"Plutão","Io":"Io","Europa":"Europa","Ganymede":"Ganimedes","Callisto":"Calisto","Enceladus":"Encélado","Titan":"Titã","Deep space":"Espaço profundo","Interplanetary space":"Espaço interplanetário",
   "MILKY WAY EXPLORER":"EXPLORADOR DA VIA LÁCTEA","SETTINGS":"DEFINIÇÕES","LANGUAGE":"IDIOMA",
@@ -488,6 +492,7 @@ Object.assign(translations.pt, {
 
 translations.es = {};
 translations.it = {};
+Object.assign(translations.es, {"WIDGET":"Widget"});
 Object.assign(translations.es, {
   "MILKY WAY EXPLORER":"EXPLORADOR DE LA VÍA LÁCTEA","SETTINGS":"AJUSTES","LANGUAGE":"IDIOMA",
   "EXPLORE":"Explorar","DRIFT":"Deriva","LEARN":"Aprender","SETTINGS_NAV":"Ajustes","TUTORIAL":"Tutorial",
@@ -520,6 +525,7 @@ Object.assign(translations.es, {
   "Sun":"Sol","Pluto":"Plutón","Io":"Ío","Europa":"Europa","Ganymede":"Ganímedes","Callisto":"Calisto","Enceladus":"Encélado","Titan":"Titán",
   "Deep space":"Espacio profundo","Interplanetary space":"Espacio interplanetario"
 });
+Object.assign(translations.it, {"WIDGET":"Widget"});
 Object.assign(translations.it, {
   "MILKY WAY EXPLORER":"ESPLORATORE DELLA VIA LATTEA","SETTINGS":"IMPOSTAZIONI","LANGUAGE":"LINGUA",
   "EXPLORE":"Esplora","DRIFT":"Deriva","LEARN":"Impara","SETTINGS_NAV":"Impostazioni","TUTORIAL":"Tutorial",
@@ -587,6 +593,7 @@ Object.assign(translations.es, { "HIDE THE TUTORIAL BUTTON": "OCULTAR EL BOTÓN 
 Object.assign(translations.it, { "HIDE THE TUTORIAL BUTTON": "NASCONDI IL PULSANTE DEL TUTORIAL" });
 
 /** Create a small, offline-first translation controller for the interface. */
+Object.assign(translations.en, {"WIDGET":"Widget"});
 Object.assign(translations.en, { "SHOW CELESTIAL BODY LABELS": "SHOW CELESTIAL BODY LABELS" })
 Object.assign(translations.fr, { "SHOW CELESTIAL BODY LABELS": "AFFICHER LES NOMS DES CORPS CÉLESTES" })
 Object.assign(translations.de, { "SHOW CELESTIAL BODY LABELS": "HIMMELSKÖRPER BESCHRIFTEN" })

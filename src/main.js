@@ -2750,8 +2750,8 @@ function persistDriftWidgetPreferences() {
   try { localStorage.setItem(driftWidgetStorageKey, JSON.stringify(driftWidgetPreferences)) }
   catch { /* The widget remains available for the current session. */ }
 }
-function clampBreathingWidgetPosition() {
-  if (floatingBreathingWidget.hidden) return
+function clampBreathingWidgetPosition(force = false) {
+  if (floatingBreathingWidget.hidden || (floatingBreathingWidget.dataset.positioned === 'true' && !force)) return
   const rect = floatingBreathingWidget.getBoundingClientRect()
   const maxLeft = Math.max(8, window.innerWidth - rect.width - 8)
   const maxTop = Math.max(8, window.innerHeight - rect.height - 8)
@@ -2802,7 +2802,7 @@ function finishBreathingWidgetDrag(event) {
 floatingBreathingWidgetHandle.addEventListener('pointerup', finishBreathingWidgetDrag)
 floatingBreathingWidgetHandle.addEventListener('pointercancel', finishBreathingWidgetDrag)
 window.addEventListener('resize', () => {
-  clampBreathingWidgetPosition()
+  clampBreathingWidgetPosition(true)
   if (!floatingBreathingWidget.hidden) saveBreathingWidgetPosition()
 })
 extractDriftWidgetButton.addEventListener('click', () => {
