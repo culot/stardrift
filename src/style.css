@@ -2643,10 +2643,8 @@ body[data-active-destination="settings"] .sidebar-settings-footer {
 .section-widget-icon { display:inline-grid; place-items:center; flex:0 0 17px; width:17px; height:17px; opacity:.9; }
 .section-widget-icon svg { display:block; width:17px; height:17px; overflow:visible; }
 .section-widget-button:hover,.drift-widget-remove:hover,.drift-widget-actions button:hover:not(:disabled) { color:#d7f3ff; background:rgba(65,167,220,.2); }
-.drift-breathing-widget { position:fixed; z-index:90; right:max(22px,env(safe-area-inset-right)); bottom:max(22px,env(safe-area-inset-bottom)); display:grid; grid-template-columns:1fr auto; justify-items:center; align-items:center; gap:4px 8px; width:126px; padding:6px 9px 9px; border:1px solid rgba(104,197,235,.2); border-radius:15px; background:rgba(5,17,33,.68); box-shadow:0 8px 28px rgba(0,0,0,.28),inset 0 0 22px rgba(49,160,211,.06); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); pointer-events:auto; user-select:none; -webkit-user-select:none; }
+.drift-breathing-widget { position:fixed; z-index:90; right:max(22px,env(safe-area-inset-right)); bottom:max(22px,env(safe-area-inset-bottom)); display:grid; grid-template-columns:1fr auto; justify-items:center; align-items:center; gap:4px 8px; width:126px; padding:6px 9px 9px; border:1px solid rgba(104,197,235,.2); border-radius:15px; background:rgba(5,17,33,.68); box-shadow:0 8px 28px rgba(0,0,0,.28),inset 0 0 22px rgba(49,160,211,.06); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); pointer-events:auto; user-select:none; -webkit-user-select:none; cursor:grab; touch-action:none; }
 .drift-breathing-widget[hidden] { display:none !important; }
-.drift-breathing-widget-handle { grid-column:1; grid-row:1; display:grid; place-items:center; width:34px; height:16px; margin:0 auto; padding:0; border:0; color:rgba(157,205,229,.62); background:transparent; box-shadow:none; font:18px/1 ui-sans-serif,system-ui,sans-serif; cursor:grab; touch-action:none; }
-.drift-breathing-widget-handle:hover,.drift-breathing-widget-handle:focus-visible { color:#c9efff; }
 .drift-widget-remove { grid-column:2; grid-row:1; width:22px; height:20px; padding:0; border:0; background:transparent; font-size:18px; }
 .drift-breathing-widget-orbit { grid-column:1 / -1; width:70px; height:70px; border-color:rgba(104,197,235,.15); box-shadow:0 0 17px rgba(49,160,211,.06),inset 0 0 13px rgba(49,160,211,.05); }
 .drift-breathing-widget .breathing-orb { width:34px; height:34px; }
@@ -2660,15 +2658,15 @@ body[data-active-destination="settings"] .sidebar-settings-footer {
 /* Extracted A Moment to Wonder card. */
 .thought-heading-row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .thought-heading-row .thought-heading { flex:1; min-width:0; }
-.wonder-floating-widget {
+ .wonder-floating-widget {
   position:fixed; z-index:89; right:max(22px,env(safe-area-inset-right)); bottom:170px;
   display:grid; grid-template-columns:1fr auto; align-items:center; gap:8px 10px;
   width:min(290px,calc(100vw - 32px)); padding:10px 12px 11px;
   border:1px solid rgba(104,197,235,.22); border-radius:13px;
   color:rgba(225,240,249,.94);
-  background:linear-gradient(125deg,rgba(13,39,62,.91),rgba(7,20,39,.88));
-  box-shadow:0 8px 28px rgba(0,0,0,.24),inset 0 0 18px rgba(39,130,177,.07);
-  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  background:rgba(5,17,33,.68);
+  box-shadow:0 8px 28px rgba(0,0,0,.28),inset 0 0 22px rgba(49,160,211,.06);
+  backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); cursor:grab; touch-action:none;
 }
 .wonder-floating-widget[hidden] { display:none !important; }
 .wonder-widget-handle {
@@ -2703,10 +2701,10 @@ body[data-active-destination="settings"] .sidebar-settings-footer {
   width:min(270px,calc(100vw - 32px)); padding:10px 12px 11px;
   border:1px solid rgba(104,197,235,.22); border-radius:13px;
   color:rgba(225,240,249,.94);
-  background:linear-gradient(125deg,rgba(13,39,62,.91),rgba(7,20,39,.88));
-  box-shadow:0 8px 28px rgba(0,0,0,.24),inset 0 0 18px rgba(39,130,177,.07);
-  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-  user-select:none; -webkit-user-select:none;
+  background:rgba(5,17,33,.68);
+  box-shadow:0 8px 28px rgba(0,0,0,.28),inset 0 0 22px rgba(49,160,211,.06);
+  backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px);
+  user-select:none; -webkit-user-select:none; cursor:grab; touch-action:none;
 }
 .environment-floating-widget[hidden] { display:none !important; }
 .environment-widget-handle {
@@ -2731,3 +2729,7 @@ body[data-active-destination="settings"] .sidebar-settings-footer {
   #environmentWidgetImage { flex-basis:52px; width:52px; height:52px; }
   #environmentWidgetName { font-size:15px; }
 }
+
+/* Keep widget controls clickable while the rest of each card is a drag surface. */
+.drift-breathing-widget button,.wonder-floating-widget button,.environment-floating-widget button { cursor:pointer; touch-action:manipulation; }
+.drift-breathing-widget:active,.wonder-floating-widget:active,.environment-floating-widget:active { cursor:grabbing; }
