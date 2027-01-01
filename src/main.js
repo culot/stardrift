@@ -3493,6 +3493,7 @@ function clampEnvironmentWidgetPosition(force = false) {
   environmentFloatingWidget.style.bottom = 'auto'
   environmentFloatingWidget.dataset.positioned = 'true'
 }
+if (!environmentFloatingWidget.hidden) clampEnvironmentWidgetPosition(true)
 function saveEnvironmentWidgetPosition() {
   const rect = environmentFloatingWidget.getBoundingClientRect()
   environmentWidgetPreferences.x = Math.max(0, Math.min(1, (rect.left - 8) / Math.max(1, window.innerWidth - rect.width - 16)))
@@ -3542,8 +3543,6 @@ window.addEventListener('resize', () => {
   clampEnvironmentWidgetPosition(true)
   if (!environmentFloatingWidget.hidden) saveEnvironmentWidgetPosition()
 })
-
-// The app opens in the Galaxy
 
 /** @type {{ name: string, details: string } | null} */
 let currentObjectDetails = null
