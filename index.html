@@ -290,14 +290,14 @@
 </aside>
 
 <div id="environmentFloatingWidget" class="environment-floating-widget" hidden>
-  <button id="environmentWidgetHandle" class="environment-widget-handle" type="button" aria-label="Move environment widget" data-i18n-aria="MOVE ENVIRONMENT WIDGET"><span aria-hidden="true">✧</span><span data-i18n="WHERE ARE WE?">WHERE ARE WE?</span></button>
+  <div class="environment-widget-title" data-i18n="WHERE ARE WE?">WHERE ARE WE?</div>
   <button id="removeEnvironmentWidget" class="drift-widget-remove environment-widget-remove" type="button" aria-label="Remove widget" data-i18n-aria="REMOVE WIDGET"><span aria-hidden="true">×</span></button>
   <div class="environment-widget-summary"><canvas id="environmentWidgetImage" width="128" height="128" aria-hidden="true"></canvas><div class="environment-widget-heading"><div id="environmentWidgetName"></div><span id="environmentWidgetType"></span></div></div>
   <dl id="environmentWidgetFacts" class="environment-widget-facts"></dl>
 </div>
 
 <div id="wonderFloatingWidget" class="wonder-floating-widget" hidden>
-  <button id="wonderWidgetHandle" class="wonder-widget-handle" type="button" aria-label="Move wonder widget" data-i18n-aria="MOVE WONDER WIDGET"><span aria-hidden="true">✧</span><span data-i18n="A MOMENT TO WONDER">A MOMENT TO WONDER</span></button>
+  <div class="wonder-widget-title" data-i18n="A MOMENT TO WONDER">A MOMENT TO WONDER</div>
   <button id="removeWonderWidget" class="drift-widget-remove wonder-widget-remove" type="button" aria-label="Remove widget" data-i18n-aria="REMOVE WIDGET"><span aria-hidden="true">×</span></button>
   <p id="floatingWonderText" class="wonder-widget-text" aria-live="polite"></p>
   <nav class="wonder-widget-navigation" aria-label="Thought navigation" data-i18n-aria="THOUGHT NAVIGATION">
@@ -307,7 +307,7 @@
 </div>
 
 <div id="driftBreathingWidget" class="drift-breathing-widget" hidden>
-  <button id="driftBreathingWidgetHandle" class="drift-breathing-widget-handle" type="button" aria-label="Move Drift widget" data-i18n-aria="MOVE DRIFT WIDGET"><span aria-hidden="true">⠿</span></button>
+  
   <button id="removeDriftWidget" class="drift-widget-remove" type="button" aria-label="Remove widget" data-i18n-aria="REMOVE WIDGET"><span aria-hidden="true">×</span></button>
   <div class="drift-breathing-widget-orbit breathing-orbit" aria-hidden="true"><div id="floatingBreathingOrb" class="breathing-orb"></div></div>
   <div id="floatingDriftElapsed" class="drift-widget-elapsed">00:00 / 05:00</div>
