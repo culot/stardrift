@@ -2640,7 +2640,8 @@ body[data-active-destination="settings"] .sidebar-settings-footer {
 .section-heading-row .section-toggle { flex:1; text-align:left; }
 .section-widget-button,.drift-widget-remove,.drift-widget-actions button { display:grid; place-items:center; flex:0 0 auto; border:1px solid rgba(104,197,235,.2); border-radius:8px; color:rgba(190,224,242,.85); background:rgba(24,66,94,.22); box-shadow:none; cursor:pointer; }
 .section-widget-button { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-width:62px; height:25px; padding:0 8px; border-radius:7px; font:500 10px/1 inherit; letter-spacing:.035em; text-transform:uppercase; }
-.section-widget-icon { font-size:12px; opacity:.8; }
+.section-widget-icon { display:grid; place-items:center; width:17px; height:17px; opacity:.9; }
+.section-widget-icon svg { display:block; width:17px; height:17px; overflow:visible; }
 .section-widget-button:hover,.drift-widget-remove:hover,.drift-widget-actions button:hover:not(:disabled) { color:#d7f3ff; background:rgba(65,167,220,.2); }
 .drift-breathing-widget { position:fixed; z-index:90; right:max(22px,env(safe-area-inset-right)); bottom:max(22px,env(safe-area-inset-bottom)); display:grid; grid-template-columns:1fr auto; justify-items:center; align-items:center; gap:4px 8px; width:126px; padding:6px 9px 9px; border:1px solid rgba(104,197,235,.2); border-radius:15px; background:rgba(5,17,33,.68); box-shadow:0 8px 28px rgba(0,0,0,.28),inset 0 0 22px rgba(49,160,211,.06); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); pointer-events:auto; user-select:none; -webkit-user-select:none; }
 .drift-breathing-widget[hidden] { display:none !important; }
