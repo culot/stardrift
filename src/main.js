@@ -2777,14 +2777,14 @@ function saveBreathingWidgetPosition() {
   driftWidgetPreferences.y = Math.max(0, Math.min(1, (rect.top - 8) / Math.max(1, window.innerHeight - rect.height - 16)))
   persistDriftWidgetPreferences()
 }
-floatingBreathingWidgetHandle.addEventListener('pointerdown', (event) => {
-  if (event.button !== 0) return
+floatingBreathingWidget.addEventListener('pointerdown', (event) => {
+  if (event.button !== 0 || event.target instanceof Element && event.target.closest('button')) return
   const rect = floatingBreathingWidget.getBoundingClientRect()
   breathingWidgetDrag = { pointerId: event.pointerId, offsetX: event.clientX - rect.left, offsetY: event.clientY - rect.top }
-  floatingBreathingWidgetHandle.setPointerCapture(event.pointerId)
+  floatingBreathingWidget.setPointerCapture(event.pointerId)
   event.preventDefault()
 })
-floatingBreathingWidgetHandle.addEventListener('pointermove', (event) => {
+floatingBreathingWidget.addEventListener('pointermove', (event) => {
   if (!breathingWidgetDrag || breathingWidgetDrag.pointerId !== event.pointerId) return
   const left = Math.max(8, Math.min(event.clientX - breathingWidgetDrag.offsetX, window.innerWidth - floatingBreathingWidget.offsetWidth - 8))
   const top = Math.max(8, Math.min(event.clientY - breathingWidgetDrag.offsetY, window.innerHeight - floatingBreathingWidget.offsetHeight - 8))
@@ -2799,8 +2799,8 @@ function finishBreathingWidgetDrag(event) {
   breathingWidgetDrag = null
   saveBreathingWidgetPosition()
 }
-floatingBreathingWidgetHandle.addEventListener('pointerup', finishBreathingWidgetDrag)
-floatingBreathingWidgetHandle.addEventListener('pointercancel', finishBreathingWidgetDrag)
+floatingBreathingWidget.addEventListener('pointerup', finishBreathingWidgetDrag)
+floatingBreathingWidget.addEventListener('pointercancel', finishBreathingWidgetDrag)
 window.addEventListener('resize', () => {
   clampBreathingWidgetPosition(true)
   if (!floatingBreathingWidget.hidden) saveBreathingWidgetPosition()
@@ -3502,14 +3502,14 @@ function saveEnvironmentWidgetPosition() {
 }
 /** @type {{pointerId:number, offsetX:number, offsetY:number}|null} */
 let environmentWidgetDrag = null
-environmentWidgetHandle.addEventListener('pointerdown', (event) => {
-  if (event.button !== 0) return
+environmentFloatingWidget.addEventListener('pointerdown', (event) => {
+  if (event.button !== 0 || event.target instanceof Element && event.target.closest('button')) return
   const rect = environmentFloatingWidget.getBoundingClientRect()
   environmentWidgetDrag = { pointerId:event.pointerId, offsetX:event.clientX - rect.left, offsetY:event.clientY - rect.top }
-  environmentWidgetHandle.setPointerCapture(event.pointerId)
+  environmentFloatingWidget.setPointerCapture(event.pointerId)
   event.preventDefault()
 })
-environmentWidgetHandle.addEventListener('pointermove', (event) => {
+environmentFloatingWidget.addEventListener('pointermove', (event) => {
   if (!environmentWidgetDrag || environmentWidgetDrag.pointerId !== event.pointerId) return
   const left = Math.max(8, Math.min(event.clientX - environmentWidgetDrag.offsetX, window.innerWidth - environmentFloatingWidget.offsetWidth - 8))
   const top = Math.max(8, Math.min(event.clientY - environmentWidgetDrag.offsetY, window.innerHeight - environmentFloatingWidget.offsetHeight - 8))
@@ -3524,8 +3524,8 @@ function finishEnvironmentWidgetDrag(event) {
   environmentWidgetDrag = null
   saveEnvironmentWidgetPosition()
 }
-environmentWidgetHandle.addEventListener('pointerup', finishEnvironmentWidgetDrag)
-environmentWidgetHandle.addEventListener('pointercancel', finishEnvironmentWidgetDrag)
+environmentFloatingWidget.addEventListener('pointerup', finishEnvironmentWidgetDrag)
+environmentFloatingWidget.addEventListener('pointercancel', finishEnvironmentWidgetDrag)
 extractEnvironmentWidgetButton.addEventListener('click', () => {
   environmentWidgetPreferences.created = true
   environmentFloatingWidget.hidden = false
@@ -3815,7 +3815,6 @@ function scheduleThoughtRotation() {
 
 const floatingWonderText = getRequiredElement('#floatingWonderText');
 const wonderFloatingWidget = /** @type {HTMLElement} */ (getRequiredElement('#wonderFloatingWidget'));
-const wonderWidgetHandle = /** @type {HTMLButtonElement} */ (getRequiredElement('#wonderWidgetHandle'));
 const extractWonderWidgetButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#extractWonderWidget'));
 const removeWonderWidgetButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#removeWonderWidget'));
 const floatingPreviousThoughtButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#floatingPreviousThought'));
@@ -3864,14 +3863,14 @@ function saveWonderWidgetPosition() {
 }
 /** @type {{pointerId: number, offsetX: number, offsetY: number} | null} */
 let wonderWidgetDrag = null;
-wonderWidgetHandle.addEventListener('pointerdown', (event) => {
-  if (event.button !== 0) return;
+wonderFloatingWidget.addEventListener('pointerdown', (event) => {
+  if (event.button !== 0 || event.target instanceof Element && event.target.closest('button')) return;
   const rect = wonderFloatingWidget.getBoundingClientRect();
   wonderWidgetDrag = { pointerId: event.pointerId, offsetX: event.clientX - rect.left, offsetY: event.clientY - rect.top };
-  wonderWidgetHandle.setPointerCapture(event.pointerId);
+  wonderFloatingWidget.setPointerCapture(event.pointerId);
   event.preventDefault();
 });
-wonderWidgetHandle.addEventListener('pointermove', (event) => {
+wonderFloatingWidget.addEventListener('pointermove', (event) => {
   if (!wonderWidgetDrag || wonderWidgetDrag.pointerId !== event.pointerId) return;
   const left = Math.max(8, Math.min(event.clientX - wonderWidgetDrag.offsetX, window.innerWidth - wonderFloatingWidget.offsetWidth - 8));
   const top = Math.max(8, Math.min(event.clientY - wonderWidgetDrag.offsetY, window.innerHeight - wonderFloatingWidget.offsetHeight - 8));
@@ -3886,8 +3885,8 @@ function finishWonderWidgetDrag(event) {
   wonderWidgetDrag = null;
   saveWonderWidgetPosition();
 }
-wonderWidgetHandle.addEventListener('pointerup', finishWonderWidgetDrag);
-wonderWidgetHandle.addEventListener('pointercancel', finishWonderWidgetDrag);
+wonderFloatingWidget.addEventListener('pointerup', finishWonderWidgetDrag);
+wonderFloatingWidget.addEventListener('pointercancel', finishWonderWidgetDrag);
 extractWonderWidgetButton.addEventListener('click', () => {
   wonderWidgetPreferences.created = true;
   wonderFloatingWidget.hidden = false;
