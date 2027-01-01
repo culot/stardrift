@@ -56,7 +56,7 @@
   </section>
 
   <section id="controls" data-navigation-destination="explore" class="sidebar-section collapsible-section">
-    <button class="section-toggle" type="button" aria-expanded="true" aria-controls="controlsContent" data-i18n="VIEW & LAYERS">VIEW &amp; LAYERS</button>
+    <div class="section-heading-row"><button class="section-toggle" type="button" aria-expanded="true" aria-controls="controlsContent" data-i18n="VIEW & LAYERS">VIEW &amp; LAYERS</button><button id="extractViewsWidget" class="section-widget-button" type="button" aria-label="Create widget" data-i18n-aria="CREATE VIEWS WIDGET" title="Widget"><span class="section-widget-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="17" height="12.5" rx="2.2"/><rect x="14" y="13.5" width="7" height="7" rx="1.7" fill="rgba(104,197,235,.22)"/></svg></span><span data-i18n="WIDGET">Widget</span></button></div>
     <div class="section-content" id="controlsContent">
     <div class="view-hierarchy" aria-label="Choose a view" data-i18n-aria="CHOOSE A VIEW">
       <button id="galaxyView" class="active" type="button" aria-pressed="true" data-i18n="GALAXY">GALAXY</button>
@@ -288,6 +288,22 @@
     </section>
   </div>
 </aside>
+
+<div id="viewsFloatingWidget" class="views-floating-widget" hidden>
+  <div class="views-widget-title" data-i18n="VIEW & LAYERS">VIEW &amp; LAYERS</div>
+  <button id="removeViewsWidget" class="drift-widget-remove views-widget-remove" type="button" aria-label="Remove widget" data-i18n-aria="REMOVE WIDGET"><span aria-hidden="true">×</span></button>
+  <div class="views-widget-choices">
+    <button id="floatingGalaxyView" type="button" aria-pressed="false" data-i18n="GALAXY">GALAXY</button>
+    <button id="floatingSolarSystemView" type="button" aria-pressed="false" data-i18n="SOLAR SYSTEM">SOLAR SYSTEM</button>
+    <select id="floatingPlanetSurfaceView" aria-label="Planets and satellites" data-i18n-aria="PLANETS AND SATELLITES">
+      <option value="" data-i18n="PLANETS AND SATELLITES">PLANETS AND SATELLITES</option>
+      <option value="earth" data-i18n="EARTH">EARTH</option><option value="moon" data-i18n="MOON">MOON</option>
+      <option value="mercury" data-i18n="MERCURY">MERCURY</option><option value="venus" data-i18n="VENUS">VENUS</option><option value="mars" data-i18n="MARS">MARS</option>
+    </select>
+  </div>
+  <label class="views-widget-focus-label" for="floatingSolarObjectSelect" data-i18n="OBJECT TO FOCUS">OBJECT TO FOCUS</label>
+  <select id="floatingSolarObjectSelect" class="views-widget-focus"><option value="" data-i18n="Select an object…">Select an object…</option></select>
+</div>
 
 <div id="environmentFloatingWidget" class="environment-floating-widget" hidden>
   <div class="environment-widget-title" data-i18n="WHERE ARE WE?">WHERE ARE WE?</div>
