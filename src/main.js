@@ -3641,6 +3641,7 @@ function showThought(index) {
   window.clearTimeout(thoughtChangeTimeout);
   thoughtChangeTimeout = window.setTimeout(() => {
     thoughtText.textContent = t(showerThoughts[index]);
+    floatingWonderText.textContent = t(showerThoughts[index]);
     thoughtText.classList.remove('is-changing');
   }, 250);
 }
@@ -3687,6 +3688,105 @@ function scheduleThoughtRotation() {
     scheduleThoughtRotation();
   }, 60_000);
 }
+
+const floatingWonderText = getRequiredElement('#floatingWonderText');
+const wonderFloatingWidget = /** @type {HTMLElement} */ (getRequiredElement('#wonderFloatingWidget'));
+const wonderWidgetHandle = /** @type {HTMLButtonElement} */ (getRequiredElement('#wonderWidgetHandle'));
+const extractWonderWidgetButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#extractWonderWidget'));
+const removeWonderWidgetButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#removeWonderWidget'));
+const floatingPreviousThoughtButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#floatingPreviousThought'));
+const floatingNextThoughtButton = /** @type {HTMLButtonElement} */ (getRequiredElement('#floatingNextThought'));
+const wonderWidgetStorageKey = 'stardrift.widget.wonder';
+/** @type {{created: boolean, x: number | null, y: number | null}} */
+const wonderWidgetPreferences = { created: false, x: null, y: null };
+try {
+  const saved = JSON.parse(localStorage.getItem(wonderWidgetStorageKey) || 'null');
+  if (saved && typeof saved === 'object') {
+    wonderWidgetPreferences.created = saved.created === true;
+    if (Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+      wonderWidgetPreferences.x = Math.max(0, Math.min(1, saved.x));
+      wonderWidgetPreferences.y = Math.max(0, Math.min(1, saved.y));
+    }
+  }
+} catch { /* Local storage may be unavailable. */ }
+wonderFloatingWidget.hidden = !wonderWidgetPreferences.created;
+
+function persistWonderWidgetPreferences() {
+  try { localStorage.setItem(wonderWidgetStorageKey, JSON.stringify(wonderWidgetPreferences)); }
+  catch { /* The widget remains available for the current session. */ }
+}
+function clampWonderWidgetPosition(force = false) {
+  if (wonderFloatingWidget.hidden || (wonderFloatingWidget.dataset.positioned === 'true' && !force)) return;
+  const rect = wonderFloatingWidget.getBoundingClientRect();
+  const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+  const maxTop = Math.max(8, window.innerHeight - rect.height - 8);
+  let left = rect.left, top = rect.top;
+  if (wonderWidgetPreferences.x !== null && wonderWidgetPreferences.y !== null) {
+    left = 8 + wonderWidgetPreferences.x * Math.max(0, window.innerWidth - rect.width - 16);
+    top = 8 + wonderWidgetPreferences.y * Math.max(0, window.innerHeight - rect.height - 16);
+  }
+  wonderFloatingWidget.style.left = `${Math.max(8, Math.min(left, maxLeft))}px`;
+  wonderFloatingWidget.style.top = `${Math.max(8, Math.min(top, maxTop))}px`;
+  wonderFloatingWidget.style.right = 'auto';
+  wonderFloatingWidget.style.bottom = 'auto';
+  wonderFloatingWidget.dataset.positioned = 'true';
+}
+function saveWonderWidgetPosition() {
+  const rect = wonderFloatingWidget.getBoundingClientRect();
+  wonderWidgetPreferences.x = Math.max(0, Math.min(1, (rect.left - 8) / Math.max(1, window.innerWidth - rect.width - 16)));
+  wonderWidgetPreferences.y = Math.max(0, Math.min(1, (rect.top - 8) / Math.max(1, window.innerHeight - rect.height - 16)));
+  persistWonderWidgetPreferences();
+}
+/** @type {{pointerId: number, offsetX: number, offsetY: number} | null} */
+let wonderWidgetDrag = null;
+wonderWidgetHandle.addEventListener('pointerdown', (event) => {
+  if (event.button !== 0) return;
+  const rect = wonderFloatingWidget.getBoundingClientRect();
+  wonderWidgetDrag = { pointerId: event.pointerId, offsetX: event.clientX - rect.left, offsetY: event.clientY - rect.top };
+  wonderWidgetHandle.setPointerCapture(event.pointerId);
+  event.preventDefault();
+});
+wonderWidgetHandle.addEventListener('pointermove', (event) => {
+  if (!wonderWidgetDrag || wonderWidgetDrag.pointerId !== event.pointerId) return;
+  const left = Math.max(8, Math.min(event.clientX - wonderWidgetDrag.offsetX, window.innerWidth - wonderFloatingWidget.offsetWidth - 8));
+  const top = Math.max(8, Math.min(event.clientY - wonderWidgetDrag.offsetY, window.innerHeight - wonderFloatingWidget.offsetHeight - 8));
+  wonderFloatingWidget.style.left = `${left}px`;
+  wonderFloatingWidget.style.top = `${top}px`;
+  wonderFloatingWidget.style.right = 'auto';
+  wonderFloatingWidget.style.bottom = 'auto';
+});
+/** @param {PointerEvent} event */
+function finishWonderWidgetDrag(event) {
+  if (!wonderWidgetDrag || wonderWidgetDrag.pointerId !== event.pointerId) return;
+  wonderWidgetDrag = null;
+  saveWonderWidgetPosition();
+}
+wonderWidgetHandle.addEventListener('pointerup', finishWonderWidgetDrag);
+wonderWidgetHandle.addEventListener('pointercancel', finishWonderWidgetDrag);
+extractWonderWidgetButton.addEventListener('click', () => {
+  wonderWidgetPreferences.created = true;
+  wonderFloatingWidget.hidden = false;
+  wonderFloatingWidget.dataset.positioned = 'false';
+  clampWonderWidgetPosition(true);
+  persistWonderWidgetPreferences();
+});
+removeWonderWidgetButton.addEventListener('click', () => {
+  wonderWidgetPreferences.created = false;
+  persistWonderWidgetPreferences();
+  wonderFloatingWidget.hidden = true;
+});
+floatingPreviousThoughtButton.addEventListener('click', () => {
+  showPreviousThought();
+  scheduleThoughtRotation();
+});
+floatingNextThoughtButton.addEventListener('click', () => {
+  showNextThought();
+  scheduleThoughtRotation();
+});
+window.addEventListener('resize', () => {
+  clampWonderWidgetPosition(true);
+  if (!wonderFloatingWidget.hidden) saveWonderWidgetPosition();
+});
 
 const previousThoughtButton = /** @type {HTMLButtonElement} */ (
   getRequiredElement('#previousThought')
