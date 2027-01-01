@@ -2301,7 +2301,7 @@ body[data-active-destination="discover"] .sidebar-head [data-navigation-destinat
 }
 @media (max-width: 760px) {
   .primary-navigation {
-    inset: auto 10px max(8px, env(safe-area-inset-bottom)) 10px;
+    inset: auto 10px max(4px, env(safe-area-inset-bottom)) 10px;
     transform: none;
     gap: 2px;
     padding: 6px;
