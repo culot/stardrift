@@ -667,3 +667,12 @@ export function createI18n() {
   apply();
   return { t, setLanguage, getLanguage: () => language };
 }
+
+
+Object.assign(translations.en, {"CREATE ENVIRONMENT WIDGET":"Create Where are we? widget","MOVE ENVIRONMENT WIDGET":"Move Where are we? widget"});
+Object.assign(translations.fr, {"CREATE ENVIRONMENT WIDGET":"Créer le widget Où sommes-nous ?","MOVE ENVIRONMENT WIDGET":"Déplacer le widget Où sommes-nous ?"});
+Object.assign(translations.de, {"CREATE ENVIRONMENT WIDGET":"Widget „Wo sind wir?“ erstellen","MOVE ENVIRONMENT WIDGET":"Widget „Wo sind wir?“ verschieben"});
+Object.assign(translations.nl, {"CREATE ENVIRONMENT WIDGET":"Waar zijn we?-widget maken","MOVE ENVIRONMENT WIDGET":"Waar zijn we?-widget verplaatsen"});
+Object.assign(translations.pt, {"CREATE ENVIRONMENT WIDGET":"Criar widget Onde estamos?","MOVE ENVIRONMENT WIDGET":"Mover widget Onde estamos?"});
+Object.assign(translations.es, {"CREATE ENVIRONMENT WIDGET":"Crear widget ¿Dónde estamos?","MOVE ENVIRONMENT WIDGET":"Mover widget ¿Dónde estamos?"});
+Object.assign(translations.it, {"CREATE ENVIRONMENT WIDGET":"Crea widget Dove siamo?","MOVE ENVIRONMENT WIDGET":"Sposta widget Dove siamo?"});
