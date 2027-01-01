@@ -2805,6 +2805,7 @@ window.addEventListener('resize', () => {
   if (!floatingBreathingWidget.hidden) saveBreathingWidgetPosition()
 })
 extractDriftWidgetButton.addEventListener('click', () => {
+  if (driftWidgetPreferences.created && !floatingBreathingWidget.hidden) return
   driftWidgetPreferences.created = true
   persistDriftWidgetPreferences()
   renderBreathingGuide(driftSession.getSnapshot())
@@ -3525,6 +3526,7 @@ function finishEnvironmentWidgetDrag(event) {
 environmentFloatingWidget.addEventListener('pointerup', finishEnvironmentWidgetDrag)
 environmentFloatingWidget.addEventListener('pointercancel', finishEnvironmentWidgetDrag)
 extractEnvironmentWidgetButton.addEventListener('click', () => {
+  if (environmentWidgetPreferences.created && !environmentFloatingWidget.hidden) return
   environmentWidgetPreferences.created = true
   environmentFloatingWidget.hidden = false
   environmentFloatingWidget.dataset.positioned = 'false'
@@ -3886,6 +3888,7 @@ function finishWonderWidgetDrag(event) {
 wonderFloatingWidget.addEventListener('pointerup', finishWonderWidgetDrag);
 wonderFloatingWidget.addEventListener('pointercancel', finishWonderWidgetDrag);
 extractWonderWidgetButton.addEventListener('click', () => {
+  if (wonderWidgetPreferences.created && !wonderFloatingWidget.hidden) return
   wonderWidgetPreferences.created = true;
   wonderFloatingWidget.hidden = false;
   wonderFloatingWidget.dataset.positioned = 'false';
