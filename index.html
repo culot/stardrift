@@ -34,7 +34,7 @@
   </header>
 
   <section id="showerThoughts" data-navigation-destination="discover" aria-label="Shower thoughts" data-i18n-aria="SHOWER THOUGHTS">
-    <div class="thought-heading"><span aria-hidden="true">✧</span> <span data-i18n="A MOMENT TO WONDER">A MOMENT TO WONDER</span></div>
+    <div class="thought-heading-row"><div class="thought-heading"><span aria-hidden="true">✧</span> <span data-i18n="A MOMENT TO WONDER">A MOMENT TO WONDER</span></div><button id="extractWonderWidget" class="section-widget-button" type="button" aria-label="Create wonder widget" data-i18n-aria="CREATE WONDER WIDGET" title="Widget"><span class="section-widget-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="17" height="12.5" rx="2.2"/><rect x="14" y="13.5" width="7" height="7" rx="1.7" fill="rgba(104,197,235,.22)"/></svg></span><span data-i18n="WIDGET">WIDGET</span></button></div>
     <p id="thoughtText" aria-live="polite">The Sun takes roughly 230 million years to complete one orbit around the Milky Way.</p>
     <nav class="thought-navigation" aria-label="Thought navigation" data-i18n-aria="THOUGHT NAVIGATION">
       <button id="previousThought" type="button" aria-label="Previous thought" data-i18n-aria="PREVIOUS THOUGHT">‹</button>
@@ -288,6 +288,16 @@
     </section>
   </div>
 </aside>
+
+<div id="wonderFloatingWidget" class="wonder-floating-widget" hidden>
+  <button id="wonderWidgetHandle" class="wonder-widget-handle" type="button" aria-label="Move wonder widget" data-i18n-aria="MOVE WONDER WIDGET"><span aria-hidden="true">✧</span><span data-i18n="A MOMENT TO WONDER">A MOMENT TO WONDER</span></button>
+  <button id="removeWonderWidget" class="drift-widget-remove wonder-widget-remove" type="button" aria-label="Remove widget" data-i18n-aria="REMOVE WIDGET"><span aria-hidden="true">×</span></button>
+  <p id="floatingWonderText" class="wonder-widget-text" aria-live="polite"></p>
+  <nav class="wonder-widget-navigation" aria-label="Thought navigation" data-i18n-aria="THOUGHT NAVIGATION">
+    <button id="floatingPreviousThought" type="button" aria-label="Previous thought" data-i18n-aria="PREVIOUS THOUGHT">‹</button>
+    <button id="floatingNextThought" type="button" aria-label="Next thought" data-i18n-aria="NEXT THOUGHT">›</button>
+  </nav>
+</div>
 
 <div id="driftBreathingWidget" class="drift-breathing-widget" hidden>
   <button id="driftBreathingWidgetHandle" class="drift-breathing-widget-handle" type="button" aria-label="Move Drift widget" data-i18n-aria="MOVE DRIFT WIDGET"><span aria-hidden="true">⠿</span></button>
