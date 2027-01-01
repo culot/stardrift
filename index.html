@@ -195,7 +195,7 @@
   </section>
 
   <section id="environmentPanel" data-navigation-destination="discover" class="sidebar-section environment-panel" hidden>
-    <strong data-i18n="WHERE ARE WE?">WHERE ARE WE?</strong>
+    <div class="environment-panel-heading"><strong data-i18n="WHERE ARE WE?">WHERE ARE WE?</strong><button id="extractEnvironmentWidget" class="section-widget-button" type="button" aria-label="Create environment widget" data-i18n-aria="CREATE ENVIRONMENT WIDGET" title="Widget"><span class="section-widget-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="17" height="12.5" rx="2.2"/><rect x="14" y="13.5" width="7" height="7" rx="1.7" fill="rgba(104,197,235,.22)"/></svg></span><span data-i18n="WIDGET">WIDGET</span></button></div>
     <div class="environment-summary">
       <canvas id="environmentImage" width="128" height="128" aria-hidden="true"></canvas>
       <div class="environment-heading">
@@ -288,6 +288,13 @@
     </section>
   </div>
 </aside>
+
+<div id="environmentFloatingWidget" class="environment-floating-widget" hidden>
+  <button id="environmentWidgetHandle" class="environment-widget-handle" type="button" aria-label="Move environment widget" data-i18n-aria="MOVE ENVIRONMENT WIDGET"><span aria-hidden="true">✧</span><span data-i18n="WHERE ARE WE?">WHERE ARE WE?</span></button>
+  <button id="removeEnvironmentWidget" class="drift-widget-remove environment-widget-remove" type="button" aria-label="Remove widget" data-i18n-aria="REMOVE WIDGET"><span aria-hidden="true">×</span></button>
+  <div class="environment-widget-summary"><canvas id="environmentWidgetImage" width="128" height="128" aria-hidden="true"></canvas><div class="environment-widget-heading"><div id="environmentWidgetName"></div><span id="environmentWidgetType"></span></div></div>
+  <dl id="environmentWidgetFacts" class="environment-widget-facts"></dl>
+</div>
 
 <div id="wonderFloatingWidget" class="wonder-floating-widget" hidden>
   <button id="wonderWidgetHandle" class="wonder-widget-handle" type="button" aria-label="Move wonder widget" data-i18n-aria="MOVE WONDER WIDGET"><span aria-hidden="true">✧</span><span data-i18n="A MOMENT TO WONDER">A MOMENT TO WONDER</span></button>
