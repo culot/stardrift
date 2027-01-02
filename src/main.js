@@ -838,6 +838,7 @@ function addSolarSystem(){
       const moonLabel = new THREE.Sprite(
         new THREE.SpriteMaterial({ map: textTexture(t('Moon').toUpperCase()), transparent: true, depthWrite: false })
       )
+      moonLabel.userData.localizationKey = 'Moon'
       moonLabel.position.copy(moonPosition)
       moonLabel.position.y += .105
       moonLabel.scale.set(.9, .22, 1)
@@ -4019,6 +4020,7 @@ function finishWonderWidgetDrag(event) {
 wonderFloatingWidget.addEventListener('pointerup', finishWonderWidgetDrag);
 wonderFloatingWidget.addEventListener('pointercancel', finishWonderWidgetDrag);
 extractWonderWidgetButton.addEventListener('click', () => {
+  extractWonderWidgetButton.classList.remove('storybook-highlight')
   if (wonderWidgetPreferences.created && !wonderFloatingWidget.hidden) return
   wonderWidgetPreferences.created = true;
   wonderFloatingWidget.hidden = false;
@@ -4273,8 +4275,7 @@ async function ensureStorybook() {
       if (tutorialId === 'learn-intro') {
         previousThoughtButton.classList.add('storybook-thought-hint')
         nextThoughtButton.classList.add('storybook-thought-hint')
-        // Keep the Wonder widget visible throughout the rest of the tutorial.
-        extractWonderWidgetButton.click()
+        extractWonderWidgetButton.classList.add('storybook-highlight')
       }
       return
     }
@@ -4374,6 +4375,7 @@ document.addEventListener('stardrift:destination-opened', (event) => {
   if (activeStoryTutorialId === 'learn-intro' && destination === 'discover') {
     previousThoughtButton.classList.add('storybook-thought-hint')
     nextThoughtButton.classList.add('storybook-thought-hint')
+    extractWonderWidgetButton.classList.add('storybook-highlight')
     return
   }
 
