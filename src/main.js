@@ -4254,6 +4254,8 @@ async function ensureStorybook() {
       if (tutorialId === 'learn-intro') {
         previousThoughtButton.classList.add('storybook-thought-hint')
         nextThoughtButton.classList.add('storybook-thought-hint')
+        // Keep the Wonder widget visible throughout the rest of the tutorial.
+        extractWonderWidgetButton.click()
       }
       return
     }
