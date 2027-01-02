@@ -1426,13 +1426,13 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
 
   /** @type {Record<string, string[]>} */
   const wonderIntros = {
-    en: ['Novi, here is something fascinating.', 'It is amazing to think that…', 'Here is a little secret about the universe.', 'One lovely thing to know is this:', 'And there is something else worth discovering:'],
-    fr: ['Novi, voici quelque chose de fascinant.', 'C’est étonnant quand on y pense…', 'Voici un petit secret de l’Univers.', 'Il y a aussi quelque chose de merveilleux à savoir :', 'Et voici une autre découverte étonnante :'],
-    de: ['Novi, das ist wirklich faszinierend.', 'Wenn man darüber nachdenkt, ist es erstaunlich …', 'Hier ist ein kleines Geheimnis des Universums.', 'Das ist auch noch gut zu wissen:', 'Und es gibt noch etwas Spannendes zu entdecken:'],
-    nl: ['Novi, dit is echt fascinerend.', 'Het is bijzonder als je bedenkt dat…', 'Hier is een klein geheim van het heelal.', 'Dit is ook mooi om te weten:', 'En er valt nog iets bijzonders te ontdekken:'],
-    pt: ['Novi, isto é fascinante.', 'É incrível pensar que…', 'Aqui vai um pequeno segredo do Universo.', 'Também é interessante saber que:', 'E há mais uma descoberta curiosa:'],
-    es: ['Novi, esto es fascinante.', 'Es increíble pensar que…', 'Aquí tienes un pequeño secreto del universo.', 'También es interesante saber que:', 'Y aún hay otra cosa sorprendente por descubrir:'],
-    it: ['Novi, questa cosa è affascinante.', 'È incredibile pensare che…', 'Ecco un piccolo segreto dell’Universo.', 'È interessante sapere anche che:', 'C’è ancora un’altra cosa sorprendente da scoprire:'],
+    en: ['Novi, here is something fascinating.', 'It is amazing to think about this.', 'Here is a little secret about the universe.', 'One lovely thing to know is this:', 'And there is something else worth discovering:'],
+    fr: ['Novi, voici quelque chose de fascinant.', 'C’est étonnant quand on y pense.', 'Voici un petit secret de l’Univers.', 'Il y a aussi quelque chose de merveilleux à savoir :', 'Et voici une autre découverte étonnante :'],
+    de: ['Novi, das ist wirklich faszinierend.', 'Es ist erstaunlich, wenn man darüber nachdenkt.', 'Hier ist ein kleines Geheimnis des Universums.', 'Das ist auch noch gut zu wissen:', 'Und es gibt noch etwas Spannendes zu entdecken:'],
+    nl: ['Novi, dit is echt fascinerend.', 'Het is bijzonder om hierover na te denken.', 'Hier is een klein geheim van het heelal.', 'Dit is ook mooi om te weten:', 'En er valt nog iets bijzonders te ontdekken:'],
+    pt: ['Novi, isto é fascinante.', 'É incrível pensar nisto.', 'Aqui vai um pequeno segredo do Universo.', 'Também é interessante saber que:', 'E há mais uma descoberta curiosa:'],
+    es: ['Novi, esto es fascinante.', 'Es increíble pensar en ello.', 'Aquí tienes un pequeño secreto del universo.', 'También es interesante saber que:', 'Y aún hay otra cosa sorprendente por descubrir:'],
+    it: ['Novi, questa cosa è affascinante.', 'È incredibile pensarci.', 'Ecco un piccolo segreto dell’Universo.', 'È interessante sapere anche che:', 'C’è ancora un’altra cosa sorprendente da scoprire:'],
   }
 
   /** @param {StoryPage} page */
@@ -1460,7 +1460,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     } else {
       typeDialogue([
         { element: luma, text: page.id === 'comets'
-          ? (storyLanguage === 'fr' ? 'Bravo, tu as trouvé Halley ! Savais-tu que...' : storyLanguage === 'de' ? 'Toll, du hast Halley gefunden! Wusstest du, dass...' : storyLanguage === 'nl' ? 'Goed gedaan, je hebt Halley gevonden! Wist je dat...' : storyLanguage === 'pt' ? 'Muito bem, encontraste Halley! Sabias que...' : storyLanguage === 'es' ? '¡Muy bien, has encontrado a Halley! ¿Sabías que…?' : storyLanguage === 'it' ? 'Ben fatto, hai trovato Halley! Lo sapevi che…?' : 'Great, you found Halley! And did you know that...')
+          ? (storyLanguage === 'fr' ? 'Bravo, tu as trouvé Halley ! Savais-tu que…' : storyLanguage === 'de' ? 'Toll, du hast Halley gefunden! Wusstest du schon?' : storyLanguage === 'nl' ? 'Goed gedaan, je hebt Halley gevonden! Weet je wat?' : storyLanguage === 'pt' ? 'Muito bem, encontraste Halley! Sabias?' : storyLanguage === 'es' ? '¡Muy bien, has encontrado a Halley! ¿Lo sabías?' : storyLanguage === 'it' ? 'Ben fatto, hai trovato Halley! Lo sapevi?' : 'Great, you found Halley! Did you know?')
           : wonderIntros[storyLanguage][currentIndex % wonderIntros[storyLanguage].length] },
         ...(page.thought ? [{ element: thought, text: page.thought }] : []),
         { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
