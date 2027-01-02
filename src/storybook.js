@@ -151,12 +151,6 @@ export const storyPages = [
     luma: 'Jupiter has a whole family of moons. Io is volcanic, Europa hides a possible ocean beneath its ice, Ganymede is larger than Mercury, and Callisto is covered in ancient craters.',
     child: 'Four little worlds to explore!',
     thought: 'Europa may contain more liquid water beneath its icy crust than all the oceans on Earth.',
-    actionTiming: 'on-entry',
-    action: {
-      id: 'focus:Europa',
-      label: 'Find Europa',
-      hint: 'Let us visit one of Jupiter’s most intriguing moons.',
-    },
   },
   {
     id: 'saturn-arrival',
