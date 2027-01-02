@@ -372,7 +372,6 @@ export const storyPages = [
         prompt: 'Thank you, Luma! I know you’ll be nearby whenever I need you.',
       },
     ],
-    thought: 'Every time we look farther into space, we also look farther back in time.',
   },
 ]
 
@@ -426,7 +425,6 @@ const storyTranslations = {
       'milky-way-home': 'Le Soleil met environ 225 à 250 millions d’années pour faire le tour du centre de la Voie lactée.',
       'galactic-centre': 'Sagittarius A* possède une masse environ quatre millions de fois supérieure à celle de notre Soleil.',
       'beyond-the-milky-way': 'La galaxie d’Andromède est notre grande voisine spirale, à environ 2,5 millions d’années-lumière. Sa lumière a commencé son voyage bien avant l’apparition des humains.',
-      'story-continues': 'Chaque fois que nous regardons plus loin dans l’espace, nous regardons aussi plus loin dans le passé.',
     },
     tutorials: {
       constellations: ['Regarde, Novi ! Tu vois le petit engrenage dans la barre du bas ? C’est les Paramètres. Ils contiennent les interrupteurs qui modifient ce qui apparaît dans notre ciel. Utilisons-les pour faire apparaître les constellations ensemble.', 'Oh, super ! Laisse-moi essayer ces outils lumineux !'],
@@ -456,7 +454,7 @@ const storyTranslations = {
     },
     reactions: ['Ahah, c’est intéressant !', 'Incroyable ! Je ne savais pas !', 'Quelle merveilleuse découverte !', 'J’adore apprendre ces petits secrets !', 'Cela me rend encore plus curieux !'],
     cover: ['UN PETIT LIVRE DE MERVEILLES', 'Une histoire sur l’Univers', 'Viens avec moi.', 'Partons à la découverte !', 'Ou explore librement.', 'Je ne serai pas loin !', 'Une aventure avec Luma et Novi', 'Deux petites lumières. Un Univers sans fin.', 'Choisis le chemin qui t’attire.'],
-    ui: { continue: 'Continuer l’histoire', tap: 'TOUCHE POUR CONTINUER', wonder: 'Veux-tu poursuivre notre voyage ?', continuePart: 'Continuer la suite de l’histoire', continueHighlight: 'Continuer après avoir essayé le contrôle indiqué', learn: 'Si tu aimes ces petits secrets, appuie sur Apprendre pour en découvrir plein d’autres ! Si tu es patient, un nouveau secret apparaîtra automatiquement de temps en temps. Tu peux aussi les découvrir toi-même en utilisant les petites flèches pour voir la pensée suivante ou précédente.' },
+    ui: { continue: 'Continuer l’histoire', tap: 'TOUCHE POUR CONTINUER', wonder: 'Veux-tu poursuivre notre voyage ?', continuePart: 'Continuer la suite de l’histoire', continueHighlight: 'Continuer après avoir essayé le contrôle indiqué', learn: 'Si tu aimes ces petits secrets, tu en trouveras beaucoup d’autres dans Apprendre. J’ai aussi placé sur ton écran le widget « Un instant pour s’émerveiller ». Il restera avec nous pendant la suite du tutoriel, et tu pourras lire d’autres pensées quand tu le souhaites. Tu peux le déplacer où tu veux sur l’écran.' },
   },
   de: {
     chapters: {
@@ -504,7 +502,6 @@ const storyTranslations = {
       'milky-way-home': 'Die Sonne benötigt ungefähr 225 bis 250 Millionen Jahre für einen Umlauf um das Zentrum der Milchstraße.',
       'galactic-centre': 'Sagittarius A* besitzt etwa die viermillionenfache Masse unserer Sonne.',
       'beyond-the-milky-way': 'Die Andromedagalaxie ist unsere große Spiralnachbarin, etwa 2,5 Millionen Lichtjahre entfernt. Ihr Licht machte sich auf den Weg zu uns, lange bevor es Menschen gab.',
-      'story-continues': 'Wenn wir weiter ins All hinausblicken, schauen wir zugleich weiter in die Vergangenheit.',
     },
     tutorials: {
       constellations: ['Schau, Novi! Siehst du das kleine Zahnrad in der unteren Leiste? Das sind die Einstellungen. Dort gibt es Schalter, mit denen wir verändern können, was am Himmel erscheint. Lass uns gemeinsam die Sternbilder einblenden.', 'Oh, toll! Ich möchte diese leuchtenden Werkzeuge ausprobieren!'],
@@ -534,7 +531,7 @@ const storyTranslations = {
     },
     reactions: ['Ah, das ist interessant!', 'Unglaublich! Das wusste ich nicht!', 'Was für eine wunderbare Entdeckung!', 'Ich liebe es, solche kleinen Geheimnisse zu lernen!', 'Jetzt bin ich noch neugieriger!'],
     cover: ['EIN KLEINES BUCH VOLLER WUNDER', 'Eine Geschichte über das Universum', 'Komm mit mir.', 'Lass uns gemeinsam entdecken!', 'Oder erkunde alles auf eigene Faust.', 'Ich bin ganz in der Nähe!', 'Eine Reise mit Luma und Novi', 'Zwei kleine Lichter. Ein endloses Universum.', 'Wähle den Weg, der dich ruft.'],
-    ui: { continue: 'Die Geschichte fortsetzen', tap: 'ZUM FORTFAHREN TIPPEN', wonder: 'Möchtest du unsere Reise fortsetzen?', continuePart: 'Mit dem nächsten Teil der Geschichte fortfahren', continueHighlight: 'Nach dem Ausprobieren des hervorgehobenen Elements fortfahren', learn: 'Wenn dir diese kleinen Geheimnisse gefallen, tippe auf Lernen, um noch viele weitere zu entdecken! Wenn du etwas Geduld hast, erscheint von Zeit zu Zeit automatisch ein neues Geheimnis. Du kannst sie auch selbst entdecken, indem du auf die kleinen Pfeile tippst und den nächsten oder vorherigen Gedanken ansiehst.' },
+    ui: { continue: 'Die Geschichte fortsetzen', tap: 'ZUM FORTFAHREN TIPPEN', wonder: 'Möchtest du unsere Reise fortsetzen?', continuePart: 'Mit dem nächsten Teil der Geschichte fortfahren', continueHighlight: 'Nach dem Ausprobieren des hervorgehobenen Elements fortfahren', learn: 'Wenn dir diese kleinen Geheimnisse gefallen, findest du unter Lernen noch viele weitere. Ich habe auch das Widget „Ein Moment zum Staunen“ auf deinem Bildschirm geöffnet. Es bleibt während des restlichen Tutorials sichtbar, damit du jederzeit weitere Gedanken lesen kannst. Du kannst es an eine beliebige Stelle auf dem Bildschirm verschieben.' },
   },
 
   nl: {
@@ -583,7 +580,6 @@ const storyTranslations = {
       'milky-way-home': 'De zon doet er ongeveer 225 tot 250 miljoen jaar over om één rondje om het centrum van de Melkweg te maken.',
       'galactic-centre': 'Sagittarius A* heeft ongeveer vier miljoen keer zoveel massa als onze zon.',
       'beyond-the-milky-way': 'Het Andromedastelsel is onze grote spiraalvormige buur, op ongeveer 2,5 miljoen lichtjaar afstand. Het licht ervan vertrok al lang voordat er mensen bestonden.',
-      'story-continues': 'Elke keer dat we verder de ruimte in kijken, kijken we ook verder terug in de tijd.',
     },
     tutorials: {
       constellations: ['Kijk, Novi! Zie je het kleine tandwiel in de balk onderaan? Dat zijn de instellingen. Daar staan schakelaars waarmee we kunnen veranderen wat er aan onze hemel verschijnt. Laten we samen de sterrenbeelden zichtbaar maken.', 'O, geweldig! Laat me die lichtgevende hulpmiddelen proberen!'],
@@ -613,7 +609,7 @@ const storyTranslations = {
     },
     reactions: ['Hé, wat interessant!', 'Ongelooflijk! Dat wist ik niet!', 'Wat een prachtige ontdekking!', 'Ik vind het heerlijk om zulke kleine geheimen te leren!', 'Nu ben ik nog nieuwsgieriger!'],
     cover: ['EEN KLEIN BOEK VOL WONDEREN', 'Een verhaal over het heelal', 'Kom met me mee.', 'Laten we samen ontdekken!', 'Of ontdek alles op je eigen manier.', 'Ik ben vlakbij!', 'Een reis met Luma en Novi', 'Twee kleine lichtjes. Een eindeloos heelal.', 'Kies het pad dat je roept.'],
-    ui: { continue: 'Ga verder met het verhaal', tap: 'TIK OM VERDER TE GAAN', wonder: 'Wil je onze reis voortzetten?', continuePart: 'Ga verder met het volgende deel van het verhaal', continueHighlight: 'Ga verder nadat je het gemarkeerde bedieningselement hebt geprobeerd', learn: 'Vind je deze kleine geheimen leuk? Tik dan op Leren om er nog veel meer te ontdekken! Als je even geduld hebt, verschijnt er af en toe vanzelf een nieuw geheim. Je kunt ze ook zelf ontdekken door op de kleine pijltjes te tikken en de volgende of vorige gedachte te bekijken.' },
+    ui: { continue: 'Ga verder met het verhaal', tap: 'TIK OM VERDER TE GAAN', wonder: 'Wil je onze reis voortzetten?', continuePart: 'Ga verder met het volgende deel van het verhaal', continueHighlight: 'Ga verder nadat je het gemarkeerde bedieningselement hebt geprobeerd', learn: 'Als je deze kleine geheimen leuk vindt, vind je er nog veel meer bij Leren. Ik heb ook de widget ‘Een moment om je te verwonderen’ op je scherm gezet. Die blijft zichtbaar tijdens de rest van de tutorial, zodat je op elk moment meer gedachten kunt lezen. Je kunt hem overal op het scherm neerzetten.' },
   },
   pt: {
     chapters: {
@@ -661,7 +657,6 @@ const storyTranslations = {
       'milky-way-home': 'O Sol demora cerca de 225 a 250 milhões de anos a completar uma órbita em torno do centro da Via Láctea.',
       'galactic-centre': 'Sagittarius A* tem uma massa cerca de quatro milhões de vezes superior à do nosso Sol.',
       'beyond-the-milky-way': 'A galáxia de Andrómeda é a nossa grande vizinha espiral, a cerca de 2,5 milhões de anos-luz. A sua luz começou a viajar na nossa direção muito antes de existirem seres humanos.',
-      'story-continues': 'Sempre que olhamos mais longe no espaço, também olhamos mais longe no passado.',
     },
     tutorials: {
       constellations: ['Olha, Novi! Vês a pequena engrenagem na barra inferior? São as Definições. Aí encontramos opções para mudar o que aparece no nosso céu. Vamos usá-las para mostrar as constelações.', 'Oh, fantástico! Deixa-me experimentar estas ferramentas luminosas!'],
@@ -691,7 +686,7 @@ const storyTranslations = {
     },
     reactions: ['Ah, que interessante!', 'Incrível! Não sabia disso!', 'Que descoberta maravilhosa!', 'Adoro aprender estes pequenos segredos!', 'Agora estou ainda mais curioso!'],
     cover: ['UM PEQUENO LIVRO DE MARAVILHAS', 'Uma história sobre o Universo', 'Vem comigo.', 'Vamos descobrir juntos!', 'Ou explora livremente.', 'Estarei mesmo aqui!', 'Uma viagem com Luma e Novi', 'Duas pequenas luzes. Um Universo sem fim.', 'Escolhe o caminho que te chama.'],
-    ui: { continue: 'Continuar a história', tap: 'TOCA PARA CONTINUAR', wonder: 'Queres continuar a nossa viagem?', continuePart: 'Continuar para a próxima parte da história', continueHighlight: 'Continuar depois de experimentar o controlo destacado', learn: 'Se gostas destes pequenos segredos, toca em Aprender para descobrires muitos mais! Se tiveres um pouco de paciência, surgirá automaticamente um novo segredo de vez em quando. Também os podes descobrir usando as pequenas setas para ver o pensamento seguinte ou o anterior.' },
+    ui: { continue: 'Continuar a história', tap: 'TOCA PARA CONTINUAR', wonder: 'Queres continuar a nossa viagem?', continuePart: 'Continuar para a próxima parte da história', continueHighlight: 'Continuar depois de experimentar o controlo destacado', learn: 'Se gostas destes pequenos segredos, podes encontrar muitos mais em Aprender. Também coloquei no teu ecrã o widget «Um momento para pensar». Vai ficar visível durante o resto do tutorial, para poderes ler mais pensamentos quando quiseres. Podes movê-lo para qualquer lugar do ecrã.' },
   },
 
   es: {
@@ -840,7 +835,6 @@ const storyTranslations = {
   'milky-way-home': "El Sol tarda unos 225-250 millones de años en completar una órbita alrededor del centro de la Vía Láctea.",
   'galactic-centre': "Sagitario A* tiene una masa unas cuatro millones de veces mayor que la de nuestro Sol.",
   'beyond-the-milky-way': "La galaxia de Andrómeda es nuestra gran vecina espiral, a unos 2,5 millones de años luz. Su luz comenzó el viaje hacia nosotros mucho antes de que existieran los humanos.",
-  'story-continues': "Cada vez que miramos más lejos en el espacio, también miramos más atrás en el tiempo."
 },
     tutorials: {
   'constellations': [
@@ -936,7 +930,7 @@ const storyTranslations = {
 },
     reactions: ['¡Qué interesante!', '¡Increíble! ¡No lo sabía!', '¡Qué descubrimiento tan maravilloso!', '¡Me encanta aprender estos pequeños secretos!', '¡Ahora tengo aún más curiosidad!'],
     cover: ['UN PEQUEÑO LIBRO DE MARAVILLAS', 'Una historia sobre el universo', 'Ven conmigo.', '¡Descubramos juntos!', 'O explora libremente.', '¡Estaré aquí mismo!', 'Un viaje con Luma y Novi', 'Dos pequeñas luces. Un universo infinito.', 'Elige el camino que te llame.'],
-    ui: { continue: 'Continuar la historia', tap: 'TOCA PARA CONTINUAR', wonder: '¿Seguimos nuestro viaje?', continuePart: 'Continuar con la siguiente parte de la historia', continueHighlight: 'Continuar después de probar el control destacado', learn: 'Si te gustan estos pequeños secretos, toca Aprender para descubrir muchos más. Si tienes un poco de paciencia, aparecerá automáticamente un nuevo secreto de vez en cuando. También puedes descubrirlos usando las pequeñas flechas para ver el pensamiento siguiente o el anterior.' },
+    ui: { continue: 'Continuar la historia', tap: 'TOCA PARA CONTINUAR', wonder: '¿Seguimos nuestro viaje?', continuePart: 'Continuar con la siguiente parte de la historia', continueHighlight: 'Continuar después de probar el control destacado', learn: 'Si te gustan estos pequeños secretos, encontrarás muchos más en Aprender. También he colocado en tu pantalla el widget «Un momento para maravillarse». Seguirá visible durante el resto del tutorial, para que puedas leer más pensamientos cuando quieras. Puedes moverlo a cualquier lugar de la pantalla.' },
   },
   it: {
     chapters: {
@@ -1084,7 +1078,6 @@ const storyTranslations = {
   'milky-way-home': "Il Sole impiega circa 225-250 milioni di anni per completare un’orbita intorno al centro della Via Lattea.",
   'galactic-centre': "Sagittarius A* ha una massa circa quattro milioni di volte quella del nostro Sole.",
   'beyond-the-milky-way': "La galassia di Andromeda è la nostra grande vicina a spirale, a circa 2,5 milioni di anni luce. La sua luce ha iniziato il viaggio verso di noi molto prima della comparsa degli esseri umani.",
-  'story-continues': "Ogni volta che guardiamo più lontano nello spazio, guardiamo anche più indietro nel tempo."
 },
     tutorials: {
   'constellations': [
@@ -1180,7 +1173,7 @@ const storyTranslations = {
 },
     reactions: ['Che interessante!', 'Incredibile! Non lo sapevo!', 'Che scoperta meravigliosa!', 'Adoro imparare questi piccoli segreti!', 'Ora sono ancora più curioso!'],
     cover: ['UN PICCOLO LIBRO DI MERAVIGLIE', 'Una storia sull’universo', 'Vieni con me.', 'Scopriamo insieme!', 'Oppure esplora liberamente.', 'Sarò proprio qui!', 'Un viaggio con Luma e Novi', 'Due piccole luci. Un universo senza fine.', 'Scegli il percorso che ti chiama.'],
-    ui: { continue: 'Continua la storia', tap: 'TOCCA PER CONTINUARE', wonder: 'Continuiamo il nostro viaggio?', continuePart: 'Continua con la parte successiva della storia', continueHighlight: 'Continua dopo aver provato il controllo evidenziato', learn: 'Se ti piacciono questi piccoli segreti, tocca Impara per scoprirne molti altri. Se avrai un po’ di pazienza, ogni tanto ne apparirà automaticamente uno nuovo. Puoi anche scoprirli usando le piccole frecce per vedere il pensiero successivo o quello precedente.' },
+    ui: { continue: 'Continua la storia', tap: 'TOCCA PER CONTINUARE', wonder: 'Continuiamo il nostro viaggio?', continuePart: 'Continua con la parte successiva della storia', continueHighlight: 'Continua dopo aver provato il controllo evidenziato', learn: 'Se ti piacciono questi piccoli segreti, ne troverai molti altri in Impara. Ho anche aggiunto sullo schermo il widget «Un momento di meraviglia». Rimarrà visibile per il resto del tutorial, così potrai leggere altri pensieri quando vuoi. Puoi spostarlo in qualsiasi punto dello schermo.' },
   },
 }
 
@@ -1443,7 +1436,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
         { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
         {
           element: learnIntro,
-          text: storyTranslations[storyLanguage]?.ui.learn || 'If you like those little secrets, tap Learn to find plenty more! If you are patient, a new secret will appear automatically from time to time. You can also discover them yourself by clicking the little arrows to see the next or previous thought.',
+          text: storyTranslations[storyLanguage]?.ui.learn || 'If you enjoy these little secrets, you can find many more in Learn. I’ve also placed an “A moment to wonder” widget on your screen. It will stay with us as we continue the tutorial, so you can read more thoughts whenever you like. You can move it anywhere on the screen.',
         },
       ], () => onTutorial?.('learn-intro', page))
       learnIntro.hidden = true
