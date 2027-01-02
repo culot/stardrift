@@ -177,8 +177,9 @@ export const storyPages = [
     luma: 'Saturn has many moons. Titan has rivers, lakes, and seas — but they are filled with liquid methane and ethane. Enceladus, another moon, sends icy plumes out into space.',
     child: 'Oh, I don’t think I could live there!',
     thought: 'Titan is the only world besides Earth known to have stable lakes and seas on its surface, though its liquids are hydrocarbons.',
+    actionTiming: 'on-entry',
     action: {
-      id: 'focus:Titan',
+      id: 'focus:Saturn system',
       label: 'Discover Titan',
       hint: 'Let us find Saturn’s largest moon.',
     },
