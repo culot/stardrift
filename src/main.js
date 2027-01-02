@@ -1497,7 +1497,8 @@ populateSolarTargets()
  * @param {() => void} [onComplete]
  */
 function focusSolarTarget(name, onComplete) {
-  const target = solarTargets.find(item => item.name === name)
+  const targetName = name === 'Saturn system' ? 'Saturn' : name
+  const target = solarTargets.find(item => item.name === targetName)
   if (!target) return
   if (viewMode !== 'solar') enterSolarSystem(false)
 
@@ -1506,7 +1507,8 @@ function focusSolarTarget(name, onComplete) {
   direction.normalize()
 
   const distanceFromSun = target.position.length()
-  const viewDistance = name === 'Saturn' ? .55 : (name === 'Europa' ? .55
+  const viewDistance = name === 'Saturn system' ? 2.2
+    : name === 'Saturn' || name === 'Titan' || name === 'Europa' ? .55
     : name === 'Heliopause' ? 34
     : name === 'Kuiper Belt' ? 15
     : distanceFromSun > 100 ? 13
