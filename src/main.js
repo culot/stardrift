@@ -1509,12 +1509,12 @@ function focusSolarTarget(name, onComplete) {
   const distanceFromSun = target.position.length()
   const viewDistance = name === 'Saturn system' ? 2.2
     : name === 'Saturn' || name === 'Titan' || name === 'Europa' ? .55
-    : name === 'Heliopause' ? 34
-    : name === 'Kuiper Belt' ? 15
-    : distanceFromSun > 100 ? 13
-    : distanceFromSun > 30 ? 7
-    : distanceFromSun > 8 ? 4.5
-    : Math.max(2.2, target.size * 8)) * SOLAR_DISPLAY_SCALE
+    : (name === 'Heliopause' ? 34
+      : name === 'Kuiper Belt' ? 15
+      : distanceFromSun > 100 ? 13
+      : distanceFromSun > 30 ? 7
+      : distanceFromSun > 8 ? 4.5
+      : Math.max(2.2, target.size * 8)) * SOLAR_DISPLAY_SCALE
 
   if (name === 'Jupiter') {
     // The procedural Jupiter texture places the Great Red Spot at UV (0.69, 0.57).
