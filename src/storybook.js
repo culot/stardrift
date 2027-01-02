@@ -1363,7 +1363,9 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
     typingCharacterIndex = 0
     typingTimer = 0
     isTyping = false
+    const complete = typingCompletion
     typingCompletion = undefined
+    complete?.()
     return true
   }
 
