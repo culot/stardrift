@@ -1438,7 +1438,7 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
         { element: child, text: wonderReactions[currentIndex % wonderReactions.length] },
         {
           element: learnIntro,
-          text: storyTranslations[storyLanguage]?.ui.learn || 'If you enjoy these little secrets, you can find many more in Learn. I’ve also placed an “A moment to wonder” widget on your screen. It will stay with us as we continue the tutorial, so you can read more thoughts whenever you like. You can move it anywhere on the screen.',
+          text: storyTranslations[storyLanguage]?.ui.learn || 'If you enjoy these little secrets, click Learn to open the panel where they appear. They change automatically after a while, or you can use the little arrows to move to the previous or next thought. If you want to keep them close, click the Widget button: the panel opens as a small floating window that you can move anywhere on the screen.',
         },
       ], () => onTutorial?.('learn-intro', page))
       learnIntro.hidden = true
