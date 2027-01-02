@@ -908,6 +908,20 @@ export function createEarthSky(THREE, observer) {
     moonLabel.visible = showMoonLabel && moon.visible
   }
 
+  /** @param {string} text */
+  function setMoonLabelText(text) {
+    if (!moonLabelContext) return
+    moonLabelContext.clearRect(0, 0, moonLabelCanvas.width, moonLabelCanvas.height)
+    moonLabelContext.font = 'bold 38px sans-serif'
+    moonLabelContext.textAlign = 'center'
+    moonLabelContext.textBaseline = 'middle'
+    moonLabelContext.fillStyle = '#ffd45f'
+    moonLabelContext.shadowColor = 'rgba(255, 190, 55, .8)'
+    moonLabelContext.shadowBlur = 12
+    moonLabelContext.fillText(text.toUpperCase(), 128, 32)
+    moonLabelTexture.needsUpdate = true
+  }
+
   /**
    * Return currently visible constellations and nebulae as local sky directions.
    * @param {{latitude:number, longitude:number, date?:Date}} nextObserver
@@ -966,6 +980,7 @@ export function createEarthSky(THREE, observer) {
     setNebulaNamesVisible,
     setMoonVisible,
     setMoonLabelVisible,
+    setMoonLabelText,
     getFocusTargets,
     getMoonDirection,
     get starCount() { return starCount }
