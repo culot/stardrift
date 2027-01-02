@@ -1506,7 +1506,7 @@ function focusSolarTarget(name, onComplete) {
   direction.normalize()
 
   const distanceFromSun = target.position.length()
-  const viewDistance = (name === 'Europa' ? .55
+  const viewDistance = name === 'Saturn' ? .55 : (name === 'Europa' ? .55
     : name === 'Heliopause' ? 34
     : name === 'Kuiper Belt' ? 15
     : distanceFromSun > 100 ? 13
