@@ -1438,6 +1438,10 @@ export function createStorybook({ root, pages, onPageChange, onAction, onTutoria
   /** @param {StoryPage} page */
   function showWonder(page) {
     showingWonder = true
+    // Bring Europa into view as Luma introduces its hidden ocean.
+    if (page.id === 'jupiter-moons') {
+      void Promise.resolve(onAction?.('focus:Europa', page)).catch(() => {})
+    }
     thought.textContent = page.thought || ''
     thought.hidden = !page.thought || page.id === 'moon-surface'
     learnIntro.hidden = true
