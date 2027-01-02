@@ -836,7 +836,7 @@ function addSolarSystem(){
       solarSystem.add(moon)
 
       const moonLabel = new THREE.Sprite(
-        new THREE.SpriteMaterial({ map: textTexture('MOON'), transparent: true, depthWrite: false })
+        new THREE.SpriteMaterial({ map: textTexture(t('Moon').toUpperCase()), transparent: true, depthWrite: false })
       )
       moonLabel.position.copy(moonPosition)
       moonLabel.position.y += .105
@@ -860,11 +860,12 @@ function addSolarSystem(){
 
     const label=new THREE.Sprite(
       new THREE.SpriteMaterial({
-        map:textTexture(p.name),
+        map:textTexture(t(p.name).toUpperCase()),
         transparent:true,
         depthWrite:false
       })
     );
+    label.userData.localizationKey = p.name
     label.position.copy(planet.position);
     label.position.y=p.size*2.5;
     label.scale.set(1.5,.28,1);
@@ -926,11 +927,12 @@ function addSolarSystem(){
 
     const label = new THREE.Sprite(
       new THREE.SpriteMaterial({
-        map: textTexture(moonData.name.toUpperCase()),
+        map: textTexture(t(moonData.name).toUpperCase()),
         transparent: true,
         depthWrite: false
       })
     )
+    label.userData.localizationKey = moonData.name
     label.position.copy(moonPosition)
     label.position.y += moonData.size * .65 * 2.8 + .035
     label.scale.set(.88, .17, 1)
@@ -939,11 +941,12 @@ function addSolarSystem(){
 
   const sunLabel=new THREE.Sprite(
     new THREE.SpriteMaterial({
-      map:textTexture('SUN'),
+      map:textTexture(t('Sun').toUpperCase()),
       transparent:true,
       depthWrite:false
     })
   );
+  sunLabel.userData.localizationKey = 'Sun'
   sunLabel.position.set(0,1.45,0);
   sunLabel.scale.set(1.2,.3,1);
   solarSystem.add(sunLabel);
@@ -1198,7 +1201,8 @@ function addDeepSpaceObjects() {
     spacecraft.userData.focusSize = item.size
     solarSystem.add(spacecraft)
 
-    const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: textTexture(item.label), transparent: true, depthWrite: false }))
+    const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: textTexture(t(item.name).toUpperCase()), transparent: true, depthWrite: false }))
+    label.userData.localizationKey = item.name
     label.position.copy(spacecraft.position)
     label.position.y += item.size * 2.4 + 1.1
     label.scale.set(Math.max(1.6, item.label.length * .13), .32, 1)
@@ -3405,8 +3409,23 @@ try {
 }
 showMainBodyLabelsInput.checked = showMainBodyLabels
 
+/** Refresh translated labels already drawn into the Solar System scene. */
+function updateSolarSystemBodyLabels() {
+  solarSystem.traverse((object) => {
+    const key = object.userData.localizationKey
+    if (!key || !(object instanceof THREE.Sprite)) return
+    const material = object.material
+    if (!(material instanceof THREE.SpriteMaterial)) return
+    material.map?.dispose()
+    material.map = textTexture(t(key).toUpperCase())
+    material.needsUpdate = true
+  })
+}
+
 /** Apply the Settings preference to labels in the current surface sky. */
 function updateSurfaceBodyLabels() {
+  updateSolarSystemBodyLabels()
+  earthSky.setMoonLabelText(t('Moon'))
   const visible = showMainBodyLabels || document.body.classList.contains('storybook-is-open')
   const names = visible ? { earth: t('EARTH'), sun: t('Sun') } : null
   if (viewMode === 'mars') marsSurface.setStoryLabels(names)
